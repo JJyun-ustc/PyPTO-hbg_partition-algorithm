@@ -1,0 +1,7 @@
+tag,order,arm,point,used_bytes,GiB
+traceC,1,C4,before_upload,173346816,0.16144
+traceC,1,C4,after_upload,41038065664,38.21968
+traceC,1,C4,before_release,41210322944,38.3801
+traceC,2,C6,before_upload,173764608,0.16183
+traceC,2,C6,after_upload,41038311424,38.21991
+traceC,2,C6,before_release,41235443712,38.4035

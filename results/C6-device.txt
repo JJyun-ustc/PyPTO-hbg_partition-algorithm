@@ -1,0 +1,23 @@
+CHECK out max_abs 0.0625 mean_abs 0.0016599835362285376 PASS
+CHECK k_cache max_abs 0.015625 mean_abs 0.0010472629219293594 PASS
+CHECK v_cache max_abs 0.03125 mean_abs 0.0015330628957599401 PASS
+Config: threads=6, cores=72, cores_per_thread=15
+[Elastic-image] outer=6 phase=1 S=5 tasks=8 families=8 edges=3 relations=3 regions=2 II=71 rec=68 res=62 pc=11 reservations=25 window=68
+[Elastic-body] outer=6 families=8 templates=19 tensors=19 scalars=3 bytes=5442 roots=5 native_rows=0
+[Elastic-image] outer=7 phase=2 S=5 tasks=199 families=44 edges=479 relations=111 regions=4 II=860 rec=434 res=816 pc=240 reservations=408 window=817
+[Elastic-body] outer=7 families=44 templates=159 tensors=643 scalars=433 bytes=58526 roots=1 native_rows=0
+[Elastic-image] outer=46 phase=3 S=5 tasks=179 families=36 edges=432 relations=100 regions=4 II=775 rec=410 res=755 pc=211 reservations=333 window=756
+[Elastic-body] outer=46 families=36 templates=140 tensors=588 scalars=418 bytes=51430 roots=1 native_rows=0
+[Elastic-S] id=0 accept=3257 return=3257 pending=2518 blocked=0 reserved=1295 relocated=1962 assist=261 miss=77
+[Elastic-MRT] id=0 overdue=630 promoted=29 cross=202 split=18
+[Elastic-S] id=1 accept=3400 return=3400 pending=2686 blocked=3 reserved=1430 relocated=1970 assist=231 miss=82
+[Elastic-MRT] id=1 overdue=523 promoted=32 cross=172 split=29
+[Elastic-S] id=2 accept=3357 return=3357 pending=2659 blocked=0 reserved=1303 relocated=2054 assist=288 miss=78
+[Elastic-MRT] id=2 overdue=470 promoted=14 cross=152 split=20
+[Elastic-S] id=3 accept=3390 return=3390 pending=2778 blocked=0 reserved=1272 relocated=2118 assist=292 miss=84
+[Elastic-MRT] id=3 overdue=373 promoted=50 cross=154 split=36
+[Elastic-S] id=4 accept=2866 return=2866 pending=2200 blocked=0 reserved=1181 relocated=1685 assist=225 miss=103
+[Elastic-MRT] id=4 overdue=264 promoted=13 cross=112 split=15
+[Elastic-exit] actors=7948 sinks=713
+[Elastic-join] logical=19116 arrivals=13886 followers=518 total=14404
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=7907 dynamic=41 control=0 signals=19116 next=2730 before_join=258 layers=29 drained=1 issued=16270 pulses=14404

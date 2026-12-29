@@ -1,0 +1,19 @@
+CHECK out max_abs 0.0625 mean_abs 0.0016654562205076218 PASS
+CHECK k_cache max_abs 0.03125 mean_abs 0.0010445514926686883 PASS
+CHECK v_cache max_abs 0.03125 mean_abs 0.0015349953901022673 PASS
+Config: threads=4, cores=72, cores_per_thread=24
+[Elastic-image] outer=6 phase=1 S=3 tasks=8 families=8 edges=3 relations=3 regions=2 II=74 rec=68 res=62 pc=9 reservations=25 window=68
+[Elastic-body] outer=6 families=8 templates=19 tensors=19 scalars=3 bytes=5442 roots=5 native_rows=0
+[Elastic-image] outer=7 phase=2 S=3 tasks=199 families=44 edges=479 relations=111 regions=4 II=855 rec=439 res=819 pc=221 reservations=408 window=820
+[Elastic-body] outer=7 families=44 templates=159 tensors=643 scalars=433 bytes=58526 roots=1 native_rows=0
+[Elastic-image] outer=46 phase=3 S=3 tasks=179 families=36 edges=432 relations=100 regions=4 II=782 rec=415 res=758 pc=198 reservations=333 window=759
+[Elastic-body] outer=46 families=36 templates=140 tensors=588 scalars=418 bytes=51430 roots=1 native_rows=0
+[Elastic-S] id=0 accept=5350 return=5350 pending=4429 blocked=9 reserved=1960 relocated=3390 assist=208 miss=39
+[Elastic-MRT] id=0 overdue=1014 promoted=136 cross=0 split=95
+[Elastic-S] id=1 accept=5376 return=5376 pending=4438 blocked=12 reserved=1812 relocated=3564 assist=175 miss=52
+[Elastic-MRT] id=1 overdue=699 promoted=47 cross=0 split=25
+[Elastic-S] id=2 accept=5544 return=5544 pending=4444 blocked=0 reserved=1969 relocated=3575 assist=239 miss=51
+[Elastic-MRT] id=2 overdue=731 promoted=71 cross=0 split=64
+[Elastic-exit] actors=7948 sinks=713
+[Elastic-join] logical=19116 arrivals=13886 followers=518 total=14404
+[Elastic-run] threads=4 graphs=41 resident=41 reuse=35 steady=39 direct=7907 dynamic=41 control=0 signals=19116 next=2730 before_join=112 layers=30 drained=1 issued=16270 pulses=14404

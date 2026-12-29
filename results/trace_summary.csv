@@ -1,0 +1,3 @@
+arm,overlap_count,overlap_down_count,overlap_sum_us,mid38_gap,mid38_shell_us,mid38_mix,mid38_pre_mix,mid38_mix_ii,mid38_mix_to_gate,mid38_gate,mid38_gate_to_down,mid38_down,mid38_dcr,mid38_down_to_res,mid38_mix_to_res,mid38_qkv,mid38_overlap,mid38_overlap_down,mid38_res_to_exit,b39_mixfin_to_downfin_us,b39_downfin_to_dcr_us,b39_dcr_us,b39_dcrfin_to_qkv_us,b39_qkv_span_us,b39_qkv_active_us,b39_layer_overlap_us,b39_layer_tail_us,b39_layer_gap_us
+C4,39,37,1161.4,8.94,861.61,295.45,0.0,871.43,46.46,327.38,129.38,174.86,44.47,8.52,512.76,89.2,30.85,26.7,52.85,486.06,3.64,4.48,5.2,49.56,49.56,30.7,52.86,8.94
+C6,39,39,1146.48,12.46,873.16,295.75,0.0,885.38,46.67,331.22,133.03,190.01,47.46,11.71,524.78,87.85,29.81,24.89,51.26,488.92,5.46,4.34,7.08,49.38,49.38,29.5,51.86,12.5
