@@ -1,0 +1,580 @@
+{
+  "gold": [
+    "gm6a",
+    "gm4a",
+    "gmfa",
+    "gmset",
+    "gmy",
+    "gs0",
+    "gd0",
+    "gw0",
+    "gm1",
+    "gs1",
+    "gd1",
+    "gw1",
+    "ga1",
+    "gm2",
+    "gs2",
+    "gd2",
+    "gw2",
+    "ga2"
+  ],
+  "l1": [
+    "l1core",
+    "l1ab",
+    "l1core1",
+    "l1ab1",
+    "l1core2",
+    "l1ab2"
+  ],
+  "control": [
+    "l2core",
+    "l3core",
+    "l2core1",
+    "l3core1",
+    "l2core2",
+    "l3core2"
+  ],
+  "audit": [
+    "audit0",
+    "audit1",
+    "audit2"
+  ],
+  "micro": [
+    "micro0",
+    "micro0b",
+    "micro1",
+    "micro2"
+  ],
+  "overhead": [
+    "cost0",
+    "cost1",
+    "cost2"
+  ],
+  "groups": {
+    "p0": [
+      "p0r1",
+      "p0r2",
+      "p0r3",
+      "p0r4",
+      "p0r5",
+      "p0r6"
+    ],
+    "a0": [
+      "a0r1",
+      "a0r2"
+    ],
+    "x1": [
+      "x1r1",
+      "x1r2"
+    ],
+    "p1": [
+      "p1r1",
+      "p1r2",
+      "p1r3",
+      "p1r4",
+      "p1r5",
+      "p1r6"
+    ],
+    "a1": [
+      "a1r1",
+      "a1r2"
+    ],
+    "x2": [
+      "x2r1",
+      "x2r2"
+    ],
+    "p2": [
+      "p2r1",
+      "p2r2",
+      "p2r3",
+      "p2r4",
+      "p2r5",
+      "p2r6"
+    ],
+    "a2": [
+      "a2r1",
+      "a2r2"
+    ],
+    "s2": [
+      "s2r1",
+      "s2r2"
+    ],
+    "d2": [
+      "d2r1",
+      "d2r2"
+    ]
+  },
+  "replay": [
+    {
+      "tag": "buildC",
+      "command": "bash bench/build.sh C buildC",
+      "limit": 1200
+    },
+    {
+      "tag": "inputs",
+      "command": "bash bench/inputs.sh inputs",
+      "limit": 1800
+    },
+    {
+      "tag": "buildF",
+      "command": "bash bench/build.sh F buildF",
+      "limit": 1200
+    },
+    {
+      "tag": "buildD0b",
+      "command": "bash bench/build.sh D0 buildD0b",
+      "limit": 1200
+    },
+    {
+      "tag": "utD0b",
+      "command": "bash bench/host.sh D0 utD0b",
+      "limit": 1200
+    },
+    {
+      "tag": "prem0b",
+      "command": "bash bench/preflight.sh D0 prem0b utD0b",
+      "limit": 1200
+    },
+    {
+      "tag": "gm6a",
+      "command": "bash bench/run.sh gm6a D0 gold 3 m C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gm4a",
+      "command": "bash bench/run.sh gm4a D0 gold 3 m C4 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gmfa",
+      "command": "bash bench/run.sh gmfa D0 gold 1 m F4 F6 B6 K6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gmset",
+      "command": "bash bench/run.sh gmset D0 gold 1 m S6 G6 M6 A6 P6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gmy",
+      "command": "bash bench/run.sh gmy D0 gold 1 m Y6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gs0",
+      "command": "bash bench/run.sh gs0 D0 gold 1 s C4 C6 F4 F6 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gd0",
+      "command": "bash bench/run.sh gd0 D0 gold 1 d C4 C6 F4 F6 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "limits0",
+      "command": "bash bench/limits.sh D0 limits0",
+      "limit": 1200
+    },
+    {
+      "tag": "gw0",
+      "command": "bash bench/run.sh gw0 D0 gold 1 w C4 C6 D4 D6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "approve0",
+      "command": "bash bench/approve.sh approve0 gm6a gm4a gmfa gmset gmy gs0 gd0 gw0",
+      "limit": 1200
+    },
+    {
+      "tag": "l1core",
+      "command": "bash bench/run.sh l1core D0 trace1 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l2core",
+      "command": "bash bench/run.sh l2core D0 trace2 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l3core",
+      "command": "bash bench/run.sh l3core D0 trace3 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "micro0",
+      "command": "bash bench/micro.sh D0 micro0 gm6a 2_D6",
+      "limit": 1200
+    },
+    {
+      "tag": "l1ab",
+      "command": "bash bench/run.sh l1ab D0 trace1 1 m B6 K6 S6 G6 M6 A6 D6 P6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "audit0",
+      "command": "bash bench/run.sh audit0 D0 audit 3 m C4 D4 C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r1",
+      "command": "bash bench/run.sh p0r1 D0 verify 105 m C4 C6 D6 F4 D4 F6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r2",
+      "command": "bash bench/run.sh p0r2 D0 verify 105 m C6 F4 C4 F6 D6 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r3",
+      "command": "bash bench/run.sh p0r3 D0 verify 105 m F4 F6 C6 D4 C4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r4",
+      "command": "bash bench/run.sh p0r4 D0 verify 105 m F6 D4 F4 D6 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r5",
+      "command": "bash bench/run.sh p0r5 D0 verify 105 m D4 D6 F6 C4 F4 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p0r6",
+      "command": "bash bench/run.sh p0r6 D0 verify 105 m D6 C4 D4 C6 F6 F4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a0r1",
+      "command": "bash bench/run.sh a0r1 D0 verify 65 m C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a0r2",
+      "command": "bash bench/run.sh a0r2 D0 verify 65 m P6 A6 T6 D6 M6 G6 S6 K6 B6 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "cost0",
+      "command": "bash bench/cost.sh cost0 D0 0C4 1D4 3D6 2C6 1C6 0D6 2D4 3C4 2D6 3C6 1C4 0D4 3D4 2C4 0C6 1D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "buildD1",
+      "command": "bash bench/build.sh D1 buildD1",
+      "limit": 1200
+    },
+    {
+      "tag": "utD1",
+      "command": "bash bench/host.sh D1 utD1",
+      "limit": 1200
+    },
+    {
+      "tag": "flags1",
+      "command": "bash bench/flags.sh flags1 C F D0 D1",
+      "limit": 1200
+    },
+    {
+      "tag": "limits1",
+      "command": "bash bench/limits.sh D1 limits1",
+      "limit": 1200
+    },
+    {
+      "tag": "preD1",
+      "command": "bash bench/preflight.sh D1 preD1 utD1",
+      "limit": 1200
+    },
+    {
+      "tag": "gm1",
+      "command": "bash bench/run.sh gm1 D1 gold 3 m D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gs1",
+      "command": "bash bench/run.sh gs1 D1 gold 1 s D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gd1",
+      "command": "bash bench/run.sh gd1 D1 gold 1 d D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gw1",
+      "command": "bash bench/run.sh gw1 D1 gold 1 w D4 D6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ga1",
+      "command": "bash bench/run.sh ga1 D1 gold 1 m B6 K6 S6 G6 M6 T6 A6 P6 Y6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "micro0b",
+      "command": "bash bench/micro.sh D0 micro0b gm6a 2_D6",
+      "limit": 1200
+    },
+    {
+      "tag": "utD1b",
+      "command": "bash bench/host.sh D1 utD1b",
+      "limit": 1200
+    },
+    {
+      "tag": "approve1",
+      "command": "bash bench/approve.sh approve1 gm1 gs1 gd1 gw1 ga1",
+      "limit": 1200
+    },
+    {
+      "tag": "x1r1",
+      "command": "bash bench/run.sh x1r1 D1 verify 65 m D0D6 D1D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "x1r2",
+      "command": "bash bench/run.sh x1r2 D1 verify 65 m D1D6 D0D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l1core1",
+      "command": "bash bench/run.sh l1core1 D1 trace1 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l1ab1",
+      "command": "bash bench/run.sh l1ab1 D1 trace1 1 m B6 K6 S6 G6 M6 A6 D6 P6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r1",
+      "command": "bash bench/run.sh p1r1 D1 verify 105 m C4 C6 D6 F4 D4 F6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r2",
+      "command": "bash bench/run.sh p1r2 D1 verify 105 m C6 F4 C4 F6 D6 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r3",
+      "command": "bash bench/run.sh p1r3 D1 verify 105 m F4 F6 C6 D4 C4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r4",
+      "command": "bash bench/run.sh p1r4 D1 verify 105 m F6 D4 F4 D6 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r5",
+      "command": "bash bench/run.sh p1r5 D1 verify 105 m D4 D6 F6 C4 F4 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p1r6",
+      "command": "bash bench/run.sh p1r6 D1 verify 105 m D6 C4 D4 C6 F6 F4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a1r1",
+      "command": "bash bench/run.sh a1r1 D1 verify 65 m C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a1r2",
+      "command": "bash bench/run.sh a1r2 D1 verify 65 m P6 A6 T6 D6 M6 G6 S6 K6 B6 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l2core1",
+      "command": "bash bench/run.sh l2core1 D1 trace2 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l3core1",
+      "command": "bash bench/run.sh l3core1 D1 trace3 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "audit1",
+      "command": "bash bench/run.sh audit1 D1 audit 3 m C4 D4 C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "cost1",
+      "command": "bash bench/cost.sh cost1 D1 0C4 1D4 3D6 2C6 1C6 0D6 2D4 3C4 2D6 3C6 1C4 0D4 3D4 2C4 0C6 1D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "micro1",
+      "command": "bash bench/micro.sh D1 micro1 gm1 2_D6",
+      "limit": 1200
+    },
+    {
+      "tag": "buildD2",
+      "command": "bash bench/build.sh D2 buildD2",
+      "limit": 1200
+    },
+    {
+      "tag": "utD2",
+      "command": "bash bench/host.sh D2 utD2",
+      "limit": 1200
+    },
+    {
+      "tag": "flags2",
+      "command": "bash bench/flags.sh flags2 C F D0 D1 D2",
+      "limit": 1200
+    },
+    {
+      "tag": "limits2",
+      "command": "bash bench/limits.sh D2 limits2",
+      "limit": 1200
+    },
+    {
+      "tag": "preD2",
+      "command": "bash bench/preflight.sh D2 preD2 utD2",
+      "limit": 1200
+    },
+    {
+      "tag": "gm2",
+      "command": "bash bench/run.sh gm2 D2 gold 3 m D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gs2",
+      "command": "bash bench/run.sh gs2 D2 gold 1 s D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gd2",
+      "command": "bash bench/run.sh gd2 D2 gold 1 d D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "gw2",
+      "command": "bash bench/run.sh gw2 D2 gold 1 w D4 D6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ga2",
+      "command": "bash bench/run.sh ga2 D2 gold 1 m B6 K6 S6 G6 M6 T6 A6 P6 Y6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "approve2",
+      "command": "bash bench/approve.sh approve2 gm2 gs2 gd2 gw2 ga2",
+      "limit": 1200
+    },
+    {
+      "tag": "x2r1",
+      "command": "bash bench/run.sh x2r1 D2 verify 65 m D1D6 D2D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "x2r2",
+      "command": "bash bench/run.sh x2r2 D2 verify 65 m D2D6 D1D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l1core2",
+      "command": "bash bench/run.sh l1core2 D2 trace1 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l1ab2",
+      "command": "bash bench/run.sh l1ab2 D2 trace1 1 m B6 K6 S6 G6 M6 A6 D6 P6 T6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r1",
+      "command": "bash bench/run.sh p2r1 D2 verify 105 m C4 C6 D6 F4 D4 F6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r2",
+      "command": "bash bench/run.sh p2r2 D2 verify 105 m C6 F4 C4 F6 D6 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r3",
+      "command": "bash bench/run.sh p2r3 D2 verify 105 m F4 F6 C6 D4 C4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r4",
+      "command": "bash bench/run.sh p2r4 D2 verify 105 m F6 D4 F4 D6 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r5",
+      "command": "bash bench/run.sh p2r5 D2 verify 105 m D4 D6 F6 C4 F4 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "p2r6",
+      "command": "bash bench/run.sh p2r6 D2 verify 105 m D6 C4 D4 C6 F6 F4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a2r1",
+      "command": "bash bench/run.sh a2r1 D2 verify 65 m C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "a2r2",
+      "command": "bash bench/run.sh a2r2 D2 verify 65 m P6 A6 T6 D6 M6 G6 S6 K6 B6 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l2core2",
+      "command": "bash bench/run.sh l2core2 D2 trace2 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "l3core2",
+      "command": "bash bench/run.sh l3core2 D2 trace3 1 m C4 D4 C6 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "audit2",
+      "command": "bash bench/run.sh audit2 D2 audit 3 m C4 D4 C6 B6 K6 S6 G6 M6 D6 T6 A6 P6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "cost2",
+      "command": "bash bench/cost.sh cost2 D2 0C4 1D4 3D6 2C6 1C6 0D6 2D4 3C4 2D6 3C6 1C4 0D4 3D4 2C4 0C6 1D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "micro2",
+      "command": "bash bench/micro.sh D2 micro2 gm2 2_D6",
+      "limit": 1200
+    },
+    {
+      "tag": "s2r1",
+      "command": "bash bench/run.sh s2r1 D2 verify 65 s C4 C6 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "s2r2",
+      "command": "bash bench/run.sh s2r2 D2 verify 65 s D6 D4 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "d2r1",
+      "command": "bash bench/run.sh d2r1 D2 verify 65 d C4 C6 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "d2r2",
+      "command": "bash bench/run.sh d2r2 D2 verify 65 d D6 D4 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "report",
+      "command": "bash bench/report.sh report",
+      "limit": 1200
+    }
+  ]
+}

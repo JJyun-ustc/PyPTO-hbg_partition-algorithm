@@ -1,0 +1,1609 @@
+diff --git a/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp b/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp
+--- a/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp
++++ b/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp
+@@ -14,6 +14,7 @@
+ #include "host_build_graph/host/elastic_pipeline.h"
+ #include "host_build_graph/host/elastic_archive.h"
+ #include "host_build_graph/host/elastic_decode_layout.h"
++#include "host_build_graph/host/release_policy.h"
+
+ #include <algorithm>
+ #include <array>
+@@ -123,8 +124,11 @@
+
+     Phase phase;
+     uint8_t cut{static_cast<uint8_t>(kPipeline.mask)};
+-    uint64_t hash() const { return simpler::hbg::config_hash((static_cast<uint32_t>(phase) << 8U) | cut); }
+-    bool operator==(const DecodeConfig &other) const { return phase == other.phase && cut == other.cut; }
++    uint32_t policy{el::v2::policy_key()};
++    uint64_t hash() const {
++        return simpler::hbg::config_hash((policy << 16U) | (static_cast<uint32_t>(phase) << 8U) | cut);
++    }
++    bool operator==(const DecodeConfig &other) const { return phase == other.phase && cut == other.cut && policy == other.policy; }
+ };
+
+ // Each phase identifies exactly one function in this DSO. kPipeline and
+@@ -170,6 +174,16 @@
+     const uint32_t offsets[2] = {layer * rows, 0};
+     const uint32_t shapes[2] = {rows, tensor.shapes[1]};
+     return tensor.view(shapes, offsets);
++}
++
++// Compare each *actual* external view to the independent source identity.
++// This includes layers whose compiled, address-free template was reused.
++bool checked_slice(const HbgTensor &actual, const HbgTensor &src, unsigned layer, unsigned rows) {
++    return layer < kLayers && actual.buffer.addr == src.buffer.addr &&
++           actual.start_offset == src.start_offset + static_cast<uint64_t>(layer) * rows * src.strides[0] &&
++           actual.ndims == 2 && actual.dtype == src.dtype && actual.shapes[0] == rows &&
++           actual.shapes[1] == src.shapes[1] && actual.strides[0] == src.strides[0] &&
++           actual.strides[1] == src.strides[1] && actual.strides[1] == 1;
+ }
+
+ // Both Graph bodies reserve the aligned row of RMS reciprocals ahead of the FP32 accumulators.
+@@ -482,6 +496,13 @@
+                     prologue.add_input(normed, wq, wk, wv);
+                     prologue.add_inout(fp32_scratch, bf16_scratch);
+                     prologue.add_input(cur);
++                    if (el::v2::probe()) {
++                        always_assert(!shell && frame.next == 0);
++                        for (uint32_t i = 0; i < 3; ++i) {
++                            always_assert(checked_slice(prologue.tensor(1 + i).ref(), orch_args.tensor(2 + i).ref(),
++                                                       0, kHidden));
++                        }
++                    }
+                     prologue.set_dependencies(prev_normed_tid, 1);
+                     const auto result = rt_submit_graph(&projection_prologue, prologue, DecodeConfig(frame.phase));
+                     if (result.has_error) return;
+@@ -525,6 +546,28 @@
+                     weights[2] = layer_view(ext_wv, source, kHidden);
+                     graph_args.add_input(weights[0], weights[1], weights[2]);
+                     if constexpr (!kProjectAhead) graph_args.add_input(current_normed);
++                }
++                if (el::v2::probe()) {
++                    const unsigned next = std::min(layer + 1, kLayers - 1);
++                    always_assert(shell == layer + 1 && frame.next == next);
++                    always_assert(frame.has_next == (layer + 1 < kLayers));
++                    auto slice = [&](unsigned inner, unsigned outer, unsigned k, unsigned count) {
++                        return checked_slice(graph_args.tensor(inner).ref(), orch_args.tensor(outer).ref(), k, count);
++                    };
++                    always_assert(slice(3, 1, next, 1) && slice(4, 5, layer, 1) && slice(5, 6, layer, 1));
++                    always_assert(slice(11, 12, layer, cache_rows) && slice(12, 13, layer, cache_rows));
++                    for (unsigned i = 0; i < 5; ++i) {
++                        const unsigned rows = i == 4 ? 1 : i == 3 ? kIntermediate : kHidden;
++                        always_assert(slice(13 + i, 14 + i, layer, rows));
++                    }
++                    if (frame.has_next) for (unsigned i = 0; i < 3; ++i)
++                        always_assert(slice(22 + i, 2 + i, layer + 1, kHidden));
++                    always_assert(storage_base == ((shell - 1) & 1U) * 2U);
++                    for (unsigned i = 0; i < 2; ++i) {
++                        const auto &x = graph_args.tensor(1 + i).ref();
++                        const auto &y = layer_storage.get_ref(storage_base + i);
++                        always_assert(x.buffer.addr == y.buffer.addr && x.start_offset == y.start_offset);
++                    }
+                 }
+                 const TaskId predecessors[] = {previous_shell, pa_tiling_tid};
+                 graph_args.set_dependencies(predecessors, layer == 0 ? 2 : 1);
+@@ -672,7 +715,7 @@
+                         // Each chunk is bound to a strided view of the original
+                         // rows. The generated kernel uses block index * 1024.
+                         // Its SPMD kernel, atomic reduction and row pitch are unchanged.
+-                        constexpr uint8_t chunk = 3;
++                        const uint8_t chunk = el::v2::fine(static_cast<char>(config.policy & 255U)) ? 1 : 3;
+                         std::array<TaskId, kDownSplits> silus{};
+                         for (uint8_t k = 0; k < kDownSplits; k += chunk) {
+                             const uint8_t count = std::min<uint8_t>(chunk, kDownSplits - k);
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
+@@ -13,6 +13,129 @@
+
+ #include "scheduler_context.h"
+
++// Consume one-shot block positions from a verified release set. A helper
++// never reads the owner's physical tracker and may only use its own IDLE lanes.
++inline void SchedulerContext::dispatch_release(
++    int32_t thread_idx, CoreTracker &tracker, GraphExecution &exec, LaneMask &observed,
++    bool pmu_active, bool &made_progress, bool &try_pushed
++) {
++    namespace el = simpler::hbg::elastic;
++    using Phase = CoreTracker::DispatchPhase;
++    auto &state = *exec.elastic;
++    const auto &view = state.view;
++    const auto &r = view.release;
++    const auto &opt = *r.spec;
++    const int owners = view.header->schedulers;
++    auto &stats = elastic_stats_[thread_idx];
++    auto &own = state.local[thread_idx];
++    const bool repair = state.residuals.load(std::memory_order_relaxed) != 0;
++    const bool probe = opt.probe;
++    PublishHandle handles[CoreTracker::MAX_CLUSTERS * 3];
++    for (int pass = 0; pass < (pmu_active ? 1 : 2); ++pass) {
++        const Phase phase = pass ? Phase::PENDING : Phase::IDLE;
++        int n = 0;
++        for (int lane = 1; lane >= 0; --lane) {
++            const auto shape = lane == 0 ? ResourceShape::AIC : ResourceShape::AIV;
++            auto cores = tracker.get_dispatchable_cores(shape, phase,
++                                                        unreserved_mix_lanes(MixPriority::Ready, observed, -1));
++            if (!cores.has_value()) continue;
++            auto consume = [&](int owner) {
++                const bool helper = owner != thread_idx;
++                const auto &stream = opt.streams[owner][lane];
++                auto &box = state.local[owner].lane[lane];
++                for (unsigned word = 0; word * 64 < stream.count && cores.has_value(); ++word) {
++                    auto &cell = box.valid[word];
++                    uint64_t snapshot = cell.load(std::memory_order_acquire);
++                    while (snapshot && cores.has_value()) {
++                        const auto start = probe ? get_sys_cnt_aicpu() : 0;
++                        const uint64_t wanted = opt.individual() ? snapshot & (uint64_t{0} - snapshot) :
++                                                   el::v2::prefix_bits(snapshot, cores.count());
++                        const uint64_t won = cell.fetch_and(~wanted, std::memory_order_acq_rel) & wanted;
++                        snapshot &= ~wanted;
++                        if (probe) {
++                            stats.claim_ticks += get_sys_cnt_aicpu() - start;
++                            ++stats.attempt_ops;
++                            stats.requested += __builtin_popcountll(wanted);
++                            stats.lost += __builtin_popcountll(wanted ^ won);
++                        }
++                        if (won != wanted) ++stats.retries;
++                        for (uint64_t items = won; items; items &= items - 1) {
++                            const auto &ins = r.block[stream.first + word * 64 + __builtin_ctzll(items)];
++                            auto &slot = exec.task_at(ins.task).slot;
++                            const auto &p = view.places[ins.task];
++                            const int preferred = lane ? 3 * (ins.core / 2) + 1 + ins.core % 2 : 3 * ins.core;
++                            int offset;
++                            if (!helper && (cores & CoreTracker::BitStates::bit(preferred)).has_value()) {
++                                offset = preferred;
++                                cores.clear_bit(offset);
++                                ++stats.reserved;
++                            } else {
++                                offset = cores.pop_first();
++                                ++stats.relocated;
++                            }
++                            ++own.outstanding[lane][p.region];
++                            const int prepared = prepare_block_for_dispatch(
++                                thread_idx, offset, slot, shape, pass != 0, ins.block, &handles[n], false);
++                            if (prepared != 1) {
++                                sched_->elastic_fault();
++                                return false;
++                            }
++                            ++n;
++                            ++stats.accepted;
++                            if (pass) ++stats.pending;
++                            if (helper) {
++                                ++stats.assisted;
++                                if (owners == 5 && cluster_of_thread(owner) != cluster_of_thread(thread_idx))
++                                    ++stats.cross_domain;
++                            }
++                            const auto old = slot.to_payload().published_block_count.fetch_add(
++                                1, std::memory_order_acq_rel);
++                            if (old < 0 || old >= slot.logical_block_num) {
++                                sched_->elastic_fault();
++                                return false;
++                            }
++                            if (old + 1 == slot.logical_block_num) exec.store_published(ins.task);
++                        }
++                    }
++                }
++                return true;
++            };
++            if (!consume(thread_idx)) return;
++            // Pin the vector anchors and the dense body to their calendars.
++            // No peer's wait, slot tracker or publication depends on this hint.
++            // The first completed DCR opens only IDLE Cube help for the tail.
++            // A missed observation merely leaves work with its legal owner.
++            if (pass || pmu_active || !opt.help() || lane != 0 || !repair || !cores.has_value()) continue;
++            cores &= tracker.get_dispatchable_cores(shape, phase, unreserved_mix_lanes(MixPriority::Ready, observed, -1));
++            if (!cores.has_value()) continue;
++            const unsigned turn = stats.peer[lane]++;
++            for (int far = 0; far < (owners == 5 ? 2 : 1) && cores.has_value(); ++far) {
++                int candidates[el::kMaxOwners];
++                unsigned count = 0;
++                for (int s = 0; s < owners; ++s) {
++                    if (s == thread_idx) continue;
++                    const bool remote = owners == 5 && cluster_of_thread(s) != cluster_of_thread(thread_idx);
++                    if (remote == static_cast<bool>(far)) candidates[count++] = s;
++                }
++                if (!count) continue;
++                for (unsigned k = 0; k < count && cores.has_value(); ++k)
++                    if (!consume(candidates[(turn + k) % count])) return;
++            }
++        }
++        if (n != 0) {
++            wmb();
++            uint64_t timestamp = 0;
++#if SIMPLER_DFX
++            if (chip_swimlane_level_ >= ChipSwimlaneLevel::SCHEDULE_TIMING)
++                timestamp = get_sys_cnt_aicpu();
++#endif
++            for (int i = 0; i < n; ++i) publish_subtask_to_core(handles[i], timestamp, thread_idx);
++            made_progress = true;
++            try_pushed = true;
++        }
++    }
++}
++
+ // The two command streams use independent credits. A stalled instruction
+ // keeps its valid bit. Claims are taken only when there is physical space.
+ inline void SchedulerContext::dispatch_elastic(
+@@ -23,6 +146,10 @@
+     using Phase = CoreTracker::DispatchPhase;
+     auto &state = *exec.elastic;
+     const auto &view = state.view;
++    if (view.release.spec) {
++        dispatch_release(thread_idx, tracker, exec, observed, pmu_active, made_progress, try_pushed);
++        return;
++    }
+     const auto &plan = *view.header;
+     auto &stats = elastic_stats_[thread_idx];
+     auto &own = state.local[thread_idx];
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h
+@@ -54,9 +54,7 @@
+ // include would switch itself off silently if that path ever went away.
+ #include "profiling_config.h"
+
+-#if SIMPLER_ORCH_PROFILING || SIMPLER_SCHED_PROFILING
+-#include "aicpu/device_time.h"  // get_sys_cnt_aicpu, used only by the timed blocks below
+-#endif
++#include "aicpu/device_time.h"  // also used by opt-in release probes
+ #if SIMPLER_SCHED_PROFILING
+ #define SCHED_CYCLE_START() uint64_t _st0 = get_sys_cnt_aicpu(), _st1
+ #define SCHED_CYCLE_LAP(acc)        \
+@@ -694,11 +692,54 @@
+         }
+     }
+
++    void arrive_group(GraphExecution &exec, uint16_t id, simpler::hbg::elastic::Arrival signal,
++                      simpler::hbg::elastic::LocalState *issuer = nullptr) {
++        namespace el = simpler::hbg::elastic;
++        if (signal == el::Arrival::Wait) return;
++        if (signal != el::Arrival::Ready) {
++            elastic_fault();
++            return;
++        }
++        auto &state = *exec.elastic;
++        const auto &r = state.view.release;
++        const auto &g = r.groups[id];
++        if (!state.local_mode) {
++            state.dynamic_events.fetch_add(g.members, std::memory_order_relaxed);
++            for (uint16_t j = 0; j < g.members; ++j)
++                push_ready_routed(&exec.task_at(r.members[g.first + j]).slot);
++            return;
++        }
++        if (issuer) issuer->routed += g.members;
++        else state.local_events.fetch_add(g.members, std::memory_order_relaxed);
++        const uint64_t start = r.spec->probe ? get_sys_cnt_aicpu() : 0;
++        unsigned writes = 0;
++        const bool unit = r.spec->individual();
++        for (uint16_t j = 0; j < g.words; ++j) {
++            const auto &w = r.post[g.post + j];
++            auto &bits = state.local[w.owner].lane[w.lane].valid[w.word];
++            if (!unit) {
++                bits.fetch_or(w.bits, std::memory_order_release);
++                ++writes;
++                continue;
++            }
++            for (uint64_t v = w.bits; v; v &= v - 1) {
++                bits.fetch_or(v & (uint64_t{0} - v), std::memory_order_release);
++                ++writes;
++            }
++        }
++        if (r.spec->probe) {
++            const uint64_t elapsed = get_sys_cnt_aicpu() - start;
++            state.probed_posts.fetch_add(writes, std::memory_order_relaxed);
++            state.post_ticks.fetch_add(elapsed, std::memory_order_relaxed);
++        }
++    }
++
+     int32_t activate_elastic(GraphExecution &exec) {
+         namespace el = simpler::hbg::elastic;
+         auto &state = *exec.elastic;
+         GraphExecution *vacant = nullptr;
+-        state.local_mode = !state.dynamic_only;
++        state.local_mode = !state.dynamic_only &&
++                           !(state.view.release.spec && state.view.release.spec->force_dynamic());
+         if (state.local_mode && !elastic_active.compare_exchange_strong(vacant, &exec, std::memory_order_acq_rel))
+             state.local_mode = false;
+         const el::Ir &ir = *state.view.ir;
+@@ -750,14 +791,30 @@
+         // before the FIRST data contribution, including pre-bind arrivals.
+         // Shared joins relay the same release chain through their leader.
+         if (table) state.exits.record(issuer);
+-        auto route = [&](uint16_t t, el::Arrival signal) { elastic_arrive(exec, t, signal, issuer); };
+-        state.view.ir->successors(task, [&](uint16_t next) {
+-            ++count;
+-            const uint16_t width = table ? table->points()[next].width : 1;
+-            const auto emitted = el::notify_join(exec.hds_dep_state, next, width, route);
+-            pulses += emitted;
+-            if (emitted > 1) multicast += emitted - 1;
+-        });
++        const auto &r = state.view.release;
++        if (r.spec) {
++            const auto &a = r.row[task];
++            pulses = a.count;
++            for (uint16_t j = 0; j < a.count; ++j) {
++                const auto id = r.dst[a.first + j];
++                const auto &g = r.groups[id];
++                count += g.members;
++                bool last = false;
++                const uint64_t stamp = r.spec->probe ? get_sys_cnt_aicpu() : 0;
++                const auto signal = el::contribute(exec.hds_dep_state[g.last], &last);
++                if (last && r.spec->probe) state.stamp(id, false, stamp, false);
++                arrive_group(exec, id, signal, issuer);
++            }
++        } else {
++            auto route = [&](uint16_t t, el::Arrival signal) { elastic_arrive(exec, t, signal, issuer); };
++            state.view.ir->successors(task, [&](uint16_t next) {
++                ++count;
++                const uint16_t width = table ? table->points()[next].width : 1;
++                const auto emitted = el::notify_join(exec.hds_dep_state, next, width, route);
++                pulses += emitted;
++                if (emitted > 1) multicast += emitted - 1;
++            });
++        }
+         if (issuer) {
+             issuer->sent += count;
+             issuer->contributions += pulses;
+@@ -1692,8 +1749,19 @@
+             graph_execution_materialize_slice(outer_slot, *execution, image, max_tasks, tasks_materialized);
+         if (result == GraphMaterializeResult::PENDING || result == GraphMaterializeResult::MATERIALIZED) {
+             if (execution->elastic) {
++                namespace el = simpler::hbg::elastic;
++                const auto &rel = execution->elastic->view.release;
+                 for (int32_t t = before; t < execution->materialized_tasks; ++t) {
+-                    elastic_arrive(*execution, t, simpler::hbg::elastic::bind_slot(execution->hds_dep_state[t]));
++                    if (!rel.spec || t == 0) {
++                        elastic_arrive(*execution, t, el::bind_slot(execution->hds_dep_state[t]));
++                    } else {
++                        const auto id = rel.row[t].group;
++                        if (rel.groups[id].last != t) continue;
++                        const auto signal = el::bind_slot(execution->hds_dep_state[t]);
++                        if (rel.spec->probe)
++                            execution->elastic->stamp(id, true, get_sys_cnt_aicpu(), signal == el::Arrival::Ready);
++                        arrive_group(*execution, id, signal);
++                    }
+                 }
+                 execution->published_tasks.store(execution->materialized_tasks, std::memory_order_release);
+             } else {
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
+@@ -1190,6 +1190,11 @@
+     uint64_t signals = 0, pulses = 0, multicast = 0, expected = 0, accepted = 0;
+     bool drained = sched_->elastic_active.load(std::memory_order_acquire) == nullptr;
+     uint32_t seen = 0, exit_count = 0, reduced = 0;
++    unsigned extensions = 0, slices = 0, copied = 0, probe_graphs = 0, release_blocks = 0, release_groups = 0;
++    unsigned posts = 0, expect_posts = 0, attempts = 0, claimed = 0, lost = 0;
++    unsigned late = 0, late_blocks = 0, timed_late = 0;
++    unsigned long long post_time = 0, claim_time = 0, late_ticks = 0;
++    bool force_dynamic = false;
+     for (int id = 0; id < total_tasks_; ++id) {
+         auto &slot = table.get_slot_state_by_task_id(id);
+         if (slot.task_kind != TaskKind::GRAPH || !slot.graph_context) continue;
+@@ -1223,7 +1228,42 @@
+         pulses += state->pulses();
+         multicast += state->notifications();
+         const auto phase = static_cast<unsigned>(header.phase);
++        if (const auto *spec = state->view.release.spec) {
++            ++extensions;
++            force_dynamic |= !state->local_mode;
++            drained = drained && state->release_drained(exec->hds_dep_state);
++            if (spec->probe) {
++                ++probe_graphs;
++                posts += state->probed_posts.load(std::memory_order_relaxed);
++                post_time += state->post_ticks.load(std::memory_order_relaxed);
++                release_blocks += spec->blocks;
++                release_groups += spec->groups;
++                for (uint16_t g = 0; g < spec->groups; ++g) {
++                    uint32_t dt = 0;
++                    const auto &rg = state->view.release.groups[g];
++                    expect_posts += spec->individual() ? 0U : rg.words;
++                    if (!state->late_binding(g, dt)) continue;
++                    ++late;
++                    if (dt < (1U << 31)) {
++                        late_ticks += dt;
++                        ++timed_late;
++                    }
++                    for (uint16_t j = 0; j < rg.members; ++j) {
++                        auto t = state->view.release.members[rg.first + j];
++                        late_blocks += state->view.places[t].blocks;
++                    }
++                }
++                if (spec->individual()) expect_posts += spec->blocks;
++            }
++        }
++        slices += state->prepared_slices;
++        if (!state->reused) copied += state->view.source->bytes;
+         if ((seen & (1U << phase)) == 0) {
++            const auto *spec = state->view.release.spec;
++            LOG_INFO("[V2-body] phase=%u mode=%u q=%u a=%u words=%u local=%u ext_bytes=%u state=%u slice=%u",
++                     phase, spec ? static_cast<unsigned>(spec->mode) : 0U, spec ? spec->groups : 0U,
++                     spec ? spec->arcs : 0U, spec ? spec->posts : 0U, state->view.local_blocks,
++                     spec ? spec->bytes : 0U, static_cast<unsigned>(sizeof(*state)), state->prepared_slices);
+             LOG_INFO("[Elastic-image] outer=%d phase=%u S=%u tasks=%u families=%u edges=%u relations=%u "
+                      "regions=%u II=%u rec=%u res=%u pc=%u reservations=%u window=%u",
+                      id, phase, header.schedulers, ir.task_count, ir.family_count, ir.edge_count, ir.relation_count,
+@@ -1241,6 +1281,10 @@
+     if (!graphs) return;
+     for (int t = 0; t < active_sched_threads_; ++t) {
+         const auto &s = elastic_stats_[t];
++        attempts += s.attempt_ops;
++        claimed += s.requested;
++        lost += s.lost;
++        claim_time += s.claim_ticks;
+         accepted += s.accepted;
+         drained = drained && s.accepted == s.returned;
+         LOG_INFO("[Elastic-S] id=%d accept=%u return=%u pending=%u blocked=%u reserved=%u relocated=%u "
+@@ -1249,6 +1293,15 @@
+         LOG_INFO("[Elastic-MRT] id=%d overdue=%u promoted=%u cross=%u split=%u", t,
+                  s.overdue, s.promoted, s.cross_domain, s.split);
+     }
++    if (probe_graphs && !force_dynamic) {
++        drained = drained && posts == expect_posts && claimed - lost == release_blocks;
++    }
++    LOG_INFO("[V2-check] ext=%u probes=%u groups=%u blocks=%u slices=%u copied=%u late=%u affected=%u "
++             "samples=%u dt=%llu hz=%llu", extensions, probe_graphs, release_groups, release_blocks,
++             slices, copied, late, late_blocks, timed_late, late_ticks,
++             static_cast<unsigned long long>(get_sys_cnt_aicpu_frequency_hz()));
++    LOG_INFO("[V2-ops] writes=%u expected=%u post_ticks=%llu attempts=%u requested=%u lost=%u claim_ticks=%llu",
++             posts, expect_posts, post_time, attempts, claimed, lost, claim_time);
+     drained = drained && accepted == expected;
+     if (!drained) sched_->elastic_fault();
+     LOG_INFO("[Elastic-exit] actors=%u sinks=%u", reduced, exit_count);
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
+@@ -127,6 +127,14 @@
+         }
+
+         if (cond_count > 0) {
++            auto *exec = SchedulerState::sub_task_execution_of(slot_state);
++            if (exec && exec->elastic && exec->elastic->view.release.spec) {
++                // A release program is only valid for the synchronous kernel list.
++                // Never enter a potentially blocking mailbox or publish partial data.
++                sched_->elastic_fault();
++                completed_.store(true, std::memory_order_release);
++                return;
++            }
+             // Publish "this task is deferred" before on_subtask_complete so the
+             // acq_rel fetch_add inside on_subtask_complete makes the flag
+             // visible to whichever subtask sees task_complete=true (which may
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
+@@ -322,9 +322,15 @@
+         uint32_t promoted{0};
+         uint32_t cross_domain{0};
+         uint32_t split{0};
++        uint32_t attempt_ops{0}, requested{0}, lost{0};
++        uint64_t claim_ticks{0};
+     };
+     ElasticStats elastic_stats_[MAX_AICPU_THREADS]{};
+     void log_elastic_summary() const;
++    void dispatch_release(
++        int32_t thread_idx, CoreTracker &tracker, GraphExecution &exec, LaneMask &observed,
++        bool pmu_active, bool &made_progress, bool &try_pushed
++    );
+     void dispatch_elastic(
+         int32_t thread_idx, CoreTracker &tracker, GraphExecution &exec, LaneMask &observed,
+         bool pmu_active, bool &made_progress, bool &try_pushed
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp
+@@ -241,6 +241,13 @@
+     // touches count/error_code, so the slab stays clean without a per-dispatch
+     // write — keeping this cold per-core line off the dispatch path.
+     build_payload(payload, slot_state, subslot, block_idx, force_gate);
++    if (auto *body = SchedulerState::sub_task_execution_of(slot_state)) {
++        auto *state = body->elastic;
++        if (state && state->view.release.spec && state->view.release.spec->probe &&
++            !state->probe_payload(slot_state.sub_task_local_id, static_cast<unsigned>(subslot),
++                                  static_cast<unsigned>(block_idx), payload.local_context.block_idx,
++                                  payload.local_context.block_num)) sched_->elastic_fault();
++    }
+
+     if (to_pending) {
+         core_exec_state.pending_subslot = subslot;
+diff --git a/src/common/host_build_graph/device/graph_execution.cpp b/src/common/host_build_graph/device/graph_execution.cpp
+--- a/src/common/host_build_graph/device/graph_execution.cpp
++++ b/src/common/host_build_graph/device/graph_execution.cpp
+@@ -171,7 +171,18 @@
+     execution.fanin_offsets = execution.fanout_offsets = nullptr;
+     execution.fanin_indices = execution.fanout_indices = nullptr;
+     execution.hds_plans = nullptr;
++    const auto &rel = state.view.release;
++    if (rel.spec) {
++        if (!table || table->roots != 1 || table->entries()[0] ||
++            (rel.spec->probe && el::State::probe_first + el::State::probe_stride * rel.spec->groups >
++                                    el::kMaxTasks * el::kMaxOwners)) return false;
++        state.expected_contributions = rel.spec->arcs;
++    }
+     for (int32_t i = 0; i < d.task_count; ++i) {
++        if (rel.spec) {
++            execution.hds_dep_state[i].store(rel.initial(static_cast<uint16_t>(i)), std::memory_order_relaxed);
++            continue;  // old follower widths have no meaning in a release set
++        }
+         const uint32_t threshold = table ? table->points()[i].threshold : state.view.ir->threshold(i);
+         const bool follower = table && table->points()[i].width == 0;
+         const uint32_t required = follower ? 1 : threshold;
+@@ -717,6 +728,7 @@
+             }
+         }
+     }
++    if (execution.elastic) ++execution.elastic->prepared_slices;
+     execution.materialized_tasks = last;
+     if (tasks_materialized != nullptr) *tasks_materialized = last - first;
+
+diff --git a/src/common/host_build_graph/elastic_image.h b/src/common/host_build_graph/elastic_image.h
+--- a/src/common/host_build_graph/elastic_image.h
++++ b/src/common/host_build_graph/elastic_image.h
+@@ -13,6 +13,7 @@
+
+ #include "host_build_graph/elastic_program.h"
+ #include "host_build_graph/elastic_ir.h"
++#include "host_build_graph/release_image.h"
+
+ namespace simpler::hbg::elastic {
+
+@@ -53,6 +54,7 @@
+ }
+
+ struct View {
++    v2::ReleaseView release{};
+     const Image *source{nullptr};
+     const Ir *ir{nullptr};
+     const Header *header{nullptr};
+@@ -71,6 +73,7 @@
+     bool bind(const Image &image, uint32_t bytes, uint16_t tasks, uint8_t schedulers) {
+         if (bytes < sizeof(Image) || bytes > kImageLimit || image.bytes != bytes || !tasks || tasks > kMaxTasks ||
+             (schedulers != 3 && schedulers != 5) || image.check != checksum(&image, bytes)) return false;
++        release = {};
+         source = &image;
+         if (image.template_offset && (image.template_offset % 8 || image.template_offset >= bytes)) return false;
+         if (image.ir_offset % 8 || image.ir_bytes < sizeof(Ir) || image.ir_offset > bytes ||
+@@ -87,6 +90,7 @@
+             header->code_count != header->piece_count ||
+             header->code_count > tasks * schedulers) return false;
+         const Header &h = *header;
++        if (h.layout_version != 0x48424732U || offset % 8) return false;
+         places = section<Place>(&h, h.place_offset, tasks, h.bytes, sizeof(Header));
+         pieces = section<Piece>(&h, h.piece_offset, h.piece_count, h.bytes, sizeof(Header));
+         code = section<Instruction>(&h, h.code_offset, h.code_count, h.bytes, sizeof(Header));
+@@ -166,7 +170,17 @@
+         for (uint8_t s = 0; s < schedulers; ++s)
+             for (uint8_t l = 0; l < kLanes; ++l)
+                 if (deadlines[s][l] != h.programs[s][l].deadline_regions) return false;
+-        return used == h.code_count;
++        if (used != h.code_count) return false;
++        auto pad = [](size_t n) { return (n + 7U) & ~size_t(7); };
++        const size_t end = h.reservation_offset + sizeof(Reservation) * h.reservation_count;
++        if (h.place_offset != pad(sizeof(Header)) ||
++            h.piece_offset != pad(h.place_offset + sizeof(Place) * tasks) ||
++            h.code_offset != pad(h.piece_offset + sizeof(Piece) * h.piece_count) ||
++            h.reservation_offset != pad(h.code_offset + sizeof(Instruction) * h.code_count)) return false;
++        const auto after = schedulers == 3 ? image.schedule_offset[1] :
++                           image.template_offset ? image.template_offset : image.bytes;
++        if (after > bytes || offset + h.bytes > after || after - offset - h.bytes >= 8) return false;
++        return h.release_offset ? h.release_offset == pad(end) && release.bind(*this) : end == h.bytes;
+     }
+ };
+
+diff --git a/src/common/host_build_graph/elastic_program.h b/src/common/host_build_graph/elastic_program.h
+--- a/src/common/host_build_graph/elastic_program.h
++++ b/src/common/host_build_graph/elastic_program.h
+@@ -97,11 +97,13 @@
+     uint8_t regions{0};
+     Phase phase{Phase::Native};
+     Program programs[kMaxOwners][kLanes]{};
+-    // All four offsets are byte offsets from this Header.
++    // All offsets are relative to this Header; zero release_offset selects the old executor.
+     uint32_t place_offset{0};
+     uint32_t piece_offset{0};
+     uint32_t code_offset{0};
+     uint32_t reservation_offset{0};
++    uint32_t release_offset{0};
++    uint32_t layout_version{0x48424732U};
+     uint32_t bytes{0};
+ };
+
+diff --git a/src/common/host_build_graph/elastic_state.h b/src/common/host_build_graph/elastic_state.h
+--- a/src/common/host_build_graph/elastic_state.h
++++ b/src/common/host_build_graph/elastic_state.h
+@@ -99,6 +99,61 @@
+     uint32_t followers{0};
+     ExitJoin exits{};
+
++    // The legacy PC cursor bank is inactive under the release program.
++    // A correctness probe stores issued block masks in [0,518) and samples
++    // in [518,518+5*groups). Only the final rendezvous reads the latter.
++    static constexpr unsigned probe_first = kMaxTasks + 6U;
++    static constexpr unsigned probe_stride = 5U;
++    bool probe_payload(uint16_t t, unsigned slot, unsigned b, unsigned index, unsigned extent) {
++        if (t >= view.header->tasks || slot >= 3) return false;
++        const auto &p = view.places[t];
++        if (b >= p.blocks || index != static_cast<unsigned>(p.graph_blocks.index(b)) ||
++            extent != static_cast<unsigned>(p.graph_blocks.extent(p.blocks))) return false;
++        const bool mix = p.lane == Lane::Mix;
++        if ((!mix && (slot != static_cast<unsigned>(p.lane) || b >= 16)) ||
++            (mix && (t || b >= 24))) return false;
++        const auto pos = mix ? kMaxTasks + 2U * slot + (b >> 4U) : t;
++        const uint16_t bit = static_cast<uint16_t>(uint16_t{1} << (b & 15U));
++        return (next[pos].fetch_or(bit, std::memory_order_relaxed) & bit) == 0;
++    }
++    bool probe_covered() const {
++        for (unsigned t = 1; t < view.header->tasks; ++t) {
++            const auto count = view.places[t].blocks;
++            if (count > 16 || next[t].load(std::memory_order_relaxed) != ((1U << count) - 1U)) return false;
++        }
++        for (unsigned i = 0; i < 6; ++i)
++            if (next[kMaxTasks + i].load(std::memory_order_relaxed) != ((i & 1U) ? 255U : 65535U)) return false;
++        return true;
++    }
++    void stamp(uint16_t g, bool bind, uint64_t tick, bool late) {
++        const unsigned pos = probe_first + probe_stride * g;
++        const unsigned base = pos + (bind ? 2U : 0U);
++        next[base].store(static_cast<uint16_t>(tick), std::memory_order_relaxed);
++        next[base + 1].store(static_cast<uint16_t>(tick >> 16U), std::memory_order_relaxed);
++        if (bind) next[pos + 4].store(late ? 1U : 0U, std::memory_order_relaxed);
++    }
++    bool late_binding(uint16_t g, uint32_t &elapsed) const {
++        const unsigned pos = probe_first + probe_stride * g;
++        auto sample = [&](unsigned k) -> uint32_t {
++            return static_cast<uint32_t>(next[pos + k].load(std::memory_order_relaxed));
++        };
++        elapsed = ((sample(3) << 16U) | sample(2)) - ((sample(1) << 16U) | sample(0));
++        return sample(4);
++    }
++    // Updated by one materializer per contiguous preparation slice.
++    uint32_t prepared_slices{0};
++    std::atomic<uint32_t> probed_posts{0};
++    std::atomic<uint64_t> post_ticks{0};
++
++    bool release_drained(const std::atomic<uint32_t> *gates) const {
++        if (!view.release.spec) return true;
++        for (unsigned t = 0; t < view.header->tasks; ++t) {
++            const auto expected = view.release.initial(t) ? kMaterialized : 0U;
++            if (gates[t].load(std::memory_order_relaxed) != expected) return false;
++        }
++        return !view.release.spec->probe || probe_covered();
++    }
++
+     uint32_t notifications() const {
+         uint32_t count = multicast.load(std::memory_order_relaxed);
+         for (const auto &s : local) count += s.multicast;
+@@ -141,6 +196,7 @@
+                     if (credit != 0) return false;
+             }
+         }
++        if (view.release.spec) return true;
+         for (uint16_t i = 0; i < view.header->code_count; ++i)
+             if (next[i].load(std::memory_order_relaxed) != view.code[i].count) return false;
+         return true;
+diff --git a/src/common/host_build_graph/host/elastic_archive.h b/src/common/host_build_graph/host/elastic_archive.h
+--- a/src/common/host_build_graph/host/elastic_archive.h
++++ b/src/common/host_build_graph/host/elastic_archive.h
+@@ -17,6 +17,7 @@
+ #include <mutex>
+
+ #include "host_build_graph/graph.h"
++#include "host_build_graph/host/release_policy.h"
+ #include "host_build_graph/host/graph_boundary_match.h"
+
+ namespace simpler::hbg::elastic {
+@@ -39,6 +40,7 @@
+         const std::lock_guard<std::mutex> lock(mutex_);
+         std::memcpy(image_.data(), &g, g.total_bytes);
+         size_ = g.total_bytes;
++        policy_ = v2::policy_key();
+         phase_ = match.phase;
+         clusters_ = clusters;
+         vectors_ = vectors;
+@@ -55,7 +57,7 @@
+         if (args.elastic_phase == Phase::Native || args.scalar_count() || args.has_error() ||
+             args.dump_arg_mask() || args.task_timing_slot() != TASK_TIMING_SLOT_NONE) return false;
+         const std::lock_guard<std::mutex> lock(mutex_);
+-        if (clusters != clusters_ || vectors != vectors_) return false;
++        if (policy_ != v2::policy_key() || clusters != clusters_ || vectors != vectors_) return false;
+         if (!size_ || args.elastic_phase != phase_ || args.tensor_count() != count_) return false;
+         for (int32_t i = 0; i < count_; ++i) {
+             const auto &tensor = args.tensor(i).ref();
+@@ -78,6 +80,7 @@
+     int32_t count_{0};
+     int32_t clusters_{0};
+     int32_t vectors_{0};
++    uint32_t policy_{0};
+     Phase phase_{Phase::Native};
+     std::array<GraphBoundaryTensorMatch, 32> boundary_{};
+     alignas(std::max_align_t) std::array<std::byte, 128 * 1024> image_{};
+diff --git a/src/common/host_build_graph/host/elastic_cache.h b/src/common/host_build_graph/host/elastic_cache.h
+--- a/src/common/host_build_graph/host/elastic_cache.h
++++ b/src/common/host_build_graph/host/elastic_cache.h
+@@ -15,6 +15,7 @@
+ #include <mutex>
+
+ #include "host_build_graph/host/elastic_ir_builder.h"
++#include "host_build_graph/host/release_policy.h"
+
+ namespace simpler::hbg::elastic {
+
+@@ -28,7 +29,8 @@
+     static Key signature(const Model &m, const std::vector<ir_detail::Row> &rows, uint16_t scalars) {
+         if (rows.size() != m.nodes.size() || m.nodes.empty() || m.nodes.size() > kMaxTasks) return {};
+         Key key;
+-        key.reserve(3 + 96 * rows.size());
++        key.reserve(4 + 96 * rows.size());
++        key.push_back(v2::policy_key());
+         key.insert(key.end(), {static_cast<uint64_t>(m.phase), scalars, rows.size()});
+         for (size_t i = 0; i < rows.size(); ++i) {
+             const Node &n = m.nodes[i];
+diff --git a/src/common/host_build_graph/host/elastic_compiler.h b/src/common/host_build_graph/host/elastic_compiler.h
+--- a/src/common/host_build_graph/host/elastic_compiler.h
++++ b/src/common/host_build_graph/host/elastic_compiler.h
+@@ -21,6 +21,7 @@
+ #include "host_build_graph/host/elastic_cache.h"
+ #include "host_build_graph/host/elastic_ir.h"
+ #include "host_build_graph/host/elastic_schedule.h"
++#include "host_build_graph/host/release_emit.h"
+
+ namespace simpler::hbg::elastic {
+
+@@ -159,6 +160,74 @@
+     return out == bytes.data() + bytes.size();
+ }
+
++// Stable diagnostic records, without absolute device addresses. Preserve the
++// original coordinates and predecessors before any release-set compression.
++inline void audit_recording(const Model &model, const GraphRecording &rec,
++                            const std::vector<ir_detail::Row> &rows) {
++    auto *f = v2::audit_file("model_%u.tsv", static_cast<unsigned>(model.phase), 0);
++    if (!f) return;
++    std::fprintf(f, "model\t%zu\t%c\n", model.nodes.size(), v2::policy());
++    for (uint16_t t = 0; t < model.nodes.size(); ++t) {
++        const auto &v = model.nodes[t];
++        const auto &task = rec.tasks[t];
++        const auto &r = rows[t];
++        std::fprintf(f, "v\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u",
++                     t, static_cast<unsigned>(v.hint.role), v.hint.band, v.hint.tile, v.hint.delta,
++                     static_cast<unsigned>(v.lane), v.blocks, v.graph_blocks.first, v.graph_blocks.stride,
++                     v.hint.cost, v.hint.cut, static_cast<unsigned>(v.sync_start),
++                     static_cast<unsigned>(v.pred.size()), r.tensors);
++        for (int k = 0; k < SUBTASK_SLOT_COUNT; ++k)
++            std::fprintf(f, "\t%d", static_cast<int>(task.kernel_ids[k]));
++        for (auto u : v.pred) std::fprintf(f, "\t%u", u);
++        for (size_t j = r.tensors; j < r.args.size(); ++j)
++            std::fprintf(f, "\t%llu", static_cast<unsigned long long>(r.args[j].value));
++        std::fputc('\n', f);
++        const auto *ts = rec.task_tensors(task);
++        for (unsigned j = 0; j < r.tensors; ++j) {
++            const auto &a = ts[j];
++            std::fprintf(f, "t\t%u\t%u\t%d\t%llu\t%u\t%u\t%u", t, j, a.owner_task_id.local_id(),
++                         static_cast<unsigned long long>(r.args[j].value), static_cast<unsigned>(a.dtype),
++                         static_cast<unsigned>(rec.tensor_tags[task.tensor_offset + j]), a.ndims);
++            for (unsigned k = 0; k < a.ndims; ++k)
++                std::fprintf(f, "\t%u\t%u", static_cast<unsigned>(a.shapes[k]), static_cast<unsigned>(a.strides[k]));
++            std::fputc('\n', f);
++        }
++    }
++    std::fclose(f);
++}
++
++inline void audit_plan(const Schedule &plan, const std::vector<std::byte> &binary) {
++    const auto &h = *reinterpret_cast<const Header *>(binary.data());
++    auto *f = v2::audit_file("plan_%u_%u.tsv", static_cast<unsigned>(h.phase), h.schedulers);
++    if (!f) return;
++    std::fprintf(f, "plan\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\t%u\n",
++                 h.tasks, h.ii, h.rec_mii, h.res_mii, h.window_mii, h.span, h.bytes, h.release_offset,
++                 h.code_count, h.reservation_count, h.storage_bytes);
++    for (const auto &x : plan.audit)
++        std::fprintf(f, "ticket\t%u\t%u\t%u\t%u\t%u\t%u\t%u\n",
++                     x.task, x.block, x.start, x.finish, x.owner, x.core, static_cast<unsigned>(x.lane));
++    if (h.release_offset) {
++        const auto *ptr = binary.data() + h.release_offset;
++        const auto &r = *reinterpret_cast<const v2::Release *>(ptr);
++        const v2::Layout l(r);
++        const auto *groups = reinterpret_cast<const v2::Group *>(ptr + l.groups);
++        const auto *members = reinterpret_cast<const uint16_t *>(ptr + l.members);
++        const auto *posts = reinterpret_cast<const v2::Word *>(ptr + l.posts);
++        for (uint16_t i = 0; i < r.groups; ++i) {
++            const auto &g = groups[i];
++            std::fprintf(f, "group\t%u\t%u\t%u\t%u", i, g.last, g.degree, g.words);
++            for (uint16_t j = 0; j < g.members; ++j) std::fprintf(f, "\t%u", members[g.first + j]);
++            std::fputc('\n', f);
++            for (uint16_t j = 0; j < g.words; ++j) {
++                const auto &p = posts[g.post + j];
++                std::fprintf(f, "mask\t%u\t%u\t%u\t%u\t%llu\n", i, p.owner, p.lane, p.word,
++                             static_cast<unsigned long long>(p.bits));
++            }
++        }
++    }
++    std::fclose(f);
++}
++
+ inline bool assemble(
+     const Model &model, const std::vector<std::byte> &ir, std::vector<std::byte> &bytes,
+     const GraphRecording *recording = nullptr
+@@ -177,6 +246,9 @@
+                      static_cast<int>(model.phase), owners, plan.diagnostic.c_str());
+             return false;
+         }
++        if (v2::release_program(model.phase, model.nodes.front().hint) &&
++            !v2::compile_release(model, plan, binary)) return false;
++        if (v2::audit_dir()) audit_plan(plan, binary);
+         image.schedule_offset[i] = append_section(bytes, binary);
+         const Header &h = plan.header;
+         LOG_INFO("[Elastic-plan] phase=%d S=%d tasks=%u II=%u rec=%u res=%u span=%u cycle=%u/%u conflicts=%u "
+@@ -220,6 +292,8 @@
+     const auto scalars = static_cast<uint16_t>(recording.bound_boundary().params.scalar_count());
+     static ProgramCache cache;
+     auto key = ProgramCache::signature(model, rows, scalars);
++    if (v2::audit_dir()) audit_recording(model, recording, rows);
++    const auto begin = std::chrono::steady_clock::now();
+     if (cache.lookup(key, bytes)) {
+         LOG_INFO("[Elastic-cache] hit phase=%u bytes=%u", static_cast<unsigned>(model.phase),
+                  static_cast<unsigned>(bytes.size()));
+@@ -228,6 +302,12 @@
+     // A miss builds independently. No scheduler or compiler callback runs under the cache lock.
+     std::vector<std::byte> ir;
+     if (!ir_detail::build(model, rows, scalars, ir) || !assemble(model, ir, bytes, &recording)) return false;
++    const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now() - begin).count();
++    LOG_INFO("[V2-compile] phase=%u mode=%c key=%u bytes=%u cached=%u ns=%lld",
++             static_cast<unsigned>(model.phase), v2::policy(), static_cast<unsigned>(key.size()),
++             static_cast<unsigned>(bytes.size()), static_cast<unsigned>(!key.empty() && bytes.size() <= 512U * 1024U),
++             static_cast<long long>(ns));
+     cache.remember(std::move(key), bytes);
+     return true;
+ }
+diff --git a/src/common/host_build_graph/host/elastic_schedule.h b/src/common/host_build_graph/host/elastic_schedule.h
+--- a/src/common/host_build_graph/host/elastic_schedule.h
++++ b/src/common/host_build_graph/host/elastic_schedule.h
+@@ -14,6 +14,7 @@
+ #include "host_build_graph/host/elastic_placement.h"
+ #include "host_build_graph/host/elastic_schedule_calendar.h"
+ #include "host_build_graph/host/elastic_schedule_verify.h"
++#include "host_build_graph/host/release_match.h"
+
+ namespace simpler::hbg::elastic::planning {
+
+@@ -136,6 +137,14 @@
+         return false;
+     }
+     planning::pack_programs(model, flow, machine, result);
++    if (v2::release_program(model.phase, model.nodes.front().hint)) {
++        Schedule reference = result;
++        planning::emit_programs(model, flow, machine, reference);
++        if (!planning::replay(model, machine, flow, reference) || !v2::optimize(model, flow, machine, result)) {
++            result.diagnostic = "V2 projection or matching certificate failed";
++            return false;
++        }
++    }
+     planning::emit_programs(model, flow, machine, result);
+     if (!planning::replay(model, machine, flow, result)) {
+         result = Schedule{};
+diff --git a/src/common/host_build_graph/host/graph_submit.cpp b/src/common/host_build_graph/host/graph_submit.cpp
+--- a/src/common/host_build_graph/host/graph_submit.cpp
++++ b/src/common/host_build_graph/host/graph_submit.cpp
+@@ -775,6 +775,17 @@
+     }
+     for (uint32_t i = 0; i < args.explicit_dep_count(); ++i) {
+         const TaskId dep = args.explicit_dep(i);
++        // The dependency union below may collapse an inferred and an explicit edge.
++        // Only repeated *explicit* identities violate the closed decode contract.
++        if (args.elastic.cut != UINT8_MAX) {
++            for (uint32_t j = 0; j < i; ++j) {
++                if (args.explicit_dep(j) == dep) {
++                    LOG_WARN("[V2] duplicate explicit input at task %d", task_index);
++                    recording.unsupported = true;
++                    return result;
++                }
++            }
++        }
+         if (!dep.is_valid()) {
+             recording.unsupported = true;
+             continue;
+@@ -892,6 +903,8 @@
+             LOG_INFO("[Elastic-archive] phase=%u bytes=%u", static_cast<unsigned>(args.elastic_phase),
+                      static_cast<unsigned>(restored.bytes));
+             definition_it = state->definitions.emplace(graph_key, std::move(restored)).first;
++        } else {
++            LOG_INFO("[V2-restore] phase=%u hit=0", static_cast<unsigned>(args.elastic_phase));
+         }
+     }
+     if (definition_it != state->definitions.end()) {
+@@ -1219,7 +1232,11 @@
+         header->task_count, header->total_bytes
+     );
+     if (auto *archive = recording->bound_boundary().params.archive) {
+-        archive->save(*header, record.boundary_match_info, total_cluster_count, total_aiv_count);
++        const bool stored = archive->save(*header, record.boundary_match_info, total_cluster_count, total_aiv_count);
++        LOG_INFO("[V2-archive] phase=%u bytes=%u arena=%llu save=%u cap=%u",
++                 static_cast<unsigned>(recording->bound_boundary().params.elastic_phase), header->total_bytes,
++                 static_cast<unsigned long long>(header->execution_storage_bytes), static_cast<unsigned>(stored),
++                 static_cast<unsigned>(header->total_bytes <= 128U * 1024U));
+     }
+     bool ready = false;
+     unbind_recorder_boundary();
+diff --git a/src/common/host_build_graph/host/release_emit.h b/src/common/host_build_graph/host/release_emit.h
+new file mode 100644
+--- /dev/null
++++ b/src/common/host_build_graph/host/release_emit.h
+@@ -0,0 +1,163 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cstring>
++#include <map>
++#include <tuple>
++#include <vector>
++#include "host_build_graph/release_image.h"
++#include "host_build_graph/host/elastic_model.h"
++#include "host_build_graph/host/release_policy.h"
++
++namespace simpler::hbg::elastic::v2 {
++
++struct GroupBuilder {
++    std::vector<uint16_t> members;
++    std::vector<uint16_t> pred;
++    std::map<unsigned, uint64_t> masks;
++};
++
++inline bool compile_release(const Model &model, const Schedule &schedule, std::vector<std::byte> &binary) {
++    using Key = std::tuple<Lane, uint8_t, uint16_t, std::vector<uint16_t>>;
++    const auto &h = schedule.header;
++    const auto n = model.nodes.size();
++    if (n < 2 || n > kMaxTasks || n != h.tasks || model.nodes[0].lane != Lane::Mix ||
++        !model.nodes[0].sync_start || !model.nodes[0].pred.empty() || model.nodes[0].blocks != 24 ||
++        model.nodes[0].hint.role != Role::PipelinedAttention || binary.size() < sizeof(Header)) return false;
++    const char mode = policy();
++    std::vector<ArcRow> row(n);
++    row[0].group = kNone;
++    std::vector<GroupBuilder> builders;
++    std::map<Key, uint16_t> index;
++    std::vector<std::vector<uint16_t>> outgoing(n);
++    uint32_t edges = 0;
++    for (uint16_t t = 1; t < n; ++t) {
++        const auto &node = model.nodes[t];
++        if (node.path != Path::Local || node.lane >= Lane::Mix || node.sync_start ||
++            node.pred.empty() || !node.blocks || node.blocks > 16) return false;
++        auto pred = node.pred;
++        std::sort(pred.begin(), pred.end());
++        if (pred.back() >= t || std::adjacent_find(pred.begin(), pred.end()) != pred.end()) return false;
++        edges += pred.size();
++        const auto inserted = index.emplace(Key{node.lane, node.hint.delta, mode == 'S' ? t : 0, pred},
++                                            static_cast<uint16_t>(builders.size()));
++        const uint16_t id = inserted.first->second;
++        if (inserted.second) {
++            builders.emplace_back();
++            builders.back().pred = pred;
++            for (auto u : pred) outgoing[u].push_back(id);
++        }
++        builders[id].members.push_back(t);
++        row[t].group = id;
++    }
++    std::vector<uint16_t> targets;
++    for (uint16_t t = 0; t < n; ++t) {
++        auto &use = outgoing[t];
++        if (targets.size() + use.size() > UINT16_MAX) return false;
++        row[t].first = static_cast<uint16_t>(targets.size());
++        row[t].count = static_cast<uint16_t>(use.size());
++        targets.insert(targets.end(), use.begin(), use.end());
++    }
++    std::vector<Ticket> tickets;
++    for (const auto &r : schedule.audit) if (r.task) tickets.push_back(r);
++    if (tickets.size() != h.reservation_count || tickets.size() > kMaxTasks * kMaxOwners * kLanes) return false;
++    std::sort(tickets.begin(), tickets.end(), [](const Ticket &a, const Ticket &b) {
++        return std::tie(a.owner, a.lane, a.start, a.task, a.block) <
++               std::tie(b.owner, b.lane, b.start, b.task, b.block);
++    });
++    std::vector<Block> blocks;
++    Release spec{};
++    spec.version = kReleaseVersion;
++    spec.mode = mode;
++    spec.probe = probe();
++    for (uint8_t s = 0; s < h.schedulers; ++s) {
++        for (uint8_t lane = 0; lane < kLanes; ++lane) {
++            auto &stream = spec.streams[s][lane];
++            stream.first = static_cast<uint16_t>(blocks.size());
++            while (blocks.size() < tickets.size()) {
++                const auto &r = tickets[blocks.size()];
++                if (r.owner != s || r.lane != static_cast<Lane>(lane)) break;
++                if (r.task >= n || r.block >= model.nodes[r.task].blocks || stream.count >= kMaxTasks) return false;
++                auto &builder = builders[row[r.task].group];
++                const unsigned pc = stream.count++;
++                const unsigned key = (s * kLanes + lane) * kWordCount + pc / 64;
++                builder.masks[key] |= uint64_t{1} << (pc & 63);
++                blocks.push_back({r.task, static_cast<uint8_t>(r.block), r.core});
++            }
++        }
++    }
++    if (blocks.size() != tickets.size()) return false;
++    std::vector<Group> groups;
++    std::vector<uint16_t> members;
++    std::vector<Word> posts;
++    uint32_t check = 0;
++    for (const auto &g : builders) {
++        if (g.members.empty() || g.masks.empty() || (mode == 'S' && g.members.size() != 1)) return false;
++        groups.push_back({g.members.back(), static_cast<uint16_t>(members.size()),
++                          static_cast<uint16_t>(g.members.size()), static_cast<uint16_t>(g.pred.size()),
++                          static_cast<uint16_t>(posts.size()), static_cast<uint16_t>(g.masks.size())});
++        check += g.pred.size() * g.members.size();
++        members.insert(members.end(), g.members.begin(), g.members.end());
++        for (const auto &m : g.masks) {
++            const auto key = m.first;
++            posts.push_back({m.second, static_cast<uint8_t>(key / (kWordCount * kLanes)),
++                             static_cast<uint8_t>((key / kWordCount) % kLanes),
++                             static_cast<uint8_t>(key % kWordCount), 0, 0});
++        }
++    }
++    if (check != edges || members.size() != n - 1) return false;
++    spec.tasks = static_cast<uint16_t>(n);
++    spec.groups = static_cast<uint16_t>(groups.size());
++    spec.arcs = static_cast<uint16_t>(targets.size());
++    spec.posts = static_cast<uint16_t>(posts.size());
++    spec.blocks = static_cast<uint16_t>(blocks.size());
++    // Geometry is an admission check for this decoder, not an inferred
++    // fallback. Change the frontend contract before adding other bodies.
++    const bool steady = model.phase == Phase::Steady;
++    const bool width1 = fine(mode);
++    const uint16_t expected_tasks = (width1 ? 309 : 199) - (steady ? 0 : 20);
++    const uint16_t expected_edges = (width1 ? 589 : 479) - (steady ? 0 : 47);
++    const uint16_t expected_groups = mode == 'S' ? expected_tasks - 1 : (width1 ? 63 : 52) - (steady ? 0 : 12);
++    const uint16_t expected_arcs = mode == 'S' ? expected_edges : (width1 ? 331 : 210) - (steady ? 0 : 26);
++    if (spec.tasks != expected_tasks || edges != expected_edges || spec.groups != expected_groups ||
++        spec.arcs != expected_arcs || spec.blocks != (steady ? 408 : 333)) {
++        std::fprintf(stderr, "[V2] geometry mismatch %c phase=%u n=%u e=%u q=%u a=%u b=%u\n", mode,
++                     static_cast<unsigned>(model.phase), spec.tasks, edges, spec.groups, spec.arcs, spec.blocks);
++        return false;
++    }
++    const Layout l(spec);
++    const auto start = (binary.size() + 7U) & ~size_t(7);
++    if (start + l.size > UINT32_MAX) return false;
++    spec.bytes = static_cast<uint32_t>(l.size);
++    binary.resize(start + l.size);
++    std::byte *out = binary.data() + start;
++    std::memcpy(out, &spec, sizeof(spec));
++    auto append = [out](size_t offset, const auto &a) {
++        if (!a.empty()) std::memcpy(out + offset, a.data(), sizeof(a[0]) * a.size());
++    };
++    append(l.rows, row);
++    append(l.groups, groups);
++    append(l.members, members);
++    append(l.dst, targets);
++    append(l.blocks, blocks);
++    append(l.posts, posts);
++    Header header;
++    std::memcpy(static_cast<void *>(&header), binary.data(), sizeof(header));
++    header.release_offset = static_cast<uint32_t>(start);
++    header.bytes = static_cast<uint32_t>(binary.size());
++    std::memcpy(binary.data(), &header, sizeof(header));
++    return true;
++}
++}  // namespace simpler::hbg::elastic::v2
+diff --git a/src/common/host_build_graph/host/release_match.h b/src/common/host_build_graph/host/release_match.h
+new file mode 100644
+--- /dev/null
++++ b/src/common/host_build_graph/host/release_match.h
+@@ -0,0 +1,208 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include <chrono>
++#include <numeric>
++#include "host_build_graph/host/elastic_schedule_graph.h"
++#include "host_build_graph/host/release_policy.h"
++
++namespace simpler::hbg::elastic::v2 {
++
++using Matrix = std::vector<std::vector<int32_t>>;  // -1 denotes an absent edge
++struct Solution {
++    std::vector<uint16_t> col;
++    std::vector<int64_t> u, v;
++    int64_t total{};
++};
++
++inline bool certificate(const Matrix &a, const Solution &x) {
++    const size_t n = a.size();
++    if (n > kMaxTasks || x.col.size() != n || x.u.size() != n || x.v.size() != n) return false;
++    std::vector<bool> taken(n);
++    int64_t sum = 0, dual = 0;
++    constexpr int64_t limit = int64_t{1} << 49;
++    for (size_t i = 0; i < n; ++i) {
++        if (a[i].size() != n || x.u[i] < -limit || x.u[i] > limit || x.v[i] < -limit || x.v[i] > limit)
++            return false;
++    }
++    for (size_t i = 0; i < n; ++i) {
++        const auto j = x.col[i];
++        if (j >= n || taken[j] || a[i][j] < 0 || a[i][j] != x.u[i] + x.v[j]) return false;
++        for (size_t k = 0; k < n; ++k)
++            if (a[i][k] >= 0 && x.u[i] + x.v[k] > a[i][k]) return false;
++        taken[j] = true;
++        dual += x.u[i] + x.v[i];
++        sum += a[i][j];
++    }
++    return sum == dual && dual == x.total;
++}
++
++// Successive shortest augmenting paths. No finite penalty represents a
++// forbidden edge. Old slacks stay eligible when the new row lacks an edge.
++inline bool solve(const Matrix &a, Solution &x) {
++    const size_t n = a.size();
++    if (n > kMaxTasks) return false;
++    for (const auto &r : a) if (r.size() != n) return false;
++    constexpr int64_t inf = std::numeric_limits<int64_t>::max();
++    std::vector<int64_t> u(n + 1), v(n + 1), dist(n + 1);
++    std::vector<size_t> row(n + 1), pred(n + 1);
++    std::vector<uint8_t> used(n + 1);
++    for (size_t first = 1; first <= n; ++first) {
++        row[0] = first;
++        std::fill(dist.begin(), dist.end(), inf);
++        std::fill(used.begin(), used.end(), 0);
++        size_t col = 0;
++        do {
++            used[col] = 1;
++            const auto i = row[col];
++            int64_t delta = inf;
++            size_t next = 0;
++            for (size_t j = 1; j <= n; ++j) {
++                if (used[j]) continue;
++                const auto cost = a[i - 1][j - 1];
++                if (cost >= 0) {
++                    const int64_t reduced = cost - u[i] - v[j];
++                    if (reduced < dist[j]) {
++                        dist[j] = reduced;
++                        pred[j] = col;
++                    }
++                }
++                if (dist[j] < delta) {
++                    delta = dist[j];
++                    next = j;
++                }
++            }
++            if (delta == inf || delta < 0) return false;
++            for (size_t j = 0; j <= n; ++j) {
++                if (used[j]) {
++                    u[row[j]] += delta;
++                    v[j] -= delta;
++                } else if (dist[j] != inf) {
++                    dist[j] -= delta;
++                }
++            }
++            col = next;
++        } while (row[col]);
++        do {
++            const auto p = pred[col];
++            row[col] = row[p];
++            col = p;
++        } while (col);
++    }
++    x.u.assign(u.begin() + 1, u.end());
++    x.v.assign(v.begin() + 1, v.end());
++    x.col.resize(n);
++    for (size_t j = 1; j <= n; ++j) x.col[row[j] - 1] = static_cast<uint16_t>(j - 1);
++    x.total = -v[0];
++    return certificate(a, x);
++}
++
++inline bool check_effects(const Model &m, const planning::Flow &flow) {
++    std::vector<planning::TaskSet> before(m.nodes.size());
++    for (const auto t : flow.order) {
++        for (const auto u : m.nodes[t].pred) {
++            if (u >= t) return false;
++            before[t] |= before[u];
++            before[t].set(u);
++        }
++    }
++    const uint16_t n = flow.entry();
++    for (const auto &e : flow.edges) {
++        if (!e.distance && e.src < n && e.dst < n && !before[e.dst][e.src]) return false;
++        if (e.distance > 2) return false;
++    }
++    return true;
++}
++
++inline bool optimize(const Model &model, const planning::Flow &flow, planning::Machine machine, Schedule &result) {
++    using namespace planning;
++    if (!check_effects(model, flow)) return false;
++    if (!matching(policy())) return true;
++    const auto n = flow.entry();
++    std::vector<uint16_t> loc(n, kNoTask);
++    for (uint16_t pos = 0; pos < result.audit.size(); ++pos) {
++        const uint16_t t = result.audit[pos].task;
++        if (model.nodes[t].blocks == 1) loc[t] = pos;
++    }
++    std::array<std::vector<uint16_t>, 2> batches;
++    TaskSet movable;
++    for (uint16_t i = 1; i < n; ++i) {
++        const auto &x = model.nodes[i];
++        if (x.blocks != 1 || x.lane != Lane::Cube || x.path != Path::Local) continue;
++        const auto r = x.hint.role;
++        if (r != Role::Gate && r != Role::Up && r != Role::Down) continue;
++        if (loc[i] == kNoTask || x.pred.size() != 1 || flow.next[i].size() != 1) return false;
++        batches[r == Role::Down].push_back(i);
++        movable.set(i);
++    }
++    for (const auto &e : flow.edges)
++        if (!e.distance && e.src < n && e.dst < n && movable[e.src] && movable[e.dst]) return false;
++    for (unsigned batch = 0; batch < batches.size(); ++batch) {
++        const auto &ids = batches[batch];
++        if (ids.empty()) continue;
++        const auto begin = std::chrono::steady_clock::now();
++        Matrix matrix(ids.size(), std::vector<int32_t>(ids.size(), -1));
++        const int64_t rho = batch ? 7 : 5;
++        const auto domain = [machine](int s) { return machine.owners == 5 && s >= 2; };
++        int64_t baseline = 0;
++        for (size_t row = 0; row < ids.size(); ++row) {
++            const uint16_t t = ids[row];
++            const auto &node = model.nodes[t];
++            const auto a = node.pred.front(), b = flow.next[t].front();
++            if (loc[a] == kNoTask || loc[b] == kNoTask || model.nodes[a].lane != Lane::Vector ||
++                model.nodes[b].lane != Lane::Vector) return false;
++            for (size_t j = 0; j < ids.size(); ++j) {
++                const auto &ticket = result.audit[loc[ids[j]]];
++                if (ticket.finish - ticket.start != cost(node) ||
++                    node.region != model.nodes[ids[j]].region || ticket.lane != node.lane) return false;
++                if (ticket.start < flow.release[t] || ticket.finish > result.header.ii ||
++                    flow.tail[t] - flow.latency[t] > result.header.ii - ticket.finish ||
++                    ticket.start < result.places[a].finish || ticket.finish > result.places[b].start) continue;
++                auto penalty = [&](uint16_t anchor, int64_t gap) {
++                    const auto s = result.audit[loc[anchor]].owner;
++                    const int64_t d = s == ticket.owner ? 0 : domain(s) == domain(ticket.owner) ? 1 : 3;
++                    return d + std::max<int64_t>(0, rho + d - gap);
++                };
++                matrix[row][j] = static_cast<int32_t>(penalty(a, ticket.start - result.places[a].finish) +
++                                                     penalty(b, result.places[b].start - ticket.finish));
++            }
++            if (matrix[row][row] < 0) return false;
++            baseline += matrix[row][row];
++        }
++        Solution opt;
++        if (!solve(matrix, opt) || opt.total > baseline) return false;
++        const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++            std::chrono::steady_clock::now() - begin).count();
++        if (auto *f = audit_file("cost_%u_%u_%u.tsv", static_cast<unsigned>(model.phase), machine.owners, batch)) {
++            std::fprintf(f, "matrix\t%zu\t%lld\t%lld\t%lld\n", ids.size(),
++                         static_cast<long long>(baseline), static_cast<long long>(opt.total), static_cast<long long>(ns));
++            for (size_t i = 0; i < ids.size(); ++i) {
++                std::fprintf(f, "%u\t%u\t%lld\t%lld", ids[i], opt.col[i],
++                             static_cast<long long>(opt.u[i]), static_cast<long long>(opt.v[i]));
++                for (auto v : matrix[i]) std::fprintf(f, "\t%d", v);
++                std::fputc('\n', f);
++            }
++            std::fclose(f);
++        }
++        for (size_t i = 0; i < ids.size(); ++i) {
++            const auto task = ids[i];
++            auto &ticket = result.audit[loc[ids[opt.col[i]]]];
++            ticket.task = task;
++            auto &p = result.places[task];
++            p.start = ticket.start;
++            p.finish = ticket.finish;
++        }
++    }
++    return true;
++}
++}  // namespace simpler::hbg::elastic::v2
+diff --git a/src/common/host_build_graph/host/release_policy.h b/src/common/host_build_graph/host/release_policy.h
+new file mode 100644
+--- /dev/null
++++ b/src/common/host_build_graph/host/release_policy.h
+@@ -0,0 +1,61 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include <cstdlib>
++#include <cstdio>
++#include <string>
++#include "host_build_graph/elastic_program.h"
++
++namespace simpler::hbg::elastic::v2 {
++// An invocation may not switch policy. Host and orchestration sample the
++// same immutable process setting; each runner launches a fresh process.
++inline char policy() {
++    static const char value = [] {
++        const char *p = std::getenv("HBG_V2_MODE");
++        if (!p || !*p) return 'B';
++        if (!p[1]) {
++            for (char c : std::string("BKSGMADTPY")) if (*p == c) return c;
++        }
++        std::fputs("Invalid HBG_V2_MODE\n", stderr);
++        std::abort();
++    }();
++    return value;
++}
++inline bool probe() {
++    static const bool enabled = std::getenv("HBG_V2_PROBE") != nullptr;
++    return enabled;
++}
++inline uint32_t policy_key() {
++    return static_cast<uint8_t>(policy()) | (probe() ? 256U : 0U);
++}
++inline bool fine(char m) { return m != 'B' && m != 'T'; }
++inline bool active(char m) { return m != 'B' && m != 'K'; }
++inline bool matching(char m) { return m == 'M' || m == 'D' || m == 'P' || m == 'Y' || m == 'T'; }
++inline bool body(Phase p) { return p == Phase::Steady || p == Phase::Drain; }
++inline bool release_program(Phase p, Hint first) {
++    return body(p) && first.cut == 3 && active(policy());
++}
++inline const char *audit_dir() {
++    static const char *dir = std::getenv("HBG_V2_AUDIT_DIR");
++    return dir;
++}
++// Audit files are separate from the production timing path.
++inline FILE *audit_file(const char *fmt, unsigned phase, unsigned owners, unsigned batch = 0) {
++    if (!audit_dir()) return nullptr;
++    char name[112];
++    std::snprintf(name, sizeof(name), fmt, phase, owners, batch);
++    auto *f = std::fopen((std::string(audit_dir()) + "/" + name).c_str(), "a");
++    if (!f) std::abort();
++    return f;
++}
++}  // namespace simpler::hbg::elastic::v2
+diff --git a/src/common/host_build_graph/release_image.h b/src/common/host_build_graph/release_image.h
+new file mode 100644
+--- /dev/null
++++ b/src/common/host_build_graph/release_image.h
+@@ -0,0 +1,231 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include "host_build_graph/elastic_ir.h"
++
++namespace simpler::hbg::elastic::v2 {
++
++// Execution image for the two closed Qwen bodies. Every position, group,
++// member and fanout index is relative to a single verified schedule.
++constexpr uint32_t kReleaseVersion = 0x52530201U;
++constexpr uint16_t kNone = UINT16_MAX;
++constexpr uint16_t kWordCount = (kMaxTasks + 63) / 64;
++
++struct Stream { uint16_t first, count; };
++struct ArcRow { uint16_t group, first, count; };
++struct Group {
++    uint16_t last, first, members, degree, post, words;
++};
++struct Block { uint16_t task; uint8_t block, core; };
++struct Word {
++    uint64_t bits;
++    uint8_t owner, lane, word, pad;
++    uint32_t reserved;
++};
++struct Release {
++    uint32_t version, bytes;
++    uint16_t groups, blocks, arcs, posts, tasks;
++    char mode;
++    uint8_t probe;
++    Stream streams[kMaxOwners][kLanes];
++
++    bool help() const { return mode == 'D' || mode == 'T' || mode == 'P' || mode == 'A'; }
++    bool force_dynamic() const { return mode == 'Y'; }
++    bool individual() const { return mode == 'P'; }
++    bool valid_mode() const {
++        return help() || force_dynamic() || mode == 'G' || mode == 'S' || mode == 'M';
++    }
++};
++static_assert(sizeof(Word) == 16 && sizeof(Block) == 4 && sizeof(Group) == 12);
++static_assert(std::is_trivially_copyable_v<Release> && alignof(Release) <= 8);
++
++// Original schedule sections are checked separately. This section is packed
++// in canonical order, with no embedded pointers or client-supplied offsets.
++struct Layout {
++    size_t size{sizeof(Release)};
++    template <typename T> size_t take(size_t count) {
++        static_assert(alignof(T) <= 8);
++        const size_t offset = (size + 7U) & ~size_t(7);
++        size = offset + count * sizeof(T);
++        return offset;
++    }
++    size_t rows, groups, members, dst, blocks, posts;
++    explicit Layout(const Release &r) :
++        rows(take<ArcRow>(r.tasks)), groups(take<Group>(r.groups)),
++        members(take<uint16_t>(r.tasks ? r.tasks - 1 : 0)), dst(take<uint16_t>(r.arcs)),
++        blocks(take<Block>(r.blocks)), posts(take<Word>(r.posts)) {}
++};
++
++inline bool mark(uint64_t *bits, unsigned index) {
++    const uint64_t bit = uint64_t{1} << (index & 63U);
++    auto &word = bits[index >> 6];
++    if (word & bit) return false;
++    word |= bit;
++    return true;
++}
++
++struct ReleaseView {
++    const Release *spec{};
++    const ArcRow *row{};
++    const Group *groups{};
++    const uint16_t *members{};
++    const uint16_t *dst{};
++    const Block *block{};
++    const Word *post{};
++
++    // An entry appears at the restriction of the original ticket order to
++    // this owner and lane. A repeated ticket would repeat the issue phase.
++    template <class Plan> bool check_blocks(const Plan &p) const {
++        uint32_t pos = 0;
++        for (uint8_t s = 0; s < kMaxOwners; ++s) {
++            for (uint8_t lane = 0; lane < kLanes; ++lane) {
++                const auto &stream = spec->streams[s][lane];
++                if (s >= p.header->schedulers) {
++                    if (stream.count || stream.first) return false;
++                    continue;
++                }
++                if (stream.first != pos || stream.count > kMaxTasks || pos + stream.count > spec->blocks)
++                    return false;
++                uint32_t last = 0;
++                for (uint16_t pc = 0; pc < stream.count; ++pc) {
++                    const Block &b = block[pos++];
++                    if (b.task == 0 || b.task >= spec->tasks) return false;
++                    const Place &v = p.places[b.task];
++                    if (v.lane != static_cast<Lane>(lane) || b.block >= v.blocks) return false;
++                    bool found = false;
++                    for (uint8_t x = 0; x < v.count; ++x) {
++                        const auto &part = p.pieces[v.begin + x];
++                        if (part.owner != s) continue;
++                        const auto &op = p.at(s, lane, part.pc);
++                        if (b.block < op.begin || b.block >= op.begin + op.count) return false;
++                        const auto &r = p.reserve[op.reservation + b.block - op.begin];
++                        if (r.core != b.core || (pc && r.phase <= last)) return false;
++                        last = r.phase;
++                        found = true;
++                        break;
++                    }
++                    if (!found) return false;
++                }
++            }
++        }
++        return pos == spec->blocks && pos == p.local_blocks;
++    }
++
++    template <class Plan> bool check_groups(const Plan &p) const {
++        uint64_t seen[kMaxOwners][kLanes][kWordCount]{};
++        uint64_t included[kWordCount]{};
++        uint32_t cursor = 0, words = 0, arcs = 0, edges = 0, posted = 0;
++        for (uint16_t id = 0; id < spec->groups; ++id) {
++            const auto &g = groups[id];
++            if (g.first != cursor || !g.members || cursor + g.members >= spec->tasks ||
++                !g.last || g.last >= spec->tasks || !g.degree || (spec->mode == 'S' && g.members != 1) ||
++                g.post != words || !g.words || words + g.words > spec->posts) return false;
++            const auto &v = p.places[g.last];
++            if (v.path != Path::Local || v.lane >= Lane::Mix) return false;
++            uint16_t previous = 0;
++            for (uint16_t j = 0; j < g.members; ++j) {
++                const uint16_t t = members[cursor++];
++                if (t <= previous || t >= spec->tasks || row[t].group != id || !mark(included, t)) return false;
++                const auto &item = p.places[t];
++                if (item.lane != v.lane || item.hint.delta != v.hint.delta || item.path != Path::Local ||
++                    item.blocks > 16 || p.ir->threshold(t) != g.degree) return false;
++                previous = t;
++            }
++            if (previous != g.last) return false;
++            arcs += g.degree;
++            edges += static_cast<uint32_t>(g.members) * g.degree;
++            int last_key = -1;
++            for (uint16_t j = 0; j < g.words; ++j) {
++                const Word &w = post[words++];
++                if (!w.bits || w.owner >= p.header->schedulers || w.lane != static_cast<uint8_t>(v.lane) ||
++                    w.word >= kWordCount || w.pad || w.reserved) return false;
++                const int key = (w.owner * kLanes + w.lane) * kWordCount + w.word;
++                if (key <= last_key) return false;
++                last_key = key;
++                auto &known = seen[w.owner][w.lane][w.word];
++                if (known & w.bits) return false;
++                known |= w.bits;
++                const auto &st = spec->streams[w.owner][w.lane];
++                for (uint64_t mask = w.bits; mask; mask &= mask - 1) {
++                    const unsigned pc = w.word * 64U + __builtin_ctzll(mask);
++                    if (pc >= st.count || row[block[st.first + pc].task].group != id) return false;
++                    ++posted;
++                }
++            }
++        }
++        return cursor + 1 == spec->tasks && words == spec->posts && arcs == spec->arcs &&
++               edges == p.ir->edge_count && posted == spec->blocks;
++    }
++
++    bool check_arcs(const Ir &ir) const {
++        if (row[0].group != kNone || ir.root_count != 1 || ir.threshold(0)) return false;
++        uint32_t cursor = 0;
++        for (uint16_t u = 0; u < spec->tasks; ++u) {
++            const auto &a = row[u];
++            if (cursor != a.first || cursor + a.count > spec->arcs) return false;
++            uint64_t orig[kWordCount]{}, expanded[kWordCount]{};
++            ir.successors(u, [&](uint16_t v) { mark(orig, v); });
++            for (uint16_t k = 0; k < a.count; ++k) {
++                const uint16_t id = dst[cursor++];
++                if (id >= spec->groups) return false;
++                const auto &g = groups[id];
++                for (uint16_t j = 0; j < g.members; ++j)
++                    if (!mark(expanded, members[g.first + j])) return false;
++            }
++            for (uint16_t k = 0; k < kWordCount; ++k) if (orig[k] != expanded[k]) return false;
++        }
++        return cursor == spec->arcs;
++    }
++
++    template <class Plan> bool bind(const Plan &p) {
++        const auto &h = *p.header;
++        const size_t off = h.release_offset;
++        if (!off || off % 8 || off > h.bytes || h.bytes - off < sizeof(Release) ||
++            (h.phase != Phase::Steady && h.phase != Phase::Drain) || !p.source->template_offset ||
++            p.places[0].hint.cut != 3 || p.places[0].lane != Lane::Mix || p.places[0].blocks != 24 ||
++            p.places[0].hint.role != Role::PipelinedAttention || p.places[0].path != Path::Dynamic)
++            return false;
++        const auto *ptr = reinterpret_cast<const uint8_t *>(&h) + off;
++        spec = reinterpret_cast<const Release *>(ptr);
++        if (spec->version != kReleaseVersion || !spec->valid_mode() || spec->probe > 1 ||
++            spec->bytes != h.bytes - off || spec->tasks != h.tasks || spec->tasks < 2 ||
++            !spec->groups || spec->groups >= spec->tasks || spec->blocks != p.local_blocks ||
++            spec->blocks != h.reservation_count || spec->arcs > p.ir->edge_count ||
++            !spec->posts || spec->posts > spec->blocks) return false;
++        const Layout layout(*spec);
++        if (layout.size != spec->bytes) return false;
++        row = reinterpret_cast<const ArcRow *>(ptr + layout.rows);
++        groups = reinterpret_cast<const Group *>(ptr + layout.groups);
++        members = reinterpret_cast<const uint16_t *>(ptr + layout.members);
++        dst = reinterpret_cast<const uint16_t *>(ptr + layout.dst);
++        block = reinterpret_cast<const Block *>(ptr + layout.blocks);
++        post = reinterpret_cast<const Word *>(ptr + layout.posts);
++        return check_blocks(p) && check_groups(p) && check_arcs(*p.ir);
++    }
++
++    uint32_t initial(uint16_t t) const {
++        if (!t) return 1;  // exactly one external activation of MIX
++        const auto &g = groups[row[t].group];
++        return g.last == t ? g.degree : 0;
++    }
++};
++
++inline uint64_t prefix_bits(uint64_t bits, unsigned slots) {
++    uint64_t rest = bits;
++    while (rest && slots) {
++        rest &= rest - 1;
++        --slots;
++    }
++    return bits ^ rest;
++}
++}  // namespace simpler::hbg::elastic::v2

@@ -1,0 +1,4 @@
+version,prior,pairs,wins,adopt,keep,screen_pass,chain_pass
+D0,,0,,1,D0,,1
+D1,D0,2,2,1,D1,1,1
+D2,D1,2,2,1,D2,1,1

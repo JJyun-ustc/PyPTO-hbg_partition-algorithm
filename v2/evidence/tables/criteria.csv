@@ -1,0 +1,4 @@
+family,gain,wins,beats_F6,beats_D4,preserve_4T,tail,all_tested_pass,best4,s,d
+p0,False,False,False,False,False,False,False,False,,
+p1,False,False,False,False,True,True,False,False,,
+p2,True,True,False,False,True,True,False,False,True,True

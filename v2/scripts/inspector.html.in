@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>HBG V2　单卡实测检查台</title>
+<style>
+:root{--ink:#132f40;--muted:#486479;--good:#007263;--bad:#b14a28;--line:#d6e0e4;--reference:#355e9a;--bg:#f5f8f8}
+*{box-sizing:border-box}body{color:var(--ink);background:var(--bg);font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;margin:0;font-variant-numeric:tabular-nums}main{max-width:1200px;margin:0 auto;padding:42px 3.5% 80px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:.02em}h2{font-size:21px}h3{font-size:16px}a{color:#20598b;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#007263}
+header{border-bottom:2px solid var(--ink);padding-bottom:19px;display:flex;justify-content:space-between;gap:12px;align-items:end;flex-wrap:wrap}
+small,.muted,footer{color:var(--muted);font-size:13px}.kicker{font-weight:bold;letter-spacing:.18em;font-size:12px;color:var(--good);margin-bottom:6px}
+section{background:white;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:22px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+form{display:flex;flex-wrap:wrap;gap:12px 22px;margin:16px 0;font-size:13px;color:var(--muted)}
+select,button{font:inherit;color:var(--ink);background:white;border:1px solid #9db3bc;border-radius:6px;padding:6px 10px;min-height:35px;cursor:pointer}
+label select{display:block;margin-top:2px;font-size:15px;min-width:140px}
+input{accent-color:var(--good)}:focus-visible{outline:2px solid #276fd4;outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:#f3f7f8;gap:16px;margin:10px 0 14px;padding:16px 18px}
+.kpis b{font-size:clamp(19px,2.5vw,29px);display:block;line-height:1.35;white-space:nowrap}
+.good,.candidate{color:var(--good)}.bad{color:var(--bad)}.baseline{color:var(--reference)}.wide{overflow:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}td,th{padding:8px 12px;border-bottom:1px solid var(--line)}th{font-weight:500;color:#486479}td:first-child,th:first-child{text-align:left}td button{padding:3px 9px;min-height:28px}.focus{background:#edf6f4}tr:last-child td{border-bottom:none}
+svg{display:block;width:100%;height:auto;min-width:650px}svg text{font-size:13px;fill:var(--muted)}.legend{display:flex;flex-wrap:wrap;gap:8px 26px}.legend b:before{content:"";display:inline-block;background:currentColor;width:23px;height:3px;vertical-align:middle;margin-right:7px}
+.chart{margin:10px 0;overflow:auto}.read{border-top:1px solid var(--line);padding-top:9px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}.read input{flex:1;min-width:120px;max-width:270px}.note{font-size:13px;color:var(--muted);margin:12px 0 3px}.chips{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.chips select{font-size:14px}
+@media(max-width:780px){main{padding:24px 12px}section{padding:16px 13px}.kpis{grid-template-columns:repeat(2,1fr)}.wide,.chart{margin-right:-8px}form{gap:8px 16px;align-items:end}label select{min-width:120px}.read{gap:8px}}
+</style><body><main>
+<header><div><div class="kicker">ASCEND 910C　 /　 HBG V2</div><h1>单卡实测检查台</h1><p class="muted">Qwen3-14B　·　B16　·　40 层　·　单步解码</p></div><nav><a href="../03_experiment_report.md">实验报告</a>　<a href="tables/appendix.md">完整附表</a>　<a href="tables/task_index.csv">任务账本</a></nav></header>
+<section><h2>同一分配内的配对</h2><form>
+<label>实验组<select id="family"></select></label>
+<label>参考 → 候选<select id="pair"></select></label>
+<label>计时区间<select id="metric"><option value="d">设备执行</option><option value="w">完整 chip.run</option><option value="b">绑定</option><option value="r">runner_run</option></select></label>
+<label>进程统计<select id="quantile"><option value="50">中位数</option><option value="95">P95（最近秩）</option></select></label>
+</form><div id="kpis" class="kpis"></div><div class="wide"><table id="pairs"></table></div>
+<p id="scoreNote" class="note"></p></section>
+<section><div class="row"><h2>逐次调用</h2><div class="chips"><select id="rep" aria-label="队列分配"></select><label><input type="checkbox" id="cold"> 包含前 5 次</label></div></div>
+<div id="legend" class="legend"></div><div id="chart" class="chart"></div>
+<div class="read"><input type="range" id="inv" aria-label="调用序号"><span id="tick"></span></div>
+<p class="note">同一轮次内的两个进程顺序执行。横轴按各自调用号对齐，逐点差只用于定位波动。图例链接指向逐调用纳秒与设备周期表。</p></section>
+<section><div class="row"><h2>带探针的 39 个稳态层</h2><div class="chips">
+<select id="trace" aria-label="同步采集组"></select>
+<select id="tm" aria-label="层级指标"><option value="ii">相邻 MIX 起点间隔</option><option value="lb">冻结工时下界</option><option value="slack">间隔与下界之差</option><option value="mix">MIX 跨度</option><option value="local">非 MIX 跨度</option><option value="gap">换壳间隙</option><option value="bubble">Cube 气泡率</option><option value="win_match">可匹配空闲</option><option value="inter">核间空闲</option><option value="down_last">最迟 Down</option><option value="qkv_tail">投影尾段</option></select></div></div>
+<div class="row"><select id="lp" aria-label="层级对比"></select><div id="ll" class="legend"></div></div><div class="chart" id="layers"></div>
+<div class="read"><input type="range" id="layer" min="1" max="39" value="1" aria-label="稳态壳"><span id="lt"></span></div>
+<p class="note">独立 L1 轨迹，每个配置一次调用。各层横轴代表稳态壳序号，统计口径见 <a href="tables/layers_mean.csv">层级汇总</a>。区间图按实测点连接，纵轴按范围适配。层内百分数的算术平均与合池气泡率不同。</p></section>
+<footer>本页完全离线，数据来自 <a href="tables/calls.csv">调用表</a> 和 <a href="tables/layers.csv">层表</a>。可在 v2 目录运行 <code>python -B verify.py</code>。</footer></main>
+<script id="payload" type="application/json">__BUNDLE__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), ev=JSON.parse($('payload').textContent), fmt=(x,d=3)=>x.toFixed(d),
+ med=ys=>{const x=[...ys].sort((a,b)=>a-b);return (x[Math.floor((x.length-1)/2)]+x[Math.floor(x.length/2)])/2},
+ q95=ys=>[...ys].sort((a,b)=>a-b)[Math.ceil(ys.length*.95)-1],
+ signed=v=>(v>0?'+':'')+fmt(v)+'%', tag=v=>v>0?'good':v<0?'bad':'',
+ option=(id,list,v)=>{const m=$(id);m.replaceChildren(...list.map(([a,b])=>new Option(b,a)));if(v!==undefined)m.value=v},
+ desc=key=>({p:'正式六序',x:'版本筛查',a:'消融两序',s:'补充输入 s',d:'逐层参数 d'}[key[0]]+'　D'+key[1]),
+ legend=(a,b)=>'<b class="baseline">'+a+'</b><b class="candidate">'+b+'</b>';
+function lineChart(id,idx,output,A,B,u,first) {
+ const root=$(id),sl=$(idx),min=Math.min(...A,...B),max=Math.max(...A,...B),dist=Math.max(max-min,.0001),y0=Math.max(0,min-.1*dist),y1=max+.1*dist;
+ const X=i=>76+902*(i-first)/(A.length-1),Y=v=>217-190*(v-y0)/(y1-y0);
+ sl.min=first;sl.max=first+A.length-1;if(+sl.value<first||+sl.value>+sl.max)sl.value=first;
+ let svg='<svg viewBox="0 0 1000 250" aria-label="两种实测序列" role="img">';
+ for(let j=0;j<=4;j++){
+  const val=y0+j*(y1-y0)/4, y=Y(val);
+  svg+='<path stroke="#dae4e7" d="M76 '+y+' H978"/><text x="65" y="'+(y+4)+'" text-anchor="end">'+fmt(val,dist>10?1:dist<.1?4:3)+'</text>';
+ }
+ for(let i=0;i<=6;i++){
+   const j=Math.round(i*(A.length-1)/6)+first;svg+='<text x="'+X(j)+'" y="240" text-anchor="middle">'+j+'</text>'
+ }
+ svg+='<text x="64" y="13" text-anchor="end">'+u+'</text>';
+ [A,B].forEach((seq,k)=>{svg+='<polyline fill="none" stroke="'+(k?'#007263':'#355e9a')+'" stroke-width="2.25" points="'+seq.map((v,i)=>X(first+i)+','+Y(v)).join(' ')+'"/>'});
+ root.innerHTML=svg+'<g id="'+id+'_cursor"></g></svg>';
+ function show(){
+  const i=+sl.value,x=X(i),a=A[i-first],b=B[i-first];
+  $(id+'_cursor').innerHTML='<path d="M'+x+' 25 V218" stroke="#263f51" stroke-dasharray="4 4"/><circle r="4" fill="#355e9a" cx="'+x+'" cy="'+Y(a)+'"/><circle r="4" fill="#007263" cx="'+x+'" cy="'+Y(b)+'"/>';
+  $(output).innerHTML='第 '+i+' '+(idx==='inv'?'次':'层')+'　<b class="baseline">'+fmt(a,4)+'</b> → <b class="candidate">'+fmt(b,4)+'</b> '+u+'　差值 '+fmt(b-a,4)+' '+(u==='%'?'个百分点':u);
+ }
+ root.firstElementChild.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();sl.value=Math.round(((e.clientX-r.left)*1000/r.width-76)*(A.length-1)/902)+first;show()};
+ sl.oninput=show;show()
+}
+function getPair(){const key=$('family').value;return ev.tests[key][+$('pair').value]}
+function stats(){
+ const fam=$('family').value,[base,cand]=getPair(),set=ev.runs[fam],metric=$('metric').value,fc=$('quantile').value==='50'?med:q95;
+ const rows=Object.keys(set).map(t=>{
+  const a=set[t][base],b=set[t][cand],left=fc(a[metric].slice(a.warm))/1e6,right=fc(b[metric].slice(b.warm))/1e6;
+  return {t,a,b,left,right,g:100*(1-right/left)}
+ });
+ const gain=med(rows.map(p=>p.g)),n=rows.filter(p=>p.g>0).length;
+ $('kpis').innerHTML=[['参考 '+base+'　ms',fmt(med(rows.map(p=>p.left))),'baseline'],['候选 '+cand+'　ms',fmt(med(rows.map(p=>p.right))),'candidate'],['配对节省',signed(gain),tag(gain)],['候选胜次',n+' / '+rows.length,'']].map(([label,value,c])=>'<div><small>'+label+'</small><b class="'+c+'">'+value+'</b></div>').join('');
+ $('pairs').innerHTML='<thead><tr><th>查看轮次</th><th>顺位</th><th>'+base+'（ms）</th><th>'+cand+'（ms）</th><th>节省（µs）</th><th>节省率</th><th>每进程热调用</th></tr></thead><tbody>'+rows.map(p=>'<tr class="'+(p.t===$('rep').value?'focus':'')+'"><td><button type="button" data-tag="'+p.t+'">'+p.t+'</button></td><td>'+p.a.order+' → '+p.b.order+'</td><td>'+fmt(p.left,5)+'</td><td>'+fmt(p.right,5)+'</td><td>'+fmt((p.left-p.right)*1000,2)+'</td><td class="'+tag(p.g)+'"><b>'+signed(p.g)+'</b></td><td>'+(p.a.d.length-p.a.warm)+'</td></tr>').join('')+'</tbody>';
+ const a=rows[0].a;
+ $('scoreNote').textContent='种子 '+a.seed+'，长度 '+a.seq+'。每个进程舍去前 '+a.warm+' 次。绝对值为各进程统计量的中位。节省率先在同一分配内算 100 × (1 − 候选/参考)，再取中位。负数表示回退。';
+ for(const btn of $('pairs').querySelectorAll('button'))btn.onclick=()=>{$('rep').value=btn.dataset.tag;stats()};
+ const p=rows.find(p=>p.t===$('rep').value);
+ $('legend').innerHTML=legend('<a class="baseline" href="'+p.a.p+'">'+p.a.build+' · '+p.a.label+'</a>','<a class="candidate" href="'+p.b.p+'">'+p.b.build+' · '+p.b.label+'</a>');
+ const start=$('cold').checked?0:p.a.warm;
+ lineChart('chart','inv','tick',p.a[metric].slice(start).map(v=>v/1e6),p.b[metric].slice(start).map(v=>v/1e6),'ms',start+1)
+}
+function changeGroup(){
+ const k=$('family').value;
+ option('pair',ev.tests[k].map((p,i)=>[i,p.join(' → ')]));
+ option('rep',Object.keys(ev.runs[k]).map(x=>[x,x]));
+ $('inv').value=6;stats();
+}
+function layer(){
+ const nodes=ev.layers[$('trace').value],m=$('tm').value,[u,v]=$('lp').value.split('/');
+ $('ll').innerHTML=legend(u,v);
+ lineChart('layers','layer','lt',nodes[u].map(a=>a[m]),nodes[v].map(a=>a[m]),m==='bubble'?'%':'µs',1)
+}
+const chosen=ev.final[1],famOrder=['p2','p1','p0','s'+chosen,'d'+chosen,'x1','x2','a0','a1','a2'];
+option('family',famOrder.filter(k=>ev.runs[k]).map(k=>[k,desc(k)]),'p'+chosen);
+option('trace',Object.keys(ev.layers).reverse().map(k=>[k,'D'+(k==='l1core'?0:k.slice(-1))+' 同卡 L1']));
+option('lp',['C6/D6','D4/D6','C4/D4','C4/C6'].map(p=>[p,p.replace('/',' → ')]));
+for(const id of ['pair','metric','quantile','rep','cold'])$(id).onchange=stats;
+for(const id of ['trace','tm','lp'])$(id).onchange=layer;
+$('family').onchange=changeGroup;changeGroup();layer();
+</script></body></html>

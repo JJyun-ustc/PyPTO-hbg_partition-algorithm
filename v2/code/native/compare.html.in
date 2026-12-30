@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>官方原生对照 · HBG 910C</title>
+<style>
+:root{color-scheme:light;--fg:#132f3b;--teal:#006b64;--rust:#a1421c;--muted:#4b6470;--border:#cbd9db}
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:32px 28px 50px;font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;color:var(--fg);background:#f7faf9}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:22px;border-bottom:2px solid var(--fg)}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3.4vw,35px);letter-spacing:.01em}h2{font-size:18px;margin:0 0 4px}
+p,small{color:var(--muted)}a{color:var(--teal);text-underline-offset:3px}
+.kicker{color:var(--teal);font-size:12px;letter-spacing:.14em;font-weight:750}
+nav{font-size:14px}form{display:grid;grid-template-columns:1.8fr 1.3fr 1.4fr 1.4fr;gap:14px;margin:24px 0 12px}
+label{font-size:13px;font-weight:650}select{font-family:inherit;line-height:1.45;display:block;width:100%;background:white;border:1px solid #a1b7bc;border-radius:5px;padding:9px 6px;margin-top:4px;color:var(--fg);font-size:15px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--border);margin:20px 0 24px;background:#fff;gap:2px}
+.bar div{padding:14px 18px}.bar b{font-size:clamp(21px,2.8vw,32px);font-variant-numeric:tabular-nums;display:block;letter-spacing:-.02em}.bar small{font-size:13px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:24px}.panel{min-width:0}
+svg{display:block;width:100%;height:auto;background:white;border-radius:6px;margin-top:14px}
+svg text{font-family:inherit;font-variant-numeric:tabular-nums;fill:var(--fg)}svg .zero{stroke:#667e84;stroke-width:1}svg .line{stroke:#d4e0e1;stroke-width:1}svg .dot{fill:#fff;stroke-width:1.3}svg .plus{fill:var(--teal)}svg .minus{fill:var(--rust)}
+section{margin-bottom:25px}.caption{font-size:13px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:8px 12px;text-align:right;border-bottom:1px solid var(--border)}td:first-child,th:first-child{text-align:left}th{color:#3b5662}tbody tr:hover{background:#edf5f4}
+.plus{color:var(--teal)}.minus{color:var(--rust)}.source{border-top:1px solid #cbd9db;padding-top:18px;font-size:13px}
+@media(max-width:800px){body{padding:16px}form,.bar{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}form{gap:9px}.bar div{padding:12px 10px}td,th{padding:6px 9px}}
+</style></head>
+<body>
+<header>
+<div><div class="kicker">ASCEND 910C　/　QWEN3-14B DECODE　/　B16</div><h1>官方原生与 V2 的单卡对照</h1><p>40 层单步解码 · 同一次分配内配对 · 数值越低越好</p></div>
+<nav><a href="../05_native_4t.md">补测报告</a><a href="inspect.html">原 V2 数据</a><a href="native/calls.csv">逐次计时</a></nav>
+</header>
+<form>
+<label>实验组<select id="family"><option value="main">同源主干与 V2</option><option value="upstream">官方物化线程演进</option><option value="snapshot">未修改快照与 V4</option><option value="short">短序列 2049</option><option value="distinct">逐层 QKV 变化</option></select></label>
+<label>指标<select id="metric"><option value="device_p50">设备 P50</option><option value="device_p95">设备 P95</option><option value="wall_p50">chip.run P50</option><option value="wall_p95">chip.run P95</option><option value="bind_p50">绑定 P50</option><option value="device_first">设备首次</option><option value="wall_first">chip.run 首次</option></select></label>
+<label>基准<select id="base"></select></label><label>对照<select id="target"></select></label>
+</form>
+<p id="context"></p>
+<div class="bar" aria-live="polite"><div><small id="baseTitle">基准 · ms</small><b id="baseMs"></b></div><div><small id="targetTitle">对照 · ms</small><b id="targetMs"></b></div><div><small>配对时延节省</small><b id="percent"></b></div><div><small>对照更快的分配</small><b id="wins"></b></div></div>
+<section class="panels">
+<div class="panel"><h2>各版本的配对节省</h2><p class="caption">每个空心点代表一次分配，实心菱形表示中位数。</p><svg id="rank" role="img" aria-label="各版本相对所选基准的时延节省"></svg></div>
+<div class="panel"><h2 id="detail"></h2><p class="caption">向右表示节省时间，向左表示耗时增加。单位为微秒。</p><svg id="split" role="img" aria-label="每次分配的时延差"></svg></div>
+</section>
+<section><h2>逐组核对</h2><div class="scroll"><table><thead id="head"></thead><tbody id="data"></tbody></table></div></section>
+<footer class="source"><p>先对各进程去掉 5 次预热，再计算分位数。首次指标取第 1 次调用。<br>配对节省为每次分配的 100 × (1 − 对照 / 基准)，最后取中位数。两列汇总时延不能直接相除得到配对节省。</p><nav><a href="native/pairs.csv">配对明细</a><a href="native/threads.csv">线程日志</a></nav></footer>
+<script>
+'use strict'
+const bag=__PAIRED__;
+const $=id=>document.getElementById(id)
+const labels={O4:'同源官方 4T',S4:'上游快照 4T',U4:'物化前 4T',R4:'物化后 4T',R5:'物化后 5T',L5:'12 月主干 5T',V4:'扩容版 4T',F4:'强基线 4T',F6:'强基线 6T',C4:'V1 C 4T',C6:'V1 C 6T',D4:'V2 D2 4T',D6:'V2 D2 6T'}
+const notes={main:'序列 3500，种子 1234。O4 为 V2 所用上游快照的主干父提交。',upstream:'序列 3500，种子 1234。R4 和 R5 使用同一构建。L5 有 10 个计算核指纹变化，仅作整版对照。',snapshot:'序列 3500，种子 1234。S4 保持上游快照原样，V4 修改了线程上限和亲和性选择。',short:'序列 2049，种子 2027。只有两个镜像顺序的样本，用于检查方向。',distinct:'序列 2113，种子 7301。40 层 QKV 权重有区分。只有两个样本，用于检查方向。'}
+const med=x=>{const a=x.slice().sort((x,y)=>x-y),m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2}
+const fmt=(v,n=2)=>(v>0?'+':'')+v.toFixed(n)
+const cls=v=>v<0?'minus':'plus'
+const color=v=>v<0?'#a1421c':'#006b64'
+const T=(x,y,s,anchor='start',size=13)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+anchor+'">'+s+'</text>'
+function setup(group='main'){
+  const keys=Object.keys(bag[group])
+  for(const id of ['base','target'])$(id).innerHTML=keys.map(k=>'<option value="'+k+'">'+k+' · '+labels[k]+'</option>').join('')
+  $('base').value=group==='upstream'?'U4':'O4'
+  $('target').value=group==='upstream'?'R5':'D6'
+  render()
+}
+function render(){
+ const group=$('family').value,k=$('metric').value,base=$('base').value
+ if($('target').value===base)$('target').value=Object.keys(bag[group]).find(x=>x!==base)
+ const target=$('target').value,rows=bag[group],a=rows[base],b=rows[target]
+ const val=x=>x[k]/1e6,diff=(v,i)=>100*(1-val(v)/val(a[i])),gain=b.map(diff),dg=med(gain),n=a.length
+ $('context').textContent=notes[group]+' '+n+' 组，每进程 '+a[0].hot+' 次热调用。'
+ $('baseTitle').textContent=base+' · 毫秒'
+ $('targetTitle').textContent=target+' · 毫秒'
+ $('baseMs').textContent=med(a.map(val)).toFixed(4)
+ $('targetMs').textContent=med(b.map(val)).toFixed(4)
+ $('wins').textContent=gain.filter(x=>x>0).length+' / '+n
+ $('percent').textContent=fmt(dg,3)+'%'
+ $('percent').className=cls(dg)
+ $('detail').textContent=target+' 相对 '+base+' 的逐组差值'
+ const rank=Object.keys(rows).filter(z=>z!==base).map(arm=>{const v=rows[arm].map(diff);return {arm,v,md:med(v)}}).sort((a,b)=>b.md-a.md)
+ const series=b.map((r,i)=>(val(a[i])-val(r))*1000)
+ const H=Math.max(n,rank.length,4)*38+54
+ for(const id of ['rank','split']){
+   const svg=$(id),left=id==='rank',data=left?rank.flatMap(t=>t.v):series
+   const min=Math.min(0,...data),max=Math.max(0,...data),span=Math.max(max-min,.0001)
+   const x=v=>64+(v-min)*324/span
+   const y=i=>30+(H-62)*(i+.5)/(left?rank.length:n)
+   let s=''
+   const amount=left?rank.length:n
+   for(let i=0;i<amount;i++)s+='<path class="line" d="M64 '+y(i)+' H388"/>'
+   s+='<path class="zero" d="M'+x(0)+' 18 V'+(H-28)+'"/>'
+   s+=T(x(0),14,'0','middle',12)
+   s+=T(64,H-9,fmt(min,left?2:1)+(left?'%':' μs'),'middle',12)
+   s+=T(388,H-9,fmt(max,left?2:1)+(left?'%':' μs'),'middle',12)
+   if(left){
+     rank.forEach(({arm,v,md},i)=>{
+       s+=T(14,y(i)+5,arm+(arm===target?' ◀':''),'start',13)
+       v.forEach((p,j)=>{s+='<circle class="dot" cx="'+x(p)+'" cy="'+(y(i)+((j%3)-1)*4)+'" r="3.7" stroke="'+color(p)+'"><title>'+arm+' · 组 '+(j+1)+' · '+fmt(p,4)+'%</title></circle>'})
+       s+='<path class="'+cls(md)+'" transform="translate('+x(md)+' '+y(i)+')" d="M0 -7 L6 0 L0 7 L-6 0Z"/>'
+       s+=T(490,y(i)+5,fmt(md,2)+'%','end')
+     })
+   }else{
+     series.forEach((p,i)=>{
+       s+=T(14,y(i)+5,'组 '+(i+1))
+       s+='<rect class="'+cls(p)+'" x="'+Math.min(x(0),x(p))+'" y="'+(y(i)-6)+'" width="'+Math.abs(x(p)-x(0))+'" height="12" rx="2"/>'
+       s+=T(490,y(i)+5,fmt(p,1),'end')
+     })
+   }
+   svg.setAttribute('viewBox','0 0 505 '+H)
+   svg.innerHTML=s
+ }
+ $('head').innerHTML='<tr><th>分配</th><th>'+base+' 顺位</th><th>'+target+' 顺位</th><th>'+base+' · ms</th><th>'+target+' · ms</th><th>节省 · μs</th><th>节省 · %</th></tr>'
+ $('data').innerHTML=a.map((v,i)=>'<tr><td>组 '+v.rep+'</td><td>'+v.order+'</td><td>'+b[i].order+'</td><td>'+val(v).toFixed(5)+'</td><td>'+val(b[i]).toFixed(5)+'</td><td class="'+cls(series[i])+'">'+fmt(series[i],2)+'</td><td class="'+cls(gain[i])+'">'+fmt(gain[i],3)+'%</td></tr>').join('')
+}
+$('family').addEventListener('change',()=>setup($('family').value))
+for(const id of ['metric','base','target'])$(id).addEventListener('change',render)
+setup()
+</script>
+</body></html>

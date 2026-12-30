@@ -1,0 +1,25 @@
+Python 3.10.9
+c++ (GCC) 10.3.1
+cmake version 3.24.3
+platform aarch64
+numpy 2.2.6
+torch 2.8.0+cpu
+scikit-build-core 0.12.2
+cloudpickle 3.1.2
+nanobind 2.13.0
+cmake 4.3.4
+ptoas 0.70
+PyYAML 6.0.3
+pip 22.3.1
+real	0m41.417s
+user	6m40.517s
+sys	0m50.533s
+712b8b63f5cf86c01d71d031e92653270d2c4b84d10b1b7ccdbec8236198774c  build/lib/a2a3/onboard/host_build_graph/libaicpu_kernel.so
+dffc8f73bc2cc0a568f7b972935d558feeb5f28b115bf3a412fd2982e51e839e  build/lib/a2a3/onboard/host_build_graph/libhost_runtime.so
+[qwen] compile-only: done
+CPU artifact verified a54369027c
+real	0m23.749s
+user	1m9.451s
+sys	0m6.937s
+3fdd96e77e7a1b22f8c5761b14b69f98f5beb5a5ee6de71d617f2c8bfccb8351  build/cache/kernels/a54369027c384eab0fd4e3f0fe845c67800672e7782eaf71bc9c2c8b6bb1ddd8/callable.bin
+BUILT D0

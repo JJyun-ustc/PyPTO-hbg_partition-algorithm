@@ -1,0 +1,212 @@
+[
+  {
+    "id": "T02",
+    "title": "Throughput-Buffering Trade-Off Exploration for Cyclo-Static and Synchronous Dataflow Graphs",
+    "venue": "IEEE Transactions on Computers",
+    "year": 2008,
+    "doi": "10.1109/tc.2008.58"
+  },
+  {
+    "id": "T12",
+    "title": "Buffer Placement and Sizing for High-Performance Dataflow Circuits",
+    "venue": "Proceedings of the 2020 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "year": 2020,
+    "doi": "10.1145/3373087.3375314"
+  },
+  {
+    "id": "A04",
+    "title": "Exact and Practical Modulo Scheduling for High-Level Synthesis",
+    "venue": "ACM Transactions on Reconfigurable Technology and Systems",
+    "year": 2019,
+    "doi": "10.1145/3317670"
+  },
+  {
+    "id": "A06",
+    "title": "Compiler Discovered Dynamic Scheduling of Irregular Code in High-Level Synthesis",
+    "venue": "2023 33rd International Conference on Field-Programmable Logic and Applications (FPL)",
+    "year": 2023,
+    "doi": "10.1109/fpl60245.2023.00009"
+  },
+  {
+    "id": "A11",
+    "title": "Dynamically Scheduled High-level Synthesis",
+    "venue": "Proceedings of the 2018 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays",
+    "year": 2018,
+    "doi": "10.1145/3174243.3174264"
+  },
+  {
+    "id": "A12",
+    "title": "DASS: Combining Dynamic & Static Scheduling in High-Level Synthesis",
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2022,
+    "doi": "10.1109/tcad.2021.3065902"
+  },
+  {
+    "id": "A13",
+    "title": "Suppressing Spurious Dynamism of Dataflow Circuits via Latency and Occupancy Balancing",
+    "venue": "Proceedings of the 2024 ACM/SIGDA International Symposium on Field Programmable Gate Arrays",
+    "year": 2024,
+    "doi": "10.1145/3626202.3637570"
+  },
+  {
+    "id": "A14",
+    "title": "Dynamic Loop Fusion in High-Level Synthesis",
+    "venue": "Proceedings of the 2025 ACM/SIGDA International Symposium on Field Programmable Gate Arrays",
+    "year": 2025,
+    "doi": "10.1145/3706628.3708871"
+  },
+  {
+    "id": "A15",
+    "title": "Latency Insensitivity Testing for Dataflow HLS Designs",
+    "venue": "Proceedings of the 2025 ACM/SIGDA International Symposium on Field Programmable Gate Arrays",
+    "year": 2025,
+    "doi": "10.1145/3706628.3708872"
+  },
+  {
+    "id": "E01",
+    "title": "DAGuE: A generic distributed DAG engine for High Performance Computing",
+    "venue": "Parallel Computing",
+    "year": 2012,
+    "doi": "10.1016/j.parco.2011.10.003"
+  },
+  {
+    "id": "E05",
+    "title": "MLIR: Scaling Compiler Infrastructure for Domain Specific Computation",
+    "venue": "2021 IEEE/ACM International Symposium on Code Generation and Optimization (CGO)",
+    "year": 2021,
+    "doi": "10.1109/cgo51591.2021.9370308"
+  },
+  {
+    "id": "E06",
+    "title": "The MLIR Transform Dialect",
+    "venue": "Proceedings of the 23rd ACM/IEEE International Symposium on Code Generation and Optimization",
+    "year": 2025,
+    "doi": "10.1145/3696443.3708922"
+  },
+  {
+    "id": "E09",
+    "title": "Relax: Composable Abstractions for End-to-End Dynamic Machine Learning",
+    "venue": "Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+    "year": 2025,
+    "doi": "10.1145/3676641.3716249"
+  },
+  {
+    "id": "E10",
+    "title": "Taskflow: A Lightweight Parallel and Heterogeneous Task Graph Computing System",
+    "venue": "IEEE Transactions on Parallel and Distributed Systems",
+    "year": 2022,
+    "doi": "10.1109/tpds.2021.3104255"
+  },
+  {
+    "id": "E14",
+    "title": "Ripple: Asynchronous Programming for Spatial Dataflow Architectures",
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2025,
+    "doi": "10.1145/3729256"
+  },
+  {
+    "id": "E15",
+    "title": "Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism",
+    "venue": "Proceedings of the 31st ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+    "year": 2026,
+    "doi": "10.1145/3779212.3790229"
+  },
+  {
+    "id": "E16",
+    "title": "Let It Flow: A Formally Verified Compilation Framework for Asynchronous Dataflow",
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "year": 2026,
+    "doi": "10.1145/3808263"
+  },
+  {
+    "id": "E18",
+    "title": "Chimera: Communication Fusion for Hybrid Parallelism in Large Language Models",
+    "venue": "Proceedings of the 52nd Annual International Symposium on Computer Architecture",
+    "year": 2025,
+    "doi": "10.1145/3695053.3731025"
+  },
+  {
+    "id": "T14",
+    "title": "Max-Plus Algebraic Throughput Analysis of Synchronous Dataflow Graphs",
+    "venue": "2012 38th Euromicro Conference on Software Engineering and Advanced Applications",
+    "year": 2012,
+    "doi": "10.1109/seaa.2012.20"
+  },
+  {
+    "id": "T15",
+    "title": "Efficient Computation of the Max-Plus Semantics of Synchronous Dataflow Graphs",
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2023,
+    "doi": "10.1109/tcad.2023.3239538"
+  },
+  {
+    "id": "T17",
+    "title": "The Price of Robustness",
+    "venue": "Operations Research",
+    "year": 2004,
+    "doi": "10.1287/opre.1030.0065"
+  },
+  {
+    "id": "A18",
+    "title": "Fast concurrent queues for x86 processors",
+    "venue": "Proceedings of the 18th ACM SIGPLAN symposium on Principles and practice of parallel programming",
+    "year": 2013,
+    "doi": "10.1145/2442516.2442527"
+  },
+  {
+    "id": "A19",
+    "title": "Resource Sharing in Dataflow Circuits",
+    "venue": "ACM Transactions on Reconfigurable Technology and Systems",
+    "year": 2023,
+    "doi": "10.1145/3597614"
+  },
+  {
+    "id": "A20",
+    "title": "DORADD: Deterministic Parallel Execution in the Era of Microsecond-Scale Computing",
+    "venue": "Proceedings of the 30th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming",
+    "year": 2025,
+    "doi": "10.1145/3710848.3710872"
+  },
+  {
+    "id": "A21",
+    "title": "MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models",
+    "venue": "Proceedings of the 30th ACM SIGPLAN Annual Symposium on Principles and Practice of Parallel Programming",
+    "year": 2025,
+    "doi": "10.1145/3710848.3710871"
+  },
+  {
+    "id": "E19",
+    "title": "From C/C++ Code to High-Performance Dataflow Circuits",
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2022,
+    "doi": "10.1109/tcad.2021.3105574"
+  },
+  {
+    "id": "E20",
+    "title": "TileFlow: A Framework for Modeling Fusion Dataflow via Tree-based Analysis",
+    "venue": "56th Annual IEEE/ACM International Symposium on Microarchitecture",
+    "year": 2023,
+    "doi": "10.1145/3613424.3623792"
+  },
+  {
+    "id": "E22",
+    "title": "Slapo: A Schedule Language for Progressive Optimization of Large Deep Learning Model Training",
+    "venue": "Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2",
+    "year": 2024,
+    "doi": "10.1145/3620665.3640399"
+  },
+  {
+    "id": "A22",
+    "title": "Flushing-Enabled Loop Pipelining for High-Level Synthesis",
+    "venue": "Proceedings of the 51st Annual Design Automation Conference",
+    "year": 2014,
+    "doi": "10.1145/2593069.2593143"
+  },
+  {
+    "id": "A24",
+    "title": "Polyhedral-Based Dynamic Loop Pipelining for High-Level Synthesis",
+    "venue": "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
+    "year": 2018,
+    "doi": "10.1109/tcad.2017.2783363"
+  }
+]

@@ -1,0 +1,290 @@
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
+@@ -1139,6 +1139,7 @@
+     // would otherwise leave dirty pending/ack state for the next reuse.
+     drain_state_.sync_start_pending.store(0, std::memory_order_release);
+     drain_state_.drain_attempt.store(0, std::memory_order_release);
++    release_attempt_.store(0, std::memory_order_release);
+     for (int32_t t = 0; t < MAX_AICPU_THREADS; t++) {
+         drain_ack_tokens_[t].store(0, std::memory_order_release);
+     }
+@@ -1281,6 +1282,7 @@
+     if (!graphs) return;
+     for (int t = 0; t < active_sched_threads_; ++t) {
+         const auto &s = elastic_stats_[t];
++        LOG_INFO("[V2-cohort] id=%d launch=%u retry=%u", t, s.cohort_launch, s.cohort_retry);
+         attempts += s.attempt_ops;
+         claimed += s.requested;
+         lost += s.lost;
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
+@@ -9,6 +9,7 @@
+  * -----------------------------------------------------------------------------------------------------------
+  */
+ #include "scheduler_context.h"
++#include "host_build_graph/release_cohort.h"
+
+ #include "common/unified_log.h"
+ #include "aicpu/device_time.h"
+@@ -555,6 +556,17 @@
+     // Advance the attempt before publishing the new task so delayed participants
+     // from the previous round cannot satisfy this round's ack tree.
+     uint64_t next_attempt = sync_start_drain_next_attempt(drain_state_.drain_attempt.load(std::memory_order_relaxed));
++    // This immutable marker names one attempt only. A veto advances the
++    // epoch and leaves this very same request to the unmodified retry path.
++    namespace gang = simpler::hbg::elastic::cohort;
++    auto *sub = SchedulerState::sub_task_execution_of(*slot_state);
++    const bool local = sub && sub->elastic && sub->elastic->view.release.spec &&
++                       sub->elastic->local_mode && slot_state->sub_task_local_id == 0;
++    const auto lanes = slot_state->active_mask;
++    const bool striped = gang::eligible(active_sched_threads_, aic_count_, aiv_count_, block_num,
++        lanes.has_aic() && lanes.has_aiv0() && lanes.has_aiv1(), local,
++        SchedulerState::owns_early_sync_drain(slot_state->to_payload()));
++    release_attempt_.store(striped ? next_attempt : 0, std::memory_order_relaxed);
+     drain_state_.drain_attempt.store(next_attempt, std::memory_order_release);
+     drain_state_.pending_task.store(slot_state, std::memory_order_release);
+     drain_state_.drain_stage_go.store(0, std::memory_order_relaxed);
+@@ -597,7 +609,7 @@
+ // only because gated.
+ SchedulerContext::SyncStartStageResult SchedulerContext::stage_sync_start_cores(
+     ChipTaskSlotState *slot_state, int32_t block_num, int32_t thread_idx, bool gated,
+-    [[maybe_unused]] bool record_drain_phases
++    [[maybe_unused]] bool record_drain_phases, bool striped
+ ) {
+     CoreTracker &tracker = core_trackers_[thread_idx];
+     ResourceShape shape = slot_state->active_mask.to_shape();
+@@ -614,7 +626,7 @@
+         while (valid.has_value()) {
+             int32_t avail = valid.count();
+             int32_t start = 0;
+-            int32_t claim = slot_state->claim_block_range(block_num, avail, start);
++            int32_t claim = striped ? avail : slot_state->claim_block_range(block_num, avail, start);
+             if (claim == 0) return;
+             result.staged_blocks += claim;
+ #if SIMPLER_DFX
+@@ -634,8 +646,11 @@
+                 if (shape == ResourceShape::MIX) {
+                     result.running_cores += tracker.mix_cluster_idle_core_count(core_offset, lanes);
+                 }
++                const int logical = striped
++                    ? simpler::hbg::elastic::cohort::block(active_sched_threads_, thread_idx, b)
++                    : start + b;
+                 handle_count += prepare_block_for_dispatch(
+-                    thread_idx, core_offset, *slot_state, shape, to_pending, start + b, &handles[handle_count], gated
++                    thread_idx, core_offset, *slot_state, shape, to_pending, logical, &handles[handle_count], gated
+                 );
+             }
+             // Account before the tokens, seal after them (see account_published_blocks).
+@@ -752,21 +767,58 @@
+     uint64_t drain_attempt = drain_state_.drain_attempt.load(std::memory_order_acquire);
+     uint64_t subtree_token = sync_start_drain_ack_subtree_token(drain_attempt);
+
+-    // O(log N) reduction with O(1) fan-out per thread and no shared RMW.
+-    for (int32_t child : {thread_idx * 2 + 1, thread_idx * 2 + 2}) {
+-        if (child >= active_sched_threads_) continue;
+-        while (drain_ack_tokens_[child].load(std::memory_order_acquire) != subtree_token) {
+-            if (is_completed()) return;
+-            if (drain_state_.drain_attempt.load(std::memory_order_acquire) != drain_attempt) return;
+-            SPIN_WAIT_HINT();
+-        }
+-    }
+-    drain_ack_tokens_[thread_idx].store(subtree_token, std::memory_order_release);
+-    if (thread_idx != 0) {
+-        while (drain_ack_tokens_[0].load(std::memory_order_acquire) != subtree_token) {
+-            if (is_completed()) return;
+-            if (drain_state_.drain_attempt.load(std::memory_order_acquire) != drain_attempt) return;
+-            SPIN_WAIT_HINT();
++    namespace gang = simpler::hbg::elastic::cohort;
++    const bool striped = drain_attempt != 0 && drain_attempt == release_attempt_.load(std::memory_order_acquire);
++    if (striped) {
++        // A positive leaf vote certifies every active lane of this owner.
++        // Check both masks, just like classify_mix_cluster(RUNNING).
++        const auto &local_tracker = core_trackers_[thread_idx];
++        const bool ready = !local_tracker.has_any_running_cores() &&
++                           local_tracker.get_free_slot_states().count() == 3 * local_tracker.get_cluster_count() &&
++                           local_tracker.get_cluster_count() == gang::span(active_sched_threads_, thread_idx);
++        auto cancelled = [&]() {
++            return is_completed() || drain_state_.drain_attempt.load(std::memory_order_acquire) != drain_attempt;
++        };
++        auto claim = [&]() {
++            // All participants have stopped. Reserving one contiguous
++            // interval is atomic; nobody can repeat a partial reservation.
++            auto *slot = drain_state_.pending_task.load(std::memory_order_acquire);
++            if (!slot) return false;
++            int16_t expected = 0;
++            if (block_num != gang::width || SchedulerState::owns_early_sync_drain(slot->to_payload()) ||
++                !slot->next_block_idx.compare_exchange_strong(
++                    expected, static_cast<int16_t>(gang::width), std::memory_order_seq_cst)) {
++                sched_->elastic_fault();
++                completed_.store(true, std::memory_order_release);
++                return false;
++            }
++            return true;
++        };
++        const auto result = gang::agree(drain_ack_tokens_, active_sched_threads_, thread_idx, drain_attempt,
++                                        ready, cancelled, [] { SPIN_WAIT_HINT(); }, claim);
++        if (result == gang::Vote::Retry) {
++            ++elastic_stats_[thread_idx].cohort_retry;
++            drain_state_.drain_attempt.store(sync_start_drain_next_attempt(drain_attempt), std::memory_order_release);
++            return;
++        }
++        if (result != gang::Vote::Launch) return;
++    } else {
++        // O(log N) reduction with O(1) fan-out per thread and no shared RMW.
++        for (int32_t child : {thread_idx * 2 + 1, thread_idx * 2 + 2}) {
++            if (child >= active_sched_threads_) continue;
++            while (drain_ack_tokens_[child].load(std::memory_order_acquire) != subtree_token) {
++                if (is_completed()) return;
++                if (drain_state_.drain_attempt.load(std::memory_order_acquire) != drain_attempt) return;
++                SPIN_WAIT_HINT();
++            }
++        }
++        drain_ack_tokens_[thread_idx].store(subtree_token, std::memory_order_release);
++        if (thread_idx != 0) {
++            while (drain_ack_tokens_[0].load(std::memory_order_acquire) != subtree_token) {
++                if (is_completed()) return;
++                if (drain_state_.drain_attempt.load(std::memory_order_acquire) != drain_attempt) return;
++                SPIN_WAIT_HINT();
++            }
+         }
+     }
+     bool coordinator = thread_idx == 0;
+@@ -789,7 +841,11 @@
+     // producer release changes early_dispatch_state during the barrier.
+     bool gated = SchedulerState::owns_early_sync_drain(slot_state->to_payload());
+
+-    if (coordinator) {
++    if (striped) {
++        // A release from the root is both the placement certificate and GO.
++        // Seed/done fields were initialized before publishing this request.
++        ++elastic_stats_[thread_idx].cohort_launch;
++    } else if (coordinator) {
+         ResourceShape shape = slot_state->active_mask.to_shape();
+         // A gated drain may pre-stage onto pending slots too (idle+pending); the ready drain
+         // needs block_num idle cores/clusters.
+@@ -818,13 +874,22 @@
+     if (drain_prof) drain_acked_ts = get_sys_cnt_aicpu();  // pre-stage
+ #endif
+     SyncStartStageResult staged =
+-        stage_sync_start_cores(slot_state, block_num, thread_idx, gated, /*record_drain_phases=*/true);
++        stage_sync_start_cores(slot_state, block_num, thread_idx, gated, /*record_drain_phases=*/true, striped);
+ #if SIMPLER_DFX
+     // out param carries the PURE stage_sync_start_cores wall (build_payload + MMIO publish of
+     // this thread's cores), isolating it from availability + stage_go handshake.
+     if (drain_prof && drain_acked_ts != 0) *out_stage_wall_cycles = get_sys_cnt_aicpu() - drain_acked_ts;
+ #endif
+-    drain_state_.drain_running_staged.fetch_add(staged.running_cores, std::memory_order_acq_rel);
++    if (striped) {
++        if (gated || staged.staged_blocks != gang::span(active_sched_threads_, thread_idx) ||
++            staged.running_cores != 3 * staged.staged_blocks) {
++            sched_->elastic_fault();
++            completed_.store(true, std::memory_order_release);
++            return;
++        }
++    } else {
++        drain_state_.drain_running_staged.fetch_add(staged.running_cores, std::memory_order_acq_rel);
++    }
+     drain_state_.drain_stage_done_mask.fetch_or(1u << thread_idx, std::memory_order_release);
+
+     if (!coordinator) {
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
+@@ -247,6 +247,8 @@
+     // sync_start drain coordination
+     SyncStartDrainState drain_state_;
+     std::atomic<uint64_t> drain_ack_tokens_[MAX_AICPU_THREADS]{};
++    // Valid only for the first drain attempt of a certified ready MIX.
++    std::atomic<uint64_t> release_attempt_{0};
+
+ #if SIMPLER_DFX
+     SchedChipSwimlaneCounters sched_chip_swimlane_[MAX_AICPU_THREADS];
+@@ -324,6 +326,7 @@
+         uint32_t split{0};
+         uint32_t attempt_ops{0}, requested{0}, lost{0};
+         uint64_t claim_ticks{0};
++        uint32_t cohort_launch{0}, cohort_retry{0};
+     };
+     ElasticStats elastic_stats_[MAX_AICPU_THREADS]{};
+     void log_elastic_summary() const;
+@@ -624,7 +627,8 @@
+     // the local fast path invokes it once after proving this tracker has enough
+     // capacity. record_drain_phases keeps local work attributed to EarlyDispatch.
+     SyncStartStageResult stage_sync_start_cores(
+-        ChipTaskSlotState *slot_state, int32_t block_num, int32_t thread_idx, bool gated, bool record_drain_phases
++        ChipTaskSlotState *slot_state, int32_t block_num, int32_t thread_idx, bool gated, bool record_drain_phases,
++        bool striped = false
+     );
+     // out_stage_wall_cycles (profiling only): cycles this thread spent in stage_sync_start_cores
+     // (prepare + publish), set ONLY on threads that actually staged. Lets the caller isolate
+diff --git a/src/common/host_build_graph/release_cohort.h b/src/common/host_build_graph/release_cohort.h
+new file mode 100644
+--- /dev/null
++++ b/src/common/host_build_graph/release_cohort.h
+@@ -0,0 +1,64 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include <atomic>
++#include <cstdint>
++
++namespace simpler::hbg::elastic::cohort {
++
++// Full-width, three-lane ready MIX only. No state is changed by a vote.
++// The 63-bit attempt space is shared with the native drain protocol.
++constexpr uint64_t yes = uint64_t{1} << 63;
++constexpr uint64_t serial = ~yes;
++constexpr int width = 24;
++constexpr int span(int team, int s) { return (width + team - 1 - s) / team; }
++constexpr int block(int team, int s, int ordinal) { return s + team * ordinal; }
++constexpr bool eligible(int team, int aic, int aiv, int logical, bool all_lanes,
++                        bool local_release, bool early) {
++    return (team == 3 || team == 5) && aic == width && aiv == 2 * width && logical == width &&
++           all_lanes && local_release && !early;
++}
++
++enum class Vote : uint8_t { Launch, Retry, Cancel };
++
++// ACK also certifies availability. A non-root S publishes its entire
++// subtree (including negative results) and waits for permission from S0.
++// Only S0 advances the generation on a retry. The issue mask is immutable
++// while S is in this function and through its own staging operation.
++template <typename Stop, typename Pause, typename Claim>
++inline Vote agree(std::atomic<uint64_t> *ack, int team, int s, uint64_t epoch, bool ready,
++                  Stop stop, Pause pause, Claim claim) {
++    for (int child = 2 * s + 1; child < team && child <= 2 * s + 2; ++child) {
++        uint64_t word;
++        while (((word = ack[child].load(std::memory_order_acquire)) & serial) != epoch) {
++            if (stop()) return Vote::Cancel;
++            pause();
++        }
++        ready = ready && (word & yes) != 0;
++    }
++    if (stop()) return Vote::Cancel;
++    if (s != 0) {
++        ack[s].store(ready ? (epoch | yes) : epoch, std::memory_order_release);
++        while (ack[0].load(std::memory_order_acquire) != (epoch | yes)) {
++            if (stop()) return Vote::Cancel;
++            pause();
++        }
++    } else {
++        if (!ready) return Vote::Retry;
++        if (!claim()) return Vote::Cancel;
++        ack[0].store(epoch | yes, std::memory_order_release);
++    }
++    return Vote::Launch;
++}
++
++}  // namespace simpler::hbg::elastic::cohort

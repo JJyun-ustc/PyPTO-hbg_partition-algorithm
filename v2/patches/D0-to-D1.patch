@@ -1,0 +1,25 @@
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
+--- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/elastic_dispatch.h
+@@ -101,7 +101,11 @@
+                 return true;
+             };
+             if (!consume(thread_idx)) return;
+-            if (pass || pmu_active || !opt.help() || !cores.has_value()) continue;
++            // Pin the vector anchors and the dense body to their calendars.
++            // No peer's wait, slot tracker or publication depends on this hint.
++            // The first completed DCR opens only IDLE Cube help for the tail.
++            // A missed observation merely leaves work with its legal owner.
++            if (pass || pmu_active || !opt.help() || lane != 0 || !repair || !cores.has_value()) continue;
+             cores &= tracker.get_dispatchable_cores(shape, phase, unreserved_mix_lanes(MixPriority::Ready, observed, -1));
+             if (!cores.has_value()) continue;
+             const unsigned turn = stats.peer[lane]++;
+@@ -114,7 +118,7 @@
+                     if (remote == static_cast<bool>(far)) candidates[count++] = s;
+                 }
+                 if (!count) continue;
+-                for (unsigned k = 0; k < (repair ? count : 1U) && cores.has_value(); ++k)
++                for (unsigned k = 0; k < count && cores.has_value(); ++k)
+                     if (!consume(candidates[(turn + k) % count])) return;
+             }
+         }

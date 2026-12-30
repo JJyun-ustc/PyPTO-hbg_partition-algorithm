@@ -1,0 +1,20 @@
+NEGATIVE same-shape substitution, wrong-layer offset, scalar, multiplicity PASS
+QUALIFIED gm1/1_D4 steps 3 plans 6 matrices 8
+QUALIFIED gm1/2_D6 steps 3 plans 6 matrices 8
+QUALIFIED gs1/1_D4 steps 1 plans 6 matrices 8
+QUALIFIED gs1/2_D6 steps 1 plans 6 matrices 8
+QUALIFIED gd1/1_D4 steps 1 plans 6 matrices 8
+QUALIFIED gd1/2_D6 steps 1 plans 6 matrices 8
+QUALIFIED gw1/1_D4 steps 1 plans 6 matrices 8
+QUALIFIED gw1/2_D6 steps 1 plans 6 matrices 8
+QUALIFIED gw1/3_T6 steps 1 plans 6 matrices 4
+QUALIFIED ga1/1_B6 steps 1 plans 6 matrices 0
+QUALIFIED ga1/2_K6 steps 1 plans 6 matrices 0
+QUALIFIED ga1/3_S6 steps 1 plans 6 matrices 0
+QUALIFIED ga1/4_G6 steps 1 plans 6 matrices 0
+QUALIFIED ga1/5_M6 steps 1 plans 6 matrices 8
+QUALIFIED ga1/6_T6 steps 1 plans 6 matrices 4
+QUALIFIED ga1/7_A6 steps 1 plans 6 matrices 0
+QUALIFIED ga1/8_P6 steps 1 plans 6 matrices 8
+QUALIFIED ga1/9_Y6 steps 1 plans 6 matrices 8
+GOLD PASS 18 22

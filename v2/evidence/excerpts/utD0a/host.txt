@@ -1,0 +1,19 @@
+TEST release
+PASS release
+TEST cache
+PASS cache
+TEST schedule
+PASS schedule
+TEST handoff
+PASS handoff
+TEST ir
+PASS ir
+TEST pipeline
+PASS pipeline
+TEST decode
+PASS decode
+TEST template
+PASS template
+TEST integration
+PASS integration
+HOST TESTS PASS

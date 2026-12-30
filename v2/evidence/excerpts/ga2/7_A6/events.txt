@@ -1,0 +1,30 @@
+Config: threads=6, cores=72, cores_per_thread=15
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[Elastic-image] outer=6 phase=1 S=5 tasks=8 families=8 edges=3 relations=3 regions=2 II=71 rec=68 res=62 pc=11 reservations=25 window=68
+[Elastic-body] outer=6 families=8 templates=19 tensors=19 scalars=3 bytes=5458 roots=5 native_rows=0
+[V2-body] phase=2 mode=65 q=63 a=331 words=150 local=408 ext_bytes=7992 state=6336 slice=78
+[Elastic-image] outer=7 phase=2 S=5 tasks=309 families=29 edges=589 relations=41 regions=4 II=860 rec=434 res=816 pc=335 reservations=408 window=817
+[Elastic-body] outer=7 families=29 templates=109 tensors=973 scalars=653 bytes=74318 roots=1 native_rows=0
+[V2-body] phase=3 mode=65 q=51 a=305 words=111 local=333 ext_bytes=6720 state=6336 slice=73
+[Elastic-image] outer=46 phase=3 S=5 tasks=289 families=21 edges=542 relations=30 regions=4 II=775 rec=410 res=755 pc=308 reservations=333 window=756
+[Elastic-body] outer=46 families=21 templates=90 tensors=918 scalars=638 bytes=65078 roots=1 native_rows=0
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3504 return=3504 pending=2698 blocked=0 reserved=1515 relocated=1989 assist=128 miss=15
+[Elastic-MRT] id=0 overdue=4 promoted=0 cross=95 split=0
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3298 return=3298 pending=2800 blocked=0 reserved=1506 relocated=1792 assist=43 miss=3
+[Elastic-MRT] id=1 overdue=3 promoted=0 cross=31 split=0
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3453 return=3453 pending=2743 blocked=0 reserved=1538 relocated=1915 assist=80 miss=36
+[Elastic-MRT] id=2 overdue=0 promoted=0 cross=14 split=0
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3258 return=3258 pending=2769 blocked=0 reserved=1305 relocated=1953 assist=120 miss=54
+[Elastic-MRT] id=3 overdue=0 promoted=0 cross=52 split=0
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2757 return=2757 pending=2159 blocked=0 reserved=1400 relocated=1357 assist=129 miss=71
+[Elastic-MRT] id=4 overdue=0 promoted=0 cross=38 split=0
+[V2-check] ext=40 probes=40 groups=2508 blocks=16245 slices=3117 copied=516444 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=5961 expected=5961 post_ticks=22325 attempts=10119 requested=16503 lost=258 claim_ticks=14427
+[Elastic-exit] actors=12348 sinks=713
+[Elastic-join] logical=23516 arrivals=13217 followers=0 total=13217
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=218 layers=29 drained=1 issued=16270 pulses=13217

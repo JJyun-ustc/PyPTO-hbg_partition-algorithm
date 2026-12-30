@@ -1,0 +1,12 @@
+/code/work/
+/code/.git/
+/code/deps/
+/code/env/site.local.sh
+/evidence/raw/
+/evidence/packs/
+*.log
+__pycache__/
+*.py[cod]
+*.key
+.env
+.venv/

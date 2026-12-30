@@ -1,0 +1,234 @@
+{
+  "replay": [
+    {
+      "tag": "buildC",
+      "command": "bash bench/build.sh C buildC",
+      "limit": 1200
+    },
+    {
+      "tag": "inputs",
+      "command": "bash bench/inputs.sh inputs",
+      "limit": 1800
+    },
+    {
+      "tag": "buildF",
+      "command": "bash bench/build.sh F buildF",
+      "limit": 1200
+    },
+    {
+      "tag": "buildD2",
+      "command": "bash bench/build.sh D2 buildD2",
+      "limit": 1200
+    },
+    {
+      "tag": "utD2",
+      "command": "bash bench/host.sh D2 utD2",
+      "limit": 1200
+    },
+    {
+      "tag": "preD2",
+      "command": "bash bench/preflight.sh D2 preD2 utD2",
+      "limit": 1200
+    },
+    {
+      "tag": "obuildO",
+      "command": "bash native/build.sh O obuildO",
+      "limit": 1200
+    },
+    {
+      "tag": "obuildV",
+      "command": "bash native/build.sh V obuildV",
+      "limit": 1200
+    },
+    {
+      "tag": "ogmA",
+      "command": "bash native/run.sh ogmA D2 gold 3 m O4 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "obuildS",
+      "command": "bash native/build.sh S obuildS",
+      "limit": 1200
+    },
+    {
+      "tag": "ogmB",
+      "command": "bash native/run.sh ogmB D2 gold 3 m V4 S4 C4 C6 F4 F6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "omvalid2",
+      "command": "bash native/approve.sh omvalid2 ogmA ogmB",
+      "limit": 1200
+    },
+    {
+      "tag": "obuildL2",
+      "command": "bash native/build.sh L obuildL2",
+      "limit": 1200
+    },
+    {
+      "tag": "obuildU",
+      "command": "bash native/build.sh U obuildU",
+      "limit": 1200
+    },
+    {
+      "tag": "ogL2",
+      "command": "bash native/run.sh ogL2 D2 gold 3 m L5 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "obuildR",
+      "command": "bash native/build.sh R obuildR",
+      "limit": 1200
+    },
+    {
+      "tag": "ogs",
+      "command": "bash native/run.sh ogs D2 gold 1 s O4 F4 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ogUR",
+      "command": "bash native/run.sh ogUR D2 gold 3 m U4 R4 R5 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "olvalid",
+      "command": "bash native/approve.sh olvalid ogL2 ogs",
+      "limit": 1200
+    },
+    {
+      "tag": "ogd",
+      "command": "bash native/run.sh ogd D2 gold 1 d O4 F4 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ouvalid",
+      "command": "bash native/approve.sh ouvalid ogUR ogd",
+      "limit": 1200
+    },
+    {
+      "tag": "onm1",
+      "command": "bash native/run.sh onm1 D2 verify 105 m O4 V4 D6 C4 D4 C6 F6 F4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm2",
+      "command": "bash native/run.sh onm2 D2 verify 105 m V4 C4 O4 C6 D6 F4 D4 F6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm3",
+      "command": "bash native/run.sh onm3 D2 verify 105 m C4 C6 V4 F4 O4 F6 D6 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm4",
+      "command": "bash native/run.sh onm4 D2 verify 105 m C6 F4 C4 F6 V4 D4 O4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm5",
+      "command": "bash native/run.sh onm5 D2 verify 105 m F4 F6 C6 D4 C4 D6 V4 O4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm6",
+      "command": "bash native/run.sh onm6 D2 verify 105 m F6 D4 F4 D6 C6 O4 C4 V4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm7",
+      "command": "bash native/run.sh onm7 D2 verify 105 m D4 D6 F6 O4 F4 V4 C6 C4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onm8",
+      "command": "bash native/run.sh onm8 D2 verify 105 m D6 O4 D4 V4 F6 C4 F4 C6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onp1",
+      "command": "bash native/run.sh onp1 D2 verify 65 m O4 S4 D6 V4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onp2",
+      "command": "bash native/run.sh onp2 D2 verify 65 m S4 V4 O4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onp3",
+      "command": "bash native/run.sh onp3 D2 verify 65 m V4 D6 S4 O4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onp4",
+      "command": "bash native/run.sh onp4 D2 verify 65 m D6 O4 V4 S4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu1r",
+      "command": "bash native/run.sh onu1r D2 verify 105 m O4 U4 D6 R4 D4 R5 F4 L5 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu2",
+      "command": "bash native/run.sh onu2 D2 verify 105 m U4 R4 O4 R5 D6 L5 D4 F4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu3",
+      "command": "bash native/run.sh onu3 D2 verify 105 m R4 R5 U4 L5 O4 F4 D6 D4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu4",
+      "command": "bash native/run.sh onu4 D2 verify 105 m R5 L5 R4 F4 U4 D4 O4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu5",
+      "command": "bash native/run.sh onu5 D2 verify 105 m L5 F4 R5 D4 R4 D6 U4 O4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu6",
+      "command": "bash native/run.sh onu6 D2 verify 105 m F4 D4 L5 D6 R5 O4 R4 U4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu7",
+      "command": "bash native/run.sh onu7 D2 verify 105 m D4 D6 F4 O4 L5 U4 R5 R4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "onu8",
+      "command": "bash native/run.sh onu8 D2 verify 105 m D6 O4 D4 U4 F4 R4 L5 R5 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ons1",
+      "command": "bash native/run.sh ons1 D2 verify 65 s O4 F4 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ons2",
+      "command": "bash native/run.sh ons2 D2 verify 65 s D6 D4 F4 O4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ond1",
+      "command": "bash native/run.sh ond1 D2 verify 65 d O4 F4 D4 D6 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "ond2",
+      "command": "bash native/run.sh ond2 D2 verify 65 d D6 D4 F4 O4 $TASK_DEVICE",
+      "limit": 600
+    },
+    {
+      "tag": "oreport",
+      "command": "bash native/report.sh oreport",
+      "limit": 1200
+    }
+  ]
+}
