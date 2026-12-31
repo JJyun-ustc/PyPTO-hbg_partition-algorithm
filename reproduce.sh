@@ -35,12 +35,15 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/heap_sites.py verified
     python3 -B tools/witness.py verified
     python3 -B tools/gates.py verified --baseline gate2_initial
+    python3 -B tools/visibility.py verified
+    python3 -B tools/diagrams.py verified
     python3 -B tools/transfer_audit.py transfer
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1
     python3 -Bu tools/crosscheck.py study1
     python3 -Bu tools/secondary.py study1
+    python3 -Bu tools/temporal.py study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"
