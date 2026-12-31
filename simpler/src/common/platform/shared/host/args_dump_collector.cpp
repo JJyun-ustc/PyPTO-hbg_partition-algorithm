@@ -1,0 +1,1201 @@
+/*
+ * Copyright (c) PyPTO Contributors.
+ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+ * CANN Open Software License Agreement Version 2.0 (the "License").
+ * Please refer to the License for details. You may not use this file except in compliance with the License.
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+ * See LICENSE in the root of the software repository for the full text of the License.
+ * -----------------------------------------------------------------------------------------------------------
+ */
+
+/**
+ * @file args_dump_collector.cpp
+ * @brief Host-side args dump collector implementation. The mgmt-thread +
+ *        buffer-pool machinery lives in profiling_common::BufferPoolManager
+ *        parameterized by DumpModule (host/args_dump_collector.h); the
+ *        poll loop lives in profiling_common::ProfilerBase. This file owns
+ *        the per-buffer on_buffer_collected callback, arena reads, and disk
+ *        export.
+ *
+ * a5 specifics: device↔host transfers go through profiling_copy.h. The
+ * framework pulls queue fields and each popped DumpMetaBuffer on demand.
+ * on_buffer_collected separately refreshes the originating thread's arena
+ * write cursor and payload bytes because arenas live outside the shm region.
+ */
+
+#include "host/args_dump_collector.h"
+
+#include "data_type.h"
+
+#include <algorithm>
+#include <cassert>
+#include <chrono>
+#include <cmath>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+#include <iomanip>
+#include <limits>
+#include <sstream>
+
+#include "common/memory_barrier.h"
+#include "common/unified_log.h"
+#include "host/args_dump_manifest.h"
+#include "../../../worker/runtime_c_api.h"
+
+// =============================================================================
+// ArgsDumpCollector
+// =============================================================================
+
+void ArgsDumpCollector::stop_for_device_failure() {
+    profiling_common::ProfilerBase<ArgsDumpCollector, DumpModule>::stop(false);
+    stop_payload_writer();
+    retained_drain_copied_payloads();
+    retained_note_unpublished_runs_abandoned();
+}
+
+void ArgsDumpCollector::abandon_after_device_reset() {
+    terminal_banks_.abandon_after_device_reset();
+    abandon_memory_after_device_reset();
+    dump_shared_mem_dev_ = nullptr;
+}
+
+ArgsDumpCollector::~ArgsDumpCollector() {
+    stop();
+    stop_payload_writer();
+    retained_drain_copied_payloads();
+}
+
+static int64_t steady_clock_ms(std::chrono::steady_clock::time_point tp) {
+    return std::chrono::duration_cast<std::chrono::milliseconds>(tp.time_since_epoch()).count();
+}
+
+size_t ArgsDumpCollector::normalize_collector_shard(int collector_shard) const {
+    // Transport geometry remains fixed when ordinary output storage is empty.
+    const size_t shard_count = static_cast<size_t>(manager_.shard_count());
+    const bool valid_shard = collector_shard >= 0 && static_cast<size_t>(collector_shard) < shard_count;
+    if (!valid_shard) {
+        assert(false && "collector_shard out of range");
+        return shard_count;
+    }
+    return static_cast<size_t>(collector_shard);
+}
+
+void ArgsDumpCollector::begin_run(const std::string &output_prefix, DumpArgsLevel dump_args_level, uint64_t run_epoch) {
+    std::scoped_lock<std::mutex> configuration(writer_start_mutex_);
+    if (retain_across_runs_) {
+        LOG_ERROR("Args dump: begin_run reached on a collector that retains runs; run_begin owns admission");
+        return;
+    }
+    auto run_dir = resolve_run_directory(output_prefix);
+    if (!destination_available(run_dir))
+        throw std::runtime_error("Args dump destination is owned by an open collection window");
+    std::filesystem::remove(run_dir / "args_dump.json");
+    run_dir_ = std::move(run_dir);
+    run_epoch_ = run_epoch;
+    dump_args_level_ = dump_args_level;
+    reset_collector_shards();
+    total_dropped_record_count_.store(0, std::memory_order_relaxed);
+    dropped_records_complete_ = false;
+    ordinary_drain_loss_ = false;
+    ordinary_artifact_failed_.store(false, std::memory_order_relaxed);
+    ordinary_discarded_args_.store(0, std::memory_order_relaxed);
+    ordinary_discarded_metadata_.store(0, std::memory_order_relaxed);
+    recovered_current_buffers_.assign(static_cast<size_t>(num_dump_threads_), {});
+    total_truncated_count_.store(0, std::memory_order_relaxed);
+    run_start_time_ = std::chrono::steady_clock::now();
+    last_progress_ms_.store(steady_clock_ms(run_start_time_), std::memory_order_relaxed);
+    // Physical arena receipt/discard credits span all invocation boundaries.
+}
+
+void ArgsDumpCollector::reset_collector_shards() {
+    const size_t shard_count = static_cast<size_t>(manager_.shard_count());
+    collected_.clear();
+    collected_by_collector_.assign(shard_count, {});
+    collector_counters_.assign(shard_count, {});
+    collector_shards_merged_ = false;
+    total_metadata_collected_.store(0, std::memory_order_relaxed);
+}
+
+void ArgsDumpCollector::merge_collector_shards() {
+    if (collector_shards_merged_) {
+        return;
+    }
+
+    size_t total_records = 0;
+    for (const auto &shard_records : collected_by_collector_) {
+        total_records += shard_records.size();
+    }
+
+    collected_.clear();
+    collected_.reserve(total_records);
+    for (const auto &shard_records : collected_by_collector_) {
+        collected_.insert(collected_.end(), shard_records.begin(), shard_records.end());
+    }
+    collector_shards_merged_ = true;
+}
+
+void *ArgsDumpCollector::bank_alloc(void *owner, size_t bytes, void **host_out) {
+    auto *self = static_cast<ArgsDumpCollector *>(owner);
+    // Paired, because an allocation's host readability is a property of how it
+    // was mapped and not of the platform: the raw device allocator alone leaves
+    // an address this process may not dereference. Kept out of the buffer
+    // pool's mapping table, whose teardown would free it on a path that proves
+    // nothing about this collector's producers.
+    return self->alloc_unmanaged_paired_buffer(bytes, host_out);
+}
+
+int ArgsDumpCollector::bank_unmap(void *owner, void *device_ptr) {
+    auto *self = static_cast<ArgsDumpCollector *>(owner);
+    return self->unmap_unmanaged_paired_buffer(device_ptr, self->bank_unregister_cb_);
+}
+
+int ArgsDumpCollector::bank_free(void *owner, void *device_ptr) {
+    auto *self = static_cast<ArgsDumpCollector *>(owner);
+    if (self->bank_free_cb_ == nullptr || device_ptr == nullptr) return -1;
+    // The allocator's own status, reported rather than dropped: a refused free
+    // may leave the allocator still owning the pointer, and the bank array is
+    // the memory a producer writes.
+    return self->bank_free_cb_(device_ptr);
+}
+
+int ArgsDumpCollector::bank_copy(
+    void *owner, void *host_dst, const void *device_src, const void *host_src, size_t bytes
+) {
+    auto *self = static_cast<ArgsDumpCollector *>(owner);
+    // Both addresses and this collector's own copy context, so the shared rule
+    // reads the mapping this allocation actually has rather than the one its
+    // platform usually gives.
+    return simpler::dfx::credit::read_run_terminal_bank(host_dst, device_src, host_src, bytes, self->copy_from_device_);
+}
+
+int ArgsDumpCollector::bank_initialize(
+    void *owner, void *device_dst, void *host_dst, const void *initial, size_t bytes
+) {
+    auto *self = static_cast<ArgsDumpCollector *>(owner);
+    return simpler::dfx::credit::initialize_run_terminal_bank(
+        device_dst, host_dst, initial, bytes, self->copy_to_device_
+    );
+}
+
+bool ArgsDumpCollector::open_run_terminal_banks(int expected_producers) {
+    if (!retain_across_runs_) return false;
+    if (shm_host_ == nullptr || device_alloc_cb_ == nullptr || device_free_cb_ == nullptr) return false;
+    // One producer per dump thread, in a bank dimensioned by the platform
+    // maximum: the stride is what the device indexes by thread, the expected
+    // count is what this collector brought up.
+    if (expected_producers != num_dump_threads_ || expected_producers <= 0) return false;
+    return terminal_banks_.open(
+        PLATFORM_MAX_AICPU_THREADS, expected_producers, this, &ArgsDumpCollector::bank_alloc,
+        &ArgsDumpCollector::bank_unmap, &ArgsDumpCollector::bank_free, &ArgsDumpCollector::bank_copy,
+        &ArgsDumpCollector::bank_initialize
+    );
+}
+
+int ArgsDumpCollector::initialize(
+    int num_dump_threads, int device_id, DumpArgsLevel dump_args_level, const DumpAllocCallback &alloc_cb,
+    DumpRegisterCallback register_cb, const DumpFreeCallback &free_cb, DumpUnregisterCallback unregister_cb
+) try {
+    if (register_cb != nullptr && unregister_cb == nullptr) {
+        LOG_ERROR("Dump collector registration requires an unregister callback");
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
+
+    if (terminal_banks_.backing_retained()) {
+        LOG_ERROR("ArgsDumpCollector: terminal backing still requires cleanup before initialization");
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
+    if (shm_host_ != nullptr) {
+        // Already holding this run's device resources. They are not per-run:
+        // configuration arrives via begin_run() and the layout is fixed at
+        // compile time, so there is nothing here left to re-apply.
+        return 0;
+    }
+    dump_args_level_ = dump_args_level;
+    device_alloc_cb_ = alloc_cb;
+    device_free_cb_ = free_cb;
+    bank_free_cb_ = free_cb;
+    if (num_dump_threads <= 0 || num_dump_threads > PLATFORM_MAX_AICPU_THREADS) {
+        LOG_ERROR(
+            "ArgsDumpCollector::initialize: invalid num_dump_threads=%d (valid range: 1-%d)", num_dump_threads,
+            PLATFORM_MAX_AICPU_THREADS
+        );
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
+
+    // Must precede the recycled-lane seeding below: push_recycled() folds its
+    // shard argument modulo the manager's shard count.
+    set_aicpu_thread_num(num_dump_threads);
+
+    num_dump_threads_ = num_dump_threads;
+    reset_collector_shards();
+    total_dropped_record_count_.store(0, std::memory_order_relaxed);
+    dropped_records_complete_ = false;
+    ordinary_drain_loss_ = false;
+    recovered_current_buffers_.assign(static_cast<size_t>(num_dump_threads_), {});
+    total_truncated_count_.store(0, std::memory_order_relaxed);
+    run_start_time_ = std::chrono::steady_clock::now();
+    last_progress_ms_.store(steady_clock_ms(run_start_time_), std::memory_order_relaxed);
+
+    // Stash the memory context on the base up-front so alloc_paired_buffer
+    // (which reads alloc_cb_/register_cb_/free_cb_/device_id_)
+    // sees consistent values during init. shm_host_ stays nullptr until the
+    // shm allocation succeeds — that nullptr guard makes a post-failure
+    // start(tf) a no-op without further bookkeeping.
+    set_memory_context(
+        alloc_cb, register_cb, free_cb, profiling_copy_to_device_or_null(), profiling_copy_from_device_or_null(),
+        /*shm_dev=*/nullptr, /*shm_host=*/nullptr, /*shm_size=*/0, device_id, unregister_cb
+    );
+
+    // RAII rollback: any early return after this point releases the shm
+    // region + per-thread arenas + DumpMetaBuffers through the framework's
+    // dev→host map. `guard.commit()` runs on the success path before the
+    // trailing return 0.
+    profiling_common::InitRollbackGuard<decltype(manager_)> guard(
+        manager_, free_cb, register_cb != nullptr ? unregister_cb : nullptr, device_id
+    );
+
+    // Allocate dump shared memory (header + buffer states)
+    size_t shm_size = calc_dump_data_size(num_dump_threads);
+    void *shm_host_local = nullptr;
+    void *shm_dev_local = alloc_paired_buffer(shm_size, &shm_host_local);
+    if (shm_dev_local == nullptr) {
+        LOG_ERROR("Failed to allocate dump shared memory (%zu bytes)", shm_size);
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
+
+    // Initialize header on host shadow
+    std::memset(shm_host_local, 0, shm_size);
+    DumpDataHeader *header = get_dump_header(shm_host_local);
+    header->magic = ARGS_DUMP_MAGIC;
+    header->num_dump_threads = static_cast<uint32_t>(num_dump_threads);
+    header->records_per_buffer = PLATFORM_DUMP_RECORDS_PER_BUFFER;
+
+    uint64_t arena_size = calc_dump_arena_size();
+    header->arena_size_per_thread = arena_size;
+
+    // Allocate per-thread arenas (device + host shadow). Track the dev↔host
+    // mapping so on_buffer_collected can pull arena bytes via the framework.
+    arenas_.resize(num_dump_threads);
+    for (int t = 0; t < num_dump_threads; t++) {
+        ArenaInfo &ai = arenas_[t];
+        ai.size = arena_size;
+        ai.dev_ptr = alloc_paired_buffer(arena_size, &ai.host_ptr);
+        if (ai.dev_ptr == nullptr) {
+            LOG_ERROR("Failed to allocate dump arena for thread %d (%lu bytes)", t, arena_size);
+            return PTO_RUNTIME_ERR_INTERNAL;
+        }
+
+        DumpBufferState *state = get_dump_buffer_state(shm_host_local, t);
+        state->arena_base = reinterpret_cast<uint64_t>(ai.dev_ptr);
+        state->arena_size = arena_size;
+        state->arena_write_offset = 0;
+        state->published_payload_count = 0;
+        state->completed_payload_count = 0;
+        state->dropped_record_count = 0;
+
+        LOG_INFO(
+            "Thread %d: dump arena allocated (dev=%p, host=%p, size=%lu MB)", t, ai.dev_ptr, ai.host_ptr,
+            arena_size / (1024 * 1024)
+        );
+    }
+
+    // Allocate initial DumpMetaBuffers and push into free_queues
+    for (int t = 0; t < num_dump_threads; t++) {
+        DumpBufferState *state = get_dump_buffer_state(shm_host_local, t);
+
+        for (int b = 0; b < PLATFORM_DUMP_BUFFERS_PER_THREAD; b++) {
+            void *host_ptr = nullptr;
+            void *dev_ptr = alloc_paired_buffer(sizeof(DumpMetaBuffer), &host_ptr);
+            if (dev_ptr == nullptr) {
+                LOG_ERROR("Failed to allocate dump meta buffer %d for thread %d", b, t);
+                return PTO_RUNTIME_ERR_INTERNAL;
+            }
+            // alloc_paired_buffer already registered dev→host via the manager.
+
+            if (b < PLATFORM_DUMP_SLOT_COUNT) {
+                uint32_t tail = state->free_queue.tail;
+                state->free_queue.buffer_ptrs[tail % PLATFORM_DUMP_SLOT_COUNT] = reinterpret_cast<uint64_t>(dev_ptr);
+                state->free_queue.tail = tail + 1;
+            } else {
+                if (!manager_.push_recycled(0, dev_ptr, t)) {
+                    (void)manager_.retire_unqueued_buffer(0, dev_ptr, t);
+                }
+            }
+        }
+    }
+
+    // Push the entire initialized shm region (header + BufferStates +
+    // free_queue contents) to device.
+    if (int rc = profiling_copy_to_device(shm_dev_local, shm_host_local, shm_size); rc != 0) return rc;
+
+    guard.commit();
+    dump_shared_mem_dev_ = shm_dev_local;
+    publish_shared_memory(shm_dev_local, shm_host_local, shm_size);
+
+    LOG_INFO(
+        "Args dump initialized: %d threads, arena=%lu MB/thread, %d buffers/thread", num_dump_threads,
+        arena_size / (1024 * 1024), PLATFORM_DUMP_BUFFERS_PER_THREAD
+    );
+
+    return 0;
+} catch (const std::bad_alloc &) {
+    return PTO_RUNTIME_ERR_INTERNAL;
+}
+
+void ArgsDumpCollector::start(const profiling_common::ThreadFactory &thread_factory) {
+    if (shm_host_ == nullptr) return;
+    {
+        std::scoped_lock<std::mutex> configuration(writer_start_mutex_);
+        reset_collector_shards();
+    }
+    profiling_common::ProfilerBase<ArgsDumpCollector, DumpModule>::start(thread_factory);
+}
+
+void ArgsDumpCollector::start_writer_thread_once() {
+    if (writer_started_) return;
+    writer_started_ = true;
+
+    // Admission freezes the resolved output directory before a callback can
+    // publish, so aliases cannot reopen a live window's destination.
+    std::filesystem::create_directories(run_dir_);
+    // Hybrid Level 3 opens args.bin lazily if an Arg::dump()-selected tensor
+    // emits payload; an unmarked run remains metadata-only.
+    if (dump_args_level_ != DumpArgsLevel::HYBRID) {
+        bin_file_.open(run_dir_ / "args.bin", std::ios::binary);
+    }
+    next_bin_offset_ = 0;
+
+    ordinary_artifact_failed_.store(false, std::memory_order_relaxed);
+    ordinary_discarded_args_.store(0, std::memory_order_relaxed);
+    ordinary_discarded_metadata_.store(0, std::memory_order_relaxed);
+    bytes_written_.store(0);
+    run_start_time_ = std::chrono::steady_clock::now();
+    last_progress_ms_.store(steady_clock_ms(run_start_time_), std::memory_order_relaxed);
+
+    start_payload_writer();
+}
+
+void ArgsDumpCollector::process_dump_buffer(
+    const DumpReadyBufferInfo &info, int collector_shard, RetainedEpoch *forced_epoch, size_t forced_bucket,
+    bool transport_published
+) {
+    DumpMetaBuffer *buf = reinterpret_cast<DumpMetaBuffer *>(info.host_buffer_ptr);
+    uint32_t count = buf->count;
+
+    // Read the identity before the loop: the device buffer goes back to the pool
+    // after this and a later run re-stamps it, so it may not be consulted again.
+    const uint64_t run_epoch = buf->run_epoch;
+    const uint32_t local_seq = buf->local_seq;
+
+    // The buffer stamp selects its retained or recorded window before any
+    // record is read. Ordinary retained runs fold every delivery into their
+    // receipt ledger, including empty buffers, to distinguish published and
+    // producer-held data at close. Recorded windows only compare the delivery
+    // witness with the buffer header: sequences repeat across graph replays.
+    RetainedEpoch *epoch = forced_epoch;
+    size_t shard = forced_bucket;
+    if (forced_epoch == nullptr) {
+        shard = normalize_collector_shard(collector_shard);
+        if (shard >= shard_views_.size()) return;
+        const int slot = shard_views_[shard].slot_for(run_epoch);
+        if (slot >= 0) {
+            epoch = &retained_epochs_[static_cast<size_t>(slot)];
+            const auto lane = static_cast<size_t>(info.thread_index);
+            if (lane < epoch->receipts.size()) {
+                if (epoch->recorded_window) {
+                    if (info.buffer_seq != local_seq)
+                        epoch->recorded_transport_loss.store(true, std::memory_order_release);
+                } else {
+                    epoch->receipts[lane].observe(info.buffer_seq, local_seq);
+                }
+            }
+        } else if (retain_across_runs_ ||
+                   (retained_ready_.load(std::memory_order_acquire) && run_epoch != run_epoch_)) {
+            retained_errors_.record_unknown_epoch(run_epoch, count);
+            return;
+        } else if (shard >= collected_by_collector_.size()) {
+            return;
+        }
+    }
+
+    if (count == 0) return;
+
+    if (count > PLATFORM_DUMP_RECORDS_PER_BUFFER) {
+        LOG_ERROR(
+            "Dump collector: invalid record count %u in buffer (thread=%u, seq=%u, max=%d), skipping", count,
+            info.thread_index, info.buffer_seq, PLATFORM_DUMP_RECORDS_PER_BUFFER
+        );
+        if (epoch != nullptr) {
+            // Unreachable records, which the equation cannot see: recorded as a
+            // loss rather than left to look balanced.
+            epoch->discarded_metadata_records.fetch_add(count, std::memory_order_relaxed);
+        }
+        return;
+    }
+
+    uint64_t records_appended = 0;
+
+    // Whether this buffer's payloads are part of the lifetime acknowledgement
+    // equation at all.
+    //
+    // `published_payload_count` is advanced by the device only in
+    // `write_ready_entry`, i.e. only for a payload it actually placed in a
+    // ready queue. A forced-recovery buffer was proved **never** enqueued, so
+    // none of its payloads is counted there — and crediting one to this lane's
+    // receipt or discard count would hand the equation a payload the device
+    // never asked about. Because these counters are monotonic for the
+    // collector's life, that credit does not expire: a later run's genuinely
+    // published payload could then be acknowledged before anyone had copied
+    // it, and the producer would recycle an arena still holding it.
+    //
+    // A recovered record is output evidence, not a transport acknowledgement.
+    // It is counted in this run's own record and loss accounting below and in
+    // nothing else.
+    transport_published = transport_published && forced_epoch == nullptr;
+    // Charge one payload's disposition to this lane's transport credit, for a
+    // payload that has one. Every failure path in the loop settles through
+    // here rather than touching the counter directly, so none of them can
+    // credit a recovered payload by omission.
+    auto settle_transport_discard = [this, &info, transport_published](bool had_payload) {
+        if (!transport_published || !had_payload) return;
+        if (info.thread_index < discarded_payload_counts_.size()) {
+            discarded_payload_counts_[info.thread_index].fetch_add(1, std::memory_order_release);
+        }
+    };
+
+    // a5: pull the relevant portion of the originating thread's arena from
+    // device. The arena lives outside the shared-memory region, so refresh
+    // its write cursor explicitly before copying the payload bytes.
+    //
+    // On the retained path both copies are checked, because the bytes they
+    // land in are this host's shadow of a *previous* transfer: using them after
+    // a failed copy would export another run's content as this one's and call
+    // it a success. A failure makes this buffer's payloads unavailable rather
+    // than stale, and every record that names one is marked and settled below.
+    // The single-run path keeps its existing behaviour.
+    bool arena_readable = true;
+    int thread_idx = static_cast<int>(info.thread_index);
+    if (thread_idx >= 0 && thread_idx < static_cast<int>(arenas_.size())) {
+        ArenaInfo &ai = arenas_[thread_idx];
+        DumpBufferState *state = get_dump_buffer_state(shm_host_, thread_idx);
+        DumpBufferState *device_state = get_dump_buffer_state(dump_shared_mem_dev_, thread_idx);
+        const bool inject_failure = epoch != nullptr && retained_fail_arena_copy_.load(std::memory_order_acquire);
+        const int offset_rc = inject_failure ? -1 :
+                                               profiling_copy_from_device(
+                                                   &state->arena_write_offset, &device_state->arena_write_offset,
+                                                   sizeof(state->arena_write_offset)
+                                               );
+        if (offset_rc != 0 && epoch != nullptr) {
+            LOG_ERROR(
+                "Args dump: lane %d arena cursor was not readable (%d); this buffer's payloads are lost", thread_idx,
+                offset_rc
+            );
+            arena_readable = false;
+        }
+        uint64_t write_offset = state->arena_write_offset;
+        uint64_t bytes_to_copy = (write_offset < ai.size) ? write_offset : ai.size;
+        if (arena_readable && bytes_to_copy > 0) {
+            const int arena_rc = profiling_copy_from_device(ai.host_ptr, ai.dev_ptr, bytes_to_copy);
+            if (arena_rc != 0 && epoch != nullptr) {
+                LOG_ERROR(
+                    "Args dump: lane %d arena bytes were not readable (%d); this buffer's payloads are lost",
+                    thread_idx, arena_rc
+                );
+                arena_readable = false;
+            }
+        }
+    }
+
+    for (uint32_t i = 0; i < count; i++) {
+        const ArgsDumpRecord &rec = buf->records[i];
+        DumpedArg dt{};
+        dt.run_epoch = run_epoch;
+        dt.local_seq = local_seq;
+        dt.task_id = rec.task_id;
+        // rec is read from device shared memory (untrusted): clamp func_count so a
+        // corrupt oversized value can't drive an out-of-bounds read of the
+        // fixed-size dt.func_ids[] when the record is serialized later.
+        uint8_t func_count = rec.func_count;
+        if (func_count > ARGS_DUMP_MAX_FUNC_IDS) {
+            LOG_WARN(
+                "Dump collector: func_count %u exceeds max %d (corrupt record?), clamping", func_count,
+                ARGS_DUMP_MAX_FUNC_IDS
+            );
+            func_count = ARGS_DUMP_MAX_FUNC_IDS;
+        }
+        dt.func_count = func_count;
+        for (uint8_t f = 0; f < func_count; f++) {
+            dt.func_ids[f] = (rec.func_ids[f] == 0xFFFF) ? -1 : static_cast<int32_t>(rec.func_ids[f]);
+        }
+        dt.arg_index = rec.arg_index;
+        dt.role = static_cast<ArgsDumpRole>(rec.role);
+        dt.stage = static_cast<ArgsDumpStage>(rec.stage);
+        dt.dtype = rec.dtype;
+        uint8_t ndims = rec.ndims;
+        if (ndims > PLATFORM_DUMP_MAX_DIMS) {
+            LOG_ERROR(
+                "Dump collector: ndims %u exceeds max %u (corrupt record?), clamping", static_cast<unsigned>(ndims),
+                static_cast<unsigned>(PLATFORM_DUMP_MAX_DIMS)
+            );
+            ndims = PLATFORM_DUMP_MAX_DIMS;
+        }
+        dt.ndims = ndims;
+        dt.flags = rec.flags;
+        dt.kind = static_cast<ArgsDumpKind>(rec.kind);
+        dt.scalar_value = rec.scalar_value;
+        dt.is_contiguous = (rec.is_contiguous != 0);
+        dt.truncated = (rec.truncated != 0);
+        dt.start_offset = rec.start_offset;
+        std::memcpy(dt.shapes, rec.shapes, sizeof(dt.shapes));
+        std::memcpy(dt.strides, rec.strides, sizeof(dt.strides));
+
+        if (dt.truncated) {
+            if (epoch != nullptr) {
+                epoch->truncated_records.fetch_add(1, std::memory_order_relaxed);
+            } else if (total_truncated_count_.fetch_add(1, std::memory_order_relaxed) == 0) {
+                LOG_WARN("Args dump truncation detected. Increase PLATFORM_DUMP_AVG_TENSOR_BYTES.");
+            }
+        }
+
+        // The metadata slot is charged and reserved before anything else this
+        // record needs, so every failure below can record the loss without
+        // allocating: the append it lands in cannot fail afterwards.
+        if (epoch != nullptr && !retained_bucket_reserve_one(*epoch, shard)) {
+            epoch->discarded_metadata_records.fetch_add(1, std::memory_order_relaxed);
+            // A published payload is settled here or its arena barrier would
+            // never clear; a recovered one was never in the equation.
+            settle_transport_discard(dt.kind == ArgsDumpKind::TENSOR && rec.payload_size > 0);
+            continue;
+        }
+
+        uint64_t payload_size = 0;
+        if (dt.kind == ArgsDumpKind::TENSOR && thread_idx >= 0 && thread_idx < static_cast<int>(arenas_.size())) {
+            payload_size = rec.payload_size;
+        }
+        // A failed arena copy leaves the shadow holding an earlier transfer, so
+        // this record's bytes are lost rather than stale. The metadata stays and
+        // says so, and the lane is settled because nothing will read those arena
+        // bytes again.
+        if (!arena_readable && payload_size > 0 && epoch != nullptr) {
+            payload_size = 0;
+            dt.host_discarded = true;
+            epoch->discarded_args.fetch_add(1, std::memory_order_relaxed);
+            settle_transport_discard(true);
+        }
+        bool payload_charged = false;
+        if (payload_size > 0) {
+            // The owned copy and the queue node it will travel in are charged
+            // together, so a payload that is admitted can always be handed to
+            // the writer.
+            if (ensure_host_budget() &&
+                retained_budget_.charge(static_cast<size_t>(payload_size) + kRetainedQueueNodeBytes)) {
+                payload_charged = true;
+            } else {
+                payload_size = 0;
+                dt.host_discarded = true;
+                if (epoch != nullptr) {
+                    epoch->discarded_args.fetch_add(1, std::memory_order_relaxed);
+                } else {
+                    ordinary_discarded_args_.fetch_add(1, std::memory_order_relaxed);
+                    ordinary_drain_loss_.store(true, std::memory_order_release);
+                    ordinary_artifact_failed_.store(true, std::memory_order_release);
+                }
+                settle_transport_discard(true);
+            }
+        }
+
+        if (payload_size > 0) {
+            ArenaInfo &ai = arenas_[thread_idx];
+            char *arena_host = reinterpret_cast<char *>(ai.host_ptr);
+            uint64_t arena_sz = ai.size;
+            try {
+                dt.bytes.resize(payload_size);
+            } catch (const std::bad_alloc &) {
+                // Nothing further is allocated on this path: the metadata slot
+                // is already reserved and no queue node is needed.
+                dt.bytes.clear();
+                payload_size = 0;
+                dt.host_discarded = true;
+                if (payload_charged) {
+                    retained_budget_.credit(static_cast<size_t>(rec.payload_size) + kRetainedQueueNodeBytes);
+                    payload_charged = false;
+                }
+                if (epoch != nullptr) {
+                    epoch->discarded_args.fetch_add(1, std::memory_order_relaxed);
+                } else {
+                    ordinary_discarded_args_.fetch_add(1, std::memory_order_relaxed);
+                    ordinary_drain_loss_.store(true, std::memory_order_release);
+                    ordinary_artifact_failed_.store(true, std::memory_order_release);
+                }
+                settle_transport_discard(true);
+            }
+            if (payload_size > 0) {
+                uint64_t pos = rec.payload_offset % arena_sz;
+                if (pos + payload_size <= arena_sz) {
+                    std::memcpy(dt.bytes.data(), arena_host + pos, payload_size);
+                } else {
+                    uint64_t first = arena_sz - pos;
+                    std::memcpy(dt.bytes.data(), arena_host + pos, first);
+                    std::memcpy(dt.bytes.data() + first, arena_host, payload_size - first);
+                }
+            }
+        }
+
+        dt.payload_size = dt.bytes.size();
+        bool has_payload = dt.kind == ArgsDumpKind::TENSOR && !dt.bytes.empty();
+        if (epoch != nullptr) {
+            if (!retained_append_record(
+                    *epoch, shard, std::move(dt), info.thread_index, has_payload, transport_published
+                ) &&
+                payload_charged) {
+                // The commit released the bytes and its own charge.
+                payload_charged = false;
+            }
+            records_appended++;
+            continue;
+        }
+        if (has_payload) {
+            PayloadWriteRequest writer_item{info.thread_index, -1, 0, std::move(dt.bytes)};
+            bool queued = false;
+            try {
+                std::scoped_lock<std::mutex> lock(write_mutex_);
+                dt.bin_offset = next_bin_offset_;
+                write_queue_.push(std::move(writer_item));
+                next_bin_offset_ += dt.payload_size;
+                ordinary_queued_payloads_.fetch_add(1, std::memory_order_relaxed);
+                queued = true;
+            } catch (const std::bad_alloc &) {
+                std::vector<uint8_t>().swap(writer_item.bytes);
+                retained_budget_.credit(static_cast<size_t>(dt.payload_size) + kRetainedQueueNodeBytes);
+                dt.payload_size = 0;
+                dt.host_discarded = true;
+                ordinary_discarded_args_.fetch_add(1, std::memory_order_relaxed);
+                ordinary_drain_loss_.store(true, std::memory_order_release);
+                ordinary_artifact_failed_.store(true, std::memory_order_release);
+                settle_transport_discard(true);
+            }
+            // A queued copy owns the transport credit even when its metadata
+            // cannot be retained. The writer still drains and releases it.
+            if (queued && transport_published)
+                received_payload_counts_[info.thread_index].fetch_add(1, std::memory_order_release);
+            write_cv_.notify_all();
+        } else {
+            dt.bin_offset = 0;
+        }
+        try {
+            collected_by_collector_[shard].push_back(std::move(dt));
+        } catch (const std::bad_alloc &) {
+            ordinary_discarded_metadata_.fetch_add(1, std::memory_order_relaxed);
+            ordinary_drain_loss_.store(true, std::memory_order_release);
+            ordinary_artifact_failed_.store(true, std::memory_order_release);
+        }
+        records_appended++;
+    }
+
+    if (records_appended > 0) {
+        if (epoch != nullptr) {
+            epoch->collected_records.fetch_add(records_appended, std::memory_order_relaxed);
+        } else {
+            collector_counters_[shard].total_collected += records_appended;
+        }
+        total_metadata_collected_.fetch_add(records_appended, std::memory_order_relaxed);
+    }
+}
+
+void ArgsDumpCollector::on_buffer_collected(const DumpReadyBufferInfo &info, int collector_shard) {
+    std::scoped_lock<std::mutex> configuration(writer_start_mutex_);
+    // The retained path opens each run's own payload file at admission, so the
+    // one lazily-opened `args.bin` and its shared cursor belong to the default
+    // path alone.
+    if (!retain_across_runs_ && static_cast<const DumpMetaBuffer *>(info.host_buffer_ptr)->run_epoch == run_epoch_ &&
+        !recorded_window_open(run_epoch_))
+        start_writer_thread_once();
+    process_dump_buffer(info, collector_shard);
+
+    auto now = std::chrono::steady_clock::now();
+    int64_t now_ms = steady_clock_ms(now);
+    int64_t last_ms = last_progress_ms_.load(std::memory_order_relaxed);
+    if (now_ms - last_ms >= 5000 &&
+        last_progress_ms_.compare_exchange_strong(last_ms, now_ms, std::memory_order_relaxed)) {
+        auto elapsed_s = std::chrono::duration_cast<std::chrono::seconds>(now - run_start_time_).count();
+        LOG_INFO(
+            "Collecting: %lu args, %.1f GB written (%lds)",
+            static_cast<unsigned long>(total_metadata_collected_.load(std::memory_order_relaxed)),
+            bytes_written_.load() / 1e9, elapsed_s
+        );
+    }
+}
+
+// ---------------------------------------------------------------------------
+// reconcile_counters: recover un-flushed current buffers + dropped accounting
+// ---------------------------------------------------------------------------
+
+int ArgsDumpCollector::close_ordinary_run(bool producer_stop_proved) {
+    if (producer_stop_proved) {
+        quiesce();
+        reconcile_counters();
+    } else {
+        // Host transport finishes only entries already handed to collectors;
+        // new device publications and producer-held buffers stay on the device.
+        // Thread exit supplies no authority to release device storage.
+        stop(false);
+        report_drain_drops();
+    }
+    return export_dump_files();
+}
+
+void ArgsDumpCollector::reconcile_counters() {
+    std::scoped_lock<std::mutex> configuration(writer_start_mutex_);
+    // The retained path decides a leftover buffer at its own close, under that
+    // run's execution claim and against that run's receipt ledger. Reaching
+    // this bulk read afterwards would copy the whole shared region back over
+    // the free-queue cursors the drain and replenish threads own, and would
+    // read a buffer whose identity nothing here can check.
+    if (retain_across_runs_) return;
+    dropped_records_complete_ = false;
+    if (shm_host_ == nullptr) return;
+    ordinary_drain_loss_ = ordinary_drain_loss_ || drain_dropped_buffers() != 0;
+    report_drain_drops();
+
+    // Producer stop precedes this snapshot. quiesce() drains published records
+    // but leaves host transport threads resident.
+    const bool shared_readers = retained_ready_.load(std::memory_order_acquire);
+    std::vector<DumpBufferState> lane_snapshots;
+    if (shared_readers) lane_snapshots.resize(static_cast<size_t>(num_dump_threads_));
+    if (!shared_readers && manager_.shared_mem_dev() != nullptr && shm_size_ > 0) {
+        if (profiling_copy_from_device(shm_host_, manager_.shared_mem_dev(), shm_size_) != 0) {
+            LOG_ERROR("Args dump: cannot read device state for run %llu", static_cast<unsigned long long>(run_epoch_));
+            return;
+        }
+    }
+    rmb();
+
+    uint64_t dropped_total = 0;
+    bool counts_complete = !ordinary_drain_loss_;
+    int recovered_threads = 0;
+    // A stopped producer may leave records in its unpublished current buffer.
+    // Recovery reads require the current lane/buffer epoch and successful
+    // copies; a failed fence alone supplies none of the stop proof.
+    for (int t = 0; t < num_dump_threads_; t++) {
+        DumpBufferState *state = get_dump_buffer_state(shm_host_, t);
+        if (shared_readers) {
+            // Host free-queue/ack cursors remain owned by resident readers.
+            // A stopped invocation is inspected in separate storage rather
+            // than copying device state back over those live host fields.
+            state = &lane_snapshots[static_cast<size_t>(t)];
+            if (profiling_copy_from_device(state, get_dump_buffer_state(dump_shared_mem_dev_, t), sizeof(*state)) !=
+                0) {
+                counts_complete = false;
+                continue;
+            }
+        }
+        if (state->run_epoch != run_epoch_) {
+            // The pool includes non-scheduler AICPU lanes that never initialize.
+            // A prior held buffer or loss count still needs an attributable run.
+            if (state->current_buf_ptr != 0 || state->run_dropped_record_count != 0) {
+                counts_complete = false;
+                LOG_ERROR(
+                    "Args dump: lane %d did not initialize for run %llu", t, static_cast<unsigned long long>(run_epoch_)
+                );
+            }
+            continue;
+        }
+
+        dropped_total += state->run_dropped_record_count;
+        if (state->run_dropped_record_count == std::numeric_limits<uint32_t>::max()) counts_complete = false;
+
+        uint64_t cur_ptr = state->current_buf_ptr;
+        if (cur_ptr == 0) continue;
+
+        // A stopped producer preserves its held pointer/sequence for this run.
+        auto &recovered = recovered_current_buffers_[static_cast<size_t>(t)];
+        const uint32_t current_seq = state->current_buf_seq;
+        if (recovered.dev_buffer_ptr == cur_ptr && recovered.buffer_seq == current_seq) continue;
+
+        void *host_ptr = manager_.resolve_host_ptr(reinterpret_cast<void *>(cur_ptr));
+        if (host_ptr == nullptr) {
+            counts_complete = false;
+            continue;
+        }
+
+        if (profiling_copy_from_device(host_ptr, reinterpret_cast<void *>(cur_ptr), sizeof(DumpMetaBuffer)) != 0) {
+            counts_complete = false;
+            LOG_ERROR("Args dump: cannot recover lane %d for run %llu", t, static_cast<unsigned long long>(run_epoch_));
+            continue;
+        }
+        const auto *buffer = static_cast<const DumpMetaBuffer *>(host_ptr);
+        if (buffer->run_epoch != run_epoch_) {
+            counts_complete = false;
+            continue;
+        }
+        uint32_t count = buffer->count;
+        if (count > PLATFORM_DUMP_RECORDS_PER_BUFFER) {
+            counts_complete = false;
+            continue;
+        }
+        if (count == 0) continue;
+
+        DumpReadyBufferInfo info;
+        info.thread_index = static_cast<uint32_t>(t);
+        info.dev_buffer_ptr = reinterpret_cast<void *>(cur_ptr);
+        info.host_buffer_ptr = host_ptr;
+        info.buffer_seq = current_seq;
+        start_writer_thread_once();
+        process_dump_buffer(info, static_cast<int>(t), nullptr, 0, false);
+        recovered = {cur_ptr, current_seq};
+        recovered_threads++;
+        LOG_WARN(
+            "Dump reconcile: thread %d had an un-flushed buffer (count=%u) — device flush did not run "
+            "(AICPU likely reaped on a hang); recovered the records host-side",
+            t, count
+        );
+    }
+
+    const uint64_t max_count = std::numeric_limits<uint32_t>::max();
+    total_dropped_record_count_.store(
+        static_cast<uint32_t>(std::min(dropped_total, max_count)), std::memory_order_relaxed
+    );
+    dropped_records_complete_ =
+        counts_complete && !ordinary_drain_loss_.load(std::memory_order_acquire) && dropped_total <= max_count;
+    if (dropped_total > 0) {
+        LOG_WARN(
+            "Dump reconcile: %llu records dropped on device side. "
+            "Increase PLATFORM_DUMP_BUFFERS_PER_THREAD or PLATFORM_DUMP_READYQUEUE_SIZE.",
+            static_cast<unsigned long long>(dropped_total)
+        );
+    }
+    if (recovered_threads > 0) {
+        LOG_WARN(
+            "Dump reconcile: recovered un-flushed buffers from %d thread(s) (device-side flush was skipped, "
+            "typically an AICPU hang reap)",
+            recovered_threads
+        );
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Writer thread + export
+// ---------------------------------------------------------------------------
+
+void ArgsDumpCollector::publish_arena_acks() {
+    if (shm_host_ == nullptr || dump_shared_mem_dev_ == nullptr) {
+        return;
+    }
+    // Per lane, and independently of every other lane: each AICPU thread owns its
+    // own arena, so thread t may reuse its arena bytes as soon as thread t's own
+    // payloads are accounted for. Holding t behind a sibling's progress would
+    // serialize unrelated arenas for no safety gain.
+    for (int t = 0; t < num_dump_threads_; t++) {
+        DumpBufferState *host_state = get_dump_buffer_state(shm_host_, t);
+        DumpBufferState *device_state = get_dump_buffer_state(dump_shared_mem_dev_, t);
+        if (profiling_copy_from_device(
+                &host_state->published_payload_count, &device_state->published_payload_count,
+                sizeof(host_state->published_payload_count)
+            ) != 0)
+            continue;
+        const uint64_t published = host_state->published_payload_count;
+        // Every credit names a published payload already copied into owned host
+        // storage or deliberately discarded. Recovered unpublished bytes never
+        // contribute; disk completion is proved separately by diagnostic flush.
+        const uint64_t taken = received_payload_counts_[t].load(std::memory_order_acquire) +
+                               discarded_payload_counts_[t].load(std::memory_order_acquire);
+        if (taken < published) {
+            continue;
+        }
+        if (host_state->completed_payload_count >= published) {
+            // Already acknowledged at or past this watermark. The counters are
+            // monotonic for the collector's life on both paths, so the
+            // acknowledgement must never move backwards.
+            continue;
+        }
+        if (profiling_copy_to_device(&device_state->completed_payload_count, &published, sizeof(published)) != 0) {
+            continue;
+        }
+        host_state->completed_payload_count = published;
+        wmb();
+    }
+}
+
+int ArgsDumpCollector::export_dump_files() {
+    // The retained path publishes each run from the background writer, against
+    // that run's own exclusively owned file pair. Running this here would join
+    // the wrong writer and write a second manifest over the published one.
+    if (retain_across_runs_) return 0;
+    if (writer_started_) {
+        std::unique_lock<std::mutex> lock(write_mutex_);
+        write_cv_.wait(lock, [this] {
+            return ordinary_queued_payloads_.load(std::memory_order_acquire) == 0;
+        });
+        lock.unlock();
+        if (bin_file_.is_open()) {
+            bin_file_.flush();
+            if (!bin_file_.good()) ordinary_artifact_failed_.store(true, std::memory_order_relaxed);
+            bin_file_.close();
+            if (bin_file_.fail()) ordinary_artifact_failed_.store(true, std::memory_order_relaxed);
+            bin_file_.clear();
+        }
+    }
+    const bool artifact_failed = ordinary_artifact_failed_.load(std::memory_order_acquire);
+
+    merge_collector_shards();
+    if (collected_.empty() && ordinary_discarded_metadata_.load(std::memory_order_relaxed) == 0) {
+        LOG_WARN("No args dump data to export");
+        reset_collector_shards();
+        total_dropped_record_count_.store(0, std::memory_order_relaxed);
+        dropped_records_complete_ = false;
+        ordinary_drain_loss_ = false;
+        recovered_current_buffers_.assign(static_cast<size_t>(num_dump_threads_), {});
+        total_truncated_count_.store(0, std::memory_order_relaxed);
+        writer_started_ = false;
+        if (artifact_failed) retained_errors_.record_fatal("ordinary ArgsDump artifact publication failed");
+        return artifact_failed ? PTO_RUNTIME_ERR_INTERNAL : 0;
+    }
+    auto export_start = std::chrono::steady_clock::now();
+
+    std::sort(collected_.begin(), collected_.end(), [](const DumpedArg &a, const DumpedArg &b) {
+        if (a.task_id != b.task_id) return a.task_id < b.task_id;
+        if (a.stage != b.stage) return static_cast<uint8_t>(a.stage) < static_cast<uint8_t>(b.stage);
+        if (a.arg_index != b.arg_index) return a.arg_index < b.arg_index;
+        return static_cast<uint8_t>(a.role) < static_cast<uint8_t>(b.role);
+    });
+
+    LOG_INFO("Writing JSON manifest for %zu args...", collected_.size());
+
+    uint32_t num_before_dispatch = 0;
+    uint32_t num_after_completion = 0;
+    uint32_t num_input_args = 0;
+    uint32_t num_output_args = 0;
+    uint32_t num_inout_args = 0;
+    for (const auto &dt : collected_) {
+        if (dt.stage == ArgsDumpStage::BEFORE_DISPATCH) {
+            num_before_dispatch++;
+        } else {
+            num_after_completion++;
+        }
+        switch (dt.role) {
+        case ArgsDumpRole::INPUT:
+            num_input_args++;
+            break;
+        case ArgsDumpRole::OUTPUT:
+            num_output_args++;
+            break;
+        case ArgsDumpRole::INOUT:
+            num_inout_args++;
+            break;
+        }
+    }
+
+    std::string run_dir_name = run_dir_.filename().string();
+    simpler::dfx::args_dump::ManifestMeta meta;
+    meta.run_dir_name = run_dir_name;
+    meta.dump_args_level = static_cast<uint32_t>(dump_args_level_);
+    meta.total_args = collected_.size();
+    meta.before_dispatch = num_before_dispatch;
+    meta.after_completion = num_after_completion;
+    meta.input_args = num_input_args;
+    meta.output_args = num_output_args;
+    meta.inout_args = num_inout_args;
+    meta.truncated_args = total_truncated_count_.load(std::memory_order_relaxed);
+    meta.host_discarded_args = ordinary_discarded_args_.load(std::memory_order_relaxed);
+    meta.metadata_discarded_records = ordinary_discarded_metadata_.load(std::memory_order_relaxed);
+    meta.dropped_records = total_dropped_record_count_.load(std::memory_order_relaxed);
+    meta.dropped_records_complete = dropped_records_complete_;
+    if (dump_args_level_ != DumpArgsLevel::HYBRID || bytes_written_.load() != 0) {
+        meta.bin_file = "args.bin";
+    }
+
+    std::ofstream json(run_dir_ / "args_dump.json");
+    simpler::dfx::args_dump::write_manifest_prologue(json, meta);
+
+    bool first_entry = true;
+
+    for (size_t i = 0; i < collected_.size(); i++) {
+        if (!first_entry) json << ",\n";
+        first_entry = false;
+        simpler::dfx::args_dump::write_arg_json(json, collected_[i]);
+    }
+
+    simpler::dfx::args_dump::write_manifest_epilogue(json);
+    json.flush();
+    const bool manifest_failed = !json.good();
+    json.close();
+    const bool publication_failed = manifest_failed || json.fail();
+    if (artifact_failed || publication_failed)
+        retained_errors_.record_fatal("ordinary ArgsDump artifact publication failed");
+
+    auto export_end = std::chrono::steady_clock::now();
+    auto total_ms = std::chrono::duration_cast<std::chrono::milliseconds>(export_end - export_start).count();
+    LOG_INFO("Wrote JSON manifest (%zu args) to %s (%ldms)", collected_.size(), run_dir_.c_str(), total_ms);
+
+    uint32_t truncated = total_truncated_count_.load(std::memory_order_relaxed);
+    uint32_t dropped = total_dropped_record_count_.load(std::memory_order_relaxed);
+    if (truncated > 0 || dropped > 0) {
+        LOG_WARN("Args dump anomalies: truncated=%u, dropped_records=%u", truncated, dropped);
+    }
+
+    // Clear state so subsequent runs don't accumulate data from previous runs
+    collected_.clear();
+    collected_by_collector_.clear();
+    collector_counters_.clear();
+    collector_shards_merged_ = false;
+    total_metadata_collected_.store(0, std::memory_order_relaxed);
+    total_dropped_record_count_.store(0, std::memory_order_relaxed);
+    dropped_records_complete_ = false;
+    ordinary_drain_loss_ = false;
+    recovered_current_buffers_.assign(static_cast<size_t>(num_dump_threads_), {});
+    total_truncated_count_.store(0, std::memory_order_relaxed);
+    writer_started_ = false;
+    return artifact_failed || publication_failed ? PTO_RUNTIME_ERR_INTERNAL : 0;
+}
+
+int ArgsDumpCollector::finalize(DumpUnregisterCallback unregister_cb, const DumpFreeCallback &free_cb) {
+    if (shm_host_ == nullptr) return 0;
+
+    int retained_rc = 0;
+    if (retained_ready_.load(std::memory_order_acquire)) {
+        // Publish whatever the writer can still publish, for a caller that
+        // never reached `finish_retained_runs()`. It runs **before** the
+        // collector threads are joined because the reference release a seal
+        // needs can only be proved while those shards are still there to
+        // acknowledge it.
+        retained_finish();
+        // Then the writer, before the threads whose references it asks about.
+        stop_payload_writer();
+    }
+
+    // Stop mgmt + collector threads if the caller didn't already (idempotent).
+    stop();
+
+    // Released through this teardown's own callback, the one that also frees
+    // each thread's `current_buf_ptr` below — buffers a producer writes into —
+    // so the array follows exactly the policy the caller chose for every other
+    // device resource here: freed on the ordinary paths, and abandoned
+    // untouched on a teardown whose callback frees nothing. The init-time
+    // allocator is deliberately not used: it would hand this memory back on a
+    // path where the caller abandoned everything else. A release the callback
+    // refuses leaves the array mapped, and this entry already has a return
+    // code to report it with.
+    bank_free_cb_ = free_cb;
+    bank_unregister_cb_ = unregister_cb;
+    const auto bank_release = terminal_banks_.release_backing(/*device_stopped=*/true);
+    if (terminal_banks_.backing_retained()) {
+        if (bank_release == simpler::dfx::credit::RunTerminalBanks::Release::FreeFailed) {
+            LOG_ERROR("Args dump: the device refused the per-run terminal bank array; it stays mapped");
+        } else {
+            LOG_ERROR("Args dump: the per-run terminal bank array could not be released and stays mapped");
+        }
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
+
+    if (retained_ready_.load(std::memory_order_acquire)) {
+        // Only now: the shards whose references a quarantined run could not
+        // prove released are joined, so its host records are unreachable by any
+        // reader. The files stay on disk as evidence.
+        retained_release_resources();
+        retained_release_quarantined();
+        // An error found here is later than the caller's own diagnostic flush,
+        // which has already run and returned, so this return value is the only
+        // way it can reach the caller. The caller keeps its first device error
+        // ahead of this one.
+        if (retained_errors_.has_error() || retained_fatal_.load(std::memory_order_acquire)) {
+            LOG_ERROR("Args dump: retained runs ended with failures: %s", retained_errors_.report().c_str());
+            retained_rc = PTO_RUNTIME_ERR_INTERNAL;
+        }
+    }
+
+    stop_payload_writer();
+    retained_drain_copied_payloads();
+
+    // The writer thread opens bin_file_ in start_writer_thread_once() and it is
+    // normally closed by export_dump_files(). Close it here too so an
+    // export-skipping path does not leave it open — a stale-open stream makes
+    // the next run's bin_file_.open() set failbit. Guarded for idempotency.
+    if (bin_file_.is_open()) {
+        bin_file_.close();
+    }
+
+    if (!validate_release_callbacks(unregister_cb, free_cb)) return PTO_RUNTIME_ERR_INTERNAL;
+
+    auto release_dev = [&](void *p) {
+        release_one_buffer(p, unregister_cb, free_cb);
+    };
+
+    // Free DumpMetaBuffers still in per-thread free_queues / current_buf_ptr.
+    // These are owned by AICPU at runtime; the framework tracks them via
+    // dev_to_host_ but doesn't enumerate them in release_owned_buffers.
+    // Release the device pointer only — the paired host shadow stays in
+    // dev_to_host_ and is freed by clear_mappings() below.
+    if (shm_host_ != nullptr) {
+        for (int t = 0; t < num_dump_threads_; t++) {
+            DumpBufferState *state = get_dump_buffer_state(shm_host_, t);
+
+            release_dev(reinterpret_cast<void *>(state->current_buf_ptr));
+            state->current_buf_ptr = 0;
+
+            rmb();
+            uint32_t head = state->free_queue.head;
+            uint32_t tail = state->free_queue.tail;
+            uint32_t queued = tail - head;
+            if (queued > PLATFORM_DUMP_SLOT_COUNT) {
+                queued = PLATFORM_DUMP_SLOT_COUNT;
+            }
+            for (uint32_t i = 0; i < queued; i++) {
+                uint32_t slot = (head + i) % PLATFORM_DUMP_SLOT_COUNT;
+                release_dev(reinterpret_cast<void *>(state->free_queue.buffer_ptrs[slot]));
+                state->free_queue.buffer_ptrs[slot] = 0;
+            }
+            state->free_queue.head = tail;
+        }
+    }
+
+    // Release framework-owned device allocations (recycled pools,
+    // ready_queue, done_queue). Host shadows are freed by clear_mappings().
+    manager_.release_owned_buffers([&](void *p) {
+        release_dev(p);
+    });
+
+    // Free arenas (device only — shadows tracked in dev_to_host_).
+    for (auto &ai : arenas_) {
+        if (ai.dev_ptr != nullptr) {
+            release_dev(ai.dev_ptr);
+            ai.dev_ptr = nullptr;
+            ai.host_ptr = nullptr;
+        }
+    }
+    arenas_.clear();
+
+    // Free shared memory region (device only — shadow stays in
+    // dev_to_host_ until clear_mappings).
+    if (dump_shared_mem_dev_ != nullptr) {
+        release_dev(dump_shared_mem_dev_);
+        dump_shared_mem_dev_ = nullptr;
+    }
+
+    // Free remaining host shadows: per-state buffers + arenas + shm region.
+    manager_.clear_mappings();
+
+    // Reset state
+    num_dump_threads_ = 0;
+    collected_.clear();
+    collected_by_collector_.clear();
+    collector_counters_.clear();
+    collector_shards_merged_ = false;
+    total_metadata_collected_.store(0, std::memory_order_relaxed);
+    total_dropped_record_count_.store(0, std::memory_order_relaxed);
+    dropped_records_complete_ = false;
+    ordinary_drain_loss_ = false;
+    recovered_current_buffers_.assign(static_cast<size_t>(num_dump_threads_), {});
+    total_truncated_count_.store(0, std::memory_order_relaxed);
+    writer_started_ = false;
+    clear_memory_context();
+    for (auto &count : discarded_payload_counts_) {
+        count.store(0, std::memory_order_relaxed);
+    }
+    for (auto &count : received_payload_counts_) {
+        count.store(0, std::memory_order_relaxed);
+    }
+
+    return retained_rc;
+}

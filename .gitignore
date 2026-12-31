@@ -1,0 +1,6 @@
+simpler/.venv/
+simpler/build/
+simpler/**/compile_commands.json
+__pycache__/
+*.pyc
+.pytest_cache/
