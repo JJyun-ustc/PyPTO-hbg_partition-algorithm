@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# All new files, including CPU-only analysis, go below this study's root.
+set -eo pipefail
+here=$(cd "$(dirname "$0")" && pwd -P)
+cd "$here"
+[[ "$here" == /data/hbg/unified-v4/delivery ]] || { echo 'Use the published jin_ver tree.' >&2; exit 2; }
+mode=${1:-verify}
+case "$mode" in verify|analyze|build|qualify|full) ;; *) echo 'verify | analyze | build | qualify | full' >&2; exit 2 ;; esac
+sha256sum --quiet -c SHA256SUMS
+echo "Published file checks passed"
+if [[ "$mode" == verify ]]; then exit 0; fi
+blocks=$(python3 -B -c 'import csv;print(max(int(j["block"]) for j in csv.DictReader(open("results/study1/workers.csv"))))')
+dir="$here/../replays"
+mkdir -p "$dir"
+out=$(mktemp -d "$dir/replica-XXXXXXXX")
+echo "Private reproduction in $out"
+git clone --quiet --local --no-hardlinks "$here" "$out/delivery"
+cd "$out/delivery"
+sha256sum --quiet -c SHA256SUMS
+if [[ "$mode" == analyze ]]; then
+    python3 -B tools/pack_validation.py verified --reparse
+    python3 -Bu tools/collect.py study1 --blocks "$blocks"
+    python3 -Bu tools/estimate.py study1
+    python3 -B tools/compare_replay.py "$here" "$out/delivery"
+else
+    bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"
+fi

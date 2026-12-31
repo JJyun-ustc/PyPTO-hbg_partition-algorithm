@@ -12,6 +12,7 @@
 #include "host_build_graph/host/prg/compiler.h"
 
 #include "utils/run_storage.h"
+#include "platform/include/host/scheduler_affinity.h"
 
 #include <array>
 #include <atomic>
@@ -74,6 +75,19 @@ void geometry() {
     assert((Geometry{100, 0, 0, 2, empty, unit, 1}.envelope(a, dense) && a.empty()));
     uint64_t result = 0;
     assert(!mul_checked(UINT64_MAX, 2, result) && !add_checked(UINT64_MAX, 1, result));
+}
+
+void anchor() {
+    using simpler::host::anchor_dispatch_roles;
+    std::vector<int32_t> result;
+    assert(anchor_dispatch_roles({0, 2, 5, 9, 14, 28}, {5, 9, 14, 28}, result));
+    assert((result == std::vector<int32_t>{5, 9, 14, 0, 2, 28}));
+    assert(anchor_dispatch_roles({4, 6, 7}, {4, 6, 7}, result));
+    assert((result == std::vector<int32_t>{4, 6, 7}));
+    assert(!anchor_dispatch_roles({1, 2, 3}, {2, 5}, result));
+    assert(!anchor_dispatch_roles({1, 1, 2}, {1, 2}, result));
+    assert(!anchor_dispatch_roles({1, 2, 3}, {1, 1}, result));
+    assert(!anchor_dispatch_roles({1, 2, 3}, {2}, result));
 }
 
 void topology() {
@@ -403,6 +417,7 @@ void adaptive() {
 int main() {
     geometry();
     allocation_ledger();
+    anchor();
     topology();
     frontier();
     local_hazards();
@@ -413,5 +428,5 @@ int main() {
     gates();
     publication();
     adaptive();
-    std::puts("PASS geometry topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive");
+    std::puts("PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive");
 }

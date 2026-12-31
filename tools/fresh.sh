@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# This script is only called inside a new private reproduction clone.
+set -eo pipefail
+source "$(dirname "$0")/env.sh"
+[[ "$LAB" == /data/hbg/unified-v4/replays/* && "$LAB" != *..* ]]
+mkdir -p "$LAB/work" "$LAB/logs" "$LAB/qualification" "$LAB/inputs"
+python3 -B tools/inventory.py
+python3 -B tools/wrap.py
+python3 -B tools/extract_ds.py
+git diff --exit-code -- workloads simpler/examples
+bash tools/build.sh O F C D2 ZW2 U
+bash tools/prebuild_qwen.sh O F C D2 ZW2 U
+bash tools/compile_cases.sh attention bgemm stack local routing
+bash tools/fixtures.sh
+bash tools/ds_fixture.sh
+bash tools/test.sh
+python3 -B tools/native_deps.py
+python3 -Bu tools/native_test.py
+bash tools/alloc.sh
+python3 -B tools/device_static.py
+(
+    source simpler/.venv/bin/activate
+    python -Bu tools/kernel_identity.py
+)
+if [[ "$1" == build ]]; then exit 0; fi
+# Create the route once from the real prefix. All references are produced
+# in this clone. Reference generation is disjoint from performance trials.
+reference() {
+    local suite=$1 selection=$2 where="$LAB/inputs/$1"
+    mkdir "$where"
+    bash tools/onboard.sh bash tools/arm.sh U "$selection" 4 0 ref 2 "$where" "$suite" > "$where/card.log" 2>&1
+    tail -1 "$where/card.log"
+}
+reference stack all
+reference routing seed
+reference local 0,1,4,16,native,32
+bash tools/qualify.sh "$LAB/qualification/reference" O F C D2 ZW2
+bash tools/qualify.sh "$LAB/qualification/primary" U
+bash tools/qualify.sh "$LAB/qualification/other" stack local attention_graph attention_flat bgemm_graph bgemm_flat
+bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen
+python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
+if [[ "$1" == qualify ]]; then exit 0; fi
+python3 -Bu tools/run_study.py replay --blocks "$2"
+python3 -Bu tools/collect.py replay --blocks "$2"
+python3 -Bu tools/estimate.py replay

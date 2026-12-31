@@ -1,17 +1,19 @@
 source,line,category,text
+simpler/src/a2a3/platform/onboard/host/device_runner.cpp,229,allocation-review,fixed[i].resize(i + 1);
 simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,511,switch-review,"const char *selection = std::getenv(""HBG_OPT_LEVEL"");"
 simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,749,allocation-review,scratch = std::make_shared<OrchestrationScratch>();
 simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,755,allocation-review,cell = std::make_shared<HostPreparePlan>();
-simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,974,allocation-review,if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
-simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1103,switch-review,"const bool audit = std::getenv(""HBG_VERIFY_ORDER"") != nullptr;"
-simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1781,allocation-review,if (!cell || cell.use_count() != 1) cell = std::make_shared<Runtime::RunImagePublication>();
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,975,allocation-review,if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1104,switch-review,"const bool audit = std::getenv(""HBG_VERIFY_ORDER"") != nullptr;"
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1782,allocation-review,if (!cell || cell.use_count() != 1) cell = std::make_shared<Runtime::RunImagePublication>();
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,16,allocation-review,#include <new>
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,61,allocation-review,new (&space_.tails[owner]) Channel{};
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,62,allocation-review,new (&space_.reservations[owner]) Reservation{};
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,82,allocation-review,"new (&space_.images[i]) Materialized{0, !shell.graph};"
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,86,allocation-review,"new (&space_.gates[g]) Gate{remaining, remaining ? Gate::State::Waiting : Gate::State::Pending};"
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,149,switch-review,#if defined(__aarch64__)
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp,16,allocation-review,#include <new>
-simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp,210,switch-review,#if SIMPLER_SCHED_PROFILING
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp,211,switch-review,#if SIMPLER_SCHED_PROFILING
 simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp,16,allocation-review,#include <new>
 simpler/src/common/host_build_graph/device/graph_execution.cpp,283,allocation-review,new (rebound_out) simpler::hbg::Tensor;
 simpler/src/common/host_build_graph/host/bounded.h,36,allocation-review,void resize(size_t size) {
@@ -79,6 +81,10 @@ simpler/src/common/host_build_graph/host/prg/verify.cpp,20,allocation-review,rev
 simpler/src/common/host_build_graph/host/prg/verify.cpp,33,allocation-review,reverse[target].push_back(i);
 simpler/src/common/platform/include/host/prepared_run_resources.h,47,allocation-review,auto owner = simpler::host::run_shared<Owner>(Owner{std::move(resources)});
 simpler/src/common/platform/include/host/runtime_launch_image.h,52,allocation-review,if (capacity > bytes) bytes_.reserve(capacity);
+simpler/src/common/platform/include/host/scheduler_affinity.h,37,allocation-review,result.reserve(allowed.size());
+simpler/src/common/platform/include/host/scheduler_affinity.h,38,allocation-review,"result.insert(result.end(), compact.begin(), compact.end() - 1);"
+simpler/src/common/platform/include/host/scheduler_affinity.h,40,allocation-review,"if (std::find(compact.begin(), compact.end(), cpu) == compact.end()) result.push_back(cpu);"
+simpler/src/common/platform/include/host/scheduler_affinity.h,42,allocation-review,result.push_back(compact.back());
 simpler/src/common/platform/onboard/host/device_runner_base.cpp,4084,allocation-review,auto resources = simpler::host::run_shared<PreparedRunResources>(
 simpler/src/common/utils/run_storage.h,20,allocation-review,#include <new>
 simpler/src/common/utils/run_storage.h,79,allocation-review,"return ::operator new(size_t{1} << bin, ALIGN);"

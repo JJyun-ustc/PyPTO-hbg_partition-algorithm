@@ -331,6 +331,7 @@ private:
         std::string description;
     };
     std::vector<Affinity> affinity_;
+    std::vector<std::vector<Affinity>> anchored_;
     std::vector<simpler::a2a3::AicpuLogicalCpu> aicpu_topology_;
 
     // Release the resources this run owns, in runtime-argument, register-buffer,

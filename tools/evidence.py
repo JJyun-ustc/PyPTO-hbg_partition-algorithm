@@ -160,7 +160,7 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
         elif kind == "skip_check":
             insist(data["checked"] == latest["index"] and data["active"] == route["active"] and
                    data["valid_rows"] == route["route_count"], directory, "predicate witness")
-            latest["skipped"] = data["skipped"]
+            latest["inactive_experts"] = data["skipped"]
             latest["untouched"] = data["n_unchanged"]
         elif kind == "state_match":
             insist(data["matched"], directory, "changed cache", data)
@@ -224,7 +224,13 @@ def parse(directory, suite, label, level, threads, phase, rounds, shapes):
 def device_evidence(directory, calls):
     """Info mode only. Firmware records are emitted outside timed campaigns."""
     configs, discovered, boots, done, workers, entries = [], [], [], [], [], []
-    for line in rows(directory / "events.log"):
+    # A long driver may rotate files. Reassemble firmware records by
+    # device timestamp, retaining arrival order on ties.
+    stamp = re.compile(r"\d{4}-\d{2}-\d{2}-\d{2}:\d{2}:\d{2}\.\d+\.\d+")
+    def timekey(text):
+        match = stamp.search(text)
+        return match[0] if match else ""
+    for line in sorted(rows(directory / "events.log"), key=timekey):
         if "Config: threads=" in line:
             configs.append(positive(line.split("Config:", 1)[1]))
         found = re.search(r"Core discovery complete: (\d+) AIC, (\d+) AIV", line)
@@ -253,6 +259,7 @@ def device_evidence(directory, calls):
         roles = sorted(entries[w:w+n], key=lambda x:int(x["tid"]))
         insist([x["tid"] for x in group] == list(range(n)) and
                [int(x["tid"]) for x in roles] == list(range(n)), directory, r["inv"], "worker coverage")
+        insist(len(set(x["cpu"] for x in roles)) == n, directory, r["inv"], "duplicate CPU admission")
         owners = boot["owners"]
         candidates = n - 1 - owners if boot["level"] == 3 else 0
         insist(boot["candidates"] == candidates and
@@ -266,6 +273,11 @@ def device_evidence(directory, calls):
                  m_graphs=background, prepared_graphs=prepared, prep_ticks=sum(x["ticks"] for x in group),
                  max_owner_tasks=max(x["tasks"] for x in group[:owners]),
                  min_owner_tasks=min(x["tasks"] for x in group[:owners]))
+        if "inactive_experts" in r:
+            admitted = r["active"] + r["inactive_experts"]
+            insist(admitted and r["predicates"] % admitted == 0 and
+                   r["skipped"] == r["inactive_experts"] * (r["predicates"] // admitted) and
+                   r["predicates"] > 0, directory, r["inv"],"dispatch predicate count")
         if "observed_owners" in r:
             insist(r["observed_prepared_m"] == min(65535,background) and
                    r["observed_changes"] == min(65535,r["changes"]) and

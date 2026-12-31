@@ -27,7 +27,11 @@ from qualification import validate_card
 PARTS = ["stdout.log", "stderr.log", "events.log"]
 DRIVERS = "arm.sh env.sh onboard.sh cases.py qwen.py trial.py operators.py deepseek.py ds_run.py"
 FIXED = [ROOT/"tools"/k for k in DRIVERS.split()]
-FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json")]
+FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json","preregistration.md")]
+FIXED += [ROOT/"workloads/local.cpp", ROOT/"tools/layered.py"]
+# This extracted block has one tile per expert. Verify dynamic skips against
+# its submitted tasks, not a compiler-internal assumed number of children.
+GUARDED = (ROOT/"workloads/local.cpp").read_text().count(".set_predicate(")
 
 
 def timestamp():
@@ -81,8 +85,9 @@ def validate_job(folder, job, seal, phase="timing"):
     for prev, current in zip(calls, calls[1:]):
         insist(prev["begin_ns"]+prev["chip_ns"] <= current["begin_ns"],folder,"overlap inside worker")
     for c in calls:
-        if c["suite"] == "local" and c["level"] and "skipped" in c:
-            insist(c["observed_skipped"] == c["skipped"] * 6, folder, "unexpected predicate count")
+        if c["suite"] == "local" and c["level"] and "inactive_experts" in c:
+            insist(GUARDED and c["observed_skipped"] == c["inactive_experts"] * GUARDED,
+                   folder, "unexpected predicate count")
     return calls, checks
 
 
@@ -120,7 +125,7 @@ def verify_receipt(folder, job, prev):
 def execute(job, base, dest, prev, seal, retry):
     idx = f"{job['job']:04d}"
     out = dest/idx
-    attempts = list(base.glob(idx+"-*"))
+    attempts = [p for p in base.glob(idx+"-*") if p.name.split("-")[-1].isdigit()]
     if attempts and not retry:
         raise RuntimeError(f"Previous incomplete worker {idx}. Inspect evidence before --retry")
     attempt = base/f"{idx}-{len(attempts)+1}"

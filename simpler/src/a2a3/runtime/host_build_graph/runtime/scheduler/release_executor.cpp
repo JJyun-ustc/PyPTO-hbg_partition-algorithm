@@ -136,13 +136,24 @@ bool Executor::prepare(Runtime &runtime, const GraphImageView &image, uint32_t t
 }
 
 int32_t Executor::materialize(Runtime &runtime, uint32_t thread) {
+    // Non-adaptive surplus participants already initialized their disjoint
+    // metadata slice. They own no cores. Retire through the usual terminal
+    // latch, leaving cleanup to the last participant.
+    if (!candidates_) return 0;
     const auto image = graph_image_view_for_reader(runtime);
     const uint32_t rank = thread - owners();
+    uint64_t polls = 0;
     while (!ctx_->is_completed()) {
         if (rank < grants_.load(std::memory_order_acquire) && prepare(runtime, image, thread)) continue;
-        ++stats_[thread].polls;
+        ++polls;
+#if defined(__aarch64__)
+        // A hint only. No event source is needed for error or shutdown.
+        __asm__ volatile("yield" ::: "memory");
+#else
         SPIN_WAIT_HINT();
+#endif
     }
+    stats_[thread].polls = polls;
     return stats_[thread].count;
 }
 

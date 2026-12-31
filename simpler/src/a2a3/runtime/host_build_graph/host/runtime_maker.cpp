@@ -795,6 +795,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
     runtime->dev.release_address = plan.release ? reinterpret_cast<uint64_t>(device_sm) + image_bytes : 0;
     runtime->dev.release_bytes = static_cast<uint32_t>(release_bytes);
     runtime->dev.release_workspace = static_cast<uint32_t>(release_workspace);
+    runtime->set_scheduler_owners(plan.release ? plan.release->owners : 0);
     if (runtime->dev.release_address % alignof(prg::Channel)) return PTO_RUNTIME_ERR_INTERNAL;
     runtime->set_gm_sm_ptr(device_sm);
     {

@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from evidence import ROOT, LAB, SHAPES, csvout, insist, sha, rows
+from evidence import ROOT, LAB, SHAPES, csvin, csvout, insist, sha, rows
 from qualification import allocations, matrix
 from run_study import manifests, package, write
 
@@ -26,6 +26,16 @@ def confirm(out, key):
 
 def collect(root, output):
     matrix([root/"matrix"/key for key in HISTORY+["U"]+WRAPPED], output)
+    assignments = {}
+    for r in csvin(output/"validation.csv"):
+        if not r["cpu_list"]:
+            continue
+        slots = list(map(int,r["cpu_list"].split()))
+        k = int(r["owners"])
+        key = (r["cubes"],r["vectors"],k)
+        owners = tuple(slots[:k]+slots[-1:])
+        insist(assignments.setdefault(key,owners) == owners,"role migration",key,owners)
+    print("stationary dispatchers and resolver",assignments)
     records = allocations([root/"heap"/key for key in PROBES], output)
     for phase in ("first","repeat","relink"):
         subset = [r for r in records if r["phase"]==phase]

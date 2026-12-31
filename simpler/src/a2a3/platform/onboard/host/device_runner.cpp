@@ -53,6 +53,7 @@
 #include "host/host_graph_runs.h"
 #include "host/host_regs.h"  // Register address retrieval
 #include "host/raii_scope_guard.h"
+#include "host/scheduler_affinity.h"
 #include "host/run_boundary.h"
 #include "utils/fatal_shutdown_latch.h"
 
@@ -194,6 +195,18 @@ int DeviceRunner::fill_persistent_arch_fields(KernelArgs *args, uint64_t device_
     return 0;
 }
 
+namespace {
+// Other orchestration runtimes do not declare fixed scheduler ownership.
+template <class R>
+auto scheduler_owners(const R &runtime, int) -> decltype(runtime.get_scheduler_owners()) {
+    return runtime.get_scheduler_owners();
+}
+template <class R>
+size_t scheduler_owners(const R &, ...) {
+    return 0;
+}
+}  // namespace
+
 int DeviceRunner::ensure_aicpu_topology() {
     if (!aicpu_topology_.empty()) return 0;
     std::vector<simpler::a2a3::AicpuLogicalCpu> topology;
@@ -211,6 +224,20 @@ int DeviceRunner::ensure_aicpu_topology() {
         }
         plan.description += "(last)";
     }
+    std::vector<std::vector<Affinity>> fixed(plans.size());
+    for (size_t i = 1; i < plans.size(); ++i) {
+        fixed[i].resize(i + 1);
+        for (size_t owners = 1; owners < i; ++owners) {
+            auto &order = fixed[i][owners];
+            if (!simpler::host::anchor_dispatch_roles(plans[i].allowed, plans[owners].allowed, order.allowed)) continue;
+            for (size_t j = 0; j < order.allowed.size(); ++j) {
+                if (j) order.description += ", ";
+                order.description += std::to_string(order.allowed[j]);
+            }
+            order.description += "(anchored)";
+        }
+    }
+    anchored_ = std::move(fixed);
     affinity_ = std::move(plans);
     aicpu_topology_ = std::move(topology);
     return 0;
@@ -495,7 +522,11 @@ int DeviceRunner::prepare_execution(
             );
             return PTO_RUNTIME_ERR_INTERNAL;
         }
-        const auto &policy = affinity_[resolved_aicpu - 1];
+        const size_t owners = scheduler_owners(runtime, 0);
+        const auto rank = static_cast<size_t>(resolved_aicpu - 1);
+        if (owners > rank) return PTO_RUNTIME_ERR_INTERNAL;
+        const auto &policy = owners && owners < rank && !anchored_[rank][owners].allowed.empty()
+                                 ? anchored_[rank][owners] : affinity_[rank];
         const auto &allowed = policy.allowed;
         runtime.set_aicpu_thread_num(resolved_aicpu);
         launch_aicpu_num = resolved_aicpu;

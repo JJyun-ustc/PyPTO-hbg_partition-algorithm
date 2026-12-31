@@ -73,14 +73,15 @@ void Executor::observe(uint64_t now) {
         const bool demand = claim_.load(std::memory_order_relaxed) < limit;
         const bool covered = p.visible >= limit;
         p.adaptive.observe(work / batch, p.busy_ticks / batch, candidates_, demand, covered);
-        grants_.store(p.adaptive.enabled, std::memory_order_release);
         p.busy_ticks = 0;
     } else if (!p.adaptive.started && p.visible < length && space_.pending[p.visible] != UINT32_MAX &&
                !p.hardware && p.queued == p.consumed) {
         p.adaptive.start(candidates_, true);
-        grants_.store(p.adaptive.enabled, std::memory_order_release);
     }
-    if (p.visible == length) grants_.store(0, std::memory_order_release);
+    const uint32_t permission = p.visible == length ? 0 : p.adaptive.enabled;
+    if (grants_.load(std::memory_order_relaxed) != permission) {
+        grants_.store(permission, std::memory_order_release);
+    }
 }
 
 bool Executor::finish(uint32_t id) {

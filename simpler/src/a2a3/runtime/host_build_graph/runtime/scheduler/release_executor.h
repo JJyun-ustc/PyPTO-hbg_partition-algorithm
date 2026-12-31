@@ -70,7 +70,8 @@ private:
     static constexpr uint32_t PAUSED = uint32_t{1} << 31;
     alignas(64) std::atomic<uint32_t> claim_{0};
     alignas(64) std::atomic<uint32_t> limit_{0};
-    std::atomic<uint32_t> grants_{0};
+    // Idle materializers read only the stable permit line and terminal flag.
+    alignas(64) std::atomic<uint32_t> grants_{0};
     alignas(64) std::atomic<uint32_t> request_{0};
     std::atomic<uint32_t> go_{0};
     uint32_t command_{};
