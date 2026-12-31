@@ -39,6 +39,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/visibility.py verified
     python3 -B tools/diagrams.py verified
     python3 -B tools/phase_axes.py verified
+    python3 -B tools/mechanisms.py verified
     python3 -B tools/transfer_audit.py transfer
     python3 -B tools/precision.py precision
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
@@ -48,6 +49,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -Bu tools/secondary.py study1
     python3 -Bu tools/temporal.py study1
     python3 -B tools/phase_axes.py verified --timed study1
+    python3 -B tools/mechanisms.py verified --timed study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"
