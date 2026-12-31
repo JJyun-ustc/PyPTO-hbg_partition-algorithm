@@ -153,7 +153,7 @@ wide 与 head256 的节点数相同，访问几何和单次核成本不同。另
 
 ### 2.6　同输入的重复性与数值判据
 
-[独立 CPU 验证](tools/operator_bytes.py)在两个新进程分别按 Graph 配置正序和 Flat 反序调用原始生成器。W3、W4 的 27 个输入参数集及对应的 PyTorch 输出摘要逐项一致。又用另一对进程重做，结果相同。参见 [Graph 清单](raw/operators/graph.csv)、[Flat 清单](raw/operators/flat.csv)与[复测日志](raw/operators/bytes2.log)。正式试验在每进程每配置的计时前对实际生成的两份数据重做一样的检查。
+[独立 CPU 验证](tools/operator_bytes.py)在两个新进程分别按 Graph 配置正序和 Flat 反序调用原始生成器。W3、W4 的 27 个输入参数集及对应的 PyTorch 输出摘要逐项一致。又用另一对进程重做，结果相同。参见 [Graph 清单](raw/operators/graph.csv)、[Flat 清单](raw/operators/flat.csv)与[复测日志](raw/operators/bytes2.log)。正式试验在每个进程、每个配置计时前计算实际生成输入和 Golden 的摘要，进程结束后、回执接纳前逐项比对。摘要计算和比对均不进入计时。
 
 资格检查保存了每项输出相对参照的最大和平均误差。[两轮资格比较](results/verified/regression.csv)核对配置、计数、结构和比较范围。两轮共用 72 次历史臂回执，U 的 716 次为修正后重新执行。每轮 1,252 项比较中，940 项两项误差统计均相同，其中 216 项来自共用的历史臂。其余 312 项包括 192 项 U 的 W1 输出和 120 项 W3 输出，均通过原比较器，但至少一项统计量发生变化。即使只看同一轮、同一配置内的[两次连续输出](results/precision/qualification-pairs.csv)，W1 的 96 个 U 输出对和 W3 的 60 个输出对也都出现误差统计差异。误差统计相等不足以推出输出逐位相等。
 

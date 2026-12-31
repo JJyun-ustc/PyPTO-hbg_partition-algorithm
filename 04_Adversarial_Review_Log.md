@@ -82,3 +82,19 @@
 ### 最终资格矩阵
 
 [完整 394 格](results/verified/gate-summary.csv)复核通过。保留五套历史臂的原始有效回执，72 次，不宣称重新执行。U 的 716 次及其强序见证、7 个分配探针进程均在修复后重新取得。93 个热窗中 HBG 系统堆、rtMalloc 和 rtFree 均未观测到调用。另有 [24 次相同设备输入复测](results/precision/summary.csv)。W1 和 W3 存在通过原容差但位模式不同的输出，兼容或 Flat 路径也有此现象。详见 [03 第 2 节](03_Official_Workloads_910B2_Evaluation.md)。正式进程另对实际生成的 W3、W4 张量与 Golden 逐项核验摘要，放在 `Worker.run` 窗口之外。
+
+### 复审中的动态加载补漏
+
+在 `89cf6ff` 的复核中，审计员另指出 HBG 的 [Qwen 入口](simpler/examples/a2a3/host_build_graph/qwen3_14b_decode/main.py) 动态加载 [TMR 驱动](simpler/examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py)。原冻结范围没有包括后者。以下为复审中的即时意见原文。
+
+> 89cf6ff 复查，首审 P0、两项 P1 的实际修正和 141+93 热窗已核实有效。计时冻结仍有一处可直接补齐，run_study.py:91 的 652 份 Python 文件漏了六树 examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py。HBG main.py:19,25–35 明确动态载入该文件，真正 _compare_tensor、_build_config 与参数驱动都在这里。请将 6 个该文件加入 installed()，或整 examples/a2a3 加入，并同步 04 的计数，建议同时加各 .venv 的 _simpler_editable.py 与 .pth 和 activate 入口摘要。我将继续看实际安装映射和强序明细，可同轮复查增量。
+
+`5358b95` 扩展了[安装检查](tools/run_study.py)和[原始来源对照](tools/collect.py)。对交付树与两份独立私有重建[分别复核](raw/tests/import-paths.csv)，三次均为 768 项安装记录、666 份项目 Python 源码。
+
+另据复审时的时间边界核对，03 第 2.6 节已分清计算摘要和比对摘要的时机。以下是审计员第二条即时反馈。
+
+> 5358b95 的安装项、历史原树、editable 字典、6 个 TMR 入口和 584 项计划均已独立重算通过。03:156 的末句建议更精确写成“正式试验在每个进程、每个配置计时前计算实际生成输入和 Golden 的摘要，进程结束后、回执接纳前逐项比对。摘要计算和比对均不进入计时。”实际代码 operators.py:43–47 生成，run_study.py:126–144、220–234 再比对。这是表述细节，不阻断准入。
+
+### 复算及工作区记录
+
+在独立克隆移开全部结果，按[复算入口](reproduce.sh)逐个调用资格分析脚本，34 份文件重新生成，递归比较一致。[复算日志](raw/tests/gate-regenerate.log)保留。第一次启动这个辅助检查时，子 shell 未继承工作区变量，导致 `/tmp/verified-reparse` 空目录误建。Git 因空的来源路径退出，未写入项目文件。确认实际绝对路径、非符号链接和创建时间后用 `rmdir` 移除该空目录，修复启动器并检查根目录。后一次的独立克隆、所有安装和测量都在 `/data/hbg/unified-v4` 下。
