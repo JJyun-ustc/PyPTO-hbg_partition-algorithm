@@ -10,7 +10,7 @@
 |[02　PRG-IR 与运行时](02_HBG_Unified_Architecture.md)|定义、反例、内存与进展不变量、四级实现和退化边界|
 |[03　单卡正式评测](03_Official_Workloads_910B2_Evaluation.md)|正确性、冷绑定、稳态与 P99、配对消融、4T/6T、相变和限制|
 |[04　独立审查日志](04_Adversarial_Review_Log.md)|原始审稿意见、返工和异常处理|
-|[统计登记](study/preregistration.md)及[计数口径](study/counters.md)|先验计划、采样单位、停止规则、带宽假设与不能推出的结论|
+|[统计登记](study/preregistration.md)、[计数口径](study/counters.md)与[辅助诊断](study/secondary.md)|先验计划、采样单位、停止规则、带宽假设与不能推出的结论|
 
 ## 一键复现
 
@@ -24,10 +24,10 @@ bash reproduce.sh analyze
 
 |命令|作用|
 |---|---|
-|`bash reproduce.sh verify`|校验 [SHA256SUMS](SHA256SUMS) 中每个发布文件|
+|`bash reproduce.sh verify`|校验 [SHA256SUMS](SHA256SUMS) 的文件清单与实际内容，并对照当前 Git 索引|
 |`bash reproduce.sh analyze`|克隆到独立目录，移开已有结果表，从封存的日志、配置与回执重新生成，比较每张表的实际内容，压缩表解压后比对|
 |`bash reproduce.sh build`|从源码重新生成边界包装、重建 O/F/C/D2/ZW2/U、编译官方 callable、运行优化版与消毒器测试、原生测试、静态调用和核载荷核验|
-|`bash reproduce.sh qualify`|包含 build，重建输入与单卡参考，执行独立数值门禁和 LD_PRELOAD 分配审计|
+|`bash reproduce.sh qualify`|包含 build，重建输入与单卡参考，执行独立数值门禁、不同主机传输策略和延迟回读测试、LD_PRELOAD 分配审计与逐项证据核验|
 |`bash reproduce.sh full`|包含 qualify，按相同顺序、剂量与完整双块数重新上卡，再还原统计。新的结果在副本 `results/replay/`，不能期望硬件时延逐位相同|
 
 保留 Git 历史以支持离线克隆、集成补丁和基座比较。校验表覆盖受版本控制的文件，不循环签入自身，也不包含可再生的 .venv、build、外部宿主工作区和 Git 元数据。输入与首次参考另有[完整清单](raw/inputs/inputs.sha256)。外层 HBG 原始工作区内可运行 `cd /data/hbg/unified-v4 && sha256sum --quiet -c delivery/raw/inputs/inputs.sha256` 逐件验证。构建依赖本机已安装的 CANN、Python 环境、编译工具、`/data/hbg/isa`、`repo/work` 与 `official_simpler_examples`。m 的原始 fixture 来自 `/data/hbg/run/work/tmp`。裁剪版缺少部分 C++ 测试工具，依赖脚本在私有目录校验上游文件和发行版软件包，首次获取可能需要对上游和 openEuler 镜像的只读网络访问。

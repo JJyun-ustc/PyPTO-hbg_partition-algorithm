@@ -7,6 +7,7 @@ cd "$here"
 mode=${1:-verify}
 case "$mode" in verify|analyze|build|qualify|full) ;; *) echo 'verify | analyze | build | qualify | full' >&2; exit 2 ;; esac
 sha256sum --quiet -c SHA256SUMS
+python3 -B tools/seal.py --verify
 echo "Published file checks passed"
 if [[ "$mode" == verify ]]; then exit 0; fi
 blocks=$(python3 -B -c 'import csv;print(max(int(j["block"]) for j in csv.DictReader(open("results/study1/workers.csv"))))')
@@ -37,6 +38,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/gates.py verified --baseline gate2_initial
     python3 -B tools/visibility.py verified
     python3 -B tools/diagrams.py verified
+    python3 -B tools/phase_axes.py verified
     python3 -B tools/transfer_audit.py transfer
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
@@ -44,6 +46,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -Bu tools/crosscheck.py study1
     python3 -Bu tools/secondary.py study1
     python3 -Bu tools/temporal.py study1
+    python3 -B tools/phase_axes.py verified --timed study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"

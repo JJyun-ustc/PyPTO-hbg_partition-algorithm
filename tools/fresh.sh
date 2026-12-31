@@ -56,6 +56,7 @@ python3 -B tools/witness.py replay_gate
 python3 -B tools/gates.py replay_gate --baseline verified
 python3 -B tools/visibility.py replay_gate
 python3 -B tools/diagrams.py replay_gate
+python3 -B tools/phase_axes.py replay_gate
 if [[ "$1" == qualify ]]; then exit 0; fi
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"
@@ -64,3 +65,4 @@ python3 -Bu tools/estimate.py replay
 python3 -Bu tools/crosscheck.py replay --gate replay_gate
 python3 -Bu tools/secondary.py replay --gate replay_gate
 python3 -Bu tools/temporal.py replay
+python3 -B tools/phase_axes.py replay_gate --timed replay
