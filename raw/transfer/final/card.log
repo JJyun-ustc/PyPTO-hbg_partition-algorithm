@@ -1,0 +1,162 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 90.9                 42                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3403 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T17:50:08Z
+Thu Dec 31 17:50:08 UTC 2026
+RUN 0 0 HBG 204
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+RUN 5 5 HBG 0
+RUN 6 0 HBG 0
+RUN 7 1 HBG 0
+RUN 8 2 HBG 0
+RUN 9 3 HBG 0
+RUN 10 4 HBG 0
+RUN 11 5 HBG 0
+RUN 12 0 HBG 0
+RUN 13 1 HBG 0
+RUN 14 2 HBG 0
+RUN 15 3 HBG 0
+RUN 16 4 HBG 0
+RUN 17 5 HBG 0
+RUN 18 0 HBG 0
+RUN 19 1 HBG 0
+RUN 20 2 HBG 0
+RUN 21 3 HBG 0
+RUN 22 4 HBG 0
+RUN 23 5 HBG 0
+RUN 24 0 HBG 0
+RUN 25 1 HBG 0
+RUN 26 2 HBG 0
+RUN 27 3 HBG 0
+RUN 28 4 HBG 0
+RUN 29 5 HBG 0
+RUN 30 0 HBG 0
+RUN 31 1 HBG 0
+RUN 32 2 HBG 0
+RUN 33 3 HBG 0
+RUN 34 4 HBG 0
+RUN 35 5 HBG 0
+RUN 36 0 HBG 6
+RUN 37 1 HBG 0
+RUN 38 2 HBG 0
+RUN 39 3 HBG 0
+RUN 40 4 HBG 0
+RUN 41 5 HBG 0
+RUN 42 0 HBG 0
+RUN 43 1 HBG 0
+RUN 44 2 HBG 0
+RUN 45 3 HBG 0
+RUN 46 4 HBG 0
+RUN 47 5 HBG 0
+RUN 48 0 HBG 0
+RUN 49 1 HBG 0
+RUN 50 2 HBG 0
+RUN 51 3 HBG 0
+RUN 52 4 HBG 0
+RUN 53 5 HBG 0
+RUN 54 0 HBG 0
+RUN 55 1 HBG 0
+RUN 56 2 HBG 0
+RUN 57 3 HBG 0
+RUN 58 4 HBG 0
+RUN 59 5 HBG 0
+RUN 60 0 HBG 0
+RUN 61 1 HBG 0
+RUN 62 2 HBG 0
+RUN 63 3 HBG 0
+RUN 64 4 HBG 0
+RUN 65 5 HBG 0
+RUN 66 0 HBG 0
+RUN 67 1 HBG 0
+RUN 68 2 HBG 0
+RUN 69 3 HBG 0
+RUN 70 4 HBG 0
+RUN 71 5 HBG 0
+RUN 72 0 HBG 0
+RUN 73 1 HBG 0
+RUN 74 2 HBG 0
+RUN 75 3 HBG 0
+RUN 76 4 HBG 0
+RUN 77 5 HBG 0
+RUN 78 0 HBG 0
+RUN 79 1 HBG 0
+RUN 80 2 HBG 0
+RUN 81 3 HBG 0
+RUN 82 4 HBG 0
+RUN 83 5 HBG 0
+RUN 84 0 HBG 0
+RUN 85 1 HBG 0
+RUN 86 2 HBG 0
+RUN 87 3 HBG 0
+RUN 88 4 HBG 0
+RUN 89 5 HBG 0
+RUN 90 0 HBG 0
+RUN 91 1 HBG 0
+RUN 92 2 HBG 0
+RUN 93 3 HBG 0
+RUN 94 4 HBG 0
+RUN 95 5 HBG 0
+RUN 96 0 HBG 0
+RUN 97 1 HBG 0
+RUN 98 2 HBG 0
+RUN 99 3 HBG 0
+RUN 100 4 HBG 0
+RUN 101 5 HBG 0
+RUN 102 0 HBG 0
+RUN 103 1 HBG 0
+RUN 104 2 HBG 0
+RUN 105 3 HBG 0
+RUN 106 4 HBG 0
+RUN 107 5 HBG 0
+RUN 108 0 HBG 0
+RUN 109 1 HBG 0
+RUN 110 2 HBG 0
+RUN 111 3 HBG 0
+RUN 112 4 HBG 0
+RUN 113 5 HBG 0
+RUN 114 0 HBG 0
+RUN 115 1 HBG 0
+RUN 116 2 HBG 0
+RUN 117 3 HBG 0
+RUN 118 4 HBG 0
+RUN 119 5 HBG 0
+RUN 120 0 HBG 0
+RUN 121 1 HBG 0
+RUN 122 2 HBG 0
+RUN 123 3 HBG 0
+RUN 124 4 HBG 0
+RUN 125 5 HBG 0
+RUN 126 0 HBG 0
+RUN 127 1 HBG 0
+RUN 128 2 HBG 0
+RUN 129 3 HBG 0
+RUN 130 4 HBG 0
+RUN 131 5 HBG 0
+RUN 132 0 HBG 0
+RUN 133 1 HBG 0
+RUN 134 2 HBG 0
+RUN 135 3 HBG 0
+RUN 136 4 HBG 0
+RUN 137 5 HBG 0
+RUN 138 0 HBG 0
+RUN 139 1 HBG 0
+RUN 140 2 HBG 0
+RUN 141 3 HBG 0
+RUN 142 4 HBG 0
+RUN 143 5 HBG 0
+Thu Dec 31 17:50:26 UTC 2026
+SUCCESS PA transfer lifetimes

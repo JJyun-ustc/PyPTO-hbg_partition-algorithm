@@ -1,0 +1,49 @@
+Thu Dec 31 17:42:49 UTC 2026
+Building U in /data/hbg/unified-v4/delivery/simpler
+Thu Dec 31 17:42:49 UTC 2026
+/data/hbg/unified-v4/delivery/simpler/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/delivery/simpler
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=35585761 sha256=127272e352069c96d7a88b03ba1ea735cc69bf27114a8ec3abf4fa6eecee43b6
+  Stored in directory: /data/hbg/unified-v4/tmp/pip-ephem-wheel-cache-j_t1m1vh/wheels/6b/fe/d7/57127e6df457bd8e774858e29b7bfb8ebc7378b28fcf430229
+Successfully built simpler
+Installing collected packages: simpler
+  Attempting uninstall: simpler
+    Found existing installation: simpler 0.1.0
+    Uninstalling simpler-0.1.0:
+      Successfully uninstalled simpler-0.1.0
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/delivery/simpler/simpler_setup/__init__.py
+Thu Dec 31 17:44:01 UTC 2026
+Compiling Qwen U
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified 5e1b12176f
+Compiling attention_flat 4
+Compiled attention_flat 6fda6b86f3
+Compiling attention_graph 4
+Compiled attention_graph 22df801d88
+Compiling bgemm_flat 2
+Compiled bgemm_flat c36bd809b2
+Compiling bgemm_graph 2
+Compiled bgemm_graph 82892b5ac7
+Compiling stack 368
+Compiled stack 85aa9cd3cb
+Compiling local 368
+Compiled local 1d71f14f3e
+Compiling routing 368
+Compiled routing b0cb12db2b
+qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
+deepseek 368 full payload matching reference [368, 368, 368]
+attention 4 full payload matching reference [4, 4]
+bgemm 2 full payload matching reference [2, 2]
+16 entry functions 25 sites 19 reachable by a direct path including errors
+60 files {'allocation-review': 98, 'switch-review': 4}
+Thu Dec 31 17:48:25 UTC 2026

@@ -82,6 +82,12 @@ def installed(data):
         bindings=list((home/".venv/lib").glob("python*/site-packages/_task_interface*.so"))
         insist(len(bindings)==1,label,"binding installation")
         paths.add(bindings[0])
+    # Also pin the official oracle implementations, import helpers and the
+    # per-baseline host-side Python packages loaded by the editable installs.
+    for label in {job["label"] for job in data}:
+        home=ROOT/"simpler" if label=="U" else LAB/"work"/label
+        for sub in ("python","simpler_setup","examples/a2a3/host_build_graph"):
+            paths.update(p for p in (home/sub).rglob("*.py") if p.is_file())
     return {str(path.relative_to(LAB)):sha(path) for path in sorted(paths)}
 
 
@@ -205,7 +211,9 @@ def launch(args):
         info = path.stat()
         prior[path] = (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
     binaries=installed(data)
-    print("verified",len(prior),"input files and",len(binaries),"build products",flush=True)
+    n_source=sum(k.endswith(".py") for k in binaries)
+    print("verified",len(prior),"input files,",len(binaries)-n_source,"build products and",
+          n_source,"Python sources",flush=True)
     for name in binaries:
         path=LAB/name
         info=path.stat()

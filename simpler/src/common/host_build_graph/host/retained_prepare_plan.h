@@ -42,20 +42,22 @@ struct RetainedHostPrepareState {
     int diagnostic_outcome{static_cast<int>(simpler::dfx::host_graph::TakeOutcome::NotCaptured)};
 
     Runtime::RunImagePublication publication{};
-    std::vector<TensorLease> leases;
+    Runtime::LeaseLedger leases;
 
     void park(Runtime &runtime) {
         graph_section_source = runtime.get_graph_section_source();
         graph_section_base = runtime.get_graph_section_base();
         graph_section_bytes = runtime.get_graph_section_bytes();
         publication = runtime.take_pending_publication();
-        leases = std::move(runtime.tensor_leases());
+        leases = runtime.tensor_leases();
+        runtime.tensor_leases().clear();
     }
     void resume(Runtime &runtime) {
         runtime.publish_graph_section(graph_section_source, graph_section_base, graph_section_bytes);
         runtime.restore_pending_publication(std::move(publication));
         publication = {};
-        runtime.tensor_leases() = std::move(leases);
+        runtime.tensor_leases() = leases;
+        leases.clear();
     }
 };
 

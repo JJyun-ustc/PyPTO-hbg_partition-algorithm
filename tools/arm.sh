@@ -22,6 +22,10 @@ if [[ $label == U ]]; then
     export HBG_OPT_LEVEL="$level"
     if [[ $mode == audit || $mode == matrix ]]; then export HBG_VERIFY_ORDER=1; fi
 fi
+if [[ $mode == timing && ( -n "${LD_PRELOAD:-}" || -n "${HBG_HEAP_DIAGNOSTIC:-}" || -n "${PYTHONOPTIMIZE:-}" ) ]]; then
+    echo 'Refusing inherited preload, heap probe or Python optimization in timed arm.' >&2
+    exit 2
+fi
 runner="$suite"
 extra=()
 IFS=, read -r -a shapes <<< "$shape"

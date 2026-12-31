@@ -374,6 +374,48 @@ void publication() {
     for (auto &worker : workers) worker.join();
 }
 
+void audit_omissions() {
+    // Mutate only the lowered edge set. There are no buffer conflicts that
+    // could independently force the intended order in these unit assertions.
+    for (int missing = -1; missing != 5; ++missing) {
+        Scratch arena;
+        Compiler c(arena);
+        assert(c.configure({20, 40, 4}, 128, Level::Release));
+        assert(c.shell(1, false) && c.shell(1, false) && c.shell(2, true));
+        const uint32_t first = c.shells.back().first;
+        const uint32_t join = c.shells.back().terminal();
+        c.obligations.push_back({0, first, "explicit"});
+        c.obligations.push_back({1, first + 1, "PARAM"});
+        c.obligations.push_back({first, first + 1, "CSR"});
+        if (missing != 0) assert(c.depend(0, first, true));
+        if (missing != 1) assert(c.depend(missing == 2 ? 0 : 1, first + 1, true));
+        if (missing != 3) assert(c.depend(first, first + 1, true));
+        if (missing == 4) c.inputs[join].pop_back();
+        Bytes image;
+        View view{};
+        assert(c.liveness() && c.lower() && c.serialize(image));
+        assert(view.attach(reinterpret_cast<const Program *>(image.data()), image.size()));
+        assert(c.validate(view, false));  // CSR alone agrees with erroneous lowering.
+        assert(c.validate(view, true) == (missing < 0));
+        if (missing >= 0) {
+            const char *why[] = {"explicit", "PARAM", "PARAM", "CSR", "incomplete invocation join"};
+            assert(c.error && std::strcmp(c.error, why[missing]) == 0);
+        }
+    }
+}
+
+void measured_admission() {
+    using simpler::host::measured_partition;
+    assert(measured_partition(0, 0, 0, 0, 0, 0));
+    assert(!measured_partition(1, 0, 40, 20, 1, 2));
+    assert(!measured_partition(1, 20, 0, 20, 1, 2));
+    assert(!measured_partition(1, 20, 39, 20, 1, 2));
+    assert(!measured_partition(1, 20, 40, 0, 1, 2));
+    assert(!measured_partition(4, 3, 6, 3, 1, 2));
+    assert(measured_partition(3, 20, 40, 20, 1, 2));
+    assert(measured_partition(3, 24, 48, 24, 1, 2));
+}
+
 void adaptive() {
     Adaptive inactive{};
     inactive.start(2, false);
@@ -427,6 +469,8 @@ int main() {
     compression();
     gates();
     publication();
+    audit_omissions();
+    measured_admission();
     adaptive();
-    std::puts("PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive");
+    std::puts("PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive strong_order measured_admission");
 }

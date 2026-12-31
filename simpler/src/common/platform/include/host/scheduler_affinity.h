@@ -18,6 +18,14 @@
 
 namespace simpler::host {
 
+// A compatibility launch may use its platform ceiling when ACL cannot
+// report limits. Exclusive owners require positive stream measurements.
+constexpr bool measured_partition(size_t owners, uint32_t cubes, uint32_t vectors, uint32_t clusters,
+                                  uint32_t cube_width, uint32_t vector_width) {
+    return !owners || (clusters && cube_width && vector_width && owners <= clusters &&
+                       clusters <= cubes / cube_width && clusters <= vectors / vector_width);
+}
+
 // The host picks an allowed set first. If it contains the compact set for
 // the persistent roles, keep that order for the schedulers and the final
 // resolver, inserting surplus participants immediately before the latter.

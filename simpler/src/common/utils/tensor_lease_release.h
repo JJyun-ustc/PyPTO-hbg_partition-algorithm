@@ -31,7 +31,8 @@ struct TensorLeaseReleaseCounts {
  * the host API. Reports counts rather than logging them — the runtimes that
  * call it do not share one logging backend.
  */
-inline TensorLeaseReleaseCounts release_tensor_leases(std::vector<TensorLease> &leases, const HostApi *api) {
+template <class Ledger>
+inline TensorLeaseReleaseCounts release_tensor_leases(Ledger &leases, const HostApi *api) {
     TensorLeaseReleaseCounts counts;
     for (TensorLease &lease : leases) {
         if (lease.dev_ptr == nullptr) {

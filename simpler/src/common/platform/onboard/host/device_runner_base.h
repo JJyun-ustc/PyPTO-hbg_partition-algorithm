@@ -288,8 +288,10 @@ public:
     void release_native_run_reservation(const void *owner);
     void release_native_run_observation(const void *owner);
     bool owns_native_run_observation(const void *owner) const;
-    bool
-    retire_run_workspace(uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging);
+    bool retire_run_workspace(
+        uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging,
+        const PreparedRunResources *reader = nullptr
+    );
     bool native_runs_outstanding() const;
     struct RunStreams;
     // Only fresh callable additions may ignore already-retired observer debt.

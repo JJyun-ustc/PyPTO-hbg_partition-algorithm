@@ -20,8 +20,11 @@ LOGS = LAB / "logs"
 
 
 def require_card():
+    if not __debug__:
+        raise RuntimeError("Python assertions must be enabled for all correctness and timing checks")
     lock = os.fstat(int(os.environ["HBG_LOCK_FD"]))
-    assert __debug__ and os.path.samestat(lock, os.stat("/data/hbg/check.lock"))
+    if not os.path.samestat(lock, os.stat("/data/hbg/check.lock")):
+        raise RuntimeError("invalid card lock descriptor")
     torch.set_num_threads(4)
     assert Path.cwd().resolve().is_relative_to(LAB)
 

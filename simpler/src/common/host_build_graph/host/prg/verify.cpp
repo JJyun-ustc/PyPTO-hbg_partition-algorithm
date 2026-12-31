@@ -83,6 +83,25 @@ bool Compiler::validate(const View &view, bool audit) {
             to[from / 64] |= uint64_t{1} << (from % 64);
         }
     }
+    auto implies = [&](uint32_t from, uint32_t to) {
+        return from < to && to < nodes.size() &&
+               (closure[to * words + from / 64] & (uint64_t{1} << (from % 64)));
+    };
+    for (const auto &item : obligations) {
+        if (!implies(item.from, item.to)) return reject(item.reason);
+    }
+    // The final shell geometry, not the join input row, specifies who is
+    // owed completion. A missing join predecessor must fail even if no
+    // explicit edge or data conflict ever mentioned this member.
+    for (uint32_t k = 0; k < view.header->shells.length; ++k) {
+        const Shell &s = view.shells[k];
+        if (!s.graph) continue;
+        if (s.size < 2 || !view.header->nodes.contains(s.first, s.size) ||
+            !view.groups[view.nodes[s.terminal()].group].join) return reject("missing invocation join");
+        for (uint32_t j = s.first; j < s.terminal(); ++j) {
+            if (!implies(j, s.terminal())) return reject("incomplete invocation join");
+        }
+    }
     for (const RemovedEdge &edge : elided) {
         if (edge.source >= edge.target || edge.target >= nodes.size() ||
             !(closure[edge.target * words + edge.source / 64] & (uint64_t{1} << (edge.source % 64)))) {

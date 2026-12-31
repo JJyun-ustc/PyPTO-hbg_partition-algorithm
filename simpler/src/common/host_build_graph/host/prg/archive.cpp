@@ -15,6 +15,7 @@
 #include "common/unified_log.h"
 #include "host_build_graph/host/graph_cache.h"
 #include "host_build_graph/host/prg/recipe.h"
+#include "host_build_graph/host/prg/order_audit.h"
 
 namespace simpler::hbg::prg {
 
@@ -496,11 +497,15 @@ bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t c
         View view{};
         if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
             !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
-            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) || !compiler.validate(view, audit)) {
+            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
+            (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
             if (compiler.error) error = compiler.error;
             return false;
         }
-        if (audit) inventory(compiler, sm, state, bodies);
+        if (audit) {
+            LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
+            inventory(compiler, sm, state, bodies);
+        }
         fingerprint = signature.digest();
         audited = audit;
     }

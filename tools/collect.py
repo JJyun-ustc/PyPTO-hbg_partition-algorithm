@@ -28,6 +28,9 @@ def recover(name, blocks):
     if name=="study1":
         platform=json.loads((ROOT/"audit/platform.json").read_text())
         insist(identity["machine"]==platform["hostname_sha256"],"host differed from qualification")
+    for entry,digest in identity["installed"].items():
+        if entry.startswith("delivery/") and entry.endswith(".py"):
+            insist(sha(ROOT/entry.removeprefix("delivery/"))==digest,"modified oracle or package",entry)
     seal = identity["seal"]
     for name, digest in seal.items():
         if not name.startswith("build/"):

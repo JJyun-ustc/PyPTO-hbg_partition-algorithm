@@ -523,6 +523,12 @@ int DeviceRunner::prepare_execution(
             return PTO_RUNTIME_ERR_INTERNAL;
         }
         const size_t owners = scheduler_owners(runtime, 0);
+        const uint32_t clusters = runtime.get_worker_count() / PLATFORM_CORES_PER_BLOCKDIM;
+        if (!simpler::host::measured_partition(owners, max_cube_cores_, max_vector_cores_, clusters,
+                                               PLATFORM_AIC_CORES_PER_BLOCKDIM, PLATFORM_AIV_CORES_PER_BLOCKDIM)) {
+            LOG_ERROR("PRG needs measured stream capacity for every assigned cluster");
+            return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
+        }
         const auto rank = static_cast<size_t>(resolved_aicpu - 1);
         if (owners > rank) return PTO_RUNTIME_ERR_INTERNAL;
         const auto &policy = owners && owners < rank && !anchored_[rank][owners].allowed.empty()

@@ -18,6 +18,7 @@
 #include <cstring>
 #include <dlfcn.h>
 #include <execinfo.h>
+#include <runtime/mem.h>
 #include <unistd.h>
 
 extern "C" {
@@ -115,12 +116,42 @@ extern "C" int posix_memalign(void **dest, size_t alignment, size_t bytes) noexc
     return 0;
 }
 
+// Mirror the exact CANN API used by MemoryAllocator::Reservation::commit_alloc.
+// The diagnostic worker loads libruntime locally. Resolve its real symbol by
+// handle (not RTLD_DEFAULT, which would select this interposer again).
+namespace {
+std::atomic<uint64_t> device_requests{0}, device_bytes{0}, device_releases{0};
+void *provider() {
+    static void *handle = dlopen("libruntime.so", RTLD_LAZY | RTLD_NOLOAD);
+    if (!handle) _exit(111);
+    return handle;
+}
+}  // namespace
+
+extern "C" rtError_t rtMalloc(void **out, uint64_t bytes, rtMemType_t kind, uint16_t module) {
+    static auto backend = reinterpret_cast<decltype(&rtMalloc)>(dlsym(provider(), "rtMalloc"));
+    if (!backend || backend == &rtMalloc) _exit(112);
+    if (enabled.load(std::memory_order_acquire)) {
+        ++device_requests;
+        device_bytes += bytes;
+    }
+    return backend(out, bytes, kind, module);
+}
+
+extern "C" rtError_t rtFree(void *ptr) {
+    static auto backend = reinterpret_cast<decltype(&rtFree)>(dlsym(provider(), "rtFree"));
+    if (!backend || backend == &rtFree) _exit(113);
+    if (enabled.load(std::memory_order_acquire)) ++device_releases;
+    return backend(ptr);
+}
+
 extern "C" void watch_begin() {
     void *frames[DEPTH];
     backtrace(frames, DEPTH);
     acquire();
     memset(records, 0, sizeof(records));
     lost = 0;
+    device_requests = device_bytes = device_releases = 0;
     enabled.store(true, std::memory_order_release);
     release();
 }
@@ -148,4 +179,6 @@ extern "C" void watch_end(int index) {
         std::fprintf(stderr, "\n");
     }
     std::fprintf(stderr, "HEAP_TOTAL %d %lu %lu\n", index, total, lost);
+    std::fprintf(stderr, "HEAP_DEVICE %d %lu %lu %lu\n", index, device_requests.load(),
+                 device_bytes.load(), device_releases.load());
 }

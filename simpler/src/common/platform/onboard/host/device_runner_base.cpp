@@ -4090,7 +4090,9 @@ int DeviceRunnerBase::retain_prepared_run_resources(
         resources->callable_ = callable->second.use;
     }
     auto temporary = temporary_storage_[slot];
-    if (temporary->base != nullptr && workspace_.owns(temporary->base)) {
+    // A successor with no transfers may share an older read-only generation.
+    // Its backing lease must remain immutable while a reader can inspect it.
+    if (temporary->base != nullptr && !temporary->backing && workspace_.owns(temporary->base)) {
         temporary->backing = workspace_.retain_backing(temporary->base);
         if (!temporary->backing) return PTO_RUNTIME_ERR_INVALID_STATE;
     }
@@ -6157,13 +6159,19 @@ void DeviceRunnerBase::release_native_run_reservation(const void *owner) {
 }
 
 bool DeviceRunnerBase::retire_run_workspace(
-    uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging
+    uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging,
+    const PreparedRunResources *reader
 ) {
     if (!workspace_.retire_execution(slot, run_epoch)) return false;
     if (retired_unmanaged_staging != nullptr) *retired_unmanaged_staging = nullptr;
     if (retain_host_outputs && temporary_storage_[slot]->base != nullptr) {
-        // Detach the slot alias while the original preparation keeps its IO
-        // allocation. Final observation must never free a successor's staging.
+        // A published preparation owns this exact generation until after D2H.
+        // Keep the cache alias. Every nonempty writer goes through
+        // acquire_retained_temp, which detaches under prepared_storage_mutex_
+        // if that reader (or any other observer) is still alive. In the serial
+        // case the reader already left, so its current backing can be reused.
+        if (reader && reader->temporary_ == temporary_storage_[slot]) return true;
+        // Preserve the eager path for preparations without this witness.
         if (detach_retained_temporary(slot) != 0) return false;
     }
     return true;

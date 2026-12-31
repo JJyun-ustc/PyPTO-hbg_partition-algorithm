@@ -35,7 +35,8 @@
  * further ones — a partially staged input set must not be launched. The ledger
  * and the buffers behind it are left standing for the caller to release.
  */
-inline int copy_in_tensor_leases(const std::vector<TensorLease> &leases, const HostApi *api) {
+template <class Ledger>
+inline int copy_in_tensor_leases(const Ledger &leases, const HostApi *api) {
     for (const TensorLease &lease : leases) {
         if (!lease.needs_copy_in || lease.size == 0) {
             continue;

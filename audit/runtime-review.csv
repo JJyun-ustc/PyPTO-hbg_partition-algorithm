@@ -31,12 +31,12 @@ simpler/src/common/host_build_graph/host/graph_submit.cpp,1028,allocation-review
 simpler/src/common/host_build_graph/host/orchestration/graph_config.h,192,allocation-review,auto owned = std::allocate_shared<ConfigT>(
 simpler/src/common/host_build_graph/host/orchestration/graph_config.h,195,allocation-review,"registry.emplace(digest, RetainedGraphConfig{graph_id, graph_key, std::move(owned), {}});"
 simpler/src/common/host_build_graph/host/orchestration/graph_config.h,209,allocation-review,auto copy = std::allocate_shared<Job>(
-simpler/src/common/host_build_graph/host/prg/archive.cpp,34,allocation-review,fields_.resize(cursor_ + length);
-simpler/src/common/host_build_graph/host/prg/archive.cpp,53,allocation-review,fields_.resize(cursor_);
-simpler/src/common/host_build_graph/host/prg/archive.cpp,227,allocation-review,"c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false});"
-simpler/src/common/host_build_graph/host/prg/archive.cpp,240,allocation-review,"c.accesses.push_back({operand, id, true, false, false, true, initialized, true});"
-simpler/src/common/host_build_graph/host/prg/archive.cpp,425,allocation-review,"uses.push_back({task.kernel_id[lane], static_cast<uint32_t>(task.logical_block_num), guarded});"
-simpler/src/common/host_build_graph/host/prg/archive.cpp,454,allocation-review,"uses.push_back({descriptor.kernel_id[lane], static_cast<uint32_t>(slot.logical_block_num),"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,35,allocation-review,fields_.resize(cursor_ + length);
+simpler/src/common/host_build_graph/host/prg/archive.cpp,54,allocation-review,fields_.resize(cursor_);
+simpler/src/common/host_build_graph/host/prg/archive.cpp,228,allocation-review,"c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,241,allocation-review,"c.accesses.push_back({operand, id, true, false, false, true, initialized, true});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,426,allocation-review,"uses.push_back({task.kernel_id[lane], static_cast<uint32_t>(task.logical_block_num), guarded});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,455,allocation-review,"uses.push_back({descriptor.kernel_id[lane], static_cast<uint32_t>(slot.logical_block_num),"
 simpler/src/common/host_build_graph/host/prg/capture.h,52,allocation-review,if (rows.capacity() < SUB_TASK_MAX_NUM) rows.reserve(SUB_TASK_MAX_NUM);
 simpler/src/common/host_build_graph/host/prg/capture.h,62,allocation-review,definitions.resize(capacity);
 simpler/src/common/host_build_graph/host/prg/capture.h,82,allocation-review,if (outer.size() <= index) outer.resize(index + 1);
@@ -77,14 +77,17 @@ simpler/src/common/host_build_graph/host/prg/liveness.cpp,193,allocation-review,
 simpler/src/common/host_build_graph/host/prg/liveness.cpp,210,allocation-review,"active.insert(it, event.index);"
 simpler/src/common/host_build_graph/host/prg/memory.h,45,allocation-review,// output may be overwritten by later tasks without acquiring new storage.
 simpler/src/common/host_build_graph/host/prg/memory.h,59,allocation-review,"buffers_.push_back({address, end});"
+simpler/src/common/host_build_graph/host/prg/order_audit.h,56,allocation-review,"c.obligations.push_back({member, s.first + targets[k], ""definition path missing""});"
+simpler/src/common/host_build_graph/host/prg/order_audit.h,69,allocation-review,"c.obligations.push_back({view.shells[actual.local_id()].terminal(), member,"
+simpler/src/common/host_build_graph/host/prg/order_audit.h,90,allocation-review,"c.obligations.push_back({view.shells[predecessor].terminal(), s.first + j,"
 simpler/src/common/host_build_graph/host/prg/verify.cpp,20,allocation-review,reverse.resize(groups.size());
 simpler/src/common/host_build_graph/host/prg/verify.cpp,33,allocation-review,reverse[target].push_back(i);
 simpler/src/common/platform/include/host/prepared_run_resources.h,47,allocation-review,auto owner = simpler::host::run_shared<Owner>(Owner{std::move(resources)});
 simpler/src/common/platform/include/host/runtime_launch_image.h,52,allocation-review,if (capacity > bytes) bytes_.reserve(capacity);
-simpler/src/common/platform/include/host/scheduler_affinity.h,37,allocation-review,result.reserve(allowed.size());
-simpler/src/common/platform/include/host/scheduler_affinity.h,38,allocation-review,"result.insert(result.end(), compact.begin(), compact.end() - 1);"
-simpler/src/common/platform/include/host/scheduler_affinity.h,40,allocation-review,"if (std::find(compact.begin(), compact.end(), cpu) == compact.end()) result.push_back(cpu);"
-simpler/src/common/platform/include/host/scheduler_affinity.h,42,allocation-review,result.push_back(compact.back());
+simpler/src/common/platform/include/host/scheduler_affinity.h,45,allocation-review,result.reserve(allowed.size());
+simpler/src/common/platform/include/host/scheduler_affinity.h,46,allocation-review,"result.insert(result.end(), compact.begin(), compact.end() - 1);"
+simpler/src/common/platform/include/host/scheduler_affinity.h,48,allocation-review,"if (std::find(compact.begin(), compact.end(), cpu) == compact.end()) result.push_back(cpu);"
+simpler/src/common/platform/include/host/scheduler_affinity.h,50,allocation-review,result.push_back(compact.back());
 simpler/src/common/platform/onboard/host/device_runner_base.cpp,4084,allocation-review,auto resources = simpler::host::run_shared<PreparedRunResources>(
 simpler/src/common/utils/run_storage.h,20,allocation-review,#include <new>
 simpler/src/common/utils/run_storage.h,79,allocation-review,"return ::operator new(size_t{1} << bin, ALIGN);"

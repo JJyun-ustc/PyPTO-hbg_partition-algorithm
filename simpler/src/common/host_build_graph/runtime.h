@@ -48,6 +48,8 @@
 #include "aicore_teardown.h"
 #include "common/launch_entry_args.h"     // LaunchEntryArgsPlan
 #include "host_build_graph/entry_args.h"  // EntryArgsStorage
+#include "arg_direction.h"
+#include "host_build_graph/host/bounded.h"
 #include "utils/tensor_lease.h"
 #include "host/scope_stats_capacity.h"
 
@@ -462,6 +464,10 @@ static_assert(
  */
 class Runtime {
 public:
+    // A ChipTensor can yield at most one transfer lease. The chip ABI
+    // bounds the entire array, independently of the graph and payload.
+    using LeaseLedger = simpler::hbg::BoundedList<TensorLease, CHIP_MAX_TENSOR_ARGS>;
+
     // The device-copied half. First member, so the copy starts at offset 0.
     DeviceRuntimeLaunchDesc dev;
 
@@ -496,10 +502,8 @@ private:
         // Host-side tensor ledger for the run's H2D and D2H transfers.
         // Populated by runtime_maker.cpp from orch_args at bind time, iterated
         // by copy_back_run_outputs_impl and released by
-        // release_run_bindings_impl. No fixed cap — grows with the chip-level
-        // entry-tensor count, and its std::vector control block holds host heap
-        // addresses, which is a second reason this struct cannot travel.
-        std::vector<TensorLease> tensor_leases_;
+        // release_run_bindings_impl. Member lifetimes coincide with the run.
+        LeaseLedger tensor_leases_;
 
         // The launch shape's AIC/AIV rule, one entry per active worker, sized to
         // this run's worker count. This is host state with host readers only —
@@ -751,8 +755,8 @@ public:
     // Host-side tensor ledger for the run's H2D and D2H transfers. Populated by
     // runtime_maker.cpp from orch_args at bind time, iterated by
     // copy_back_run_outputs_impl and released by release_run_bindings_impl.
-    std::vector<TensorLease> &tensor_leases() { return host_.tensor_leases_; }
-    const std::vector<TensorLease> &tensor_leases() const { return host_.tensor_leases_; }
+    LeaseLedger &tensor_leases() { return host_.tensor_leases_; }
+    const LeaseLedger &tensor_leases() const { return host_.tensor_leases_; }
 
     /**
      * Record this launch shape's AIC/AIV rule: the first `aic_count` of

@@ -84,6 +84,12 @@ struct Compiler {
         uint32_t source;
         uint32_t target;
     };
+    struct Obligation {
+        uint32_t from;
+        uint32_t to;
+        const char *reason;
+    };
+    std::pmr::vector<Obligation> obligations;
     Rows inputs;
     std::pmr::vector<RemovedEdge> elided;
     std::pmr::vector<Group> groups;
@@ -93,8 +99,8 @@ struct Compiler {
     const char *error{};
 
     explicit Compiler(Scratch &s) :
-        scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), inputs(&s), elided(&s), groups(&s),
-        routes(&s), members(&s), flat(&s) {}
+        scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), obligations(&s), inputs(&s),
+        elided(&s), groups(&s), routes(&s), members(&s), flat(&s) {}
 
     bool reject(const char *reason) {
         error = reason;

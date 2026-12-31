@@ -2471,7 +2471,8 @@ static int retire_completed_native_run(OnboardNativeRunContext *state) {
                                          }
                                      );
     if (!state->runner->retire_run_workspace(
-            state->descriptor.pipeline_slot, state->descriptor.run_epoch, pending_outputs, &state->retired_host_staging
+            state->descriptor.pipeline_slot, state->descriptor.run_epoch, pending_outputs, &state->retired_host_staging,
+            state->active_execution->prepared->prepared_resources.get()
         ))
         return SIMPLER_NATIVE_RUN_POLL_ERROR;
     // No host-output reader remains for a device-only/input-only call. Its

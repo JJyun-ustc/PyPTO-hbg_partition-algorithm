@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/data/hbg/unified-v4/delivery/tests/host_transfers.py", line 107, in <module>
+    test()
+  File "/data/hbg/unified-v4/delivery/tests/host_transfers.py", line 59, in test
+    worker=Worker(level=2,platform="a2a3",runtime="host_build_graph",device_id=DEVICE,pipeline_depth=1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 6243, in __init__
+    self._pipeline_depth_request, self._pending_run_depth, self._launch_depth = _validated_run_depths(
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 730, in _validated_run_depths
+    _validated_pipeline_depth(config, level),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 709, in _validated_pipeline_depth
+    raise ValueError(f"Worker pipeline_depth requires a level >= 3 Worker, got level {level}")
+ValueError: Worker pipeline_depth requires a level >= 3 Worker, got level 2
