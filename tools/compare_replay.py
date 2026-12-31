@@ -17,7 +17,7 @@ def digest(path):
 
 def compare(original, replica):
     n=0
-    for folder in ("results/verified","results/transfer","results/study1"):
+    for folder in ("results/gate2_initial","results/verified","results/transfer","results/study1"):
         old={p.relative_to(original) for p in (original/folder).rglob("*") if p.is_file()}
         new={p.relative_to(replica) for p in (replica/folder).rglob("*") if p.is_file()}
         insist(old==new and old, "report population mismatch",old^new)

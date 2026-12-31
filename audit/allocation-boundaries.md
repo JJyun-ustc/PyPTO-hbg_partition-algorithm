@@ -2,6 +2,8 @@
 
 主张范围为运行时库及其编排库的已准入 PRG 成功路径。区分系统分配器调用、池内对象分配与重置、设备内存传输。后两者有成本。可操作的热态定义是当前在用 slot、任务容量、图像及重定位空间、已录制线程和对象尺寸类别已有足够水位。地址与谓词值变化仍然计入。一个以前没运行过的更小工作量也可能要求新的尺寸类别。因此用回访和双地址实验验证，不依据调用总字节数猜测。实际启动的兼容 O0、Flat 与历史基线有原生的分配路径，不适用这一断言。
 
+以上结论要求普通成功执行、空 `output_prefix`，不启用 `HBG_VERIFY_ORDER` 的完整闭包和外部诊断输出。超出池化范围的任意用户配置、回调内部的动态行为及错误报告另算。所有首次与政策首次样本仍报告，不能通过预热次数掩盖冷申请。主张不包括 Python、绑定和驱动自身的堆。探针跟踪 CANN 的 `rtMalloc` 与 `rtFree` 公开入口，可识别本实现经 `MemoryAllocator::Reservation::commit_alloc` 发起的申请。不能检出所有驱动内部内存管理。
+
 ## 反查路径
 
 [增量索引](runtime-review.csv)以源码行定位，旧代码中原来就有的分配还需沿调用关系再核对。表中 `G` 为 `simpler/src/common/host_build_graph`，`A` 为 `simpler/src/a2a3/runtime/host_build_graph`。`C` 为 `simpler/src/common`。
@@ -14,6 +16,7 @@
 |G/host/orchestration/graph_config.h|按编排库持有受互斥锁保护的 PMR 池和注册表。配置与回调引用保留到 recorder 清场|首次尺寸类别、超出 PMR 池化尺寸的任意大配置、调用方自带动态成员的复制或自定义哈希均可能申请。不能替任意用户 C++ 函数作零堆保证。|
 |G/host/prg/{compiler,liveness,verify}.cpp、memory.h|每次链接的临时 PMR 容器从同一 `Scratch` 取空间，绘制新程序之前回到已持有的页。访问事实、别名与前驱数组在时序上不共用仍然活跃的旧对象|`compiler.h` 的新页与页目录在逼近水位时可增长。真实 relink 仍有排序、分析、复制和校验开销。|
 |C/utils/run_storage.h、C/worker/native_run_context.h、prepared_run_resources.h、runtime_launch_image.h|按对齐和尺寸类别缓存，最后读者归还块。`run_unique`、`run_shared` 仍构造、析构对象。异常构造归还储存。整次发布的缓冲区保留容量|新尺寸和新增并发会触发 `operator new`，池留存内存。主机池锁不在 AICPU 调度热环，主机调用本身有锁。|
+|G/runtime.h、G/host/retained_prepare_plan.h、C/platform/onboard/host/device_runner_base.cpp|入口 ABI 有界的 TensorLease 记录保存在 Runtime 与准备计划中。完成时核对读者持有的临时区代。保留容量，写者进入前按共享状态分离，避免提前覆盖待回读结果。|主机传输首次、尺寸增长、不同尺寸类别、新 slot 以及待观察的结果仍持有同一临时区时，必须允许申请。见[公开接口反例和复查](../results/transfer/transfers.csv)。|
 |a2a3/platform/onboard/host/device_runner.cpp、scheduler_affinity.h|首次探测拓扑时缓存许可列表、锚定排列和日志字段。不同预算在已有表中选择|首次探测及创建新的 worker。|
 |A/runtime/scheduler/release_executor.cpp、G/device/graph_execution.cpp|`new (address)` 是在已经予以对齐、校验和分区的 workspace 里启动对象生命周期。PRG attach 成功后 `on_graph_attached` 在旧队列 `init` 之前返回|旧调度、诊断参数转存、异常栈、加载器、第三方库以及未检查的间接调用不能由静态可达性排除。|
 

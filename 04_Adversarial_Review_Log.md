@@ -42,6 +42,25 @@
 
 ### 独立目录重建
 
-在 `ba9778c` 处创建无硬链接的私有克隆。真实执行 `tools/fresh.sh build`，从空 .venv、build 和独立代码路径重新构造 O、F、C、D2、ZW2、U，重新提取五个单卡与 Graph 单元、构建全部 callable。两套优化与消毒器合约、50 + 5 + 6 项原生和图像测试、设备直接调用审计均通过。[原始构建日志](raw/tests/clean-build.log)、[逐项载荷](raw/tests/rebuilt-callables.csv)和[对照结果](audit/rebuilt.csv)可复查。原目录和新目录的 1,338 个子 callable 条目完全一致，包括签名与二进制有效载荷。该证据没有宣称含调试路径的宿主 DSO 在不同目录也逐字节相同。
+在 `ba9778c` 处创建无硬链接的私有克隆。真实执行 `tools/fresh.sh build`，从空 .venv、build 和独立代码路径重新构造 O、F、C、D2、ZW2、U，重新提取五个单卡与 Graph 单元、构建全部 callable。两套优化与消毒器合约、50 + 5 + 6 项原生和图像测试、设备直接调用审计均通过。[原始构建日志](raw/tests/first/clean-build.log)、[逐项载荷](raw/tests/first/rebuilt-callables.csv)和[对照结果](raw/tests/first/rebuilt.csv)可复查。原目录和新目录的 1,338 个子 callable 条目完全一致，包括签名与二进制有效载荷。该证据没有宣称含调试路径的宿主 DSO 在不同目录也逐字节相同。
 
-另将 [runtime.patch](audit/runtime.patch) 应用到私有 O 的完整 src 副本，验证 56 个变更文件摘要并递归比较整个源码目录。官方 examples 和 simpler_setup 自输入基座以来没有改动。源跨度核验、提交点核验与数值门禁分别承担不同责任，任一项通过均不能单独证明程序等价。
+另将当时版本的运行时补丁应用到私有 O 的完整 src 副本，验证 56 个变更文件摘要并递归比较整个源码目录。官方 examples 和 simpler_setup 自输入基座以来没有改动。源跨度核验、提交点核验与数值门禁分别承担不同责任，任一项通过均不能单独证明程序等价。
+
+## Gate 2　正式计时之前
+
+一名独立代码审计员按[委托全文](reviews/gate2/assignment.txt)审阅 `d2a7c26..c9d1ca8` 的工程差异、工作负载、实编载荷和门禁。[首审全文](reviews/gate2/A.md)结论为**拒绝，需返工**。首轮驻留矩阵已经通过，仍不足以覆盖公开的传输模式。[首轮回执](raw/gate2_initial/receipts.csv)与[首轮复算](results/gate2_initial/summary.csv)留作审稿证据，不用于正式计时。下列变更均属于正确性、内存和可审计性修复，无计时筛选或增设调度策略。
+
+### P0　从公开传输反例到存储生命周期修复
+
+1. [原始试验程序](reviews/gate2/host_staged.py)选取 PA 的官方 HostStaged。首审写为 O1/4T 的 18 次。核对 [逐项数据](results/transfer/transfers.csv)后更正为 O1/4T、O2/4T 和 O3/6T 各 6 次。第一次以后 15 次命中、2 次重链，每窗均有 8 笔共 608 B 的申请。该更正不改变拒绝结论。根据[栈和二进制回执](raw/transfer/receipts.csv)，默认 vector 承担其中 4 笔，临时区、引用和工作区登记承担另 4 笔。
+2. 首先改为复用容器并延后临时区脱离，仍有一次 128 B 申请出现在第一个热命中，未通过。随后改为从 `CHIP_MAX_TENSOR_ARGS` 推导内联租约容量，有界的 park/resume 交接取代每次生长。每个入口张量至多产生一项租约。只有准备资源持有同一临时区时才保留缓存别名。后继非空写者在锁内检查共享代，必要时分离。未证实同代时保持原退役路径。见 [runtime.h](simpler/src/common/host_build_graph/runtime.h)、[retained_prepare_plan.h](simpler/src/common/host_build_graph/host/retained_prepare_plan.h) 和 [device_runner_base.cpp](simpler/src/common/platform/onboard/host/device_runner_base.cpp)。
+3. 扩展验证第一次错误地向 L2 Worker 传入了仅对 L3 及以上有效的 pipeline_depth。[参数错误](raw/tests/hostAfter2.stderr)在实际执行前发生，未出现在通过样本中。改用该接口本身的 submit、done 和 wait。按相反顺序消费两份不同种子的输出，证实退役与回读之间的存储独立。另在三种传输策略下完成 144 次同步校验。141 个后续窗口全部满足 HBG 零系统堆与被跟踪的 rtMalloc/rtFree 零调用。详细分母、首次开销和限制见 [03 第 2.4 节](03_Official_Workloads_910B2_Evaluation.md)。
+
+### P1　强序独立性与资源准入
+
+* [order_audit.h](simpler/src/common/host_build_graph/host/prg/order_audit.h) 从定义 fanout 逆向核对 fanin 降低的结果。对每一实例的 PARAM 位另取实际实参 owner。外层强序要求每个真实任务都位于该前驱的传递闭包内。[verify.cpp](simpler/src/common/host_build_graph/host/prg/verify.cpp) 再逐一核查壳成员对 join 的可达性。五类无冲突漏序反例与无缺失阳性例见 [audit_omissions](tests/prg_contract_test.cpp)。两条检查仍共享原始录制和 ABI，无法发现越出声明的核行为。
+* 新路径要求 [measured_partition](simpler/src/common/platform/include/host/scheduler_affinity.h) 通过。[宿主准入](simpler/src/a2a3/platform/onboard/host/device_runner.cpp) 只要缺少有效流核数或可用完整簇就拒绝优化启动。兼容分支沿用平台行为。[测试](raw/tests/g2unit2.log)含零值、缺簇、过多 owner、20/40 与 24/48，以及官方 Qwen 同启请求在两者下的不同结果。此项属于 CPU 合约测试，没有在硬件上人为破坏流资源。
+
+### P2　证据与计时防护
+
+[入口](tools/trial.py)显式检查 `__debug__` 和锁描述符。[计时进程](tools/arm.sh)拒绝预载、观察器或 Python 优化变量。[运行器](tools/run_study.py)冻结实际安装目录的运行产物、原版 Python 包、比较器与辅助代码。单独说明 Qwen 的 24 块同启限制、不发生的设备异步分支和[分配观测范围](audit/allocation-boundaries.md)。无后端动态拦截之处按静态可达性陈述。

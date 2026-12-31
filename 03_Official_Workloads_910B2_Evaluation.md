@@ -2,7 +2,7 @@
 
 ## 1　实验口径与证据边界
 
-[环境快照](audit/platform.json)记录了 jin_ver 的 aarch64 容器、openEuler 24.03 LTS-SP2、CANN 9.0.0、GCC 12.3.1、毕昇 clang 15.0.5、Python 3.11.15 与 PyTorch 2.8.0+cpu。实际计算走 simpler 的 A2/A3 onboard 路径。设备可见序号为 0，[空卡快照](audit/topology.txt)中物理 NPU 为 3，名称为 910B2，HBM 为 65,536 MiB。流资源限制、芯片属性、平台配置与固件握手均指向 **24 AIC、48 AIV**。AICPU 属性为 6。切换线程预算时 K 均为 3。4T 的常驻 S 和 P 在 CPU 4、5、6 与 7，6T 增加 CPU 2、3。20/40 是 CPU 约束测试覆盖的拓扑，未作为此卡实测。
+[环境快照](audit/platform.json)记录了 jin_ver 的 aarch64 容器、openEuler 24.03 LTS-SP2、CANN 9.0.0、GCC 12.3.1、毕昇 clang 15.0.5、Python 3.11.15 与 PyTorch 2.8.0+cpu。实际计算走 simpler 的 A2/A3 onboard 路径。设备可见序号为 0，[空卡快照](audit/topology.txt)中物理 NPU 为 3，名称为 910B2，HBM 为 65,536 MiB。流资源限制、芯片属性、平台配置与固件握手均指向 **24 AIC、48 AIV**。AICPU 属性为 6。切换线程预算时 K 均为 3。4T 的常驻 S 和 P 在 CPU 4、5、6 与 7，6T 增加 CPU 2、3。20/40 是 CPU 约束测试覆盖的拓扑，未作为此卡实测。官方 Qwen [decode_fwd_layers.cpp](simpler/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp#L497) 在第 497、519–521 行要求 24 个 MIX block 同启。该请求无法在 20 个完整簇上同时满足。[合约测试](tests/prg_contract_test.cpp)验证同一请求在 20/40 上被拒绝、在 24/48 上获准。该限制属于负载的并发语义，不能通过分波消除。
 
 [输入清单](raw/inputs/inputs.sha256)覆盖 81 个文件。每个独立进程使用相同调度入口，重新激活运行环境、获取 `/data/hbg/check.lock`、核实唯一可见设备处于健康空闲状态、核验运行库与 callable，再创建 worker。日志、CPU 侧 host spans、设备计数、单调时钟、按实际进程记录的 oracle 和空卡快照支持再解析。主机名哈希、机器侧时间和本地回执链支持同源性与顺序检查，不能替代外部签名。
 
@@ -67,7 +67,7 @@
 
 ### 2.1　同一运行库处理不同结构
 
-每次编译时核验原始访问冲突、强序和删边见证。命中时复查精确匹配。下表取 U-O3、6T 的资格调用，离散规格给出范围。核 ID 为 [kernel-coverage.csv](results/verified/kernel-coverage.csv) 的静态可达发射清单。它不等于退役指令数。`before_join` 是授权计数。窗口内相邻独立壳本来也可以同时就绪。
+本节的每次 PRG 未命中按审计模式核验原始访问冲突、强序和删边见证。命中时复查精确匹配。下表取 U-O3、6T 的资格调用，离散规格给出范围。核 ID 为 [kernel-coverage.csv](results/verified/kernel-coverage.csv) 的静态可达发射清单。它不等于退役指令数。`before_join` 是授权计数。窗口内相邻独立壳本来也可以同时就绪。
 
 |负载|定义|图实例|节点|释放组|实际引用的不同核 ID|`before_join`|
 |---|---:|---:|---:|---:|---:|---:|
@@ -118,3 +118,19 @@ wide 与 head256 的节点数相同，访问几何和单次核成本不同。另
 11 次初次未命中包括 7 个进程的首次调用。累计请求字节不表示同时驻留量。地址更换的失配见证是 `leases`，回访的失配见证是 `header`。两种情况都要实际链接。重链仍有计算与复制成本。多定义切换指同一图像能同时容纳一组不同定义，不能据此推断保留了所有历史输入图像。
 
 按[分配边界](audit/allocation-boundaries.md)，93 个热态窗口在主机 HBG 和编排库未观测到额外的系统堆申请。同期可归属到外部运行库、Python 与绑定层的申请共 69,604 次，堆栈聚合无丢样。设备侧另作静态调用和 workspace 检查。结论限于已触达的配置、并发度、尺寸类别和调用者契约，未覆盖任意回调、进程全域及设备端所有间接调用。
+
+### 2.4　主机暂存与延迟回读的独立反例测试
+
+上述驻留实验曾漏掉 PA 官方 `HostStaged`。在提交 `c9d1ca8` 上增加该对照后，即使命中同一链接计划，HBG 也会重复申请。第一次修改后首个复用仍有一笔 128 B 申请。两个版本均不获准作为正式产物。见[逐调用原始栈与清单](raw/transfer/receipts.csv)、[复算表](results/transfer/transfers.csv)及 [04 审查记录](04_Adversarial_Review_Log.md)。
+
+最终[独立测试](tests/host_transfers.py)固定官方 PA 的 HostStaged 几何，使用两组分别经 PyTorch 验证的真实参数。每种策略遍历 4T、6T 和 O1–O3，同一臂按 A、A、B、B、A、A 的次序切换地址。最后完整回访 HostStaged。每次输出为 32,768 个元素，144 次全部通过，最大绝对误差 0.00025806。下表单列同一进程每项传输策略首次出现的窗口，其余窗口包括整个回访过程。
+
+|传输策略|首次 HBG 申请次数 / 字节|首次 rtMalloc 次数 / 字节|余下窗口|其中命中 / 重链|余下 HBG 申请|余下 rtMalloc / rtFree|
+|---|---:|---:|---:|---:|---:|---:|
+|官方 HostStaged|204 / 100,105,945|7 / 18,168,973|71|60 / 11|0|0 / 0|
+|query 由主机上传，其余设备张量驻留|6 / 456|0 / 0|35|18 / 17|0|0 / 0|
+|ChildMemory|0 / 0|0 / 0|35|18 / 17|0|0 / 0|
+
+这三次首次发生在不同的历史水位。主机编排使用的 `host_context_lens` 始终留在主机。141 个其余窗口内 HBG 系统堆与上述两个设备内存 API 均为零，驱动及 Python/绑定仍分别有 8,819 和 3,597 次申请。该测试只用于检查内存和数值，不进入速度估计。
+
+另有两次 `Worker.submit`。第一次物理执行完成后暂不调用 `wait`，让第二个不同输入取得同一 slot。两次物理完成时宿主输出仍为 NaN，临时区的地址不同。先取后一次，再取前一次，两份结果分别通过自己的 Golden。[地址和误差](results/transfer/delayed.csv)验证了读者仍存在时确实更换了代。这两次扩大在途容量，未计入热分配分母。此处的主机延迟回读与芯片任务的异步完成是两种机制。

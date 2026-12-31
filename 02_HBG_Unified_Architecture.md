@@ -52,7 +52,7 @@ $$K=\arg\min_{k\ {\rm feasible}}\{\lceil C/k\rceil + L k\}$$
 
 在并列时优先较大的可行 k。前项估计最重 owner 一轮的组扫描，后项为分 lane 传播与协同的代理成本。它是独立于模型的启发式，没有全局最优性证明。$C=20,V_e=40$ 时 4T 与 6T 都得 3，组数 7/7/6；$C=24,V_e=48$ 时也为 3，组数 8/8/8。两组数字仅用于例证。索引 $c$ 的完整 AIC+AIV 簇归 $c\bmod K$，物理 ID 来自握手列表，不能用物理 ID 直接取模。owner 负责自己的 running/pending 与寄存器，P、M 不能写门铃。
 
-按前驱集合、物化域、资源形状与同启语义分组，普通批在本轮容量及一个或多个 64 位字内划分。异步或同启单独发放。物化就绪与前驱就绪必须都满足；多块任务保持原 block_idx、block_num 与 lane，按各 owner 可用容量生成不交且完备的子区间。重复任务族的整数参数用 $f(i)=b+\lfloor i/w\rfloor s_o+(i\bmod w)s_i$ 拟合，带界检查后全量重放，任何不一致即保留显式数组。仿射只压缩可证序列，不参与消除依赖。
+按前驱集合、物化域、资源形状与同启语义分组，普通批在本轮容量及一个或多个 64 位字内划分。同启与多块请求不进入普通单块批次。异步效果可能要到运行时才能识别，不能按该标记预先分族。物化就绪与前驱就绪必须都满足；多块任务保持原 block_idx、block_num 与 lane，按各 owner 可用容量生成不交且完备的子区间。重复任务族的整数参数用 $f(i)=b+\lfloor i/w\rfloor s_o+(i\bmod w)s_i$ 拟合，带界检查后全量重放，任何不一致即保留显式数组。仿射只压缩可证序列，不参与消除依赖。
 
 MIX 同启时首先验证需求不超过各 lane 同时可用的总容量；只允许一个活动代次。P 发布请求，关闭新的普通占位。所有者排空旧的占用，在私有核组上预留所属的整组份额并回执，统一授权后各自发布，从未同时授权的任务不能抢同一物理核。不可达配置在占位前报错。异常发生在授权前撤销，授权后必须让已获准同启的全组完成发布或走平台致命退出，不把原子投票等同于 MMIO 屏障。
 
@@ -150,17 +150,19 @@ Host 录制与参数绑定生成当前调用的定义与实例。分块摘要覆
 |惰性容量|[runtime_maker.cpp](simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp) 将内容租约与物理池容量分开。Host slot 独占并持有一份最近的链接计划，一个计划含同时驻留的多个 Definition 和各自全部实例。新几何或地址使计划失效，只重用存储。容量内替换不依赖旧地址仍可用。跨 slot 和新高水位会有新申请。|
 |物化|[graph_execution.cpp](simpler/src/common/host_build_graph/device/graph_execution.cpp) 以读者自己的 section、frame 和元素边界检查视图。链接路径可直接复制已核对行主序派生字段的 TensorData，再补齐 PARAM 或 heap 地址。使用 memcpy 读取可能未对齐的源，视图不逃逸。原路径仍逐元素校验。|
 
+**跨调用的输出生命周期。** [有界租约表](simpler/src/common/host_build_graph/runtime.h) 的容量来自芯片入口参数 ABI。每个 H2D 或 D2H 张量至多占用一项。park 与 resume 交接记录，读者的准备资源另持有相同代的临时区及其后端租约。[执行槽退役](simpler/src/common/platform/onboard/host/device_runner_base.cpp)与用户取得结果可以分离。若能确认仍持有该代的读者，退役保留缓存别名。后继非空写者在互斥区内检查引用，前一读者未离开时先分离新一代，再写入。无写者可共享只读代。若无法证明准备资源持有该代，仍在退役时解除别名。只有读者全部离开且缓存状态仍合法时才可原地复用。多结果在途会提升实际容量水位。
+
 **证明范围。** 虚址无法证明不同映射背后的物理页互斥。单映射、外部独占、所有无条件读取已定义、手工协作安全及 kernel 实际足迹不越声明范围是调用者前提。手工 scope、manual_dep 或 NO_DEP 只有在一对访问均获相应授权、非谓词读且在同壳内时才豁免补边。可写边界内的协作 INPUT 同时按可能写处理。实际较小的工作区由 kernel 内部索引决定，静态分析仍使用字节包络。无法建立这些事实的应用必须走兼容接口。该接口的原始语义也不允许非法指针。本实现没有自动物理页别名检测。
 
 **覆盖归纳。** 对每个端点片段，将壳内访问按本地 DAG 取极小和极大前沿。上一轮写者反链连接本轮所有极小触碰，未被覆盖的旧读者反链连接本轮极小写者。有写时以极大写者替代旧写者，保留可能在最后写者之后或与其不可比的读者。无写时累积读者，未触碰的壳保持前沿。对片段归纳，每个跨壳冲突都存在路径。不可比的极大写者必须全部留下。原地更新同时是触碰和写，字节步长中的空洞不能作必写证据。条件路径对静态序仍有终结事件，只有值的定义需要另证。守卫由设备实际读取，跳过不能创造值。见[事件扫描](simpler/src/common/host_build_graph/host/prg/liveness.cpp)。
 
-**冗余前驱消除。** [编译器](simpler/src/common/host_build_graph/host/prg/compiler.cpp) 在 O2 和 O3 按拓扑序扫描目标。按逆序处理直接前驱，若已从保留的更晚前驱逆向到达当前前驱，则删除当前直接边并记录证明义务。逆向搜索止于前一壳的开头。更早的边可保守留下。到达关系只使用已处理并保留的边，所以归纳地保持原闭包，包括强序和 join。再按相同前驱、物化域、lane 与资源容量生成组。一个成员被谓词裁剪不改变其他成员的资格。[验收器](simpler/src/common/host_build_graph/host/prg/verify.cpp) 从成品 CSR 逆构造每组前驱，逐一核对保留边、所有删边的可达性及独立枚举的原始冲突对。闭包需要二次方比特空间，仅在诊断运行使用。该验收器与链接器共享捕获的访问事实，不能发现业务算子未声明的隐藏写。
+**冗余前驱消除。** [编译器](simpler/src/common/host_build_graph/host/prg/compiler.cpp) 在 O2 和 O3 按拓扑序扫描目标。按逆序处理直接前驱，若已从保留的更晚前驱逆向到达当前前驱，则删除当前直接边并记录证明义务。逆向搜索止于前一壳的开头。更早的边可保守留下。到达关系只使用已处理并保留的边，所以归纳地保持原闭包，包括强序和 join。再按相同前驱、物化域、lane 与资源容量生成组。一个成员被谓词裁剪不改变其他成员的资格。[验收器](simpler/src/common/host_build_graph/host/prg/verify.cpp) 从成品 CSR 逆构造每组前驱，逐一核对保留边、所有删边的可达性及独立枚举的原始冲突对。[顺序证据](simpler/src/common/host_build_graph/host/prg/order_audit.h) 另从录制的 fanout、PARAM 等待位和每次实际参数的 owner、外层 fanin 与显式等待标记恢复必经路径。带强序的外壳必须覆盖每一个实际成员，成品还须证明每个成员都能到达本次终结。验收无需采信链接器选择的根、强边表或删边集穷尽了义务。闭包需要二次方比特空间，仅在诊断运行使用。该验收器与链接器共享捕获的访问事实，不能发现业务算子未声明的隐藏写。
 
 ### 6.2　硬件准入和发布
 
-[协议](simpler/src/common/host_build_graph/prg/protocol.h) 实现第 2.3 节的目标。冷启动先由主机流资源与 OCCUPY 可用集确定计划，设备 [attach](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp) 强制重核三个维度、整组性、K 与各段界。拓扑按握手顺序分配完整簇。固定 K 后，[亲和表](simpler/src/common/platform/include/host/scheduler_affinity.h) 优先保留只容纳 K+1 个常驻角色的紧凑 CPU 集。若扩充集合包含它，保持 S 的顺序和最后 P 不变，多余 CPU 插在二者之间。如果没有包含关系，保留平台准入集合，不能擅自扩大授权。没有靠板名选核，也不主张跨任意不相交的 cpuset 始终不迁移。
+[协议](simpler/src/common/host_build_graph/prg/protocol.h) 实现第 2.3 节的目标。冷启动先由主机流资源与 OCCUPY 可用集确定计划，优化路径在流核数未知、取零、缺完整簇或 owner 超出可用簇时拒绝准入。原兼容路径保留其平台回退。设备 [attach](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp) 强制重核三个维度、整组性、K 与各段界。拓扑按握手顺序分配完整簇。固定 K 后，[亲和表](simpler/src/common/platform/include/host/scheduler_affinity.h) 优先保留只容纳 K+1 个常驻角色的紧凑 CPU 集。若扩充集合包含它，保持 S 的顺序和最后 P 不变，多余 CPU 插在二者之间。如果没有包含关系，保留平台准入集合，不能擅自扩大授权。没有靠板名选核，也不主张跨任意不相交的 cpuset 始终不迁移。
 
-[设备调度器](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp) 的普通单块族在本地一个可用 lane 快照内批量构造 payload，共用一次平台写屏障，逐核敲门铃。running 和 pending 不在同一批互相覆盖。同步命令的暂停位同物化游标一起 CAS，旧请求不能越过冻结。每个 owner 的入队量最多是组数，完成队列至少为节点数加一。最后一 lane 后仍须通过原生延迟完成汇合。旧 ED 路径只供兼容分支。错误清场沿用原生 fatal 和超时机制。
+[设备调度器](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp) 的普通单块族在本地一个可用 lane 快照内批量构造 payload，共用一次平台写屏障，逐核敲门铃。running 和 pending 不在同一批互相覆盖。同步命令的暂停位同物化游标一起 CAS，旧请求不能越过冻结。每个 owner 的入队量最多是组数，完成队列至少为节点数加一。最后一 lane 后若核产生异步状态，仍须通过原生延迟完成汇合。该分支在本次四套负载里没有实际触发，保留的代码和主机断言不能替代硬件覆盖。旧 ED 路径只供兼容分支。错误清场沿用原生 fatal 和超时机制。
 
 [解析器](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp) 只在两门均满足时令组进入就绪序列。`before_join` 计相邻 Graph 之间在前壳尚未 join 时已经由 P 放行的非空真实成员数。它是授权证据，不表示硬件起跑时刻。`prep` 与 `slack` 是最后一次 EWMA，单位为设备 tick，不能直接代替全程服务量。`exposed_ticks` 是 P 没有未结硬件工作、就绪队列空、可见前沿已有依赖满足成员的采样时间。已准入但尚未真正执行的请求可能高估 Slack。前视窗口和授权以第 5.3 节为准。未授予者观察独立的许可缓存行和结束标志，ARM YIELD 只作提示。O1 与 O2 的多余参与者完成分区初始化后直接经终结闩锁退役。O3 的 4T 与 6T 比较同时改变窗口、参与者与可用 M，不能把这一差值全部归到单一机制。
 

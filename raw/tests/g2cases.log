@@ -1,0 +1,20 @@
+Thu Dec 31 17:50:50 UTC 2026
+Compiling attention_flat 4
+Compiled attention_flat 6fda6b86f3
+Compiling attention_graph 4
+Compiled attention_graph 22df801d88
+Compiling bgemm_flat 2
+Compiled bgemm_flat c36bd809b2
+Compiling bgemm_graph 2
+Compiled bgemm_graph 82892b5ac7
+Compiling stack 368
+Compiled stack 85aa9cd3cb
+Compiling local 368
+Compiled local 1d71f14f3e
+Compiling routing 368
+Compiled routing b0cb12db2b
+qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
+deepseek 368 full payload matching reference [368, 368, 368]
+attention 4 full payload matching reference [4, 4]
+bgemm 2 full payload matching reference [2, 2]
+Thu Dec 31 17:54:50 UTC 2026
