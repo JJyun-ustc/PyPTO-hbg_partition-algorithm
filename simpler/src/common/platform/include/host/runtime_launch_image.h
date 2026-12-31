@@ -16,6 +16,8 @@
 #include <utility>
 #include <vector>
 
+#include "utils/run_storage.h"
+
 #include "runtime.h"
 #include "runtime_c_api.h"
 
@@ -44,7 +46,10 @@ public:
     RuntimeLaunchImage(RuntimeLaunchImage &&) noexcept = default;
     RuntimeLaunchImage &operator=(RuntimeLaunchImage &&) noexcept = default;
 
-    void prepare(const Runtime &runtime, size_t bytes) {
+    void prepare(const Runtime &runtime, size_t bytes, size_t capacity = 0) {
+        // Share the same high-water storage class for the initializing and
+        // subsequent shorter descriptors. Only the live prefix is copied.
+        if (capacity > bytes) bytes_.reserve(capacity);
         bytes_.resize(bytes);
         std::memcpy(bytes_.data(), &runtime, bytes_.size());
     }
@@ -84,5 +89,5 @@ public:
     void clear() { bytes_.clear(); }
 
 private:
-    std::vector<std::byte> bytes_;
+    simpler::host::RunVector<std::byte> bytes_;
 };

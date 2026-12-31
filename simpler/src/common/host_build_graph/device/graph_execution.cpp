@@ -19,6 +19,39 @@
 
 namespace {
 
+// A view is local to the reader that decoded this invocation. Never form a
+// typed lvalue in an unaligned image. A linked row checks its full section
+// once, then uses an element bound plus memcpy. Compatibility retains the
+// native per-element reader, including its exact failure modes.
+template <class T, bool Linked>
+class RelocationTable {
+    const GraphImageView &image_;
+    const GraphImageValue &object_;
+    uint32_t offset_;
+    int32_t count_;
+    const std::byte *bytes_{};
+
+public:
+    RelocationTable(const GraphImageView &image, const GraphImageValue &object, uint32_t offset, int32_t count) :
+        image_(image), object_(object), offset_(offset), count_(count) {
+        static_assert(std::is_trivially_copyable_v<T>);
+        if constexpr (Linked) {
+            uint32_t absolute;
+            if (count > 0 && static_cast<uint32_t>(count) <= UINT32_MAX / sizeof(T) &&
+                object.absolute(image, offset, static_cast<uint32_t>(count * sizeof(T)), &absolute)) {
+                bytes_ = image.section + absolute;
+            }
+        }
+    }
+
+    bool load(int32_t index, T *out) const {
+        if constexpr (!Linked) return graph_definition_load_element(image_, object_, offset_, count_, index, out);
+        if (!bytes_ || static_cast<uint32_t>(index) >= static_cast<uint32_t>(count_)) return false;
+        std::memcpy(out, bytes_ + static_cast<size_t>(index) * sizeof(T), sizeof(T));
+        return true;
+    }
+};
+
 GraphExecution *acquire_execution_storage(
     uintptr_t storage_addr, size_t storage_bytes, int32_t task_count, int32_t tensor_arg_count,
     int32_t scalar_arg_count, int32_t edge_count
@@ -240,10 +273,18 @@ bool bind_graph_topology(GraphExecution &execution, const GraphImageView &image,
 // tensor against the parameter or the producing block it actually came from, and refused
 // the body otherwise. What is checked here is only what indexes an array of this
 // execution.
+template <bool Linked = false>
 bool graph_rebind_tensor(
     const GraphExecution &execution, const simpler::hbg::TensorData &tensor_template, simpler::hbg::Tensor *rebound_out
 ) {
-    rebound_out->init_from(tensor_template);
+    if constexpr (Linked) {
+        // The linker's recipe check independently recomputes any derived
+        // fields that init_from would recreate. Only addresses change here.
+        new (rebound_out) simpler::hbg::Tensor;
+        static_cast<simpler::hbg::TensorData &>(*rebound_out) = tensor_template;
+    } else {
+        rebound_out->init_from(tensor_template);
+    }
     const TaskId owner = rebound_out->owner_task_id;
     if (owner.space() == TaskId::Space::PARAM) {
         const int32_t param_index = owner.local_id();
@@ -303,7 +344,9 @@ bool graph_predicate_resolve(
 
 }  // namespace
 
-GraphExecution *graph_execution_localize(ChipTaskSlotState &outer_slot, const GraphImageView &image) {
+GraphExecution *graph_execution_localize(
+    ChipTaskSlotState &outer_slot, const GraphImageView &image, bool external_topology
+) {
     if (outer_slot.task_kind != TaskKind::GRAPH || outer_slot.to_descriptor().packed_buffer_base == nullptr ||
         outer_slot.to_descriptor().packed_buffer_end == nullptr) {
         return nullptr;
@@ -348,7 +391,10 @@ GraphExecution *graph_execution_localize(ChipTaskSlotState &outer_slot, const Gr
     execution->boundary_tensor_count = payload.tensor_count;
     execution->boundary_scalars = payload.scalar_data();
     execution->boundary_scalar_count = payload.scalar_count;
-    if (!bind_graph_topology(*execution, image, object)) {
+    if (external_topology) {
+        execution->fanin_offsets = nullptr;
+        execution->fanin_indices = nullptr;
+    } else if (!bind_graph_topology(*execution, image, object)) {
         execution->retired_tasks.store(execution->task_count, std::memory_order_relaxed);
         graph_execution_mark_completed(*execution);
         return nullptr;
@@ -357,7 +403,8 @@ GraphExecution *graph_execution_localize(ChipTaskSlotState &outer_slot, const Gr
     return execution;
 }
 
-GraphMaterializeResult graph_execution_materialize_slice(
+template <bool Linked>
+static GraphMaterializeResult materialize_slice(
     ChipTaskSlotState &outer_slot, GraphExecution &execution, const GraphImageView &image, int32_t max_tasks,
     int32_t *tasks_materialized
 ) {
@@ -389,10 +436,14 @@ GraphMaterializeResult graph_execution_materialize_slice(
         return GraphMaterializeResult::MATERIALIZED;
     }
 
-    // Every section below is read one element at a time out of `image`, each read
-    // bounded against its array, this Definition and the whole section, so no
-    // array pointer into the package exists to outlive this call.
     const Graph &definition = object.definition;
+    const RelocationTable<SubTaskDefinition, Linked> tasks(image, object, definition.off_sub_tasks, definition.task_count);
+    const RelocationTable<uint64_t, Linked> offsets(image, object, definition.off_sub_task_offsets, definition.task_count);
+    const RelocationTable<simpler::hbg::TensorData, Linked> tensors(
+        image, object, definition.off_tensors, definition.tensor_arg_count);
+    const RelocationTable<GraphScalarInheritance, Linked> inheritance(
+        image, object, definition.off_scalar_inheritance, definition.scalar_arg_count);
+    const RelocationTable<uint64_t, Linked> scalars(image, object, definition.off_scalars, definition.scalar_arg_count);
     if (definition.task_count != execution.task_count) {
         execution.materialize_busy.store(0, std::memory_order_release);
         return GraphMaterializeResult::INVALID;
@@ -406,7 +457,7 @@ GraphMaterializeResult graph_execution_materialize_slice(
     // a shell the host did not qualify no root can ever be staged. The shell's
     // verdict is written by the host before upload and never changes, so this is
     // loop-invariant for the whole execution.
-    const bool shell_stages_roots = (outer_slot.ed_flags & ED_FLAG_CANDIDATE) != 0;
+    const bool shell_stages_roots = execution.fanin_offsets && (outer_slot.ed_flags & ED_FLAG_CANDIDATE) != 0;
     for (int32_t i = first; i < last; ++i) {
         ChipTaskStorage *storage = &execution.task_at(i);
         if (i >= execution.constructed_tasks) {
@@ -420,12 +471,7 @@ GraphMaterializeResult graph_execution_materialize_slice(
         task.task_id = TaskId::make_sub_task(outer_slot.to_descriptor().task_id.local_id(), i);
         SubTaskDefinition source{};
         uint64_t task_offset = 0;
-        if (!graph_definition_load_element<SubTaskDefinition>(
-                image, object, definition.off_sub_tasks, definition.task_count, i, &source
-            ) ||
-            !graph_definition_load_element<uint64_t>(
-                image, object, definition.off_sub_task_offsets, definition.task_count, i, &task_offset
-            )) {
+        if (!tasks.load(i, &source) || !offsets.load(i, &task_offset)) {
             execution.materialize_busy.store(0, std::memory_order_release);
             return GraphMaterializeResult::INVALID;
         }
@@ -445,7 +491,7 @@ GraphMaterializeResult graph_execution_materialize_slice(
         // Recording decided these once for the whole body; every execution of the
         // same Definition qualifies the same tasks, so materialization only
         // replays the verdict.
-        slot.ed_flags = source.ed_flags;
+        slot.ed_flags = execution.fanin_offsets ? source.ed_flags : 0;
         slot.total_required_subtasks = source.total_required_subtasks;
         slot.logical_block_num = source.logical_block_num;
         slot.sub_task_local_id = i;
@@ -496,10 +542,8 @@ GraphMaterializeResult graph_execution_materialize_slice(
         for (int32_t j = 0; j < source.tensor_count; ++j) {
             const int32_t tensor_index = source.tensor_offset + j;
             simpler::hbg::TensorData record{};
-            if (!graph_definition_load_element<simpler::hbg::TensorData>(
-                    image, object, definition.off_tensors, definition.tensor_arg_count, tensor_index, &record
-                ) ||
-                !graph_rebind_tensor(execution, record, &task_tensors[j])) {
+            if (!tensors.load(tensor_index, &record) ||
+                !graph_rebind_tensor<Linked>(execution, record, &task_tensors[j])) {
                 execution.materialize_busy.store(0, std::memory_order_release);
                 return GraphMaterializeResult::INVALID;
             }
@@ -509,17 +553,12 @@ GraphMaterializeResult graph_execution_materialize_slice(
         for (int32_t j = 0; j < source.scalar_count; ++j) {
             const int32_t scalar_index = source.scalar_offset + j;
             GraphScalarInheritance ref{};
-            if (!graph_definition_load_element<GraphScalarInheritance>(
-                    image, object, definition.off_scalar_inheritance, definition.scalar_arg_count, scalar_index, &ref
-                )) {
+            if (!inheritance.load(scalar_index, &ref)) {
                 execution.materialize_busy.store(0, std::memory_order_release);
                 return GraphMaterializeResult::INVALID;
             }
             if (!ref.inherited()) {
-                if (!graph_definition_load_element<uint64_t>(
-                        image, object, definition.off_scalars, definition.scalar_arg_count, scalar_index,
-                        &task_scalars[j]
-                    )) {
+                if (!scalars.load(scalar_index, &task_scalars[j])) {
                     execution.materialize_busy.store(0, std::memory_order_release);
                     return GraphMaterializeResult::INVALID;
                 }
@@ -585,4 +624,14 @@ GraphMaterializeResult graph_execution_materialize_slice(
     graph_execution_set_phase(execution, GraphExecutionPhase::MATERIALIZED);
     execution.materialize_busy.store(0, std::memory_order_release);
     return GraphMaterializeResult::MATERIALIZED;
+}
+
+GraphMaterializeResult graph_execution_materialize_slice(
+    ChipTaskSlotState &outer_slot, GraphExecution &execution, const GraphImageView &image, int32_t max_tasks,
+    int32_t *tasks_materialized
+) {
+    if (execution.fanin_offsets == nullptr) {
+        return materialize_slice<true>(outer_slot, execution, image, max_tasks, tasks_materialized);
+    }
+    return materialize_slice<false>(outer_slot, execution, image, max_tasks, tasks_materialized);
 }

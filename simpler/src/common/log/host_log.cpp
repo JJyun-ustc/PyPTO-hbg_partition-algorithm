@@ -82,10 +82,12 @@ struct QueueSlot {
     QueuedRecord record;
 };
 
-std::string encode_host_span_field(const char *value, size_t capacity, bool attributes) {
+template <size_t N>
+void encode_host_span_field(const char *value, char (&encoded)[N], bool attributes) {
     static constexpr char kHex[] = "0123456789ABCDEF";
-    std::string encoded;
-    encoded.reserve(capacity);
+    static_assert(N > 0);
+    constexpr size_t capacity = N - 1;
+    size_t used = 0;
     bool truncated = false;
     size_t last_unit_size = 0;
     for (const unsigned char *p = reinterpret_cast<const unsigned char *>(value); *p != '\0'; ++p) {
@@ -95,16 +97,16 @@ std::string encode_host_span_field(const char *value, size_t capacity, bool attr
         const bool safe =
             printable && c != '%' && c != '[' && c != ']' && (grammar_character || (c != ' ' && c != '='));
         const size_t required = safe ? 1 : 3;
-        if (encoded.size() + required > capacity) {
+        if (used + required > capacity) {
             truncated = true;
             break;
         }
         if (safe) {
-            encoded.push_back(static_cast<char>(c));
+            encoded[used++] = static_cast<char>(c);
         } else {
-            encoded.push_back('%');
-            encoded.push_back(kHex[c >> 4]);
-            encoded.push_back(kHex[c & 0x0F]);
+            encoded[used++] = '%';
+            encoded[used++] = kHex[c >> 4];
+            encoded[used++] = kHex[c & 0x0F];
         }
         last_unit_size = required;
     }
@@ -112,10 +114,10 @@ std::string encode_host_span_field(const char *value, size_t capacity, bool attr
     // of a full field drops that whole unit rather than its last byte — which
     // would leave `%0A` as the undecodable `%0~`.
     if (truncated && capacity != 0) {
-        if (encoded.size() == capacity) encoded.resize(encoded.size() - last_unit_size);
-        encoded.push_back('~');
+        if (used == capacity) used -= last_unit_size;
+        encoded[used++] = '~';
     }
-    return encoded;
+    encoded[used] = '\0';
 }
 
 // Renders the timestamp/thread/level prefix, the caller's message, and an
@@ -914,9 +916,10 @@ void HostLogger::log_host_span(const SimplerHostSpan *span) {
     if (span == nullptr || span->name == nullptr) {
         return;
     }
-    const std::string name = encode_host_span_field(span->name, kHostSpanNameCapacity, false);
-    const std::string attributes =
-        encode_host_span_field(span->attributes == nullptr ? "" : span->attributes, kHostSpanAttributesCapacity, true);
+    char name[kHostSpanNameCapacity + 1];
+    char attributes[kHostSpanAttributesCapacity + 1];
+    encode_host_span_field(span->name, name, false);
+    encode_host_span_field(span->attributes == nullptr ? "" : span->attributes, attributes, true);
 
     // One record grammar, in one place. Where it lands is the logger's business,
     // not this emitter's.
@@ -926,7 +929,7 @@ void HostLogger::log_host_span(const SimplerHostSpan *span) {
         "[STRACE] v=1 pid=%d tid=%ld inv=%" PRIu64 " hid=%" PRIx64 " depth=%d name=%s ts=%" PRId64 " dur=%" PRId64
         " %s",
         static_cast<int>(getpid()), host_trace_tid(), span->invocation_id, span->callable_hash, span->depth,
-        name.c_str(), span->timestamp_ns, span->duration_ns, attributes.c_str()
+        name, span->timestamp_ns, span->duration_ns, attributes
     );
 
     log(LogLevel::TIMING, "emit_host_span", "%s", record);

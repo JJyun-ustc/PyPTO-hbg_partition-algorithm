@@ -53,6 +53,8 @@
 #include <utility>
 #include <vector>
 
+#include "utils/run_storage.h"
+
 #include "common/host_span.h"
 #include "common/platform_config.h"
 #include "common/host_span_scope.h"
@@ -586,13 +588,9 @@ static int
 declare_caller_device_writes(void *runner_ctx, uint64_t run_id, const CallerBufferSpan *spans, uint32_t count) {
     if (runner_ctx == nullptr || (count != 0 && spans == nullptr)) return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
     try {
-        std::vector<CallerDeviceBuffers::Span> written(count);
-        for (uint32_t i = 0; i < count; ++i) {
-            written[i] = CallerDeviceBuffers::Span{spans[i].addr, spans[i].bytes};
-        }
         std::size_t unresolved = 0;
         if (!static_cast<DeviceRunnerBase *>(runner_ctx)
-                 ->declare_caller_buffer_writes(run_id, written.data(), written.size(), &unresolved)) {
+                 ->declare_caller_buffer_writes(run_id, spans, count, &unresolved)) {
             return PTO_RUNTIME_ERR_INTERNAL;
         }
         if (unresolved != 0) {
@@ -773,12 +771,8 @@ int device_borrow_caller_buffers_ctx(
     if (ctx == NULL || borrow_id == 0) return PTO_RUNTIME_ERR_INTERNAL;
     if (count != 0 && spans == NULL) return PTO_RUNTIME_ERR_INTERNAL;
     try {
-        std::vector<CallerDeviceBuffers::Span> resolved(count);
-        for (uint32_t i = 0; i < count; ++i) {
-            resolved[i] = CallerDeviceBuffers::Span{spans[i].addr, spans[i].bytes};
-        }
         const bool held =
-            static_cast<DeviceRunnerBase *>(ctx)->borrow_caller_buffers(borrow_id, resolved.data(), resolved.size());
+            static_cast<DeviceRunnerBase *>(ctx)->borrow_caller_buffers(borrow_id, spans, count);
         return held ? 0 : PTO_RUNTIME_ERR_INVALID_STATE;
     } catch (...) {
         return PTO_RUNTIME_ERR_INTERNAL;
@@ -1306,12 +1300,16 @@ static void emit_device_phase_markers(DeviceRunnerBase *runner, uint32_t pipelin
         // and run N+1's device start is
         // `dev_start_cycle(N+1) - dev_end_cycle(N)`, differenced as integers and
         // converted with `dev_cnt_hz` afterwards.
-        char dev_attrs[160];
+        char dev_attrs[256];
+        const auto &activity = timing.scheduler;
         const int written = std::snprintf(
-            dev_attrs, sizeof(dev_attrs), "clk=dev dev_id=%d dev_start_cycle=%llu dev_end_cycle=%llu dev_cnt_hz=%llu",
+            dev_attrs, sizeof(dev_attrs), "clk=dev dev_id=%d dev_start_cycle=%llu dev_end_cycle=%llu dev_cnt_hz=%llu "
+            "threads=%u owners=%u prepared_m=%u skipped=%u changes=%u",
             timing.device_id, static_cast<unsigned long long>(timing.run_wall_start_cycles),
             static_cast<unsigned long long>(timing.run_wall_end_cycles),
-            static_cast<unsigned long long>(timing.sys_cnt_hz)
+            static_cast<unsigned long long>(timing.sys_cnt_hz), static_cast<unsigned>(activity.threads),
+            static_cast<unsigned>(activity.owners), static_cast<unsigned>(activity.background_graphs),
+            static_cast<unsigned>(activity.skipped), static_cast<unsigned>(activity.transitions)
         );
         if (written > 0 && static_cast<size_t>(written) < sizeof(dev_attrs)) {
             STRACE_DEV_SPAN_AT_A(

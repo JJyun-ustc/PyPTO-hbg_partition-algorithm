@@ -326,6 +326,11 @@ private:
     int ensure_aicpu_topology();
     uint64_t c2c_ctrl_address_{0};
     bool c2c_ctrl_address_valid_{false};
+    struct Affinity {
+        std::vector<int32_t> allowed;
+        std::string description;
+    };
+    std::vector<Affinity> affinity_;
     std::vector<simpler::a2a3::AicpuLogicalCpu> aicpu_topology_;
 
     // Release the resources this run owns, in runtime-argument, register-buffer,

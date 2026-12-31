@@ -56,6 +56,8 @@
 #include <utility>
 #include <vector>
 
+#include "utils/run_storage.h"
+
 #include "arg_direction.h"
 #include "call_config.h"
 #include "callable.h"
@@ -1102,6 +1104,7 @@ public:
     struct DeviceRunTiming {
         uint64_t wall_ns{0};
         uint64_t aicore_wall_ns{0};
+        SchedulerActivity scheduler{};
         uint64_t aicore_start_cycle{0};
         uint64_t aicore_end_cycle{0};
         uint64_t phase_ns[NUM_AICPU_PHASES]{};
@@ -1592,7 +1595,7 @@ public:
         bool ready() const { return aicpu != nullptr && aicore != nullptr; }
     };
 
-    struct PreparedExecution {
+    struct PreparedExecution : simpler::host::RunObject<PreparedExecution> {
         PreparedExecution(
             const NativeRunIdentity &identity_in, Runtime &runtime_in, const CallConfig &config_in,
             uint32_t pipeline_slot_in
@@ -1703,7 +1706,7 @@ public:
     // Reads host-owned run/registration state before device recovery or cleanup.
     void log_run_failure(const PreparedExecution &prepared, int rc) const;
 
-    struct ActiveExecution {
+    struct ActiveExecution : simpler::host::RunObject<ActiveExecution> {
         explicit ActiveExecution(std::unique_ptr<PreparedExecution> prepared_in, LaunchProgress progress_in) noexcept :
             prepared(std::move(prepared_in)),
             progress(progress_in) {}
@@ -2985,7 +2988,8 @@ protected:
             return first ^ (cpu << 1) ^ (core << 2) ^ static_cast<size_t>(value.kind);
         }
     };
-    std::unordered_set<NativeRunObservation, NativeRunObservationHash> native_run_observations_;
+    std::unordered_set<NativeRunObservation, NativeRunObservationHash, std::equal_to<NativeRunObservation>,
+                       simpler::host::RunAllocator<NativeRunObservation>> native_run_observations_;
     std::optional<uint64_t> terminal_close_generation_;
     struct NativeRunClaim {
         const void *owner{nullptr};
@@ -3409,7 +3413,8 @@ protected:
         bool initialized{false};
     };
     // Owned by the live call, independently of its reusable execution slot.
-    std::unordered_map<uint64_t, RunResultStorage> run_result_storage_;
+    std::unordered_map<uint64_t, RunResultStorage, std::hash<uint64_t>, std::equal_to<uint64_t>,
+                       simpler::host::RunAllocator<std::pair<uint64_t const, RunResultStorage>>> run_result_storage_;
     mutable std::mutex run_result_mu_;
     // The boundary completion each run's own drain or poll observed, retained
     // because the drain's cleanup retires the fence that could otherwise be

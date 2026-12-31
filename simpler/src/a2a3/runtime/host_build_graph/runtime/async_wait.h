@@ -181,7 +181,12 @@ struct AsyncWaitList {
     // Captures the side-channel a scheduler-aware drain needs to complete
     // NotDeferred tasks inline (without storing a transient entry in
     // entries[]).
+    struct Terminal {
+        void *owner;
+        bool (*finish)(void *, ChipTaskSlotState &);
+    };
     struct DrainCompletionSink {
+        const Terminal *terminal{nullptr};
         SchedulerState *sched{nullptr};
         int32_t inline_completed{0};
         int32_t inline_resolved{0};
@@ -308,5 +313,6 @@ struct AsyncWaitList {
         ,
         int thread_idx
 #endif
+        , const Terminal *terminal = nullptr
     );
 };

@@ -16,7 +16,7 @@
 #include <algorithm>
 #include <array>
 #include <iterator>
-#include <vector>
+#include "host_build_graph/host/bounded.h"
 
 #include "host_build_graph/host/tensormap.h"
 #include "host_build_graph/types.h"
@@ -64,7 +64,7 @@ static_assert(sizeof(GraphBoundaryTensorMatch) == 64, "one parameter's compariso
 // would refuse a Definition that is still valid. A Graph's fixed values are in its Config,
 // which is compared where it is submitted.
 struct GraphBoundaryMatchInfo {
-    std::vector<GraphBoundaryTensorMatch> tensors;
+    simpler::hbg::BoundedList<GraphBoundaryTensorMatch, GRAPH_MAX_TENSOR_ARGS> tensors;
 };
 
 inline GraphBoundaryTensorMatch graph_boundary_tensor_match_of(const simpler::hbg::Tensor &tensor, TensorArgType tag) {
@@ -238,10 +238,12 @@ inline bool graph_boundary_arrangement_matches(const GraphBoundaryTensorMatch *r
         // Signed, because a partition's representative is its lowest-numbered member
         // rather than its lowest-addressed one, so a member may sit before it.
         const int32_t rep = recorded[i].alias_rep;
-        const int64_t actual_delta = static_cast<int64_t>(args.tensor(i).ref().start_offset) -
-                                     static_cast<int64_t>(args.tensor(rep).ref().start_offset);
-        const int64_t recorded_delta =
-            static_cast<int64_t>(recorded[i].start_offset) - static_cast<int64_t>(recorded[rep].start_offset);
+        if (rep == i) continue;
+        const auto bytes = [](const auto &view) {
+            return static_cast<__int128>(view.start_offset) * get_element_size(view.dtype);
+        };
+        const auto actual_delta = bytes(args.tensor(i).ref()) - bytes(args.tensor(rep).ref());
+        const auto recorded_delta = bytes(recorded[i]) - bytes(recorded[rep]);
         if (actual_delta != recorded_delta) return false;
     }
     return true;

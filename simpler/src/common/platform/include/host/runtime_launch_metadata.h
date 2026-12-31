@@ -14,6 +14,8 @@
 #include <limits>
 #include <utility>
 #include <vector>
+
+#include "utils/run_storage.h"
 #include "common/host_api.h"
 #include "runtime_c_api.h"
 
@@ -48,7 +50,7 @@ public:
                 return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
             total += region.bytes;
         }
-        std::vector<Region> captured;
+        simpler::host::RunVector<Region> captured;
         captured.reserve(count);
         for (size_t i = 0; i < count; ++i) {
             const auto *source = static_cast<const std::byte *>(regions[i].host_source);
@@ -98,8 +100,8 @@ public:
 private:
     struct Region {
         void *target;
-        std::vector<std::byte> bytes;
+        simpler::host::RunVector<std::byte> bytes;
     };
-    std::vector<Region> regions_;
+    simpler::host::RunVector<Region> regions_;
     size_t bytes_{0};
 };

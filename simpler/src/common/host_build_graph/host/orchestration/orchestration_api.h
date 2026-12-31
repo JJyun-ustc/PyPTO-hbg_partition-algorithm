@@ -509,7 +509,7 @@ static inline GraphSubmitResult rt_submit_graph_impl(uint64_t graph_key, const G
         const GraphTaskArgs &params = *result.params;
         // A std::function rather than a bare lambda because the pool takes it as one
         // through the ops table's void *.
-        std::function<void(const GraphTaskArgs &)> job = [invoke, handle](const GraphTaskArgs &record_args) mutable {
+        auto body = [invoke, handle](const GraphTaskArgs &record_args) mutable {
             try {
                 if (!rt_graph_prepare(handle, record_args)) {
                     rt_graph_abort(handle);
@@ -530,6 +530,13 @@ static inline GraphSubmitResult rt_submit_graph_impl(uint64_t graph_key, const G
         // its own storage before it checks capacity, so `job` is empty either way. That
         // costs nothing here, because the fallback below re-runs `invoke` -- captured by
         // value, so unaffected -- rather than the job.
+        std::function<void(const GraphTaskArgs &)> job;
+        try {
+            job = std::ref(simpler::hbg::retain_graph_job(graph_key, body));
+        } catch (...) {
+            rt_graph_abort(handle);
+            throw;
+        }
         OrchContext *record_ctx = current_orch_context();
         const bool queued = record_ctx->ops->graph_record_start != nullptr &&
                             record_ctx->ops->graph_record_start(record_ctx, params, &job);

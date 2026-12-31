@@ -180,7 +180,10 @@ public:
      * @param func_name    Lookup key in func_handles_ (KernelNames::*)
      * @return 0 on success, error code on failure
      */
-    int LaunchBuiltInOp(rtStream_t stream, void *args, size_t args_size, int aicpu_num, const std::string &func_name);
+    int LaunchBuiltInOp(rtStream_t stream, void *args, size_t args_size, int aicpu_num, const char *func_name);
+    int LaunchBuiltInOp(rtStream_t stream, void *args, size_t args_size, int aicpu_num, const std::string &func_name) {
+        return LaunchBuiltInOp(stream, args, args_size, aicpu_num, func_name.c_str());
+    }
 
 private:
     void *binary_handle_ = nullptr;

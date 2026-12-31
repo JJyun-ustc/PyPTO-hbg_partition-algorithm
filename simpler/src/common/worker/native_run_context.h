@@ -22,6 +22,7 @@
 #include "native_run_phase.h"
 #include "native_run_storage_tag.h"
 #include "runtime_c_api.h"
+#include "utils/run_storage.h"
 #include "runtime.h"
 
 /**
@@ -71,7 +72,7 @@ struct NativeRunContext {
     CallConfig config{};
     NativeRunDescriptor descriptor{};
     HostApi host_api;
-    std::unique_ptr<Runtime> runtime{std::make_unique<Runtime>()};
+    std::unique_ptr<Runtime, simpler::host::ReleaseRunObject<Runtime>> runtime{simpler::host::run_unique<Runtime>()};
     uint64_t trace_hid{0};
     uint64_t trace_inv{0};
     long long trace_start_ns{0};

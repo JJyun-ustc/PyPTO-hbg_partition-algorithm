@@ -902,8 +902,8 @@ public:
 private:
     DeviceRunnerBase *runner_;
     std::size_t granted_;
-    std::vector<NativeRunReservationRow> reservations_;
-    std::vector<ArenaRegionAnnounce> announces_;
+    simpler::host::RunVector<NativeRunReservationRow> reservations_;
+    simpler::host::RunVector<ArenaRegionAnnounce> announces_;
     std::size_t reserved_{0};
 };
 
@@ -4074,14 +4074,14 @@ int DeviceRunnerBase::retain_prepared_run_resources(
     if (slot >= run_image_stagings_.size() || bank_id >= arena_banks_.size() || prepared.prepared_resources)
         return PTO_RUNTIME_ERR_INVALID_STATE;
     auto bank = arena_banks_[bank_id];
-    std::vector<WorkspaceManager::BackingLease> leases;
+    PreparedRunResources::Leases leases;
     for (void *raw : {bank->gm_heap.raw_backing(), bank->gm_sm.raw_backing(), bank->runtime_pool.raw_backing()}) {
         if (raw == nullptr || !workspace_.owns(raw)) continue;
         auto lease = workspace_.retain_backing(raw);
         if (!lease) return PTO_RUNTIME_ERR_INVALID_STATE;
         leases.push_back(std::move(lease));
     }
-    auto resources = std::make_shared<PreparedRunResources>(
+    auto resources = simpler::host::run_shared<PreparedRunResources>(
         run_image_stagings_[slot], scheduler_state_storage_[slot], std::move(bank), std::move(leases)
     );
     if (callable_id >= 0) {
@@ -5156,6 +5156,7 @@ void DeviceRunnerBase::read_device_wall_ns(uint32_t pipeline_slot) {
     uint64_t start_cycles[NUM_AICPU_PHASES];
     uint64_t span_cycles[NUM_AICPU_PHASES];
     reduce_aicpu_phase_windows(buf.phases, kThreads, start_cycles, span_cycles);
+    out.scheduler = buf.header.scheduler;
     const auto &aicore_work = buf.header.aicore_work;
     if (aicore_work.start_cycle != 0 && aicore_work.end_cycle > aicore_work.start_cycle) {
         out.aicore_start_cycle = aicore_work.start_cycle;

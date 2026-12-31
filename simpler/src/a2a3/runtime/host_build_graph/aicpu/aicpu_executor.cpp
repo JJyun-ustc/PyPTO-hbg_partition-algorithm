@@ -315,7 +315,7 @@ int32_t AicpuExecutor::run(Runtime *runtime) {
                 // The attach view is valid; no classification or dispatch is released yet.
                 // Prepared arguments survive, while progress belongs to this invocation.
                 rt->sm_handle->header->reset_execution_state();
-                rt->scheduler->seed_queue_slots();
+                if (!sched_ctx_.release_executor().active()) rt->scheduler->seed_queue_slots();
                 rt->aicore_mailbox->init_empty();
             }
         }
@@ -356,7 +356,11 @@ int32_t AicpuExecutor::run(Runtime *runtime) {
     if (!sched_ctx_.is_completed() && rt != nullptr) {
         // This thread's own view of the Definition section, built here and passed
         // down: a launch package belongs to the thread that entered with it.
-        sched_ctx_.classify_partition(thread_idx, aicpu_thread_num_, graph_image_view_for_reader(*runtime));
+        if (sched_ctx_.release_executor().active()) {
+            sched_ctx_.release_executor().initialize(thread_idx);
+        } else {
+            sched_ctx_.classify_partition(thread_idx, aicpu_thread_num_, graph_image_view_for_reader(*runtime));
+        }
     }
     classify_arrived_.fetch_add(1, std::memory_order_acq_rel);
     if (thread_idx == aicpu_thread_num_ - 1) {
@@ -381,12 +385,10 @@ int32_t AicpuExecutor::run(Runtime *runtime) {
             // failure.
             normal_path = false;
         } else {
-            sched_ctx_.bind_runtime(rt);
-            // 3S+1P: the last thread is the core-less resolution (P) thread; the
-            // rest are core-owning schedulers (S).
-            int32_t completed = (thread_idx == sched_ctx_.p_thread_idx()) ?
-                                    sched_ctx_.run_resolution_thread(runtime, thread_idx) :
-                                    sched_ctx_.resolve_and_dispatch(runtime, thread_idx);
+            const int32_t completed =
+                sched_ctx_.release_executor().active() ? sched_ctx_.release_executor().run(*runtime, thread_idx) :
+                thread_idx == sched_ctx_.p_thread_idx() ? sched_ctx_.run_resolution_thread(runtime, thread_idx) :
+                                                         sched_ctx_.resolve_and_dispatch(runtime, thread_idx);
             if (completed < 0) {
                 LOG_ERROR("Thread %d: Scheduler failed with rc=%d", thread_idx, completed);
                 run_rc = completed;

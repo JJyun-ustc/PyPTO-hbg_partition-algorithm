@@ -232,7 +232,9 @@ inline bool graph_execution_storage_bytes(
 // after its owner returned. `graph_image_view.h` holds the view and its decoders.
 struct GraphImageView;
 
-GraphExecution *graph_execution_localize(ChipTaskSlotState &outer_slot, const GraphImageView &image);
+GraphExecution *graph_execution_localize(
+    ChipTaskSlotState &outer_slot, const GraphImageView &image, bool external_topology = false
+);
 GraphMaterializeResult graph_execution_materialize_slice(
     ChipTaskSlotState &outer_slot, GraphExecution &execution, const GraphImageView &image, int32_t max_tasks,
     int32_t *tasks_materialized = nullptr

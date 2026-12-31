@@ -20,6 +20,8 @@
 #include <vector>
 #include <unordered_map>
 
+#include "utils/run_storage.h"
+
 #include "run_resource_arena.h"
 #include "runtime_c_api.h"
 
@@ -1350,5 +1352,6 @@ private:
     // One fact record per granted run-resource set.
     std::vector<RunRecord> runs_ = std::vector<RunRecord>(kDefaultRunResourceSets);
     // Only calls whose physical execution retired while their host IO remains.
-    std::unordered_map<uint64_t, RunRecord> observation_runs_;
+    std::unordered_map<uint64_t, RunRecord, std::hash<uint64_t>, std::equal_to<uint64_t>,
+                       simpler::host::RunAllocator<std::pair<uint64_t const, RunRecord>>> observation_runs_;
 };

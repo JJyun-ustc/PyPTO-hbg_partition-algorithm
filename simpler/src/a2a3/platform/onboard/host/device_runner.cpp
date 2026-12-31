@@ -199,6 +199,19 @@ int DeviceRunner::ensure_aicpu_topology() {
     std::vector<simpler::a2a3::AicpuLogicalCpu> topology;
     if (!simpler::a2a3::probe_aicpu_topology(static_cast<uint32_t>(device_id_), topology))
         return PTO_RUNTIME_ERR_INTERNAL;
+    std::vector<Affinity> plans(topology.size());
+    for (size_t n = 1; n <= topology.size(); ++n) {
+        auto &plan = plans[n - 1];
+        if (!simpler::a2a3::compute_allowed_cpus(topology, static_cast<int>(n), plan.allowed)) {
+            return PTO_RUNTIME_ERR_INTERNAL;
+        }
+        for (size_t i = 0; i < plan.allowed.size(); ++i) {
+            if (i) plan.description += ", ";
+            plan.description += std::to_string(plan.allowed[i]);
+        }
+        plan.description += "(last)";
+    }
+    affinity_ = std::move(plans);
     aicpu_topology_ = std::move(topology);
     return 0;
 }
@@ -466,7 +479,6 @@ int DeviceRunner::prepare_execution(
     // cpu_ids deterministically, writes them into Runtime, and the AICPU-side
     // gate only matches sched_getcpu() against this table.
     {
-        std::vector<int32_t> allowed;
         runtime.set_aicpu_allowed_cpu_count(0);
         runtime.set_aicpu_launch_count(0);
         if (ensure_aicpu_topology() != 0) {
@@ -477,13 +489,14 @@ int DeviceRunner::prepare_execution(
         int resolved_aicpu = resolve_aicpu_thread_num(
             runtime.get_aicpu_thread_num(), static_cast<int>(user_cpus.size()), PLATFORM_DEFAULT_AICPU_THREAD_NUM
         );
-        if (resolved_aicpu < 0) return PTO_RUNTIME_ERR_INTERNAL;
-        if (!simpler::a2a3::compute_allowed_cpus(user_cpus, resolved_aicpu, allowed)) {
+        if (resolved_aicpu <= 0 || static_cast<size_t>(resolved_aicpu) > affinity_.size()) {
             LOG_ERROR(
                 "A2A3 AICPU topology has %zu user cpus, cannot fit %d active threads", user_cpus.size(), resolved_aicpu
             );
             return PTO_RUNTIME_ERR_INTERNAL;
         }
+        const auto &policy = affinity_[resolved_aicpu - 1];
+        const auto &allowed = policy.allowed;
         runtime.set_aicpu_thread_num(resolved_aicpu);
         launch_aicpu_num = resolved_aicpu;
         const size_t cap = runtime.aicpu_allowed_cpus_capacity();
@@ -501,12 +514,7 @@ int DeviceRunner::prepare_execution(
         }
         runtime.set_aicpu_launch_count(launch_n);
 
-        std::string dump;
-        for (size_t i = 0; i < allowed.size(); ++i) {
-            if (i) dump += ", ";
-            dump += std::to_string(allowed[i]);
-            if (i + 1 == allowed.size()) dump += "(last)";
-        }
+        const std::string &dump = policy.description;
         LOG_INFO(
             "A2A3 AICPU ALLOWED_CPUS = [%s] (active=%d, launch=%d, user_cpus=%zu)", dump.c_str(),
             runtime.get_aicpu_thread_num(), runtime.get_aicpu_launch_count(), user_cpus.size()

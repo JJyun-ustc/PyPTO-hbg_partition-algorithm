@@ -858,7 +858,7 @@ bool SchedulerContext::assign_cores_to_threads() {
         return false;
     }
     p_thread_idx_ = aicpu_thread_num_ - 1;
-    active_sched_threads_ = aicpu_thread_num_ - 1;
+    active_sched_threads_ = release_.active() ? static_cast<int32_t>(release_.owners()) : aicpu_thread_num_ - 1;
     int32_t cluster_count = aic_count_;
 
     // Max clusters any single sched thread can hold: ceil(cluster_count / active_sched_threads_).
@@ -1022,6 +1022,11 @@ int32_t SchedulerContext::post_handshake_init(Runtime *runtime) {
     aiv_count_ = lv;
     LOG_INFO("Core discovery complete: %d AIC, %d AIV", aic_count_, aiv_count_);
 
+    if (!release_.attach(*this, *runtime)) {
+        LOG_ERROR("PRG: image, launch or topology mismatch");
+        emergency_shutdown(runtime);
+        return -1;
+    }
     if (!assign_cores_to_threads()) {
         publish_all_retirement_cores(runtime);
         emergency_shutdown(runtime);
@@ -1183,6 +1188,15 @@ void SchedulerContext::bind_runtime(RuntimeContext *rt) {
 // =============================================================================
 void SchedulerContext::on_graph_attached(RuntimeContext *rt, [[maybe_unused]] int32_t thread_idx, int32_t total_tasks) {
     total_tasks_ = total_tasks;
+    static_assert(PLATFORM_MAX_AICPU_THREADS <= UINT8_MAX);
+    if (const auto base = get_platform_phase_base()) {
+        auto &entry = device_phase_buffer_header(reinterpret_cast<void *>(base))->scheduler;
+        entry = {static_cast<uint8_t>(aicpu_thread_num_), static_cast<uint8_t>(active_sched_threads_), 0, 0, 0};
+    }
+    if (release_.active()) {
+        release_.boot();
+        return;
+    }
 
     // Allocate the per-S CompletedTaskQueues here on the boot leader, before it
     // releases runtime_init_ready_ — no scheduler thread can push until then.

@@ -70,19 +70,8 @@ bool graph_recording_init_tensor_map(GraphRecording &recording) {
 // arrays one per scalar argument (CORE_MAX_SCALAR_ARGS), and predicates at
 // most one per task.
 //
-// internal_fanins is the one array left growing, and the reason is the size it grows to
-// rather than the bound it could reach. It has no per-sub-task cap: CHIP_MAX_FANIN
-// bounds a global task's inline fanin, but a sub-task's producers travel in the
-// Definition's own CSR, which the scheduler reads directly, so the only limits are uint16
-// producer indices and each producer being an earlier task of the same body — a structural
-// 1024 x 1023 / 2 edges, 4.2 MB.
-// What decides whether growth costs anything is not that bound but whether a reallocation
-// crosses glibc's mmap threshold, since a freed block below it is reused off the heap
-// without re-faulting (see the entry cited above). A dsv4 body holds ~630 edges, 5 KB, two
-// orders of magnitude under the threshold — so buying 4.2 MB of address space per recorder
-// thread for it would be sizing an array to a worst case, which is the opposite of what
-// the reservations above do. Re-decide this with a measurement if a workload's bodies ever
-// get dense enough to push it past ~128 KB.
+// Each worker reserves a sparse edge per potential tensor. Denser
+// definitions retain their observed high-water capacities independently.
 //
 // The tensor pool is 4 MB and the rest ~1.3 MB per recorder thread, next to the 2.17 MB
 // hazard map. Default construction writes each tensor's TaskId invalid sentinel,
@@ -98,6 +87,7 @@ bool graph_recording_reserve_storage(GraphRecording &recording) {
     recording.scalars.reserve(kSubTaskCap * static_cast<size_t>(CORE_MAX_SCALAR_ARGS));
     recording.scalar_inheritance.reserve(kSubTaskCap * static_cast<size_t>(CORE_MAX_SCALAR_ARGS));
     recording.predicates.reserve(kSubTaskCap);
+    recording.internal_fanins.reserve(GRAPH_RECORD_TENSOR_POOL_ELEMS);
     return true;
 }
 
@@ -391,19 +381,15 @@ std::optional<Graph> graph_layout_definition(const GraphRecording &recording) {
 // total_bytes and aligned for every section type it laid out. `definition` is that
 // layout; the fill settles required_heap and writes the header.
 //
-// Every section is written in full here, so the destination's prior content does not
-// reach the device — with one exception, `fanout_offsets`, which is accumulated
-// rather than assigned and is therefore zeroed below before its first increment.
-// Two kinds of byte are written by nobody and read by nobody: the alignment slack
-// between sections, and `SubTaskDefinition`'s interior padding, which the
-// per-field assignment below cannot reach and a static_assert on that struct's
-// size pins against further growth.
+// Key comparison covers the complete wire object including aligned gaps.
+// Recorders can claim a different arena order across invocations.
 bool graph_fill_definition(const GraphRecording &recording, Graph definition, std::byte *image) {
     if (image == nullptr) return false;
     always_assert(
         reinterpret_cast<uintptr_t>(image) % GRAPH_DEFINITION_OBJECT_ALIGN == 0 &&
         "a Definition image base must carry the alignment its section offsets assume"
     );
+    std::memset(image, 0, definition.total_bytes);
     const size_t total_tensors = definition.tensor_arg_count;
     const size_t total_scalars = definition.scalar_arg_count;
     const size_t total_fanins = definition.edge_count;
@@ -542,7 +528,8 @@ bool graph_fill_definition(const GraphRecording &recording, Graph definition, st
     definition.required_heap = required_heap;
     for (int32_t i = 0; i < recording.task_count; ++i)
         fanout_offsets[i + 1] += fanout_offsets[i];
-    std::vector<int32_t> cursors(fanout_offsets, fanout_offsets + recording.task_count);
+    int32_t cursors[SUB_TASK_MAX_NUM];
+    std::copy_n(fanout_offsets, recording.task_count, cursors);
     for (int32_t consumer = 0; consumer < recording.task_count; ++consumer) {
         for (int32_t f = fanin_offsets[consumer]; f < fanin_offsets[consumer + 1]; ++f) {
             const int32_t producer = fanin_indices[f];

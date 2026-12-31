@@ -46,10 +46,10 @@ constexpr int PLATFORM_AIC_CORES_PER_BLOCKDIM = 1;
 constexpr int PLATFORM_AIV_CORES_PER_BLOCKDIM = 2;
 
 /**
- * Maximum AICPU scheduling threads
- * Determines parallelism level of the AICPU task scheduler.
+ * Storage bounds only. The OCCUPY set and the requested launch budget select active participants.
  */
-constexpr int PLATFORM_MAX_AICPU_THREADS = 4;
+constexpr int PLATFORM_MAX_AICPU_THREADS_JUST_FOR_LAUNCH = 6;
+constexpr int PLATFORM_MAX_AICPU_THREADS = PLATFORM_MAX_AICPU_THREADS_JUST_FOR_LAUNCH;
 
 /**
  * Default active AICPU thread count when aicpu_thread_num is left at 0 (auto):
@@ -58,14 +58,6 @@ constexpr int PLATFORM_MAX_AICPU_THREADS = 4;
  * schedulers if usable < default, and errors if fewer than 2 AICPU are usable.
  */
 constexpr int PLATFORM_DEFAULT_AICPU_THREAD_NUM = 4;  // 1 orch + 3 sched
-
-/**
- * Maximum AICPU launch threads (physical)
- * Upper bound for the number of AICPU threads that can be launched by Host.
- * Can be larger than PLATFORM_MAX_AICPU_THREADS to allow threads to be dropped
- * from scheduling while still participating in affinity (e.g. 6 launch, 4 active).
- */
-constexpr int PLATFORM_MAX_AICPU_THREADS_JUST_FOR_LAUNCH = 6;
 
 /**
  * Default AICore op execution timeout (microseconds).

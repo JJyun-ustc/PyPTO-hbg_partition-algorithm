@@ -239,7 +239,7 @@ int KernelArgsHelper::prepare_runtime_args(
     // reading the source again.
     const size_t publish_bytes =
         initializing ? runtime_device_initialized_prefix_size(host_runtime) : runtime_device_copy_size(host_runtime);
-    runtime_image_.prepare(host_runtime, publish_bytes);
+    runtime_image_.prepare(host_runtime, publish_bytes, runtime_device_initialized_prefix_size(host_runtime));
     initializing_slot_ = initializing ? &slot : nullptr;
     slot_ = &slot;
     plan_ = plan;

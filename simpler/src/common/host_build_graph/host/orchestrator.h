@@ -191,6 +191,8 @@ struct OrchestratorState final {
 // mirror pointers, graph recorders and cursors) is never retained in this holder.
 // A bind exclusively borrows the arrays and returns them after recorder teardown.
 struct OrchestrationScratch {
+    std::shared_ptr<void> release_archive;
+    std::shared_ptr<void> reusable_plan;
     ChipTensorMap tensor_map;
     std::unique_ptr<uint32_t[]> fanin_seen_epoch;
     size_t fanin_seen_capacity{0};

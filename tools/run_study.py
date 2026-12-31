@@ -1,0 +1,194 @@
+"""Fresh sequential on-card arms, proof receipts and deterministic recovery.
+
+Run from delivery. Never resume a partially completed worker or replace a
+receipt. A failed attempt remains in LAB/trials and must be acknowledged on
+a rerun. Recheck each previous receipt and the frozen inputs before restart.
+"""
+import argparse
+import csv
+import datetime as dt
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import time
+import traceback
+
+from design import BLOCKS, plan, validate
+from evidence import LAB, ROOT, csvin, insist, parse, rows, sha
+from qualification import validate_card
+
+PARTS = ["stdout.log", "stderr.log", "events.log"]
+DRIVERS = "arm.sh env.sh onboard.sh cases.py qwen.py trial.py operators.py deepseek.py ds_run.py"
+FIXED = [ROOT/"tools"/k for k in DRIVERS.split()]
+FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json")]
+
+
+def timestamp():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
+
+
+def write(path, data):
+    text = json.dumps(data, sort_keys=True, ensure_ascii=False, indent=2) + "\n"
+    with open(path, "x") as fp:
+        fp.write(text)
+        fp.flush()
+        os.fsync(fp.fileno())
+
+
+def disk_plan():
+    data = list(plan())
+    validate(data)
+    insist(csvin(ROOT/"study/plan.csv") == [{k:str(v) for k,v in x.items()} for x in data],
+           "plan does not match fixed generator")
+    return data
+
+
+def frozen(data):
+    files = {str(f.relative_to(ROOT)):sha(f) for f in FIXED}
+    for row in data:
+        for suffix in manifests(row):
+            f = LAB / "logs" / suffix
+            files["build/" + suffix] = sha(f)
+    return files
+
+
+def manifests(job):
+    version = job["label"]
+    name = version+".qwen" if job["suite"] == "qwen" else job["suite"]
+    return version+".runtime.sha256", name+".sha256"
+
+
+def validate_job(folder, job, seal, phase="timing"):
+    validate_card(folder)
+    for suffix in manifests(job):
+        insist(sha(folder/suffix) == seal["build/"+suffix], folder, "changed binary list", suffix)
+    success = "SUCCESS {} {} {} {} {} {} {}".format(job["suite"],job["shapes"],job["label"],job["threads"],
+                                                     job["level"],phase,job["rounds"])
+    insist([r.strip() for r in rows(folder/"card.log") if r.startswith("SUCCESS ")] == [success],
+           folder,"status mismatch")
+    calls, checks = parse(folder,job["suite"],job["label"],job["level"],job["threads"],
+                          phase,job["rounds"],job["shapes"].split(","))
+    manifest = list(rows(folder/manifests(job)[1]))
+    insist(len(manifest)==1 and all("/"+c["key"]+"/callable.bin" in manifest[0] for c in calls),folder,"callable key")
+    insist(len(set(c["pid"] for c in calls)) == 1, folder, "multiple workers")
+    for prev, current in zip(calls, calls[1:]):
+        insist(prev["begin_ns"]+prev["chip_ns"] <= current["begin_ns"],folder,"overlap inside worker")
+    for c in calls:
+        if c["suite"] == "local" and c["level"] and "skipped" in c:
+            insist(c["observed_skipped"] == c["skipped"] * 6, folder, "unexpected predicate count")
+    return calls, checks
+
+
+def compact(infile, outfile):
+    with open(infile,"rb") as source, open(outfile,"xb") as raw:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=4) as dest:
+            shutil.copyfileobj(source,dest,1 << 20)
+
+
+def package(origin, dest, extra=()):
+    dest.mkdir(parents=True)
+    for file in origin.glob("*.sha256"):
+        shutil.copyfile(file,dest/file.name)
+    for k in PARTS + list(extra):
+        compact(origin/k, dest/(k+".gz"))
+    shutil.copyfile(origin/"card.log", dest/"card.log")
+    with open(dest/"initialization.log", "x") as out:
+        for f in sorted((origin/"ascend").glob("debug/plog/*.log")):
+            for row in rows(f):
+                if "TsdOpen " in row or "TsdClose " in row:
+                    out.write(row)
+    result = {p.name:sha(p) for p in sorted(dest.iterdir()) if p.is_file()}
+    return result
+
+
+def verify_receipt(folder, job, prev):
+    receipt = folder/"receipt.json"
+    record = json.loads(receipt.read_text())
+    insist(record["job"] == job and record["parent"] == prev and record["rc"]==0,folder,"broken chain")
+    for name,key in record["files"].items():
+        insist(sha(folder/name)==key,folder,name,"hash mismatch")
+    return record, sha(receipt)
+
+
+def execute(job, base, dest, prev, seal, retry):
+    idx = f"{job['job']:04d}"
+    out = dest/idx
+    attempts = list(base.glob(idx+"-*"))
+    if attempts and not retry:
+        raise RuntimeError(f"Previous incomplete worker {idx}. Inspect evidence before --retry")
+    attempt = base/f"{idx}-{len(attempts)+1}"
+    attempt.mkdir()
+    args = ["bash","tools/onboard.sh","bash","tools/arm.sh",job["label"],job["shapes"],str(job["threads"]),
+            str(job["level"]),"timing",str(job["rounds"]),str(attempt),job["suite"]]
+    start = time.monotonic()
+    record = dict(job=job,parent=prev,attempt=attempt.name,utc_start=timestamp(),argv=args)
+    write(attempt/"start.json",record)
+    print("BEGIN",idx,job["block"],job["stratum"],job["arm"],record["utc_start"],flush=True)
+    try:
+        with open(attempt/"card.log","x") as fp:
+            rc = subprocess.run(args,cwd=ROOT,stdout=fp,stderr=subprocess.STDOUT).returncode
+        record.update(rc=rc, utc_end=timestamp(), elapsed_s=round(time.monotonic()-start,3))
+        insist(rc==0,idx,rc,"driver failed")
+        stage = base/(attempt.name+"-evidence")
+        record["files"] = package(attempt, stage)
+        calls, checks = validate_job(stage,job,seal)
+        record.update(invocations=len(calls),checks=len(checks),signed=timestamp())
+        write(stage/"receipt.json", record)
+        stage.rename(out)
+    except BaseException:
+        record.update(trace=traceback.format_exc())
+        write(attempt/"failure.json",record)
+        raise
+    print("PASS",idx,record["invocations"],record["checks"],record["elapsed_s"],"s",flush=True)
+    return sha(out/"receipt.json")
+
+
+def launch(args):
+    data = disk_plan()
+    base, dest = LAB/"trials"/args.name, ROOT/"raw"/args.name
+    base.mkdir(exist_ok=True,parents=True)
+    dest.mkdir(exist_ok=True,parents=True)
+    lock = open(base/"run.lock","a")
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    initial = dest/"design.json"
+    seal = frozen(data)
+    host = hashlib.sha256(socket.gethostname().encode()).hexdigest()
+    if initial.exists():
+        identity = json.loads(initial.read_text())
+        insist(identity["seal"]==seal and identity["machine"]==host, "inputs or machine changed")
+    else:
+        identity = dict(seal=seal,machine=host,utc=timestamp(),study=args.name,
+                        build=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
+                        source_sha=sha(Path(__file__)))
+        write(initial, identity)
+    prev = sha(initial)
+    for job in data:
+        if job["block"] > args.blocks:
+            break
+        out = dest/f"{job['job']:04d}"
+        if out.exists():
+            _, prev = verify_receipt(out,job,prev)
+        else:
+            insist(all(sha(f)==seal[str(f.relative_to(ROOT))] for f in FIXED),"driver changed")
+            prev = execute(job,base,dest,prev,seal,args.retry)
+        if args.through == job["job"]:
+            break
+    print("COMPLETE",args.name,args.blocks,prev[:12],timestamp(),flush=True)
+
+
+if __name__=="__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("name")
+    parser.add_argument("--blocks", type=int, default=BLOCKS, choices=range(2,BLOCKS+1,2))
+    parser.add_argument("--through", type=int, help="pause after the given global ordinal")
+    parser.add_argument("--retry", action="store_true",help="start a fresh attempt for an interrupted job")
+    options = parser.parse_args()
+    insist(re.fullmatch(r"[a-z][a-z0-9_-]*",options.name),"invalid name")
+    launch(options)

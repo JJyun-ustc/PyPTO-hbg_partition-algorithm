@@ -18,6 +18,8 @@
 #include <utility>
 #include <vector>
 
+#include "utils/run_storage.h"
+
 #include "host/aligned_image_storage.h"
 #include "utils/device_arena.h"
 #include "utils/retained_scheduler_storage.h"
@@ -42,7 +44,7 @@ public:
         struct Owner {
             std::shared_ptr<const PreparedRunResources> resources;
         };
-        auto owner = std::make_shared<Owner>(Owner{std::move(resources)});
+        auto owner = simpler::host::run_shared<Owner>(Owner{std::move(resources)});
         return std::shared_ptr<const PreparedRunResources>(owner, owner->resources.get());
     }
 
@@ -138,14 +140,17 @@ public:
         std::vector<WorkspaceManager::BackingLease> backing_;
     };
 
+    using Leases = simpler::host::RunVector<WorkspaceManager::BackingLease>;
+
+    template <class Allocator>
     PreparedRunResources(
         std::shared_ptr<ImageStorage> image, std::shared_ptr<RetainedSchedulerStorage> scheduler,
-        std::shared_ptr<ArenaBank> arena, std::vector<WorkspaceManager::BackingLease> backing
+        std::shared_ptr<ArenaBank> arena, std::vector<WorkspaceManager::BackingLease, Allocator> backing
     ) :
         image_(std::move(image)),
         scheduler_(std::move(scheduler)),
         arena_(std::move(arena)),
-        backing_(std::move(backing)) {}
+        backing_(std::make_move_iterator(backing.begin()), std::make_move_iterator(backing.end())) {}
 
     // A candidate is published only after allocation succeeds; same-capacity
     // acquires also detach when an older prepared execution holds the bytes.
@@ -193,7 +198,7 @@ private:
     std::shared_ptr<ImageStorage> image_;
     std::shared_ptr<RetainedSchedulerStorage> scheduler_;
     std::shared_ptr<ArenaBank> arena_;
-    std::vector<WorkspaceManager::BackingLease> backing_;
+    Leases backing_;
 };
 
 // One use's obligations, independent of the immutable preparation and of its

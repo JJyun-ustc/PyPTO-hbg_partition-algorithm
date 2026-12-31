@@ -1,0 +1,94 @@
+source,line,category,text
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,511,switch-review,"const char *selection = std::getenv(""HBG_OPT_LEVEL"");"
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,749,allocation-review,scratch = std::make_shared<OrchestrationScratch>();
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,755,allocation-review,cell = std::make_shared<HostPreparePlan>();
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,974,allocation-review,if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1103,switch-review,"const bool audit = std::getenv(""HBG_VERIFY_ORDER"") != nullptr;"
+simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp,1781,allocation-review,if (!cell || cell.use_count() != 1) cell = std::make_shared<Runtime::RunImagePublication>();
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,16,allocation-review,#include <new>
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,61,allocation-review,new (&space_.tails[owner]) Channel{};
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,62,allocation-review,new (&space_.reservations[owner]) Reservation{};
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,82,allocation-review,"new (&space_.images[i]) Materialized{0, !shell.graph};"
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp,86,allocation-review,"new (&space_.gates[g]) Gate{remaining, remaining ? Gate::State::Waiting : Gate::State::Pending};"
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp,16,allocation-review,#include <new>
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp,210,switch-review,#if SIMPLER_SCHED_PROFILING
+simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp,16,allocation-review,#include <new>
+simpler/src/common/host_build_graph/device/graph_execution.cpp,283,allocation-review,new (rebound_out) simpler::hbg::Tensor;
+simpler/src/common/host_build_graph/host/bounded.h,36,allocation-review,void resize(size_t size) {
+simpler/src/common/host_build_graph/host/bounded.h,41,allocation-review,void clear() { resize(0); }
+simpler/src/common/host_build_graph/host/bounded.h,42,allocation-review,void push_back(T item) {
+simpler/src/common/host_build_graph/host/bounded.h,43,allocation-review,resize(size_ + 1);
+simpler/src/common/host_build_graph/host/bounded.h,61,allocation-review,"void emplace(Key key, T item) {"
+simpler/src/common/host_build_graph/host/bounded.h,63,allocation-review,"this->push_back({key, std::move(item)});"
+simpler/src/common/host_build_graph/host/bounded.h,69,allocation-review,this->resize(this->size() - 1);
+simpler/src/common/host_build_graph/host/graph_recording.cpp,90,allocation-review,recording.internal_fanins.reserve(GRAPH_RECORD_TENSOR_POOL_ELEMS);
+simpler/src/common/host_build_graph/host/graph_submit.cpp,564,allocation-review,effects->rows.emplace_back();
+simpler/src/common/host_build_graph/host/graph_submit.cpp,957,allocation-review,cell = std::make_unique<GraphInflightRecording>();
+simpler/src/common/host_build_graph/host/graph_submit.cpp,960,allocation-review,::new (static_cast<void *>(cell.get())) GraphInflightRecording{};
+simpler/src/common/host_build_graph/host/graph_submit.cpp,1028,allocation-review,"state->inflight.emplace(graph_key, entry);"
+simpler/src/common/host_build_graph/host/orchestration/graph_config.h,192,allocation-review,auto owned = std::allocate_shared<ConfigT>(
+simpler/src/common/host_build_graph/host/orchestration/graph_config.h,195,allocation-review,"registry.emplace(digest, RetainedGraphConfig{graph_id, graph_key, std::move(owned), {}});"
+simpler/src/common/host_build_graph/host/orchestration/graph_config.h,209,allocation-review,auto copy = std::allocate_shared<Job>(
+simpler/src/common/host_build_graph/host/prg/archive.cpp,34,allocation-review,fields_.resize(cursor_ + length);
+simpler/src/common/host_build_graph/host/prg/archive.cpp,53,allocation-review,fields_.resize(cursor_);
+simpler/src/common/host_build_graph/host/prg/archive.cpp,227,allocation-review,"c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,240,allocation-review,"c.accesses.push_back({operand, id, true, false, false, true, initialized, true});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,425,allocation-review,"uses.push_back({task.kernel_id[lane], static_cast<uint32_t>(task.logical_block_num), guarded});"
+simpler/src/common/host_build_graph/host/prg/archive.cpp,454,allocation-review,"uses.push_back({descriptor.kernel_id[lane], static_cast<uint32_t>(slot.logical_block_num),"
+simpler/src/common/host_build_graph/host/prg/capture.h,52,allocation-review,if (rows.capacity() < SUB_TASK_MAX_NUM) rows.reserve(SUB_TASK_MAX_NUM);
+simpler/src/common/host_build_graph/host/prg/capture.h,62,allocation-review,definitions.resize(capacity);
+simpler/src/common/host_build_graph/host/prg/capture.h,82,allocation-review,if (outer.size() <= index) outer.resize(index + 1);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,31,allocation-review,"shells.push_back({first, count, 0, 0, graph});"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,32,allocation-review,operations.resize(first + count);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,33,allocation-review,"nodes.resize(first + count, Node{outer, 0, 0, 0});"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,34,allocation-review,inputs.resize(first + count);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,39,allocation-review,inputs[join].reserve(size);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,40,allocation-review,for (uint32_t i = first; i < join; ++i) inputs[join].push_back(i);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,49,allocation-review,row.push_back(from);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,86,allocation-review,"elided.push_back({src, target});"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,91,allocation-review,stack.push_back(src);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,99,allocation-review,if (*from != low) stack.push_back(*from);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,117,allocation-review,ids.reserve(word);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,119,allocation-review,groups.reserve(nodes.size());
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,120,allocation-review,routes.reserve(nodes.size() * owners);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,143,allocation-review,"families.push_back({id, limit, 1, id, id});"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,156,allocation-review,ids.push_back(i);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,163,allocation-review,"members.insert(members.end(), ids.begin(), ids.end());"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,168,allocation-review,"groups.push_back({formula, nodes[family.first].shell, degree, family.size, op.blocks,"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,173,allocation-review,routes.resize(start + owners);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,201,allocation-review,flat.resize(total);
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,215,allocation-review,"auto reserve = [&cursor](const auto &data, Record &out) {"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,224,allocation-review,"if (!reserve(nodes, program.nodes) || !reserve(shells, program.shells) || !reserve(groups, program.groups) ||"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,225,allocation-review,"!reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes)) {"
+simpler/src/common/host_build_graph/host/prg/compiler.cpp,234,allocation-review,output.resize(program.bytes);
+simpler/src/common/host_build_graph/host/prg/compiler.h,40,allocation-review,"pages_.push_back({std::unique_ptr<unsigned char[]>(new unsigned char[capacity]), capacity});"
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,45,allocation-review,bits_.resize(base + length);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,47,allocation-review,base_.push_back(static_cast<uint32_t>(base + (id - shell.first) * width));
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,48,allocation-review,stride_.push_back(shell.first);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,109,allocation-review,"touches_.push_back({access.node, access.write, true, true, true, true});"
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,135,allocation-review,if (touch.write && touch.last_write) writers_.push_back(touch.node);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,136,allocation-review,if (!touch.write && touch.last) readers_.push_back(touch.node);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,183,allocation-review,events.reserve(accesses.size() * 2);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,190,allocation-review,"events.push_back({a.region.begin, i, true});"
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,191,allocation-review,"events.push_back({a.region.end, i, false});"
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,193,allocation-review,if (a.write) writes.push_back(i);
+simpler/src/common/host_build_graph/host/prg/liveness.cpp,210,allocation-review,"active.insert(it, event.index);"
+simpler/src/common/host_build_graph/host/prg/memory.h,45,allocation-review,// output may be overwritten by later tasks without acquiring new storage.
+simpler/src/common/host_build_graph/host/prg/memory.h,59,allocation-review,"buffers_.push_back({address, end});"
+simpler/src/common/host_build_graph/host/prg/verify.cpp,20,allocation-review,reverse.resize(groups.size());
+simpler/src/common/host_build_graph/host/prg/verify.cpp,33,allocation-review,reverse[target].push_back(i);
+simpler/src/common/platform/include/host/prepared_run_resources.h,47,allocation-review,auto owner = simpler::host::run_shared<Owner>(Owner{std::move(resources)});
+simpler/src/common/platform/include/host/runtime_launch_image.h,52,allocation-review,if (capacity > bytes) bytes_.reserve(capacity);
+simpler/src/common/platform/onboard/host/device_runner_base.cpp,4084,allocation-review,auto resources = simpler::host::run_shared<PreparedRunResources>(
+simpler/src/common/utils/run_storage.h,20,allocation-review,#include <new>
+simpler/src/common/utils/run_storage.h,79,allocation-review,"return ::operator new(size_t{1} << bin, ALIGN);"
+simpler/src/common/utils/run_storage.h,86,allocation-review,lists_[bin] = ::new (block) Free{lists_[bin]};
+simpler/src/common/utils/run_storage.h,104,allocation-review,T *allocate(size_t count) {
+simpler/src/common/utils/run_storage.h,121,allocation-review,std::shared_ptr<T> run_shared(Args &&...args) {
+simpler/src/common/utils/run_storage.h,122,allocation-review,"return std::allocate_shared<T>(RunAllocator<T>{}, std::forward<Args>(args)...);"
+simpler/src/common/utils/run_storage.h,135,allocation-review,"std::unique_ptr<T, ReleaseRunObject<T>> run_unique(Args &&...args) {"
+simpler/src/common/utils/run_storage.h,136,allocation-review,T *storage = RunAllocator<T>{}.allocate(1);
+simpler/src/common/utils/run_storage.h,138,allocation-review,"return std::unique_ptr<T, ReleaseRunObject<T>>{::new (storage) T(std::forward<Args>(args)...)};"
+simpler/src/common/utils/run_storage.h,149,allocation-review,static void *operator new(size_t bytes) {
+simpler/src/common/utils/run_storage.h,151,allocation-review,return RunAllocator<T>{}.allocate(1);
+simpler/src/common/worker/native_run_context.h,75,allocation-review,"std::unique_ptr<Runtime, simpler::host::ReleaseRunObject<Runtime>> runtime{simpler::host::run_unique<Runtime>()};"

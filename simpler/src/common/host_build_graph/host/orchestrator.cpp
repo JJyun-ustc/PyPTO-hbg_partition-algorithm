@@ -42,6 +42,7 @@
 #include "host_build_graph/host/dep_gen_host_graph.h"
 #include "host_build_graph/host/dep_compute.h"
 #include "host_build_graph/host/graph_recording.h"
+#include "host_build_graph/host/graph_host_state.h"
 #include "host_build_graph/host/graph_submit.h"
 #include "host_build_graph/host/host_phase_trace.h"
 #include "host_build_graph/host/orch_profiling.h"
@@ -370,6 +371,9 @@ static bool prepare_task(
     // hbg claims slots [0, total_tasks) exactly once and the device reads no slot
     // past total_tasks. Claim establishes prepared state; device entry restores
     // progress for each execution without touching the unclaimed tail.
+    if (orch->graph_host_state && orch->graph_host_state->capture) {
+        orch->graph_host_state->capture->record(out->alloc_result.task_id, args, orch->in_manual_scope());
+    }
     out->slot_state->reset_for_reuse();
     orch->sm_header->tasks.reset_task_state(out->alloc_result.task_id);
 

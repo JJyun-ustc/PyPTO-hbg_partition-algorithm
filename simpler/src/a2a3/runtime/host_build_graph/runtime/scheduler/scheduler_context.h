@@ -18,6 +18,7 @@
 #include "common/platform_config.h"
 #include "common/unified_log.h"
 #include "scheduler_types.h"
+#include "release_executor.h"
 
 #include "scheduler/scheduler.h"
 
@@ -50,6 +51,7 @@ struct CompletedTaskQueue {
     ChipTaskSlotState **buf{nullptr};
     uint64_t cap{0};
     uint64_t mask{0};
+    bool borrowed{false};
     alignas(64) std::atomic<uint64_t> head{0};  // consumer (P) cursor
     alignas(64) std::atomic<uint64_t> tail{0};  // producer (S) cursor
 
@@ -61,8 +63,18 @@ struct CompletedTaskQueue {
         head.store(0, std::memory_order_relaxed);
         tail.store(0, std::memory_order_relaxed);
     }
+    void attach(ChipTaskSlotState **storage, uint64_t capacity) {
+        destroy();
+        buf = storage;
+        cap = capacity;
+        mask = UINT64_MAX;
+        borrowed = true;
+        head.store(0, std::memory_order_relaxed);
+        tail.store(0, std::memory_order_relaxed);
+    }
     void destroy() {
-        delete[] buf;
+        if (!borrowed) delete[] buf;
+        borrowed = false;
         buf = nullptr;
     }
     // Producer (S). Spins only if the ring is full — sized so this never fires.
@@ -71,6 +83,7 @@ struct CompletedTaskQueue {
         while (t - head.load(std::memory_order_acquire) >= cap) {
             SPIN_WAIT_HINT();
         }
+        always_assert(!borrowed || t < cap);
         buf[t & mask] = s;
         tail.store(t + 1, std::memory_order_release);
     }
@@ -180,6 +193,8 @@ public:
     bool is_completed() const { return completed_.load(std::memory_order_acquire); }
 
     friend class SchedulerContextTestPeer;
+    friend class simpler::hbg::prg::Executor;
+    simpler::hbg::prg::Executor &release_executor() { return release_; }
 
 private:
     // =========================================================================
@@ -263,6 +278,7 @@ private:
     // sp_queues_[its_thread_idx].
     int32_t p_thread_idx_{-1};
     CompletedTaskQueue sp_queues_[MAX_AICPU_THREADS];
+    simpler::hbg::prg::Executor release_;
 
     // Cluster-ordered worker_id lists, populated by post_handshake_init().
     int32_t aic_worker_ids_[RUNTIME_MAX_WORKER]{};

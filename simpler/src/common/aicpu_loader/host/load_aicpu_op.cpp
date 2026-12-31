@@ -560,8 +560,8 @@ int LoadAicpuOp::AicpuKernelLaunch(
     cpu_args.baseArgs.argsSize = args_size;
 
     rtKernelLaunchCfg_t kernelLaunchCfg = {nullptr, 0U};
-    auto launchKernelAttr = std::make_unique<rtLaunchKernelAttr_t>();
-    kernelLaunchCfg.attrs = launchKernelAttr.get();
+    rtLaunchKernelAttr_t launch_kernel_attr{};
+    kernelLaunchCfg.attrs = &launch_kernel_attr;
 
     rtError_t rc =
         rtsLaunchCpuKernel(func_handle, static_cast<uint32_t>(aicpu_num), stream, &kernelLaunchCfg, &cpu_args);
@@ -573,14 +573,14 @@ int LoadAicpuOp::AicpuKernelLaunch(
 }
 
 int LoadAicpuOp::LaunchBuiltInOp(
-    rtStream_t stream, void *args, size_t args_size, int aicpu_num, const std::string &func_name
+    rtStream_t stream, void *args, size_t args_size, int aicpu_num, const char *func_name
 ) {
-    auto it = func_handles_.find(func_name);
-    if (it == func_handles_.end()) {
-        LOG_ERROR("Function not found: %s", func_name.c_str());
-        return PTO_RUNTIME_ERR_INTERNAL;
+    if (!func_name) return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
+    for (const auto &item : func_handles_) {
+        if (item.first == func_name) return AicpuKernelLaunch(item.second, stream, args, args_size, aicpu_num);
     }
-    return AicpuKernelLaunch(it->second, stream, args, args_size, aicpu_num);
+    LOG_ERROR("Function not found: %s", func_name);
+    return PTO_RUNTIME_ERR_INTERNAL;
 }
 
 }  // namespace host

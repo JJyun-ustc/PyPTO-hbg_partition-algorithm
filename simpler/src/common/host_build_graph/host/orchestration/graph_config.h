@@ -14,6 +14,9 @@
 #include <stdint.h>
 
 #include <memory>
+#include <memory_resource>
+#include <stdexcept>
+#include <utility>
 #include <mutex>
 #include <type_traits>
 #include <typeinfo>
@@ -95,9 +98,7 @@ inline uint64_t config_hash(const Fields &...fields) {
  */
 class ConfigBase {
 public:
-    // The only member, and it carries two jobs: the retained Config is held by
-    // unique_ptr<ConfigBase> so deletion has to be virtual, and a polymorphic base is what
-    // lets the comparison recover the derived type with dynamic_cast.
+    // Config equality requires the original dynamic type.
     virtual ~ConfigBase() = default;
 };
 
@@ -145,14 +146,16 @@ inline void assert_config() {
 struct RetainedGraphConfig {
     uint64_t graph_id;
     uint64_t graph_key;
-    std::unique_ptr<ConfigBase> config;
+    std::shared_ptr<ConfigBase> config;
+    std::shared_ptr<void> callback;
 };
 
 // Digest buckets may contain different Graph ids, Config types, or Config values.
 // Entries are only inserted during a bind and cleared together after recorder jobs
 // finish, matching the lifetime of the host Definition cache.
-inline std::unordered_multimap<uint64_t, RetainedGraphConfig> &config_registry() {
-    static std::unordered_multimap<uint64_t, RetainedGraphConfig> registry;
+inline std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> &config_registry() {
+    static std::pmr::unsynchronized_pool_resource storage;
+    static std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> registry(&storage);
     return registry;
 }
 
@@ -186,8 +189,30 @@ template <typename ConfigT>
         if (dynamic_cast<const ConfigT &>(*entry.config) == config) return entry.graph_key;
     }
     const uint64_t graph_key = registry.size() + 1;
-    registry.emplace(digest, RetainedGraphConfig{graph_id, graph_key, std::make_unique<ConfigT>(config)});
+    auto owned = std::allocate_shared<ConfigT>(
+        std::pmr::polymorphic_allocator<ConfigT>(registry.get_allocator().resource()), config
+    );
+    registry.emplace(digest, RetainedGraphConfig{graph_id, graph_key, std::move(owned), {}});
     return graph_key;
+}
+
+// A job is retained until framework_finish_orch, after the host has
+// drained this caller's recorder pool. Rehash never moves the payload.
+template <class Job>
+Job &retain_graph_job(uint64_t key, const Job &job) {
+    const std::lock_guard<std::mutex> lock(config_registry_mutex());
+    auto &registry = config_registry();
+    for (auto &item : registry) {
+        auto &entry = item.second;
+        if (entry.graph_key != key) continue;
+        if (entry.callback) throw std::logic_error("duplicate graph recorder job");
+        auto copy = std::allocate_shared<Job>(
+            std::pmr::polymorphic_allocator<Job>(registry.get_allocator().resource()), job
+        );
+        entry.callback = copy;
+        return *copy;
+    }
+    throw std::logic_error("graph recorder has no bound identity");
 }
 
 }  // namespace simpler::hbg

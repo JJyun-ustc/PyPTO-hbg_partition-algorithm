@@ -18,10 +18,11 @@
 #include <memory>
 #include <mutex>
 #include <optional>
-#include <unordered_map>
+#include "host_build_graph/host/bounded.h"
 #include <vector>
 
 #include "host_build_graph/host/graph_recording.h"
+#include "host_build_graph/host/prg/capture.h"
 
 struct ChipTaskSlotState;
 
@@ -65,6 +66,7 @@ struct GraphHostImage {
 };
 
 struct GraphPendingUpload {
+    bool explicit_wait{false};
     ChipTaskSlotState *outer_slot{nullptr};
     uint64_t graph_key{0};
     bool deferred_heap{false};
@@ -81,6 +83,7 @@ enum class GraphRecordingStatus : uint8_t { RECORDING = 0, READY = 1, FAILED = 2
 // borrows from the graph's cache; this entry owns that scratch until retirement
 // returns it to the cache. The boundary, submit identity and status live here.
 struct GraphInflightRecording {
+    simpler::hbg::prg::DefinitionEffects *effects{nullptr};
     std::unique_ptr<GraphRecording> fallback_scratch;
     uint64_t graph_key{0};
     GraphBoundary boundary;
@@ -118,6 +121,7 @@ struct GraphCacheRecord {
 };
 
 struct GraphHostState {
+    simpler::hbg::prg::Capture *capture{nullptr};
     bool (*execution_storage_bytes)(const Graph &, uint64_t *) = [](const Graph &definition, uint64_t *bytes) {
         *bytes = definition.execution_storage_bytes;
         return *bytes != 0;
@@ -130,10 +134,24 @@ struct GraphHostState {
 
     // Definitions are keyed by graph_key in this run's cache. Separate runs own
     // independent caches, so orchestration callable identity is not part of the key.
-    std::unordered_map<uint64_t, GraphCacheRecord> definitions;
+    simpler::hbg::BoundedTable<uint64_t, GraphCacheRecord, GRAPH_MAX_DEFINITIONS> definitions;
     // Recordings in flight, at most one per Graph key. Several record at once,
     // each on its own thread; graph_commit drains and finalizes all of them.
-    std::unordered_map<uint64_t, std::unique_ptr<GraphInflightRecording>> inflight;
+    using InFlight = simpler::hbg::BoundedTable<uint64_t, GraphInflightRecording *, GRAPH_MAX_DEFINITIONS>;
+    InFlight inflight;
+    std::array<std::unique_ptr<GraphInflightRecording>, GRAPH_MAX_DEFINITIONS> entries;
+    size_t entry_count{};
+
+    bool reset_for_bind(GraphImageArena next) {
+        if (inflight_count.load(std::memory_order_acquire) != 0 || !inflight.empty()) return false;
+        capture = nullptr;
+        arena = next;
+        arena_cursor.store(0, std::memory_order_relaxed);
+        definitions.clear();
+        pending_uploads.clear();
+        entry_count = 0;
+        return true;
+    }
     std::vector<GraphPendingUpload> pending_uploads;
     std::mutex recording_mutex;
     std::condition_variable recording_cv;
@@ -205,4 +223,5 @@ size_t graph_host_upload_count(const GraphHostState &state);
 // length of the region an upload must ship for the objects built in place.
 size_t graph_host_arena_used(const GraphHostState &state);
 std::optional<GraphHostUpload> graph_host_upload(GraphHostState &state, size_t index);
-std::vector<GraphHostImage> graph_host_definitions(GraphHostState &state);
+using GraphImages = simpler::hbg::BoundedList<GraphHostImage, GRAPH_MAX_DEFINITIONS>;
+GraphImages graph_host_definitions(GraphHostState &state);

@@ -66,6 +66,7 @@
 #include "host_build_graph/host/host_tensor_access.h"
 #include "host_build_graph/host/retained_prepare_plan.h"
 #include "host_build_graph/host/graph_host_state.h"
+#include "host_build_graph/host/prg/archive.h"
 #include "host_build_graph/host/host_phase_trace.h"
 #include "host_build_graph/host/orchestrator.h"
 #include "host_build_graph/host/orch_ops.h"
@@ -504,7 +505,20 @@ typedef void (*OrchestrationFinishFunc)();
 // the .so-private context pointer its inline rt_submit_* read) and stores its
 // pointer in CallableArtifacts::host_orch_func_ptr. Owned for the callable's
 // lifetime alongside host_dlopen_handle.
+namespace prg = simpler::hbg::prg;
+
+prg::Level optimization_level() {
+    const char *selection = std::getenv("HBG_OPT_LEVEL");
+    if (!selection || !*selection) return prg::Level::Native;
+    if (selection[1] || *selection < '0' || *selection > '3') {
+        LOG_ERROR("host-orch: invalid HBG_OPT_LEVEL");
+        return prg::Level::Native;
+    }
+    return static_cast<prg::Level>(*selection - '0');
+}
+
 struct HostOrchEntryPoints {
+    uint64_t generation{};
     OrchestrationEntryFunc entry{nullptr};
     OrchestrationBindFunc bind{nullptr};
     // Lets the .so release what it holds for a bind, once that bind's entry has returned.
@@ -540,7 +554,7 @@ bool bind_graph_definitions(
 ) {
     *uploads = DefinitionUploads{};
     const size_t count = graph_host_upload_count(graph_state);
-    std::vector<GraphHostImage> definitions = graph_host_definitions(graph_state);
+    GraphImages definitions = graph_host_definitions(graph_state);
     const auto align_up = [](size_t value) {
         return (value + GRAPH_DEFINITION_OBJECT_ALIGN - 1) & ~(GRAPH_DEFINITION_OBJECT_ALIGN - 1);
     };
@@ -551,7 +565,7 @@ bool bind_graph_definitions(
         ReadyQueuePopulations ready_queue_populations;
         bool populations_ready{false};
     };
-    std::unordered_map<uint64_t, PackedDefinition> packed;
+    simpler::hbg::BoundedTable<uint64_t, PackedDefinition, GRAPH_MAX_DEFINITIONS> packed;
     // Objects the recorders built already occupy the arena's used prefix at the
     // offsets they claimed, so the block starts out that long and the rest are
     // appended past them.
@@ -721,7 +735,31 @@ struct GraphHostStateBinding {
     OrchestratorState &orchestrator;
 };
 
-using HostPreparePlan = RetainedHostPreparePlan<RuntimeArenaLayout>;
+struct HostPreparePlan : RetainedHostPreparePlan<RuntimeArenaLayout> {
+    const prg::Program *release{};
+    HostTensorAccessor registered;
+    GraphHostStatePtr graph_state;
+    std::vector<HostMetadataRegion> metadata;
+    std::shared_ptr<Runtime::RunImagePublication> published;
+};
+
+std::shared_ptr<HostPreparePlan> acquire_prepare_plan(const HostApi *api, uint64_t capacity) {
+    auto scratch = std::static_pointer_cast<OrchestrationScratch>(api->get_orchestration_scratch());
+    if (!scratch) {
+        scratch = std::make_shared<OrchestrationScratch>();
+        api->set_orchestration_scratch(scratch);
+    }
+    auto &cell = scratch->reusable_plan;
+    auto *last = static_cast<HostPreparePlan *>(cell.get());
+    if (last == nullptr || cell.use_count() != 1 || !last->committed || last->task_capacity != capacity) {
+        cell = std::make_shared<HostPreparePlan>();
+    }
+    auto result = std::static_pointer_cast<HostPreparePlan>(cell);
+    result->registered.close();
+    result->committed = false;
+    result->release = nullptr;
+    return result;
+}
 
 int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &plan) {
     const auto &layout = plan.layout;
@@ -732,7 +770,9 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
     const uint64_t image_bytes = plan.image_bytes;
     const int32_t total_tasks = plan.total_tasks;
     const auto &bind_usage = plan.bind_usage;
-    const uint64_t device_arena_bytes = layout.off_copied_end + image_bytes;
+    const uint64_t release_bytes = plan.release ? plan.release->bytes : 0;
+    const uint64_t release_workspace = plan.release ? plan.release->workspace : 0;
+    const uint64_t device_arena_bytes = layout.off_copied_end + image_bytes + release_bytes + release_workspace;
     const BindPhaseMark static_arena_phase = bind_phase_begin();
     runtime->dev.sm_image_bytes = image_bytes;
     if (const int rc = api->setup_static_arena(heap_bytes, /*gm_sm_size=*/0, device_arena_bytes); rc != 0) {
@@ -752,6 +792,10 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
     }
     char *arena_dev = static_cast<char *>(device_arena);
     void *device_sm = arena_dev + layout.off_copied_end;
+    runtime->dev.release_address = plan.release ? reinterpret_cast<uint64_t>(device_sm) + image_bytes : 0;
+    runtime->dev.release_bytes = static_cast<uint32_t>(release_bytes);
+    runtime->dev.release_workspace = static_cast<uint32_t>(release_workspace);
+    if (runtime->dev.release_address % alignof(prg::Channel)) return PTO_RUNTIME_ERR_INTERNAL;
     runtime->set_gm_sm_ptr(device_sm);
     {
         char attrs[kBindAttrsCapacity];
@@ -794,7 +838,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
     // CHIP_ALIGN_SIZE-aligned and ChipTaskSlotState is alignas(64), which a byte
     // vector's data() is not.
     const uint64_t copied_bytes = layout.off_copied_end - layout.off_copied_begin;
-    const uint64_t upload_bytes = copied_bytes + image_bytes;
+    const uint64_t upload_bytes = copied_bytes + image_bytes + release_bytes;
     // Assembled in staging the runner retains rather than in a buffer that dies
     // with this frame: publication is a separate step, so the bytes have to still
     // be here when it reads them. Over-allocated by the alignment the layout
@@ -818,6 +862,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
         static_cast<const char *>(host_sm), task_capacity, bind_usage, heap_rebase, upload_base + copied_bytes
     );
     always_assert(compacted == image_bytes);
+    if (plan.release) std::memcpy(upload_base + copied_bytes + image_bytes, plan.release, release_bytes);
 
     // Prepared, not published: `publish_run_image_impl` stages this write for
     // the launch-owned upload and records its host staging cost. The pool counters travel
@@ -912,10 +957,24 @@ int32_t run_host_orchestration(
         }
     }
 
-    GraphHostStatePtr graph_state = make_graph_host_state(definition_arena);
+    auto &graph_state = plan.graph_state;
+    if (!graph_state) {
+        graph_state = make_graph_host_state(definition_arena);
+    } else if (!graph_state->reset_for_bind(definition_arena)) {
+        LOG_ERROR("host-orch: previous graph recording still active");
+        return PTO_RUNTIME_ERR_INTERNAL;
+    }
     if (!graph_state) {
         LOG_ERROR("host-orch: failed to allocate Graph host state");
         return PTO_RUNTIME_ERR_INTERNAL;
+    }
+    const auto level = optimization_level();
+    prg::Archive *archive = nullptr;
+    if (level != prg::Level::Native) {
+        if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
+        archive = static_cast<prg::Archive *>(storage.release_archive.get());
+        archive->capture.reset(GRAPH_MAX_DEFINITIONS);
+        graph_state->capture = &archive->capture;
     }
     GraphHostStateBinding graph_binding(orchestrator, graph_state.get());
 
@@ -945,6 +1004,8 @@ int32_t run_host_orchestration(
     // orchestration/common.cpp, but nothing outside the .so includes
     // orchestration_api.h, so nothing reads that one — rt_scope_* and
     // rt_orchestration_done take the context as an argument.
+    static std::mutex orchestration_registry;
+    std::lock_guard<std::mutex> registration_lease(orchestration_registry);
     entry_points->bind(&orch_ctx);
 
     // What the .so holds for this bind is released when this function leaves, by whichever
@@ -1033,6 +1094,28 @@ int32_t run_host_orchestration(
 
     // Bind Graph tasks to retained Definition addresses. The slot holds the
     // prepared source until synchronous publication consumes it.
+    plan.release = nullptr;
+    if (archive && !graph_state->pending_uploads.empty()) {
+        const auto requested = runtime->get_aicpu_thread_num();
+        const uint32_t participants = requested > 0 ? requested : PLATFORM_DEFAULT_AICPU_THREAD_NUM;
+        const prg::Topology topology{static_cast<uint32_t>(orchestrator.total_cluster_count),
+                                     static_cast<uint32_t>(orchestrator.total_aiv_count), participants};
+        const bool audit = std::getenv("HBG_VERIFY_ORDER") != nullptr;
+        if (!topology.complete(PLATFORM_AIV_CORES_PER_BLOCKDIM) ||
+            !archive->link(orch_l2, *static_cast<SharedMemoryHeader *>(host_sm), total_tasks, *graph_state, topology,
+                           PLATFORM_MAX_BLOCKDIM * PLATFORM_CORES_PER_BLOCKDIM, level, entry_points->generation, audit)) {
+            LOG_ERROR("PRG: rejected recording (%s)", archive->error ? archive->error : "topology");
+            return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
+        }
+        plan.release = reinterpret_cast<const prg::Program *>(archive->image.data());
+        const auto &p = *plan.release;
+        LOG_TIMING("[PRG-link] level=%u hit=%d audited=%d defs=%zu graphs=%u nodes=%u groups=%u formulas=%u "
+                 "edges=%u cross=%u strong=%u repairs=%u fragments=%u owners=%u image=%u work=%u scratch=%zu diff=%s/%zu",
+                 static_cast<unsigned>(level), archive->hit, archive->audited, graph_state->definitions.size(),
+                 p.graphs, p.nodes.length, p.groups.length, p.formulas, p.fanout.length, p.cross_edges,
+                 p.strong_edges, p.repaired, p.fragments, p.owners, p.bytes, p.workspace, archive->scratch.capacity(),
+                 archive->signature.change(), archive->signature.difference());
+    }
     DefinitionUploads definition_uploads{};
     if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
         return PTO_RUNTIME_ERR_INTERNAL;
@@ -1272,7 +1355,9 @@ extern "C" int register_callable_impl(const ChipCallable *callable, const HostAp
             dlclose(handle);
             return PTO_RUNTIME_ERR_INTERNAL;
         }
+        static std::atomic<uint64_t> generation{0};
         auto *eps = new HostOrchEntryPoints{};
+        eps->generation = generation.fetch_add(1, std::memory_order_relaxed) + 1;
         eps->entry = reinterpret_cast<OrchestrationEntryFunc>(entry);
         eps->bind = reinterpret_cast<OrchestrationBindFunc>(bind_sym);
         // Optional, and looked up without failing the registration: a .so built before this
@@ -1379,7 +1464,8 @@ extern "C" int bind_callable_to_runtime_impl(
 
     // Explicit HOST/NONE views are validated before any tensor copy and remain
     // bound until all host recording threads have finished.
-    HostTensorAccessor tensor_access;
+    auto plan = acquire_prepare_plan(api, task_capacity);
+    auto &tensor_access = plan->registered;
     for (int i = 0; i < tensor_count; ++i) {
         const ChipTensor &t = orch_args->tensor(i);
         if (t.address_space == AddressSpace::HOST && t.transfer == TensorTransfer::NONE &&
@@ -1391,7 +1477,7 @@ extern "C" int bind_callable_to_runtime_impl(
 
     // Caller device writes remain recorded for the lane's dependency and
     // lifetime checks; they do not grant a host view of the allocation.
-    std::vector<CallerBufferSpan> written_spans;
+    simpler::hbg::BoundedList<CallerBufferSpan, CHIP_MAX_TENSOR_ARGS> written_spans;
 
     // A lease recorded by an earlier bind names an offset this bind is about to
     // re-slice, so carrying one over would copy this run's bytes back to that
@@ -1528,13 +1614,12 @@ extern "C" int bind_callable_to_runtime_impl(
     uint64_t sm_size = SharedMemoryHandle::calculate_size(task_capacity);
 
     const BindPhaseMark arena_build_phase = bind_phase_begin();
-    auto plan = std::make_shared<HostPreparePlan>();
     plan->staging_bytes = required_temp_bytes == 0 ? 0 : required_temp_bytes + RetainedTempBump::kAlignment - 1;
     size_t staging_capacity = 0;
     api->get_retained_temp_buffer(&plan->staging_backing, &staging_capacity);
     DeviceArena &host_arena = plan->host_arena;
     RuntimeArenaLayout &layout = plan->layout;
-    layout = runtime_reserve_layout(host_arena, task_capacity);
+    if (!host_arena.is_committed()) layout = runtime_reserve_layout(host_arena, task_capacity);
     if (host_arena.commit(DeviceArena::kDefaultBaseAlign) == nullptr) {
         LOG_ERROR("Failed to commit host arena for prebuilt runtime image");
         return PTO_RUNTIME_ERR_INTERNAL;
@@ -1651,7 +1736,15 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
     // The slot snapshots prerequisites and image before this local record dies.
     // Onboard launch publishes the same pinned sources in this order before the
     // descriptor and entry fork. Synchronous backends use the HostApi fallback.
-    std::vector<HostMetadataRegion> metadata;
+    auto saved = std::static_pointer_cast<HostPreparePlan>(api->get_prepare_plan());
+    const bool held_by_admission = static_cast<bool>(saved);
+    if (!saved) {
+        auto scratch = std::static_pointer_cast<OrchestrationScratch>(api->get_orchestration_scratch());
+        if (scratch) saved = std::static_pointer_cast<HostPreparePlan>(scratch->reusable_plan);
+    }
+    std::vector<HostMetadataRegion> fallback;
+    auto &metadata = saved ? saved->metadata : fallback;
+    metadata.clear();
     metadata.reserve(publication.prerequisites.size() + 1);
     for (const auto &region : publication.prerequisites)
         metadata.push_back({region.device_target, region.source, region.bytes});
@@ -1680,13 +1773,18 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
         );
         record_bind_phase(HostPhaseKind::BindImageStage, staging_phase, attrs, publication.bytes);
     }
-    if (auto saved = api->get_prepare_plan()) {
-        // Keep diagnostics owned by the plan until publication succeeds. An
-        // unpublished abort or failed stage must not strand its graph in TLS.
-        const auto plan = std::static_pointer_cast<HostPreparePlan>(saved);
-        dep_gen_host_graph_restore_for_export(&plan->diagnostic_graph, plan->diagnostic_outcome);
+    if (saved) {
+        if (held_by_admission) {
+            dep_gen_host_graph_restore_for_export(&saved->diagnostic_graph, saved->diagnostic_outcome);
+        }
+        auto &cell = saved->published;
+        if (!cell || cell.use_count() != 1) cell = std::make_shared<Runtime::RunImagePublication>();
+        publication.prerequisites.clear();
+        *cell = std::move(publication);
+        runtime->share_prepared_publication(cell);
+    } else {
+        runtime->retain_prepared_publication(std::move(publication));
     }
-    runtime->retain_prepared_publication(std::move(publication));
     return 0;
 }
 

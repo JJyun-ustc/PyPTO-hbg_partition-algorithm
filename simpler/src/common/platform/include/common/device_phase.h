@@ -121,12 +121,27 @@ struct AicoreWorkWindowAccumulator {
     }
 };
 
+// Use the previous reserved word for scheduler witnesses. Saturation is
+// explicit so very large runs never wrap a counter into an apparent zero.
+struct SchedulerActivity {
+    uint8_t threads;
+    uint8_t owners;
+    uint16_t background_graphs;
+    uint16_t skipped;
+    uint16_t transitions;
+
+    static constexpr uint16_t bound(uint32_t value) {
+        return value > UINT16_MAX ? UINT16_MAX : static_cast<uint16_t>(value);
+    }
+};
+static_assert(sizeof(SchedulerActivity) == sizeof(uint64_t));
+
 // One per-run header at the front of the device buffer. The last AICPU thread
 // sets task_timing_tail_used after all scheduler threads have stopped writing
 // task-timing records. Zero means the host may skip the tail D2H.
 struct DevicePhaseBufferHeader {
     uint64_t task_timing_tail_used;
-    uint64_t reserved;
+    SchedulerActivity scheduler;
     AicoreWorkWindow aicore_work;
 };
 

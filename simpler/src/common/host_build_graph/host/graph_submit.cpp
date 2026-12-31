@@ -284,6 +284,7 @@ bool graph_submit_outer(
 
     GraphPendingUpload pending;
     pending.graph_key = graph_key;
+    pending.explicit_wait = args.explicit_dep_count() != 0;
     pending.deferred_heap = defer_heap;
 
     // Explicit predecessors belong to this invocation's outer shell. They are
@@ -465,8 +466,12 @@ bool graph_submit_definition(
         );
         return false;
     }
+    // Keep every private slice in submission order. Mixing already-recorded
+    // and in-flight definitions otherwise makes the exact relocation key
+    // depend on how fast the recorder threads happened to be.
+    const bool defer = state->capture != nullptr;
     return graph_submit_outer(
-        orch, state, definition->graph_key, static_cast<int32_t>(owned_heap), false, args, submitted_id
+        orch, state, definition->graph_key, static_cast<int32_t>(owned_heap), defer, args, submitted_id
     );
 }
 
@@ -554,6 +559,11 @@ TaskOutputTensors graph_record_submit_sub_task(
     if (task_index >= static_cast<int32_t>(recording.tasks.size())) recording.tasks.emplace_back();
     RecordedSubTask &task = recording.tasks[task_index];
     task.reset();
+    auto *effects = active_graph().entry->effects;
+    if (effects != nullptr) {
+        effects->rows.emplace_back();
+        effects->rows.back().record(args, recording.in_manual_scope());
+    }
     task.kernel_ids[static_cast<int>(SubtaskSlot::AIC)] = aic_kernel_id;
     task.kernel_ids[static_cast<int>(SubtaskSlot::AIV0)] = aiv0_kernel_id;
     task.kernel_ids[static_cast<int>(SubtaskSlot::AIV1)] = aiv1_kernel_id;
@@ -762,6 +772,11 @@ TaskOutputTensors graph_record_submit_sub_task(
             continue;
         }
         if (dep.space() == TaskId::Space::PARAM) {
+            if (dep.local_id() < 0 || dep.local_id() >= recording.bound_boundary().params.tensor_count()) {
+                recording.unsupported = true;
+                continue;
+            }
+            if (effects != nullptr) effects->rows.back().wait_on(dep.local_id());
             // A dependency named off a boundary parameter -- the shape an orchestration
             // writes as set_dependencies({param.owner_task_id}). It orders the body behind
             // whatever produced that argument, and the outer shell already carries exactly
@@ -932,7 +947,20 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const 
     // recorder thread that picks the job up (bound at graph_prepare), so this path
     // allocates the boundary copy and nothing else — a megabyte-scale hazard map stood
     // up here would sit on the submitting thread, between two outer shells.
-    auto entry = std::make_unique<GraphInflightRecording>();
+    if (state->entry_count >= state->entries.size()) {
+        orch->report_fatal(SIMPLER_ERROR_SUBMIT_CAPACITY_EXCEEDED, __func__, "Graph record capacity exceeded");
+        result.has_error = true;
+        return result;
+    }
+    auto &cell = state->entries[state->entry_count++];
+    if (!cell) {
+        cell = std::make_unique<GraphInflightRecording>();
+    } else {
+        cell->~GraphInflightRecording();
+        ::new (static_cast<void *>(cell.get())) GraphInflightRecording{};
+    }
+    auto *entry = cell.get();
+    if (state->capture != nullptr) entry->effects = state->capture->claim(graph_key);
     entry->graph_key = graph_key;
 #if SIMPLER_DFX
     entry->submit_idx = g_orch_submit_idx;
@@ -996,8 +1024,8 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const 
         return result;
     }
     boundary.params.set_predicate(args.predicate());
-    GraphInflightRecording *entry_ptr = entry.get();
-    state->inflight.emplace(graph_key, std::move(entry));
+    GraphInflightRecording *entry_ptr = entry;
+    state->inflight.emplace(graph_key, entry);
     state->inflight_count.store(state->inflight.size(), std::memory_order_release);
 
     TaskId submitted = TaskId::invalid();
@@ -1079,7 +1107,7 @@ void OrchestratorState::graph_abort(void *recording_handle) {
     const bool mine = active.owner == state && active.entry == entry;
     bool found = false;
     for (const auto &item : state->inflight) {
-        if (item.second.get() == entry) {
+        if (item.second == entry) {
             found = true;
             break;
         }
@@ -1190,7 +1218,7 @@ void OrchestratorState::graph_commit_inner() {
     GraphHostState *state = graph_state_from(this);
     if (state == nullptr || state->inflight_count.load(std::memory_order_acquire) == 0) return;
 
-    std::unordered_map<uint64_t, std::unique_ptr<GraphInflightRecording>> drained;
+    GraphHostState::InFlight drained;
     {
         std::unique_lock<std::mutex> lock(state->recording_mutex);
         if (state->inflight.empty()) return;
@@ -1201,7 +1229,7 @@ void OrchestratorState::graph_commit_inner() {
             });
             ORCH_PHASE_END(HostPhaseKind::OrchRecordingWait, state->inflight.size());
         }
-        drained.swap(state->inflight);
+        std::swap(drained, state->inflight);
         state->inflight_count.store(0, std::memory_order_release);
     }
 

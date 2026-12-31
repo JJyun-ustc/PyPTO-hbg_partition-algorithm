@@ -54,6 +54,8 @@
 #include <mutex>
 #include <thread>
 #include <unordered_map>
+
+#include "utils/run_storage.h"
 #include <utility>
 #include <vector>
 
@@ -338,7 +340,8 @@ private:
     std::mutex mutex_;
     std::condition_variable cv_;
     std::array<PendingJob, kJobCapacity> jobs_;
-    std::unordered_map<const void *, size_t> pending_by_owner_;
+    std::unordered_map<const void *, size_t, std::hash<const void *>, std::equal_to<const void *>,
+                       simpler::host::RunAllocator<std::pair<const void * const, size_t>>> pending_by_owner_;
     size_t job_head_{0};
     size_t job_tail_{0};
     size_t job_count_{0};

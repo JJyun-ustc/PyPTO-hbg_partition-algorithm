@@ -1722,6 +1722,14 @@ struct SchedulerState {
 // so the async-drain path no longer buffers producer releases.
 inline bool
 AsyncWaitList::try_inline_complete_locked(AsyncWaitList::DrainCompletionSink &sink, ChipTaskSlotState &slot_state) {
+    if (sink.terminal) {
+        if (!sink.terminal->finish(sink.terminal->owner, slot_state)) {
+            sink.error_code = SIMPLER_ERROR_ASYNC_COMPLETION_INVALID;
+            return false;
+        }
+        ++sink.inline_resolved;
+        return true;
+    }
     // Return value (CompletionStats / consumer-walk count) discarded:
     // async-wait drain path has no Resolve swimlane bar attached.
 #if SIMPLER_SCHED_PROFILING
@@ -1745,12 +1753,14 @@ inline AsyncPollResult AsyncWaitList::poll_and_complete(
     ,
     int thread_idx
 #endif
+    , const Terminal *terminal
 ) {
     AsyncPollResult result;
     if (!try_lock()) return result;
 
     AsyncWaitList::DrainCompletionSink sink{};
     sink.sched = sched;
+    sink.terminal = terminal;
 #if SIMPLER_SCHED_PROFILING
     sink.thread_idx = thread_idx;
 #endif
@@ -1793,13 +1803,18 @@ inline AsyncPollResult AsyncWaitList::poll_and_complete(
         }
 
         if (entry.normal_done && entry.waiting_completion_count <= 0) {
-            // Return value (CompletionStats / consumer-walk count) discarded:
-            // deferred-completion drain has no Resolve swimlane bar attached.
+            SchedulerState::TaskCompletionOutcome outcome{};
+            if (terminal) {
+                if (!terminal->finish(terminal->owner, *entry.slot_state)) {
+                    outcome.error_code = SIMPLER_ERROR_ASYNC_COMPLETION_INVALID;
+                }
+            } else {
 #if SIMPLER_SCHED_PROFILING
-            SchedulerState::TaskCompletionOutcome outcome = sched->complete_task(*entry.slot_state, thread_idx);
+                outcome = sched->complete_task(*entry.slot_state, thread_idx);
 #else
-            SchedulerState::TaskCompletionOutcome outcome = sched->complete_task(*entry.slot_state);
+                outcome = sched->complete_task(*entry.slot_state);
 #endif
+            }
             if (outcome.error_code != SIMPLER_ERROR_NONE) {
                 result.error_code = outcome.error_code;
                 result.failed_slot_state = entry.slot_state;

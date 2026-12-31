@@ -28,6 +28,7 @@
 
 #pragma once
 
+#include <array>
 #include <memory>
 #include <stdbool.h>
 #include <stdint.h>
@@ -359,7 +360,10 @@ struct alignas(64) DeviceRuntimeLaunchDesc {
     uint32_t chip_swimlane_level;
     uint32_t pmu_event_type;   // PmuEventType; zero while PMU is disabled.
     uint32_t dump_args_level;  // DumpArgsLevel; zero while argument dumping is disabled.
-    uint32_t graph_section_reserved[9];
+    uint32_t release_bytes;
+    uint64_t release_address;
+    uint32_t release_workspace;
+    uint32_t graph_section_reserved[5];
 
     // Size of the shipped shared-memory image, argument pools included. Set by the
     // host before the image is copied; the AICPU cannot recompute it because the pool
@@ -502,7 +506,8 @@ private:
         // reported, and `dev.workers[i].core_type` cannot serve them: it is
         // outside the per-run uploaded prefix and the device overwrites it with
         // each core's own report.
-        std::vector<CoreType> core_type_rule_;
+        std::array<CoreType, RUNTIME_MAX_WORKER> core_type_rule_{};
+        size_t rule_count_{};
 
         // Sources for one synchronous publication. Definition and execution-image
         // staging belong to the exclusive slot; scheduler staging is owned here.
@@ -601,6 +606,9 @@ public:
 
     // Large image bytes remain in their leased backing. Prerequisite values
     // already belong to staged launch metadata; retain no duplicate sources.
+    void share_prepared_publication(const std::shared_ptr<const RunImagePublication> &source) {
+        host_.prepared_publication_ = source;
+    }
     void retain_prepared_publication(RunImagePublication publication) {
         publication.prerequisites.clear();
         host_.prepared_publication_ = std::make_shared<const RunImagePublication>(std::move(publication));
@@ -751,8 +759,10 @@ public:
      * belongs to the core's own report.
      */
     void set_core_type_rule(int worker_count, int aic_count) {
-        host_.core_type_rule_.assign(static_cast<size_t>(worker_count < 0 ? 0 : worker_count), CoreType::AIV);
-        for (size_t i = 0; i < host_.core_type_rule_.size() && i < static_cast<size_t>(aic_count < 0 ? 0 : aic_count);
+        host_.rule_count_ = static_cast<size_t>(worker_count < 0 ? 0 : worker_count);
+        if (host_.rule_count_ > host_.core_type_rule_.size()) host_.rule_count_ = host_.core_type_rule_.size();
+        host_.core_type_rule_.fill(CoreType::AIV);
+        for (size_t i = 0; i < host_.rule_count_ && i < static_cast<size_t>(aic_count < 0 ? 0 : aic_count);
              ++i) {
             host_.core_type_rule_[i] = CoreType::AIC;
         }
@@ -760,11 +770,11 @@ public:
 
     /** This launch shape's rule for worker `i`; AIV for an index it never covered. */
     CoreType core_type_rule(int i) const {
-        if (i < 0 || static_cast<size_t>(i) >= host_.core_type_rule_.size()) return CoreType::AIV;
+        if (i < 0 || static_cast<size_t>(i) >= host_.rule_count_) return CoreType::AIV;
         return host_.core_type_rule_[static_cast<size_t>(i)];
     }
 
-    size_t core_type_rule_count() const { return host_.core_type_rule_.size(); }
+    size_t core_type_rule_count() const { return host_.rule_count_; }
 };
 
 // `dev` must be the first member so the narrowed H2D copy starts at offset 0,

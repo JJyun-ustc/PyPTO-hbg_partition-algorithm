@@ -18,6 +18,9 @@
 #include <utility>
 #include <vector>
 
+#include "utils/run_storage.h"
+#include "worker/runtime_c_api.h"
+
 /**
  * The device allocations a caller minted here, and which runs are still using them.
  *
@@ -106,10 +109,10 @@ class CallerDeviceBuffers {
         }
     };
     struct Records {
-        std::vector<uint64_t> bases;
+        simpler::host::RunVector<uint64_t> bases;
         uint64_t active_alias{0};
         Records() = default;
-        Records(std::vector<uint64_t> values, uint64_t alias = 0) :
+        Records(simpler::host::RunVector<uint64_t> values, uint64_t alias = 0) :
             bases(std::move(values)),
             active_alias(alias) {}
     };
@@ -119,10 +122,7 @@ public:
     static constexpr uint64_t EXTERNAL_BORROW_MIN_ID = uint64_t{1} << 63;
 
     /** One span of a caller allocation a run names. */
-    struct Span {
-        uint64_t addr{0};
-        uint64_t bytes{0};
-    };
+    using Span = CallerBufferSpan;
 
     /** A recorded allocation's own extent. */
     struct Allocation {
@@ -175,7 +175,7 @@ public:
     bool borrow(uint64_t identity, const Span *spans, std::size_t count) {
         if (identity == 0) return false;
         std::scoped_lock lk(mu_);
-        std::vector<uint64_t> taken;
+        simpler::host::RunVector<uint64_t> taken;
         taken.reserve(count);
         bool all_resolved = true;
         for (std::size_t i = 0; i < count; ++i) {
@@ -223,10 +223,10 @@ public:
         const auto borrowed = borrows_.find(active_identity);
         const auto written = writes_.find(active_identity);
         Records retained_borrows(
-            borrowed == borrows_.end() ? std::vector<uint64_t>{} : borrowed->second.bases, active_identity
+            borrowed == borrows_.end() ? simpler::host::RunVector<uint64_t>{} : borrowed->second.bases, active_identity
         );
         Records retained_writes(
-            written == writes_.end() ? std::vector<uint64_t>{} : written->second.bases, active_identity
+            written == writes_.end() ? simpler::host::RunVector<uint64_t>{} : written->second.bases, active_identity
         );
         borrows_.emplace(key, std::move(retained_borrows));
         try {
@@ -294,7 +294,7 @@ public:
         if (identity == 0) return false;
         std::scoped_lock lk(mu_);
         try {
-            std::vector<uint64_t> written;
+            simpler::host::RunVector<uint64_t> written;
             written.reserve(count);
             for (std::size_t i = 0; i < count; ++i) {
                 Allocation allocation;
@@ -485,9 +485,12 @@ private:
 
     mutable std::mutex mu_;
     std::unordered_map<uint64_t, Entry> allocations_;
-    std::unordered_map<Identity, Records, IdentityHash> borrows_;
+    using RecordTable = std::unordered_map<
+        Identity, Records, IdentityHash, std::equal_to<Identity>,
+        simpler::host::RunAllocator<std::pair<const Identity, Records>>>;
+    RecordTable borrows_;
     // Which allocations each run has said it produces. Separate from `borrows_` because the two
     // answer different questions and are established at different moments: the borrow at
     // admission, the declaration at that run's own bind.
-    std::unordered_map<Identity, Records, IdentityHash> writes_;
+    RecordTable writes_;
 };
