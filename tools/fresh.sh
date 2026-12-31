@@ -7,6 +7,7 @@ mkdir -p "$LAB/work" "$LAB/logs" "$LAB/qualification" "$LAB/inputs"
 python3 -B tools/inventory.py
 python3 -B tools/wrap.py
 python3 -B tools/extract_ds.py
+python3 -B tools/slices.py
 git diff --exit-code -- workloads simpler/examples
 bash tools/build.sh O F C D2 ZW2 U
 bash tools/prebuild_qwen.sh O F C D2 ZW2 U
@@ -34,10 +35,11 @@ reference() {
 reference stack all
 reference routing seed
 reference local 0,1,4,16,native,32
+simpler/.venv/bin/python -Bu tools/input_record.py --replay
 bash tools/qualify.sh "$LAB/qualification/reference" O F C D2 ZW2
 bash tools/qualify.sh "$LAB/qualification/primary" U
 bash tools/qualify.sh "$LAB/qualification/other" stack local attention_graph attention_flat bgemm_graph bgemm_flat
-bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen
+bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen attention_graph:4:1 stack:4:2
 python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
 if [[ "$1" == qualify ]]; then exit 0; fi
 python3 -Bu tools/run_study.py replay --blocks "$2"

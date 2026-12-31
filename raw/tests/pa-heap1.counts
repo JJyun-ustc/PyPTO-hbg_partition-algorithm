@@ -1,0 +1,153 @@
+RUN 0 1 HBG 110 {'libruntime_v100.so': 63, 'host': 107, '_task_interface.cpython-311-aarch64-linux-gnu.so': 25, 'orch': 3, 'libpython3.11.so.1.0': 6}
+21 | 4053 | host_log.cpp:88  | host_log.cpp:919 HostLogger::log_host_span
+21 | 1365 | host_log.cpp:88  | host_log.cpp:917 HostLogger::log_host_span
+11 | 196 | device_runner.cpp:481 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+4 | 60 | orchestrator.cpp:851 OrchestratorState::submit_task | runtime_core.cpp:41 submit_task_impl
+4 | 248 | c_api_shared.cpp:2092 simpler_prepare_run
+4 | 480 | graph_submit.cpp:477 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+3 | 19136 | graph_submit.cpp:828 OrchestratorState::graph_begin | runtime_core.cpp:54 graph_begin_impl
+3 | 512 | orchestration_api.h:259 std::_Function_handler<void  | std_function.h:591 std::function<void 
+2 | 27616 | c_api_shared.cpp:634 stage_launch_metadata | host_api.h:307 HostApi::stage_launch_metadata
+2 | 64 | device_runner_base.h:554 DeviceRunnerBase::declare_caller_buffer_writes | host_api.h:553 HostApi::declare_caller_device_writes
+2 | 64 | runtime_maker.cpp:1003  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+2 | 112 | c_api_shared.cpp:2068 simpler_prepare_run
+2 | 216 | runtime_maker.cpp:1663 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+2 | 1935 | c_api_shared.cpp:2086 simpler_prepare_run
+2 | 6904 | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime | c_api_shared.cpp:2045 simpler_prepare_run
+2 | 96 | device_runner_base.cpp:1697 DeviceRunnerBase::setup_static_arena | c_api_shared.cpp:502 setup_static_arena_wrapper
+2 | 2592 | device_runner.cpp:429 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 43584 | 164de3 stdlib
+1 | 24 | orchestration_api.h:535 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 512 | graph_submit.cpp:469 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+1 | 32 | runtime_maker.cpp:557  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+1 | 32 | c_api_shared.cpp:2475 retire_completed_native_run | c_api_shared.cpp:2529 simpler_poll_run
+1 | 424 | graph_host_state.cpp:32 make_graph_host_state | runtime_maker.cpp:938 
+1 | 7552703 | device_arena.h:261 DeviceArena::commit | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 24 | runtime_maker.cpp:1442 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 40 | std_function.h:161 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 320 | graph_submit.cpp:1001 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+1 | 320 | device_runner_base.cpp:5223 DeviceRunnerBase::init_runtime_args_with_metadata | device_runner.cpp:523 DeviceRunner::prepare_execution
+1 | 19 | device_runner.cpp:945 DeviceRunner::launch_run | device_runner.cpp:781 DeviceRunner::launch_execution_impl
+1 | 48 | c_api_shared.cpp:1904 simpler_prepare_run
+1 | 344 | device_runner.cpp:434 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 56 | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+1 | 16 | host_api.h:553 HostApi::declare_caller_device_writes | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 288 | c_api_shared.cpp:2031 simpler_prepare_run
+1 | 96 | 16008b stdlib
+1 | 16 | c_api_shared.cpp:2392 launch_prepared_run
+1 | 20 | device_runner_base.cpp:3158 DeviceRunnerBase::launch_aicpu_payload | device_runner.cpp:945 DeviceRunner::launch_run
+1 | 48 | caller_device_buffers.h:179 CallerDeviceBuffers::borrow | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+RUN 1 2 HBG 110 {'libruntime_v100.so': 63, 'host': 107, '_task_interface.cpython-311-aarch64-linux-gnu.so': 24, 'orch': 3, 'libpython3.11.so.1.0': 6}
+21 | 4053 | host_log.cpp:88  | host_log.cpp:919 HostLogger::log_host_span
+21 | 1365 | host_log.cpp:88  | host_log.cpp:917 HostLogger::log_host_span
+11 | 196 | device_runner.cpp:481 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+5 | 992 | graph_submit.cpp:477 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+4 | 60 | orchestrator.cpp:851 OrchestratorState::submit_task | runtime_core.cpp:41 submit_task_impl
+4 | 248 | c_api_shared.cpp:2092 simpler_prepare_run
+3 | 19136 | graph_submit.cpp:828 OrchestratorState::graph_begin | runtime_core.cpp:54 graph_begin_impl
+3 | 512 | orchestration_api.h:259 std::_Function_handler<void  | std_function.h:591 std::function<void 
+2 | 27616 | c_api_shared.cpp:634 stage_launch_metadata | host_api.h:307 HostApi::stage_launch_metadata
+2 | 64 | device_runner_base.h:554 DeviceRunnerBase::declare_caller_buffer_writes | host_api.h:553 HostApi::declare_caller_device_writes
+2 | 64 | runtime_maker.cpp:1003  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+2 | 112 | c_api_shared.cpp:2068 simpler_prepare_run
+2 | 216 | runtime_maker.cpp:1663 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+2 | 1935 | c_api_shared.cpp:2086 simpler_prepare_run
+2 | 6904 | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime | c_api_shared.cpp:2045 simpler_prepare_run
+2 | 96 | device_runner_base.cpp:1697 DeviceRunnerBase::setup_static_arena | c_api_shared.cpp:502 setup_static_arena_wrapper
+2 | 2592 | device_runner.cpp:429 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 43584 | 164de3 stdlib
+1 | 24 | orchestration_api.h:535 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 32 | runtime_maker.cpp:557  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+1 | 32 | c_api_shared.cpp:2475 retire_completed_native_run | c_api_shared.cpp:2529 simpler_poll_run
+1 | 424 | graph_host_state.cpp:32 make_graph_host_state | runtime_maker.cpp:938 
+1 | 7552703 | device_arena.h:261 DeviceArena::commit | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 24 | runtime_maker.cpp:1442 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 40 | std_function.h:161 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 320 | graph_submit.cpp:1001 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+1 | 320 | device_runner_base.cpp:5223 DeviceRunnerBase::init_runtime_args_with_metadata | device_runner.cpp:523 DeviceRunner::prepare_execution
+1 | 19 | device_runner.cpp:945 DeviceRunner::launch_run | device_runner.cpp:781 DeviceRunner::launch_execution_impl
+1 | 48 | c_api_shared.cpp:1904 simpler_prepare_run
+1 | 344 | device_runner.cpp:434 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 56 | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+1 | 16 | host_api.h:553 HostApi::declare_caller_device_writes | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 288 | c_api_shared.cpp:2031 simpler_prepare_run
+1 | 96 | 16008b stdlib
+1 | 16 | c_api_shared.cpp:2392 launch_prepared_run
+1 | 20 | device_runner_base.cpp:3158 DeviceRunnerBase::launch_aicpu_payload | device_runner.cpp:945 DeviceRunner::launch_run
+1 | 48 | caller_device_buffers.h:179 CallerDeviceBuffers::borrow | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+RUN 2 1 HBG 110 {'host': 107, 'libruntime_v100.so': 1168, '_task_interface.cpython-311-aarch64-linux-gnu.so': 24, 'orch': 3, 'libpython3.11.so.1.0': 6}
+21 | 4053 | host_log.cpp:88  | host_log.cpp:919 HostLogger::log_host_span
+21 | 1365 | host_log.cpp:88  | host_log.cpp:917 HostLogger::log_host_span
+11 | 196 | device_runner.cpp:481 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+5 | 15872 | graph_submit.cpp:469 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+4 | 248 | c_api_shared.cpp:2092 simpler_prepare_run
+4 | 480 | graph_submit.cpp:477 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+3 | 19136 | graph_submit.cpp:828 OrchestratorState::graph_begin | runtime_core.cpp:54 graph_begin_impl
+3 | 512 | orchestration_api.h:259 std::_Function_handler<void  | std_function.h:591 std::function<void 
+2 | 431968 | c_api_shared.cpp:634 stage_launch_metadata | host_api.h:307 HostApi::stage_launch_metadata
+2 | 64 | device_runner_base.h:554 DeviceRunnerBase::declare_caller_buffer_writes | host_api.h:553 HostApi::declare_caller_device_writes
+2 | 64 | runtime_maker.cpp:1003  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+2 | 112 | c_api_shared.cpp:2068 simpler_prepare_run
+2 | 216 | runtime_maker.cpp:1663 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+2 | 1935 | c_api_shared.cpp:2086 simpler_prepare_run
+2 | 6904 | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime | c_api_shared.cpp:2045 simpler_prepare_run
+2 | 96 | device_runner_base.cpp:1697 DeviceRunnerBase::setup_static_arena | c_api_shared.cpp:502 setup_static_arena_wrapper
+2 | 2592 | device_runner.cpp:429 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 43584 | 164de3 stdlib
+1 | 24 | orchestration_api.h:535 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 32 | c_api_shared.cpp:2475 retire_completed_native_run | c_api_shared.cpp:2546 simpler_wait_run_completion
+1 | 32 | runtime_maker.cpp:557  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+1 | 424 | graph_host_state.cpp:32 make_graph_host_state | runtime_maker.cpp:938 
+1 | 7552703 | device_arena.h:261 DeviceArena::commit | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 24 | runtime_maker.cpp:1442 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 40 | std_function.h:161 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 320 | graph_submit.cpp:1001 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+1 | 320 | device_runner_base.cpp:5223 DeviceRunnerBase::init_runtime_args_with_metadata | device_runner.cpp:523 DeviceRunner::prepare_execution
+1 | 19 | device_runner.cpp:945 DeviceRunner::launch_run | device_runner.cpp:781 DeviceRunner::launch_execution_impl
+1 | 48 | c_api_shared.cpp:1904 simpler_prepare_run
+1 | 344 | device_runner.cpp:434 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 56 | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+1 | 16 | host_api.h:553 HostApi::declare_caller_device_writes | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 288 | c_api_shared.cpp:2031 simpler_prepare_run
+1 | 96 | 16008b stdlib
+1 | 16 | c_api_shared.cpp:2392 launch_prepared_run
+1 | 20 | device_runner_base.cpp:3158 DeviceRunnerBase::launch_aicpu_payload | device_runner.cpp:945 DeviceRunner::launch_run
+1 | 48 | caller_device_buffers.h:179 CallerDeviceBuffers::borrow | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+RUN 3 2 HBG 110 {'host': 107, 'libruntime_v100.so': 1168, '_task_interface.cpython-311-aarch64-linux-gnu.so': 24, 'orch': 3, 'libpython3.11.so.1.0': 6}
+21 | 4053 | host_log.cpp:88  | host_log.cpp:919 HostLogger::log_host_span
+21 | 1365 | host_log.cpp:88  | host_log.cpp:917 HostLogger::log_host_span
+11 | 196 | device_runner.cpp:481 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+6 | 16128 | graph_submit.cpp:469 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+4 | 248 | c_api_shared.cpp:2092 simpler_prepare_run
+3 | 19136 | graph_submit.cpp:828 OrchestratorState::graph_begin | runtime_core.cpp:54 graph_begin_impl
+3 | 224 | graph_submit.cpp:477 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+3 | 512 | orchestration_api.h:259 std::_Function_handler<void  | std_function.h:591 std::function<void 
+2 | 431968 | c_api_shared.cpp:634 stage_launch_metadata | host_api.h:307 HostApi::stage_launch_metadata
+2 | 64 | device_runner_base.h:554 DeviceRunnerBase::declare_caller_buffer_writes | host_api.h:553 HostApi::declare_caller_device_writes
+2 | 64 | runtime_maker.cpp:1003  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+2 | 112 | c_api_shared.cpp:2068 simpler_prepare_run
+2 | 216 | runtime_maker.cpp:1663 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+2 | 1935 | c_api_shared.cpp:2086 simpler_prepare_run
+2 | 6904 | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime | c_api_shared.cpp:2045 simpler_prepare_run
+2 | 96 | device_runner_base.cpp:1697 DeviceRunnerBase::setup_static_arena | c_api_shared.cpp:502 setup_static_arena_wrapper
+2 | 2592 | device_runner.cpp:429 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 43584 | 164de3 stdlib
+1 | 24 | orchestration_api.h:535 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 32 | c_api_shared.cpp:2475 retire_completed_native_run | c_api_shared.cpp:2546 simpler_wait_run_completion
+1 | 32 | runtime_maker.cpp:557  | runtime_maker.cpp:1663 bind_callable_to_runtime_impl
+1 | 424 | graph_host_state.cpp:32 make_graph_host_state | runtime_maker.cpp:938 
+1 | 7552703 | device_arena.h:261 DeviceArena::commit | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 24 | runtime_maker.cpp:1442 bind_callable_to_runtime_impl | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 40 | std_function.h:161 aicpu_orchestration_entry | runtime_maker.cpp:1003 
+1 | 320 | graph_submit.cpp:1001 OrchestratorState::graph_begin_inner | graph_submit.cpp:828 OrchestratorState::graph_begin
+1 | 320 | device_runner_base.cpp:5223 DeviceRunnerBase::init_runtime_args_with_metadata | device_runner.cpp:523 DeviceRunner::prepare_execution
+1 | 19 | device_runner.cpp:945 DeviceRunner::launch_run | device_runner.cpp:781 DeviceRunner::launch_execution_impl
+1 | 48 | c_api_shared.cpp:1904 simpler_prepare_run
+1 | 344 | device_runner.cpp:434 DeviceRunner::prepare_execution | c_api_shared.cpp:2086 simpler_prepare_run
+1 | 56 | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx
+1 | 16 | host_api.h:553 HostApi::declare_caller_device_writes | device_runner_base.cpp:3074 DeviceRunnerBase::bind_callable_to_runtime
+1 | 288 | c_api_shared.cpp:2031 simpler_prepare_run
+1 | 96 | 16008b stdlib
+1 | 16 | c_api_shared.cpp:2392 launch_prepared_run
+1 | 20 | device_runner_base.cpp:3158 DeviceRunnerBase::launch_aicpu_payload | device_runner.cpp:945 DeviceRunner::launch_run
+1 | 48 | caller_device_buffers.h:179 CallerDeviceBuffers::borrow | c_api_shared.cpp:781 device_borrow_caller_buffers_ctx

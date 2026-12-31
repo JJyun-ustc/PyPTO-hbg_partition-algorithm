@@ -1,0 +1,19 @@
+Thu Dec 31 14:41:44 UTC 2026
+prepare compact fixture 2027 2049
+all repeated inputs identical, computing full oracle
+fixture ready fixture_2027_2049.pt 1030111879
+prepare compact fixture 7301 2113
+all repeated inputs identical, computing full oracle
+fixture variation distinct input_rms_weight 40 layers
+fixture variation distinct wq 40 layers
+fixture variation distinct wk 40 layers
+fixture variation distinct wv 40 layers
+varied distinct
+fixture ready fixture_7301_2113.pt 1030111879
+prepare compact fixture 9413 2057
+all repeated inputs identical, computing full oracle
+fixture variation columns w_gate 40 layers
+fixture variation columns w_up 40 layers
+varied columns
+fixture ready fixture_9413_2057.pt 1030111879
+Thu Dec 31 14:46:48 UTC 2026

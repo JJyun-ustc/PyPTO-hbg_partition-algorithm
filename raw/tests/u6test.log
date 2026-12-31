@@ -1,0 +1,148 @@
+Thu Dec 31 16:47:43 UTC 2026
+ninja: Entering directory `build/cache/a2a3/onboard/host_build_graph/host'
+[1/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/kernel_persistent_args.cpp.o
+[2/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_helpers.cpp.o
+[3/11] Building CXX object CMakeFiles/host_runtime.dir/host_ddr_mapping.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/device_runner.h:45,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/host_ddr_mapping.cpp:15:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[4/11] Building CXX object CMakeFiles/host_runtime.dir/runtime_c_api.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/device_runner.h:45,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/runtime_c_api.cpp:22:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[5/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/run_retention_probe.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/run_retention_probe.h:16,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/run_retention_probe.cpp:16:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[6/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/shared/runtime.cpp.o
+[7/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/dep_gen_host_graph.h:68,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:64:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h: In member function 'void ChipTensorMapEntry::copy_from_tensor(const simpler::hbg::Tensor&)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:170:15: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct ChipTensorMapEntry' from an array of 'const struct simpler::hbg::Tensor' [-Wclass-memaccess]
+  170 |         memcpy(this, &tensor, 64);
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:129:20: note: 'struct ChipTensorMapEntry' declared here
+  129 | struct alignas(64) ChipTensorMapEntry {
+      |                    ^~~~~~~~~~~~~~~~~~
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_log.h:38,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:79:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_names.h: In function 'const char* latched_error_field(int32_t, int32_t)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_names.h:233:80: warning: unused parameter 'sched_error_code' [-Wunused-parameter]
+  233 | static inline const char *latched_error_field(int32_t orch_error_code, int32_t sched_error_code) {
+      |                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp: In function 'int32_t {anonymous}::run_host_orchestration(Runtime*, const HostApi*, HostTensorAccessor&, RuntimeContext*, DeviceArena&, const RuntimeArenaLayout&, uint64_t, uint64_t, void*, const ChipTaskArgs&, HostPreparePlan&)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:881:18: warning: unused parameter 'host_arena' [-Wunused-parameter]
+  881 |     DeviceArena &host_arena, const RuntimeArenaLayout &layout, uint64_t sm_size, uint64_t task_capacity,
+      |     ~~~~~~~~~~~~~^~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:881:56: warning: unused parameter 'layout' [-Wunused-parameter]
+  881 |     DeviceArena &host_arena, const RuntimeArenaLayout &layout, uint64_t sm_size, uint64_t task_capacity,
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp: In function 'int copy_back_run_outputs_impl(const Runtime*, const HostApi*, int, int)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:1867:11: warning: 'void* memset(void*, int, size_t)' clearing an object of type 'struct SharedMemoryHeader' with no trivial copy-assignment; use value-initialization instead [-Wclass-memaccess]
+ 1867 |     memset(&host_header, 0, sizeof(host_header));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/retained_prepare_plan.h:20,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:67:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/shared_memory.h:163:33: note: 'struct SharedMemoryHeader' declared here
+  163 | struct alignas(CHIP_ALIGN_SIZE) SharedMemoryHeader {
+      |                                 ^~~~~~~~~~~~~~~~~~
+[8/11] Building CXX object CMakeFiles/host_runtime.dir/device_runner.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/device_runner.h:45,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/device_runner.cpp:18:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[9/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/c_api_shared.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/c_api_shared.cpp:32:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[10/11] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp.o
+/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp: In member function 'uint64_t DeviceRunnerBase::upload_chip_callable_buffer(const ChipCallable*)':
+/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp:2476:110: warning: missing initializer for member 'DeviceRunnerBase::ChipCallableBuffer::object_table' [-Wmissing-field-initializers]
+ 2476 |                     layout.content_hash, ChipCallableBuffer{chip_dev, alloc_size, 0, /*release_pending=*/true}
+      |                                                                                                              ^
+/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp:2491:56: warning: missing initializer for member 'DeviceRunnerBase::ChipCallableBuffer::object_table' [-Wmissing-field-initializers]
+ 2491 |     ChipCallableBuffer retained{chip_dev, alloc_size, 1};
+      |                                                        ^
+/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp: In member function 'int DeviceRunnerBase::retain_external_run_resources(PreparedExecution&, void*, void**, NativeRunPreparePurpose)':
+/data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp:4221:78: warning: enumerated mismatch in conditional expression: '<unnamed enum>' vs '<unnamed enum>' [-Wenum-compare]
+ 4221 |             return refusal == simpler::dfx::runs::AdmissionRefusal::Capacity ?
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+ 4222 |                        SIMPLER_RUNTIME_ERR_DIAGNOSTIC_CAPACITY_FULL :
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~         
+ 4223 |                        PTO_RUNTIME_ERR_INTERNAL;
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~                               
+In file included from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp:23:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h: In instantiation of 'T simpler::ModuleThreadValue<T>::get() const [with T = HostPhaseProducerLane]':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:253:43:   required from here
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/common/module_thread_value.h:76:20: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct HostPhaseProducerLane' from an array of 'std::array<long unsigned int, 2>::value_type' {aka 'long unsigned int'} [-Wclass-memaccess]
+   76 |         std::memcpy(&value, words.data(), value_bytes);
+      |         ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/chip_swimlane_collector.h:47,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.h:78,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/platform/onboard/host/device_runner_base.cpp:24:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/platform/include/host/host_phase_records.h:74:8: note: 'struct HostPhaseProducerLane' declared here
+   74 | struct HostPhaseProducerLane {
+      |        ^~~~~~~~~~~~~~~~~~~~~
+[11/11] Linking CXX shared library libhost_runtime.so
+ninja: Entering directory `build/cache/a2a3/onboard/host_build_graph/aicpu'
+[0/2] Re-checking globbed directories...
+[1/11] Building CXX object CMakeFiles/aicpu_kernel.dir/kernel.cpp.o
+[2/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp.o
+[3/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp.o
+[4/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp.o
+[5/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp.o
+[6/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/shared/runtime.cpp.o
+[7/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp.o
+[8/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp.o
+[9/11] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp.o
+[10/11] Linking CXX shared library libaicpu_kernel.so
+Thu Dec 31 16:48:35 UTC 2026

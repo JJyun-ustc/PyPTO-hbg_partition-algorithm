@@ -29,6 +29,9 @@ DRIVERS = "arm.sh env.sh onboard.sh cases.py qwen.py trial.py operators.py deeps
 FIXED = [ROOT/"tools"/k for k in DRIVERS.split()]
 FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json","preregistration.md")]
 FIXED += [ROOT/"workloads/local.cpp", ROOT/"tools/layered.py"]
+FIXED += [ROOT/"tools"/file for file in ("design.py","run_study.py","evidence.py","qualification.py")]
+FIXED += [ROOT/"workloads"/(unit+".cpp") for unit in ("stack","attention_graph","bgemm_graph","routing")]
+FIXED += [ROOT/"workloads"/(unit+".json") for unit in ("stack","local","routing")]
 # This extracted block has one tile per expert. Verify dynamic skips against
 # its submitted tasks, not a compiler-internal assumed number of children.
 GUARDED = (ROOT/"workloads/local.cpp").read_text().count(".set_predicate(")
@@ -165,6 +168,16 @@ def launch(args):
     initial = dest/"design.json"
     seal = frozen(data)
     host = hashlib.sha256(socket.gethostname().encode()).hexdigest()
+    witness = ROOT/"raw"/("replay_inputs" if args.name=="replay" else "inputs")/"inputs.sha256"
+    seal[str(witness.relative_to(ROOT))] = sha(witness)
+    prior = {}
+    for line in rows(witness):
+        expected, name = line.split()
+        path = LAB/name
+        insist(sha(path)==expected,"input bytes changed",name)
+        info = path.stat()
+        prior[path] = (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    print("verified",len(prior),"input files",flush=True)
     if initial.exists():
         identity = json.loads(initial.read_text())
         insist(identity["seal"]==seal and identity["machine"]==host, "inputs or machine changed")
@@ -182,9 +195,16 @@ def launch(args):
             _, prev = verify_receipt(out,job,prev)
         else:
             insist(all(sha(f)==seal[str(f.relative_to(ROOT))] for f in FIXED),"driver changed")
+            for path, version in prior.items():
+                info = path.stat()
+                insist((info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)==version,
+                       path,"input file identity changed during campaign")
             prev = execute(job,base,dest,prev,seal,args.retry)
         if args.through == job["job"]:
             break
+    for line in rows(witness):
+        expected, name = line.split()
+        insist(sha(LAB/name)==expected,"input changed at close",name)
     print("COMPLETE",args.name,args.blocks,prev[:12],timestamp(),flush=True)
 
 

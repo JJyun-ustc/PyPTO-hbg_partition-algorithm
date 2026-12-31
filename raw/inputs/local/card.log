@@ -1,0 +1,29 @@
+Thu Dec 31 15:32:12 UTC 2026
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 91.2                 43                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3402 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T15:32:12Z
+local 0,1,4,16,native,32 U 4 0 ref 2
+2026-12-31T15:32:12Z
+2026-12-31T15:35:05Z
+RESULT {"event": "check", "exact": 1310720, "index": 1, "maximum": 0.0, "n": 1310720, "name": "expert_out", "passed": true, "shape": "native"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 11701547008}
+RESULT {"event": "pass", "rounds": 2, "shape": "native"}
+RESULT {"event": "check", "exact": 524288, "index": 1, "maximum": 0.0, "n": 524288, "name": "states", "passed": true, "shape": "32"}
+RESULT {"event": "check", "exact": 32768, "index": 1, "maximum": 0.0, "n": 32768, "name": "shared_out", "passed": true, "shape": "32"}
+RESULT {"event": "check", "exact": 2097152, "index": 1, "maximum": 0.0, "n": 2097152, "name": "expert_out", "passed": true, "shape": "32"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 11701473280}
+RESULT {"event": "pass", "rounds": 2, "shape": "32"}
+SUCCESS local 0,1,4,16,native,32 U 4 0 ref 2
+Thu Dec 31 15:35:05 UTC 2026

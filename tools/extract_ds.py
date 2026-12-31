@@ -12,7 +12,7 @@ PACK = Path(__file__).resolve().parents[1]
 SOURCE = (PACK / "simpler/examples/a2a3/host_build_graph/deepseek_v4_flash_decode"
           / "kernels/orchestration/decode_fwd_graph.cpp")
 SHA = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
-assert SHA.startswith("b1ab0447dd7d7b6d"), "re-audit source spans on upstream update"
+assert SHA == "b1ab0447dd7d7b6d3f183775b5758aba084ab2f58d421c9218cba6137e2ace39", "re-audit source spans on upstream update"
 LINES = SOURCE.read_text().splitlines(keepends=True)
 
 

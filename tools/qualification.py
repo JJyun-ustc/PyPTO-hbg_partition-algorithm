@@ -101,10 +101,12 @@ def allocations(folders, output):
     stats = []
     for path in folders:
         validate_card(path)
-        suite = path.name
+        key = path.name.split("-")
+        suite = key[0]
+        threads, level = map(int,key[1:]) if len(key)>1 else (6,3)
         cases = [json.loads(t[7:]) for t in rows(path/"stdout.log")
                  if t.startswith("RESULT ") and '"event": "case"' in t]
-        data, _ = parse(path, suite, "U",3,6,"alloc",cases[0]["rounds"],[c["shape"] for c in cases])
+        data, _ = parse(path, suite, "U",level,threads,"alloc",cases[0]["rounds"],[c["shape"] for c in cases])
         results = list(origins(path))
         insist(len(data)==len(results),path,"incomplete heap evidence")
         for d, result in zip(data,results):

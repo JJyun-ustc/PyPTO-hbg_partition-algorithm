@@ -1,0 +1,41 @@
+# 04　独立审查、返工与证据索引
+
+每道审查均由另起上下文的审稿人执行。以下区分原始意见、作者的处理和验证范围。原稿与复审意见分别保留，后续修改不回填到前一版。提交号均指本机 `delivery/.git`，UTC 时间以远端记录为准。
+
+## Gate 1　大规模实现之前
+
+两名审稿人并行审阅 14:40 UTC 冻结的 [01](reviews/gate1/01_V1_to_V3_Synthesis_and_Audit.md)、[02](reviews/gate1/02_HBG_Unified_Architecture.md) 和原仓库。[任务记录](reviews/gate1/assignments.txt)和原始返回如下。
+
+|视角|首审|二审|
+|---|---|---|
+|编译与形式化安全|[A 拒绝，5 个 P0 和前沿验证 P1](reviews/gate1/A.md)|[A 通过设计](reviews/gate1/v2/A.md)|
+|系统、硬件与 ARM64|[B 暂不通过，3 个 P0、3 个 P1](reviews/gate1/B.md)|[B 通过设计，留 1 个 P2](reviews/gate1/v2/B.md)|
+
+[逐条修订](reviews/gate1/revision.md)与[复审稿](reviews/gate1/v2/02_HBG_Unified_Architecture.md)保留了完整争议。二审后在[02 第 5 节](02_HBG_Unified_Architecture.md)补上 `covered` 的精确定义，已领取且尚未可见的物化不算覆盖。`7c090f0` 记录编码前设计冻结。设计复审只允许进入实现，不能替代下两道门禁。
+
+|编号|能破坏结论的情况|落地修正与可检查位置|
+|---|---|---|
+|A1|显式边与数据边去重后再删边，可能丢失控制语义|捕获来源、原 PARAM instance 与显式整序，见 [capture.h](simpler/src/common/host_build_graph/host/prg/capture.h)。|
+|A2、A3|壳内 WAR 漏边、重叠写以及不同宽度视图，最近写者又可能不同于分配者|[memory.h](simpler/src/common/host_build_graph/host/prg/memory.h) 核对真实字节租约和独立 heap，逐实例修补，手工并行限定在同壳的调用者契约。|
+|A4、A5|谓词变量被覆盖、跳过伪造已定义值，先依赖后物化导致重复终结|[liveness.cpp](simpler/src/common/host_build_graph/host/prg/liveness.cpp) 区分必写与可能访问。[resolver](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp) 使依赖与可见性共同决定唯一释放。|
+|A6|只检查相邻壳，或只校验优化器自己保留的边|[verify.cpp](simpler/src/common/host_build_graph/host/prg/verify.cpp) 独立计算冲突与成品闭包。原始访问声明仍是共同输入，不能发现未声明副作用。撤去全局最早性推断。|
+|B1、B2|旧提前派发跨 owner 写门铃，完成汇合缺少可见性|新路径唯一调度写者，区分同步同启和 MIX，汇合链、代次、命令冻结、授权、MMIO 和 GM 屏障分开处理。见 [scheduler](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp)。|
+|B3|配置 key 跨代复用、未对齐重定位和悬挂引用|录制串行化、回调保活、精确类型和值、代次与行列几何、帧内对象和整段边界。见 [recipe.h](simpler/src/common/host_build_graph/host/prg/recipe.h)。|
+|B4、B5|启动上限误当作实际预算，分配移到重录或隐藏在标准库|分别核对占用集合、启动日志、入场 CPU、核握手与每壳完成计数。预载分配探针从实际 `Worker.run` 入口覆盖所有主机线程，包括重录和双地址切换。|
+|B6|启动豁免反复重入、缺少启停和退避的可检验定义|冻结统一估计量、驻留与滞回，验证预算上界和进展。把候选、授予和实际完成的壳数分开。|
+
+## 工程记录
+
+### 编码与验证
+
+* C++ 合约测试分别走优化版与 ASan、UBSan，覆盖多核簇、稀疏编号、边界容量、别名、谓词、字节视图、重定位、物化交错和自适应状态机。[源码](tests/prg_contract_test.cpp)与[运行记录](raw/tests/unit7.log)可复查。其中构造的边界对象仅用于单元断言。性能研究没有人工图。
+* [原版和扩展测试记录](raw/tests/native8.log)包括 50 项原始图缓存测试、[5 项 PRG 图像测试](tests/prg_wire_test.cpp)和 6 项原生调度诊断及完成测试。截短仓库缺少一份原生辅助头，按同一版本的测试文件验证后恢复，依赖处理见 [native_deps.py](tools/native_deps.py)。这些测试不证明所有硬件故障交错。主机并发模拟也不能替代在设备上注入丢铃和异常中断。
+* [运行时新增行索引](audit/runtime-review.csv)列出每个待查容器和分配点，文件全集见[路径清单](audit/runtime-files.csv)。[设备直接调用](audit/device-allocation-sites.csv)和[间接调用](audit/device-indirect.csv)为静态审查的线索，不能据此宣称动态拦截了 AICPU 堆。业务层的真实模型维度、官方 kernel ID、拓扑单元测试常量和离线工作量定义与生产编译决策分开审查。
+
+### 失败、修正与冻结
+
+1. 首次单卡堆栈提取中，输入和输出视图分散在不同外层张量，触发原版边界匹配失败。改为同一真实状态银行的互斥连续分段，并导出每层，重跑兼容路径。[内部错误](raw/tests/ds-stack-ref1.stderr)出现在驱动返回前，该次[包装脚本](raw/tests/ds-stack-ref1.log)另有运行中修改后的语法报错。整次废弃并重新生成。该失败与[成功的参考采集](raw/inputs/stack/card.log)分别留存。参考采集早于最终运行库，刻意保留当时的独立库摘要。正式验证使用最终重编译的同一 U 产物。
+2. 初版主机探针在 PagedAttention 热绑定记录到 110 个来自 HBG 的分配，包括日志字符串、每次录制的容器和临时对象。[归址记录](raw/tests/pa-heap1.counts)保留。修正采用定长或按水位复用的容器、分 slot 计划和保留容量的元数据。调用驱动和 Python 层仍可能申请堆。
+3. 新的严格指针核验一度[拒绝真实 Qwen](raw/tests/lease1.stderr)，因为把最近写者当成分配者。恢复按入口及外层实际分配的租约、分别检查合法前缀和写者，保留越界与跨对象拒绝。单元测试另曾错误要求一个 owner 接收超位图容量的全部簇。[错误断言](raw/tests/tests_u5.log)改为预期该准入失败。
+4. 只进行了两轮结构调整。第一轮按可达性裁撤冗余直接前驱，验证删边义务，合并同 owner 派发屏障，收紧定位与读取过程。第二轮固定可嵌套的调度器和解析者 CPU 集，隔离授权行并使不工作的参与者在适当的终结门退出。代码检查点为 `d22c4da` 与 `b360a57`。每一步均以原版数学核为准。冻结后不按计时挑选变体。
+5. 我在中间诊断进程 `primary3` 执行时为启动脚本增加可选剖析模式。Bash 继续读取已变化的文件，在 Python 完成 64 次调用和 192 项输出检查后出现语法错误，外层返回 1。[原始退出证据](raw/engineering/primary3/card.log)保留。由原 stdout、stderr 和未改动的设备日志恢复活动记录，只用来解释结构调整，标记 `recovered`。见[三阶段记录](audit/structural-rounds.csv)和[提取器](tools/rounds.py)。最终资格门禁从头独立重跑。正式执行冻结启动脚本和驱动摘要，失败进程不能按这种方式进入主表。

@@ -1,0 +1,4 @@
+# Preserve original diagnostics exactly, including trailing spaces and log EOLs.
+raw/** -text -whitespace
+audit/*.patch -text -whitespace
+*.gz binary

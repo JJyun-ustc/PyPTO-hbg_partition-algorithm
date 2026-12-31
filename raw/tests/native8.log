@@ -1,0 +1,188 @@
+Thu Dec 31 16:48:52 UTC 2026
+building graph_cache
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 50 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from GraphCache
+[ RUN      ] GraphCache.AcceptsABoundaryWithNoTensor
+[       OK ] GraphCache.AcceptsABoundaryWithNoTensor (0 ms)
+[ RUN      ] GraphCache.RejectsABoundaryBeyondTheTensorCap
+[       OK ] GraphCache.RejectsABoundaryBeyondTheTensorCap (0 ms)
+[ RUN      ] GraphCache.AcceptsBoundaryScalars
+[       OK ] GraphCache.AcceptsBoundaryScalars (0 ms)
+[ RUN      ] GraphCache.ConfigValuesSelectDifferentDefinitions
+[       OK ] GraphCache.ConfigValuesSelectDifferentDefinitions (0 ms)
+[ RUN      ] GraphCache.NoConfigAndADefaultConfigShareOneKey
+[       OK ] GraphCache.NoConfigAndADefaultConfigShareOneKey (0 ms)
+[ RUN      ] GraphCache.ConfigComparesByValue
+[       OK ] GraphCache.ConfigComparesByValue (0 ms)
+[ RUN      ] GraphCache.RetainedConfigRecoversItsOwnTypeAndRefusesAnother
+[       OK ] GraphCache.RetainedConfigRecoversItsOwnTypeAndRefusesAnother (0 ms)
+[----------] 7 tests from GraphCache (0 ms total)
+
+[----------] 9 tests from GraphConfigRegistryTest
+[ RUN      ] GraphConfigRegistryTest.EqualConfigurationsReuseTheKey
+[       OK ] GraphConfigRegistryTest.EqualConfigurationsReuseTheKey (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingValuesKeepIndependentKeysAcrossRehash
+[       OK ] GraphConfigRegistryTest.CollidingValuesKeepIndependentKeysAcrossRehash (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingTypesKeepIndependentKeys
+[       OK ] GraphConfigRegistryTest.CollidingTypesKeepIndependentKeys (0 ms)
+[ RUN      ] GraphConfigRegistryTest.DerivedAndBaseConfigsRemainDistinctInEitherOrder
+[       OK ] GraphConfigRegistryTest.DerivedAndBaseConfigsRemainDistinctInEitherOrder (0 ms)
+[ RUN      ] GraphConfigRegistryTest.DifferentGraphsDoNotShareKeys
+[       OK ] GraphConfigRegistryTest.DifferentGraphsDoNotShareKeys (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingGraphAndConfigDigestsRemainDistinct
+[       OK ] GraphConfigRegistryTest.CollidingGraphAndConfigDigestsRemainDistinct (0 ms)
+[ RUN      ] GraphConfigRegistryTest.RetainedConfigOwnsItsValues
+[       OK ] GraphConfigRegistryTest.RetainedConfigOwnsItsValues (0 ms)
+[ RUN      ] GraphConfigRegistryTest.ConcurrentCollisionsReuseOneKeyPerIdentity
+[       OK ] GraphConfigRegistryTest.ConcurrentCollisionsReuseOneKeyPerIdentity (0 ms)
+[ RUN      ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace
+[       OK ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace (0 ms)
+[----------] 9 tests from GraphConfigRegistryTest (0 ms total)
+
+[----------] 11 tests from GraphScalarProvenance
+[ RUN      ] GraphScalarProvenance.ABoundaryParameterIsItsOwnOrigin
+[       OK ] GraphScalarProvenance.ABoundaryParameterIsItsOwnOrigin (0 ms)
+[ RUN      ] GraphScalarProvenance.ValueCategoryDoesNotDeclareAnything
+[       OK ] GraphScalarProvenance.ValueCategoryDoesNotDeclareAnything (0 ms)
+[ RUN      ] GraphScalarProvenance.ForwardedScalarRetainsBoundarySource
+[       OK ] GraphScalarProvenance.ForwardedScalarRetainsBoundarySource (0 ms)
+[ RUN      ] GraphScalarProvenance.ForwardedScalarNamesOriginThroughAnIntermediary
+[       OK ] GraphScalarProvenance.ForwardedScalarNamesOriginThroughAnIntermediary (0 ms)
+[ RUN      ] GraphScalarProvenance.ValueScalarHoldsItsOwnValue
+[       OK ] GraphScalarProvenance.ValueScalarHoldsItsOwnValue (0 ms)
+[ RUN      ] GraphScalarProvenance.ZeroInitialisedSlotsReadAsStaticZero
+[       OK ] GraphScalarProvenance.ZeroInitialisedSlotsReadAsStaticZero (0 ms)
+[ RUN      ] GraphScalarProvenance.PackCopiesEveryValue
+[       OK ] GraphScalarProvenance.PackCopiesEveryValue (0 ms)
+[ RUN      ] GraphScalarProvenance.AValueOutlivesItsOrigin
+[       OK ] GraphScalarProvenance.AValueOutlivesItsOrigin (0 ms)
+[ RUN      ] GraphScalarProvenance.TaskSlotsInheritFromEachOther
+[       OK ] GraphScalarProvenance.TaskSlotsInheritFromEachOther (0 ms)
+[ RUN      ] GraphScalarProvenance.InheritingAValueSlotNamesThatSlot
+[       OK ] GraphScalarProvenance.InheritingAValueSlotNamesThatSlot (0 ms)
+[ RUN      ] GraphScalarProvenance.EveryBoundaryParameterNamesItself
+[       OK ] GraphScalarProvenance.EveryBoundaryParameterNamesItself (0 ms)
+[----------] 11 tests from GraphScalarProvenance (0 ms total)
+
+[----------] 3 tests from GraphExecutionStorage
+[ RUN      ] GraphExecutionStorage.ComputesAlignedExactSize
+[       OK ] GraphExecutionStorage.ComputesAlignedExactSize (0 ms)
+[ RUN      ] GraphExecutionStorage.NarrowerArgTablesReserveLess
+[       OK ] GraphExecutionStorage.NarrowerArgTablesReserveLess (0 ms)
+[ RUN      ] GraphExecutionStorage.RejectsInvalidSubTaskCount
+[       OK ] GraphExecutionStorage.RejectsInvalidSubTaskCount (0 ms)
+[----------] 3 tests from GraphExecutionStorage (0 ms total)
+
+[----------] 1 test from GraphBoundaryPool
+[ RUN      ] GraphBoundaryPool.WidestBoundaryExceedsOneSlotBudget
+[       OK ] GraphBoundaryPool.WidestBoundaryExceedsOneSlotBudget (0 ms)
+[----------] 1 test from GraphBoundaryPool (0 ms total)
+
+[----------] 7 tests from GraphExecutionReplay
+[ RUN      ] GraphExecutionReplay.ResubmissionRebuildsFromDefinition
+[       OK ] GraphExecutionReplay.ResubmissionRebuildsFromDefinition (0 ms)
+[ RUN      ] GraphExecutionReplay.ReplaysABodyWithNoBoundaryTensor
+[       OK ] GraphExecutionReplay.ReplaysABodyWithNoBoundaryTensor (0 ms)
+[ RUN      ] GraphExecutionReplay.RootStagingVerdictWithholdsCandidate
+[       OK ] GraphExecutionReplay.RootStagingVerdictWithholdsCandidate (0 ms)
+[ RUN      ] GraphExecutionReplay.RejectsCandidateFlagWithoutItsConjunction
+[       OK ] GraphExecutionReplay.RejectsCandidateFlagWithoutItsConjunction (0 ms)
+[ RUN      ] GraphExecutionReplay.AcceptsTheSameImageWithoutTheDefect
+[       OK ] GraphExecutionReplay.AcceptsTheSameImageWithoutTheDefect (0 ms)
+[ RUN      ] GraphExecutionReplay.MaterializesBoundaryScalarPoolWiderThanTaskPayload
+[       OK ] GraphExecutionReplay.MaterializesBoundaryScalarPoolWiderThanTaskPayload (0 ms)
+[ RUN      ] GraphExecutionReplay.RejectsBoundaryScalarPoolBeyondContract
+[       OK ] GraphExecutionReplay.RejectsBoundaryScalarPoolBeyondContract (0 ms)
+[----------] 7 tests from GraphExecutionReplay (0 ms total)
+
+[----------] 5 tests from GraphImageObject
+[ RUN      ] GraphImageObject.RejectsDefinitionBeyondRetainedBytes
+[       OK ] GraphImageObject.RejectsDefinitionBeyondRetainedBytes (0 ms)
+[ RUN      ] GraphImageObject.RejectsHeaderFramingAnotherGraph
+[       OK ] GraphImageObject.RejectsHeaderFramingAnotherGraph (0 ms)
+[ RUN      ] GraphImageObject.RejectsNonPositiveSubTaskCount
+[       OK ] GraphImageObject.RejectsNonPositiveSubTaskCount (0 ms)
+[ RUN      ] GraphImageObject.RejectsNegativeSubTaskArgOffset
+[       OK ] GraphImageObject.RejectsNegativeSubTaskArgOffset (0 ms)
+[ RUN      ] GraphImageObject.RejectsHighLaneBitsInWireImage
+[       OK ] GraphImageObject.RejectsHighLaneBitsInWireImage (0 ms)
+[----------] 5 tests from GraphImageObject (0 ms total)
+
+[----------] 2 tests from GraphExecutionPhase
+[ RUN      ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges
+[       OK ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges (99 ms)
+[ RUN      ] GraphExecutionPhase.ReadinessIsIndependentOfPhase
+[       OK ] GraphExecutionPhase.ReadinessIsIndependentOfPhase (0 ms)
+[----------] 2 tests from GraphExecutionPhase (99 ms total)
+
+[----------] 1 test from GraphExecutionErrors
+[ RUN      ] GraphExecutionErrors.ReadyQueueOverflowHasTriageText
+[       OK ] GraphExecutionErrors.ReadyQueueOverflowHasTriageText (0 ms)
+[----------] 1 test from GraphExecutionErrors (0 ms total)
+
+[----------] 1 test from GraphExecutionMaterialize
+[ RUN      ] GraphExecutionMaterialize.DirtyStorageYieldsValidExecution
+[       OK ] GraphExecutionMaterialize.DirtyStorageYieldsValidExecution (0 ms)
+[----------] 1 test from GraphExecutionMaterialize (0 ms total)
+
+[----------] 3 tests from GraphImageSection
+[ RUN      ] GraphImageSection.DecodesAtAnUnalignedBase
+[       OK ] GraphImageSection.DecodesAtAnUnalignedBase (0 ms)
+[ RUN      ] GraphImageSection.RefusesReadsOutsideTheObjectOrTheSection
+[       OK ] GraphImageSection.RefusesReadsOutsideTheObjectOrTheSection (0 ms)
+[ RUN      ] GraphImageSection.ExecutionSurvivesTheLocalizersPackage
+[       OK ] GraphImageSection.ExecutionSurvivesTheLocalizersPackage (0 ms)
+[----------] 3 tests from GraphImageSection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 50 tests from 11 test suites ran. (100 ms total)
+[  PASSED  ] 50 tests.
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from LinkedImage
+[ RUN      ] LinkedImage.AcceptsUpstreamFixturesWithoutCopyingNativeCsr
+[       OK ] LinkedImage.AcceptsUpstreamFixturesWithoutCopyingNativeCsr (0 ms)
+[ RUN      ] LinkedImage.RejectsCorruptionBeforeAdmission
+[       OK ] LinkedImage.RejectsCorruptionBeforeAdmission (0 ms)
+[ RUN      ] LinkedImage.TwoDefinitionsAlternatingBindingsAndPredicateReads
+[       OK ] LinkedImage.TwoDefinitionsAlternatingBindingsAndPredicateReads (0 ms)
+[ RUN      ] LinkedImage.RejectsTensorAddressBeyondFramedObject
+[       OK ] LinkedImage.RejectsTensorAddressBeyondFramedObject (0 ms)
+[ RUN      ] LinkedImage.ExactComparisonOnSameIdentityAndGeometryChange
+[       OK ] LinkedImage.ExactComparisonOnSameIdentityAndGeometryChange (0 ms)
+[----------] 5 tests from LinkedImage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.
+building stall_dump_level
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 6 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from StallDumpLevelTest
+[ RUN      ] StallDumpLevelTest.AShutdownSnapshotEmitsAboveTheDefaultLogLevel
+[       OK ] StallDumpLevelTest.AShutdownSnapshotEmitsAboveTheDefaultLogLevel (0 ms)
+[ RUN      ] StallDumpLevelTest.APeriodicRoundStaysBehindTheLogLevel
+[       OK ] StallDumpLevelTest.APeriodicRoundStaysBehindTheLogLevel (0 ms)
+[ RUN      ] StallDumpLevelTest.ShutdownIdentifiesBothPublishedDispatchBanksAndThePhysicalCore
+[       OK ] StallDumpLevelTest.ShutdownIdentifiesBothPublishedDispatchBanksAndThePhysicalCore (0 ms)
+[ RUN      ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads
+[       OK ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads (0 ms)
+[----------] 4 tests from StallDumpLevelTest (0 ms total)
+
+[----------] 2 tests from SchedulerCompletionTest
+[ RUN      ] SchedulerCompletionTest.FinalEmptyGraphCompletes
+[INFO] check_exit_conditions: [scheduler_cold_path.cpp:92] Thread 0: completed tasks 0/0
+[       OK ] SchedulerCompletionTest.FinalEmptyGraphCompletes (0 ms)
+[ RUN      ] SchedulerCompletionTest.NonemptyGraphWaitsForItsLastTask
+[INFO] check_exit_conditions: [scheduler_cold_path.cpp:92] Thread 0: completed tasks 1/1
+[       OK ] SchedulerCompletionTest.NonemptyGraphWaitsForItsLastTask (0 ms)
+[----------] 2 tests from SchedulerCompletionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 2 test suites ran. (1 ms total)
+[  PASSED  ] 6 tests.
+Thu Dec 31 16:49:19 UTC 2026

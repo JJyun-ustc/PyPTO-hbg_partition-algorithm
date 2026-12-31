@@ -1,0 +1,29 @@
+Thu Dec 31 15:31:44 UTC 2026
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 91.1                 43                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3402 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T15:31:44Z
+routing seed U 4 0 ref 2
+2026-12-31T15:31:44Z
+2026-12-31T15:32:02Z
+RESULT {"event": "memory", "point": "uploaded", "total": 65452113920, "used": 9736335360}
+RESULT {"event": "check", "exact": 524288, "index": 1, "maximum": 0.0, "n": 524288, "name": "states", "passed": true, "shape": "seed"}
+RESULT {"event": "check", "exact": 32768, "index": 1, "maximum": 0.0, "n": 32768, "name": "xq", "passed": true, "shape": "seed"}
+RESULT {"event": "check", "exact": 8, "index": 1, "maximum": 0.0, "n": 8, "name": "scale", "passed": true, "shape": "seed"}
+RESULT {"event": "check", "exact": 48, "index": 1, "maximum": 0.0, "n": 48, "name": "ids", "passed": true, "shape": "seed"}
+RESULT {"event": "check", "exact": 48, "index": 1, "maximum": 0.0, "n": 48, "name": "weights", "passed": true, "shape": "seed"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 9784328192}
+RESULT {"event": "pass", "rounds": 2, "shape": "seed"}
+SUCCESS routing seed U 4 0 ref 2
+Thu Dec 31 15:32:02 UTC 2026

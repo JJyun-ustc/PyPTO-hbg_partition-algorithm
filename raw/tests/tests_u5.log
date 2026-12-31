@@ -1,0 +1,4 @@
+Thu Dec 31 16:41:36 UTC 2026
+optimized
+prg-unit-optimized: tests/prg_contract_test.cpp:90: void {anonymous}::topology(): Assertion `k && k < threads' failed.
+tools/test.sh: line 6: 185078 Aborted                 (core dumped) "$target"

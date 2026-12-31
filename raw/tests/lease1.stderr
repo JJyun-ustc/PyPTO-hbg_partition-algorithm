@@ -1,0 +1,86 @@
+[mono_ns=31780910015820][T0x3fffb9830100][INFO] configure_aicore_op_timeout: [device_runner_base.cpp:1946] aclrtSetOpExecuteTimeOutV2: requested=45000000 us, actual=47244640 us
+[mono_ns=31780912757880][T0x3fffb9830100][INFO] initialize_program_device: [device_runner_base.cpp:2011] DeviceRunner: device=0 set, streams created
+[mono_ns=31780912810420][T0x3fffb9830100][INFO] initialize_program_device: [device_runner_base.cpp:2018] DeviceRunner: device=0 max_block_dim=24 (cube=24, vector=48)
+[mono_ns=31780950931600][T0x3fffb9830100][INFO] BootstrapDispatcher: [load_aicpu_op.cpp:199] BootstrapDispatcher: bundled dispatcher (18608 B) + inner SO (4861960 B) uploaded; inner SO at simpler_inner_31991f6f36b82664_0.so
+[mono_ns=31780950962640][T0x3fffb9830100][INFO] ensure_aicpu_runtime_registered: [device_runner_base.cpp:2229] DeviceRunner: inner SO uploaded to preinstall via dispatcher bootstrap
+[mono_ns=31780951253400][T0x3fffb9830100][INFO] Init: [load_aicpu_op.cpp:514] LoadAicpuOp::Init: JSON=/data/hbg/unified-v4/tmp/simpler_inner_31991f6f36b82664_0_163618.json inner_basename=simpler_inner_31991f6f36b82664_0.so
+[mono_ns=31780951456020][T0x3fffb9830100][INFO] Init: [load_aicpu_op.cpp:522] LoadAicpuOp: Loaded inner SO via JSON, handle=0x29f09690
+[mono_ns=31780951574480][T0x3fffb9830100][INFO] Init: [load_aicpu_op.cpp:541] LoadAicpuOp: resolved handle for simpler_aicpu_exec (opType=simpler_aicpu_exec_31991f6f36b82664_0): 0x29f0ca10
+[mono_ns=31780951589310][T0x3fffb9830100][INFO] Init: [load_aicpu_op.cpp:541] LoadAicpuOp: resolved handle for simpler_aicpu_init (opType=simpler_aicpu_init_31991f6f36b82664_0): 0x29f0d3f0
+[mono_ns=31780951601340][T0x3fffb9830100][INFO] Init: [load_aicpu_op.cpp:541] LoadAicpuOp: resolved handle for simpler_aicpu_finalize (opType=simpler_aicpu_finalize_31991f6f36b82664_0): 0x29f0cf00
+[mono_ns=31780951608660][T0x3fffb9830100][INFO] ensure_aicpu_runtime_registered: [device_runner_base.cpp:2245] DeviceRunner: inner SO registered (runtime entry handles ready)
+[mono_ns=31780951615260][T0x3fffb9830100][INFO] ensure_aicpu_runtime_registered: [device_runner_base.cpp:2258] DeviceRunner: AICPU runtime registered
+[mono_ns=31780951663900][T0x3fffb9830100][INFO] fill_init_arch_fields: [device_runner.cpp:154] fill_init_arch_fields: device 0 nocache alias offset=0x80000000000
+[mono_ns=31780951671020][T0x3fffb9830100][INFO] ensure_aicpu_initialized: [device_runner_base.cpp:2176] === launch_aicpu_payload simpler_aicpu_init ===
+[mono_ns=31780953428310][T0x3fffb9830100][INFO] register_callable_impl: [runtime_maker.cpp:1270] Registering 37 kernel(s) in register_callable_impl
+[mono_ns=31780961997520][T0x3fffb9830100][TIMING] log_callable_image: Callable image: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 upload_bytes=1713960 children=37
+[mono_ns=31780962014830][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=0 code_begin=0x12c041381360 code_end_exclusive=0x12c041381b1c code_bytes=1980 code_fnv1a64=0xcb6f6f5727bb0920
+[mono_ns=31780962018790][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=1 code_begin=0x12c041381be0 code_end_exclusive=0x12c041381e34 code_bytes=596 code_fnv1a64=0x371ac171536eb400
+[mono_ns=31780962025620][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=2 code_begin=0x12c041381f20 code_end_exclusive=0x12c0413826e0 code_bytes=1984 code_fnv1a64=0xf8ebbb4aa728aee2
+[mono_ns=31780962032240][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=3 code_begin=0x12c0413827a0 code_end_exclusive=0x12c0413827c0 code_bytes=32 code_fnv1a64=0xf5cd5fcbc0fa3649
+[mono_ns=31780962036870][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=4 code_begin=0x12c0413828a0 code_end_exclusive=0x12c041382d68 code_bytes=1224 code_fnv1a64=0xa8bd38a6a4dd6c6
+[mono_ns=31780962039750][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=5 code_begin=0x12c041382e60 code_end_exclusive=0x12c041383034 code_bytes=468 code_fnv1a64=0x610ac47fbe538417
+[mono_ns=31780962044710][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=6 code_begin=0x12c041383120 code_end_exclusive=0x12c041383764 code_bytes=1604 code_fnv1a64=0xc0b10b54b38893c2
+[mono_ns=31780962046690][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=7 code_begin=0x12c041383860 code_end_exclusive=0x12c041383904 code_bytes=164 code_fnv1a64=0xb762246b8be38e4f
+[mono_ns=31780962052040][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=8 code_begin=0x12c0413839e0 code_end_exclusive=0x12c0413841b0 code_bytes=2000 code_fnv1a64=0x78befbdeffba230b
+[mono_ns=31780962057080][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=9 code_begin=0x12c0413842a0 code_end_exclusive=0x12c0413848d8 code_bytes=1592 code_fnv1a64=0x24103825dc000f5a
+[mono_ns=31780962062300][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=10 code_begin=0x12c0413849a0 code_end_exclusive=0x12c041384fd8 code_bytes=1592 code_fnv1a64=0x24103825dc000f5a
+[mono_ns=31780962109220][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=11 code_begin=0x12c0413850a0 code_end_exclusive=0x12c04138a3e4 code_bytes=21316 code_fnv1a64=0xe971b8c08557a140
+[mono_ns=31780962221870][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=12 code_begin=0x12c04138a4e0 code_end_exclusive=0x12c041397c60 code_bytes=55168 code_fnv1a64=0x4aa269a0731a188a
+[mono_ns=31780962230640][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=13 code_begin=0x12c041397d20 code_end_exclusive=0x12c041398238 code_bytes=1304 code_fnv1a64=0x8983a2bb69b680f8
+[mono_ns=31780962235740][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=14 code_begin=0x12c041398320 code_end_exclusive=0x12c04139888c code_bytes=1388 code_fnv1a64=0xa7ff1f9c9237ba37
+[mono_ns=31780962244540][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=15 code_begin=0x12c041398960 code_end_exclusive=0x12c041398f7c code_bytes=1564 code_fnv1a64=0x7464693e1034f112
+[mono_ns=31780962250790][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=16 code_begin=0x12c041399060 code_end_exclusive=0x12c04139967c code_bytes=1564 code_fnv1a64=0x7464693e1034f112
+[mono_ns=31780962259690][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=17 code_begin=0x12c041399760 code_end_exclusive=0x12c041399d7c code_bytes=1564 code_fnv1a64=0x7464693e1034f112
+[mono_ns=31780962264620][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=18 code_begin=0x12c041399e60 code_end_exclusive=0x12c04139a47c code_bytes=1564 code_fnv1a64=0x7464693e1034f112
+[mono_ns=31780962273670][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=19 code_begin=0x12c04139a560 code_end_exclusive=0x12c04139ab7c code_bytes=1564 code_fnv1a64=0x7464693e1034f112
+[mono_ns=31780962277330][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=20 code_begin=0x12c04139ac60 code_end_exclusive=0x12c04139b028 code_bytes=968 code_fnv1a64=0x546b26a9655aa434
+[mono_ns=31780962282820][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=21 code_begin=0x12c04139b120 code_end_exclusive=0x12c04139b844 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962292310][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=22 code_begin=0x12c04139b920 code_end_exclusive=0x12c04139c044 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962298920][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=23 code_begin=0x12c04139c120 code_end_exclusive=0x12c04139c844 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962308300][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=24 code_begin=0x12c04139c920 code_end_exclusive=0x12c04139d044 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962314930][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=25 code_begin=0x12c04139d120 code_end_exclusive=0x12c04139d844 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962324290][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=26 code_begin=0x12c04139d920 code_end_exclusive=0x12c04139e044 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962331060][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=27 code_begin=0x12c04139e120 code_end_exclusive=0x12c04139e844 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962340400][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=28 code_begin=0x12c04139e920 code_end_exclusive=0x12c04139f044 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962347290][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=29 code_begin=0x12c04139f120 code_end_exclusive=0x12c04139f844 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962356650][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=30 code_begin=0x12c04139f920 code_end_exclusive=0x12c0413a0044 code_bytes=1828 code_fnv1a64=0xc72497fdea05ad0a
+[mono_ns=31780962363290][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=31 code_begin=0x12c0413a0120 code_end_exclusive=0x12c0413a0838 code_bytes=1816 code_fnv1a64=0xbaec4a6275932a30
+[mono_ns=31780962372660][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=32 code_begin=0x12c0413a0920 code_end_exclusive=0x12c0413a1038 code_bytes=1816 code_fnv1a64=0xbaec4a6275932a30
+[mono_ns=31780962379150][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=33 code_begin=0x12c0413a1120 code_end_exclusive=0x12c0413a1724 code_bytes=1540 code_fnv1a64=0x71b7e3a57efb26c7
+[mono_ns=31780962388410][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=34 code_begin=0x12c0413a1820 code_end_exclusive=0x12c0413a1f38 code_bytes=1816 code_fnv1a64=0xb640b9d28ee61f5b
+[mono_ns=31780962391630][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=35 code_begin=0x12c0413a2020 code_end_exclusive=0x12c0413a22d8 code_bytes=696 code_fnv1a64=0xb905caa22c1419de
+[mono_ns=31780962394640][T0x3fffb9830100][TIMING] log_callable_image: Callable code: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 func_id=36 code_begin=0x12c0413a23a0 code_end_exclusive=0x12c0413a25c4 code_bytes=548 code_fnv1a64=0x347b943aec85cb2e
+[mono_ns=31780971329360][T0x3fffb9830100][INFO] register_callable_impl: [runtime_maker.cpp:1370] host-orch: loaded orchestration entry 'aicpu_orchestration_entry' on host
+[mono_ns=31780971352120][T0x3fffb9830100][INFO] register_callable_impl: [runtime_maker.cpp:1372] Orchestration SO: 1560032 bytes uploaded
+[mono_ns=31780971359160][T0x3fffb9830100][TIMING] record_host_orch_callable: [device_runner_base.cpp:2764] Callable registration: device=0 runner=0x2746c7c0 cid=0 chip_hash=0x9d01d8609e644c17 aicore_image_hash=0xe9c35d269ed301a4 host_dlopen_count=1
+[TIMING] torch_backend_autoload setting=unset raw=null raw_truncated=false effective=enabled torch_imported=true torch_npu_loaded=false
+[mono_ns=31788591130750][T0x3fffb9830100][INFO] resolve_block_dim: [device_runner_base.cpp:3883] block_dim resolved to 24 (cube=24, vector=48)
+[mono_ns=31788591187060][T0x3fffb9830100][INFO] bind_callable_to_runtime_impl: [runtime_maker.cpp:1422] RT2 bind: 20 tensors + 0 scalars, host orchestration mode
+[mono_ns=31788594881980][T0x3fffb9830100][ERROR] record: [archive.cpp:347] PRG: unleased tensor at shell=6 argument=1 kind=2 space=0 owner=4 virtual=1 bytes=163840 rank=2
+[mono_ns=31788594897260][T0x3fffb9830100][ERROR] run_host_orchestration: [runtime_maker.cpp:1107] PRG: rejected recording (tensor outside run leases)
+[mono_ns=31788594904040][T0x3fffb9830100][ERROR] bind_callable_to_runtime_impl: [runtime_maker.cpp:1700] host-orch: orchestration run failed
+[mono_ns=31788594911270][T0x3fffb9830100][TIMING] emit_host_span: [STRACE] v=1 pid=163618 tid=163618 inv=1 hid=0 depth=1 name=chip.run.bind ts=31788591166780 dur=3741410 
+[mono_ns=31788594941260][T0x3fffb9830100][TIMING] emit_host_span: [STRACE] v=1 pid=163618 tid=163618 inv=1 hid=0 depth=0 name=chip.run ts=31788591023340 dur=3915300 run_id=0 dispatch_id=0 slot_id=0 generation=1 run_epoch=1
+[mono_ns=31788595081180][T0x3fffb9830100][TIMING] emit_host_span: [STRACE] v=1 pid=163618 tid=163618 inv=0 hid=0 depth=1 name=chip.run.borrow_release ts=31788595077390 dur=0 ctx=0x2746c7c0 borrow=1 ep=0 gen=1 disp=0 slot=0 run=0 proof=1 keep=0
+[mono_ns=31788780878610][T0x3fffb9830100][TIMING] finalize_common_impl: [device_runner_base.cpp:3365] Callable image freed: device=0 runner=0x2746c7c0 chip_hash=0x9d01d8609e644c17 chip_dev=0x12c041200000 upload_bytes=1713960
+Traceback (most recent call last):
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 108, in <module>
+    run(build, distribution, int(budget), phase, int(length))
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 57, in run
+    exercise(worker, handle, driver, params, signature, label, shape, threads, mode, rounds, golden)
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 97, in exercise
+    invoke(worker, handle, args, config, i)
+  File "/data/hbg/unified-v4/delivery/tools/trial.py", line 87, in invoke
+    worker.run(handle, args, config)
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 14794, in run
+    self.submit(callable, args=args, config=config, **submit_options).wait()
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 5699, in wait
+    raise published_error
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 5645, in wait
+    completed = self._worker._wait_run_handle(run_id, remaining)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 15566, in _wait_run_handle
+    return chip_run.wait(-1.0 if timeout is None else max(0.0, timeout))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_task_interface.RunPreparationRefused: prepare_native_run failed with code -1004 (run_id=0 slot=0 generation=1 dispatch_id=0 run_epoch=1)

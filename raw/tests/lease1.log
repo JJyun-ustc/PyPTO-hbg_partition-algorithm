@@ -1,0 +1,44 @@
+Thu Dec 31 16:24:41 UTC 2026
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 90.9                 43                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3402 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T16:24:42Z
+qwen m U 4 1 gold 1
+2026-12-31T16:24:42Z
+2026-12-31T16:27:03Z
+RESULT {"event": "callable", "key": "5343f08946b176e97fb89a953b6ab1b4cde4caa318500698e833dc91b66121b1", "manifest": "U"}
+RESULT {"event": "memory", "point": "before", "total": 65452113920, "used": 371482624}
+RESULT {"event": "memory", "point": "uploaded", "total": 65452113920, "used": 41232801792}
+RESULT {"event": "case", "label": "U", "level": "1", "mode": "gold", "rounds": 1, "seed": 1234, "seq": 3500, "shape": "m", "threads": 4, "workload": "qwen"}
+Traceback (most recent call last):
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 108, in <module>
+    run(build, distribution, int(budget), phase, int(length))
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 57, in run
+    exercise(worker, handle, driver, params, signature, label, shape, threads, mode, rounds, golden)
+  File "/data/hbg/unified-v4/delivery/tools/qwen.py", line 97, in exercise
+    invoke(worker, handle, args, config, i)
+  File "/data/hbg/unified-v4/delivery/tools/trial.py", line 87, in invoke
+    worker.run(handle, args, config)
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 14794, in run
+    self.submit(callable, args=args, config=config, **submit_options).wait()
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 5699, in wait
+    raise published_error
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 5645, in wait
+    completed = self._worker._wait_run_handle(run_id, remaining)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/python/simpler/worker.py", line 15566, in _wait_run_handle
+    return chip_run.wait(-1.0 if timeout is None else max(0.0, timeout))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_task_interface.RunPreparationRefused: prepare_native_run failed with code -1004 (run_id=0 slot=0 generation=1 dispatch_id=0 run_epoch=1)
+[ERROR] HCCL(8529,aicpu_scheduler):2027-01-01-00:26:52.714.382 [simpler-dispatcher] Init: complete /usr/lib64/aicpu_kernels/0/aicpu_kernels_device/2148224_0/simpler_inner_31991f6f36b82664_0.so (requested=486196

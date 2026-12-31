@@ -9,10 +9,12 @@ from run_study import manifests, package, write
 
 HISTORY = ["O","F","C","D2","ZW2"]
 WRAPPED = ["stack","local","attention_graph","attention_flat","bgemm_graph","bgemm_flat"]
-PROBES = ["qwen","stack","local","attention_graph","bgemm_graph"]
+PROBES = ["qwen","stack","local","attention_graph","bgemm_graph","attention_graph-4-1","stack-4-2"]
 
 
 def confirm(out, key):
+    if key == "qwen":
+        key = "U"
     suite = key if key in SHAPES else "qwen"
     label = "U" if suite != "qwen" else key
     for suffix in manifests(dict(suite=suite,label=label)):
@@ -37,6 +39,7 @@ def collect(root, output):
         insist(assignments.setdefault(key,owners) == owners,"role migration",key,owners)
     print("stationary dispatchers and resolver",assignments)
     records = allocations([root/"heap"/key for key in PROBES], output)
+    insist(all(x["hbg_count"]==0 for x in records if x["phase"]!="first"),"nonzero hot heap activity")
     for phase in ("first","repeat","relink"):
         subset = [r for r in records if r["phase"]==phase]
         print(phase,len(subset),"HBG allocations",sum(r["hbg_count"] for r in subset),
@@ -50,7 +53,7 @@ def retain(root, folders, destinations):
             source = LAB/"qualification"/destinations.get(key,kind)/key
             out = root/kind/key
             files = package(source,out,["sites.txt"] if kind=="heap" else [])
-            confirm(out, key)
+            confirm(out, key.split("-")[0])
             receipt.extend(dict(suite=key,kind=kind,source=str(source.relative_to(LAB)),
                                 file=name,sha256=hexid) for name,hexid in files.items())
     return receipt
@@ -76,4 +79,8 @@ if __name__ == "__main__":
         receipts = retain(root,{"matrix":HISTORY+["U"]+WRAPPED},options)
         receipts.extend(retain(root,{"heap":PROBES},{k:args.heap for k in PROBES}))
         csvout(root/"receipts.csv",receipts)
+    receipts = csvin(root/"receipts.csv")
+    for record in receipts:
+        file = root/record["kind"]/record["suite"]/record["file"]
+        insist(sha(file)==record["sha256"],file,"changed admission evidence")
     collect(root,output)
