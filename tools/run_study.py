@@ -5,6 +5,7 @@ receipt. A failed attempt remains in LAB/trials and must be acknowledged on
 a rerun. Recheck each previous receipt and the frozen inputs before restart.
 """
 import argparse
+import ast
 import csv
 import datetime as dt
 import fcntl
@@ -68,6 +69,28 @@ def frozen(data):
     return files
 
 
+def import_paths(home, binding):
+    site=binding.parent
+    loader=site/"_simpler_editable.py"
+    directive=ast.parse(loader.read_text()).body[-1].value
+    insist(isinstance(directive,ast.Call) and isinstance(directive.func,ast.Name)
+           and directive.func.id=="install",home,"editable installer")
+    sources,assets=(ast.literal_eval(x) for x in directive.args[:2])
+    declared={p for root in ("python","simpler_setup") for p in (home/root).rglob("*.py") if p.is_file()}
+    local={p for p in (site/"simpler_setup").rglob("*.py") if p.is_file()}
+    insist({Path(v) for v in sources.values() if v.endswith(".py")}==declared
+           and {site/v for v in assets.values() if v.endswith(".py")}==local
+           and site/assets["_task_interface"]==binding,home,"unexpected editable targets")
+    insist((site/"_simpler_editable.pth").read_text().splitlines()==
+           ["import _simpler_editable",str(home),str(home/"python")],home,"unexpected import precedence")
+    entry=home/"examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py"
+    insist(entry.is_file() and all(what in sources for what in
+           ("simpler_setup","simpler.worker","simpler.task_interface","simpler_setup.goldens.qwen3_14b_decode")),
+           home,"missing reference entry")
+    return {home/".venv/bin/activate",home/".venv/bin/python",home/".venv/pyvenv.cfg",
+            site/"hbg.pth",loader,*site.glob("*.pth"),*local}
+
+
 def installed(data):
     """Also pin the runner, AICore executor and dispatch stubs outside the child payloads."""
     paths=set()
@@ -81,14 +104,15 @@ def installed(data):
         paths.add(home/"build/lib/a2a3/onboard/host_build_graph/aicore_kernel.o")
         paths.add(home/"build/lib/a2a3/dispatcher/libsimpler_aicpu_dispatcher.so")
         paths.add(home/"build/lib/a2a3/sdma_warmup/sdma_warmup_kernel.o")
-        bindings=list((home/".venv/lib").glob("python*/site-packages/_task_interface*.so"))
-        insist(len(bindings)==1,label,"binding installation")
-        paths.add(bindings[0])
     # Also pin the official oracle implementations, import helpers and the
     # per-baseline host-side Python packages loaded by the editable installs.
     for label in {job["label"] for job in data}:
         home=ROOT/"simpler" if label=="U" else LAB/"work"/label
-        for sub in ("python","simpler_setup","examples/a2a3/host_build_graph"):
+        bindings=list((home/".venv/lib").glob("python*/site-packages/_task_interface*.so"))
+        insist(len(bindings)==1,label,"binding installation")
+        paths.add(bindings[0])
+        paths.update(import_paths(home,bindings[0]))
+        for sub in ("python","simpler_setup","examples/a2a3"):
             paths.update(p for p in (home/sub).rglob("*.py") if p.is_file())
     return {str(path.relative_to(LAB)):sha(path) for path in sorted(paths)}
 
@@ -237,18 +261,22 @@ def launch(args):
         prior[path] = (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
     binaries=installed(data)
     n_source=sum(k.endswith(".py") for k in binaries)
-    print("verified",len(prior),"input files,",len(binaries)-n_source,"build products and",
+    print("verified",len(prior),"input files,",len(binaries)-n_source,"build and environment files and",
           n_source,"Python sources",flush=True)
     for name in binaries:
         path=LAB/name
         info=path.stat()
         prior[path]=(info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
+    activation=Path("/data/hbg/activate.sh")
+    activation_digest=sha(activation)
     if initial.exists():
         identity = json.loads(initial.read_text())
-        insist(identity["seal"]==seal and identity["machine"]==host and identity["installed"]==binaries,
+        insist(identity["seal"]==seal and identity["machine"]==host and identity["installed"]==binaries and
+               identity["activation_sha256"]==activation_digest,
                "inputs, binary list or machine changed")
     else:
         identity = dict(seal=seal,machine=host,installed=binaries,utc=timestamp(),study=args.name,
+                        activation_sha256=activation_digest,
                         build=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                         source_sha=sha(Path(__file__)))
         write(initial, identity)
@@ -260,6 +288,7 @@ def launch(args):
         if out.exists():
             _, prev = verify_receipt(out,job,prev)
         else:
+            insist(sha(activation)==activation_digest,"activation script changed")
             insist(all(sha(f)==seal[str(f.relative_to(ROOT))] for f in FIXED),"driver changed")
             for path, version in prior.items():
                 info = path.stat()
@@ -271,7 +300,7 @@ def launch(args):
     for line in rows(witness):
         expected, name = line.split()
         insist(sha(LAB/name)==expected,"input changed at close",name)
-    insist(installed(data)==binaries,"changed binary at close")
+    insist(installed(data)==binaries and sha(activation)==activation_digest,"changed installation at close")
     print("COMPLETE",args.name,args.blocks,prev[:12],timestamp(),flush=True)
 
 

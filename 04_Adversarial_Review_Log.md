@@ -71,7 +71,7 @@
 
 * [独立构建与测试原文](raw/tests/clean-build.log)、[签名与载荷指纹](raw/tests/rebuilt-callables.csv)和[按程序比对](audit/rebuilt.csv)记录 13 份程序、1,338 项逐一相同。首次和复建的宿主动态库均保留各自的路径与调试信息，未作跨目录逐字节同一主张。
 * 合约测试在优化和 ASan/UBSan 构建均通过，另有 50 项原始图测试、5 项图像测试和 6 项调度诊断及完成测试。交付目录内的[直接构建](raw/tests/g2build2.log)、[扩展负载](raw/tests/g2cases.log)、[最终合约测试](raw/tests/g2unit2.log)与[原生套件](raw/tests/g2native1.log)另附。
-* [活动线程准入](audit/thread-limits.csv)从各原始版本的上限和真实入口 guard 生成。复审前额外固定源清单，核验实际加载路径中的 652 份 Python 源码。另记录父进程单调时钟边界。该增补不修改 Worker.run、用例、同步位置、剂量、排程或估计量。
+* [活动线程准入](audit/thread-limits.csv)从各原始版本的上限和真实入口 guard 生成。复审时发现原 652 份 Python 源码未覆盖 HBG 动态加载的 TMR 驱动。已将六套安装的 `examples/a2a3` 全部纳入，逐件比对 666 份项目 Python 源码，另冻结 6 个 editable 加载器与 12 个随包构建配置。解析实际 editable 目标，核对映射集合、扩展模块与搜索路径。六套解释器、激活入口、.pth、环境配置及全局激活脚本也纳入摘要。整个环境共 768 项安装记录，另列全局激活脚本。共享的第三方包未全部封存。另记录父进程单调时钟边界。该增补不修改 Worker.run、用例、同步位置、剂量、排程或估计量。
 
 ### 探针日志并发失败与数据取舍
 

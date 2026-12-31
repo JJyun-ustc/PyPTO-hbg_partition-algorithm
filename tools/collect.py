@@ -18,10 +18,10 @@ def stage(index, warmup):
 def python_identity(installed):
     # U imports from the distributed tree. The historical private installs
     # must correspond to the same independently recorded upstream source sets.
-    source={name:value for name,value in installed.items() if name.endswith(".py")}
+    source={name:value for name,value in installed.items() if name.endswith(".py") and "/.venv/" not in name}
     expected={}
     manifest=csvin(ROOT/"audit/lineage.csv")
-    for folder in ("python","simpler_setup","examples/a2a3/host_build_graph"):
+    for folder in ("python","simpler_setup","examples/a2a3"):
         for path in (ROOT/"simpler"/folder).rglob("*.py"):
             if path.is_file():
                 expected["delivery/"+str(path.relative_to(ROOT))]=sha(path)
@@ -33,6 +33,13 @@ def python_identity(installed):
                         expected["work/"+label+"/"+name]=row[label]
     insist(expected and expected==source, "different package, comparison or input sources",
            sorted(n for n in source.keys()|expected.keys() if expected.get(n)!=source.get(n))[:5])
+    for tree in ("delivery/simpler",*("work/"+s for s in ("O","F","C","D2","ZW2"))):
+        hooks=[k for k in installed if k.startswith(tree+"/.venv/")]
+        for suffix in ("/bin/activate","/bin/python","/pyvenv.cfg","/_simpler_editable.py",
+                       "/_simpler_editable.pth","/hbg.pth"):
+            insist(sum(k.endswith(suffix) for k in hooks)==1,tree,suffix,"missing import control")
+        insist(tree+"/examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py" in source,
+               tree,"missing imported Qwen implementation")
     return len(source)
 
 
