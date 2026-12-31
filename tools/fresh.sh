@@ -11,6 +11,8 @@ python3 -B tools/slices.py
 python3 -B tools/structure.py
 git diff --exit-code -- workloads simpler/examples
 bash tools/build.sh O F C D2 ZW2 U
+python3 -B tools/export_patch.py
+git diff --exit-code -- audit/runtime.patch
 bash tools/prebuild_qwen.sh O F C D2 ZW2 U
 bash tools/compile_cases.sh attention bgemm stack local routing
 bash tools/test.sh
@@ -25,6 +27,7 @@ python3 -B tools/device_static.py
 if [[ "$1" == build ]]; then exit 0; fi
 bash tools/fixtures.sh
 bash tools/ds_fixture.sh
+simpler/.venv/bin/python -B tools/platform_record.py
 # Create the route once from the real prefix. All references are produced
 # in this clone. Reference generation is disjoint from performance trials.
 reference() {
@@ -43,7 +46,9 @@ bash tools/qualify.sh "$LAB/qualification/other" stack local attention_graph att
 bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen attention_graph:4:1 stack:4:2
 python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
 python3 -B tools/admission.py replay_gate
+python3 -B tools/heap_sites.py replay_gate
 if [[ "$1" == qualify ]]; then exit 0; fi
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"
+python3 -Bu tools/ledger.py replay
 python3 -Bu tools/estimate.py replay

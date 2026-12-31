@@ -1,0 +1,3 @@
+[INFO] RUNTIME(255840,python):2026-12-31-17:21:08.332.562 [runtime.cc:2660] 255840 startAicpuExecutor: TsdOpen devId=0
+[INFO] RUNTIME(255840,python):2026-12-31-17:21:12.881.165 [runtime.cc:2692] 255840 startAicpuExecutor: TsdOpen success, devId=0, ret=0
+[INFO] RUNTIME(255840,python):2026-12-31-17:21:38.593.852 [runtime.cc:2826] 255840 StopAicpuExecutor: TsdClose success, userDeviceId=0, devId=0, tdt status=0

@@ -1,0 +1,27 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 91.0                 42                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3402 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T17:21:41Z
+attention_graph short,many,short,many U 6 3 alloc 6
+2026-12-31T17:21:41Z
+2026-12-31T17:24:11Z
+RESULT {"event": "check", "index": 0, "maximum": 0.00010286830365657806, "mean": 1.687682743067853e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "check", "index": 1, "maximum": 0.00010286830365657806, "mean": 1.687328767729923e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "check", "index": 2, "maximum": 0.00010387750808149576, "mean": 1.6886904631974176e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "check", "index": 3, "maximum": 0.00010387750808149576, "mean": 1.6883990610949695e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "check", "index": 4, "maximum": 0.00010387750808149576, "mean": 1.6880572729860432e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "check", "index": 5, "maximum": 0.00010286830365657806, "mean": 1.689213968347758e-05, "n": 524288, "name": "out", "passed": true, "shape": "many"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 2763665408}
+RESULT {"event": "pass", "rounds": 6, "shape": "many"}
+SUCCESS attention_graph short,many,short,many U 6 3 alloc 6

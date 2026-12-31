@@ -1,0 +1,381 @@
+Thu Dec 31 17:06:06 UTC 2026
+Private reproduction in /data/hbg/unified-v4/delivery/../replays/buildcheck-OKUmggL2
+inventory {'O': 724, 'F': 730, 'C': 758, 'D2': 763, 'ZW2': 738}
+O F changed 35 example delta []
+F C changed 50 example delta ['examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp']
+C D2 changed 21 example delta ['examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp']
+D2 ZW2 changed 65 example delta ['examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp']
+historical-smoke ab7c4192b46ac784c896448ff15945f123c2744e7e6d475bf30ae1f240395ed4
+stack 51 arguments 260219 bytes
+local 72 arguments 242764 bytes
+routing payloads (no timing) 58
+attention_graph 7 matched submit, dependency and predicate declarations
+bgemm_graph 2 matched submit, dependency and predicate declarations
+stack 144 matched submit, dependency and predicate declarations
+local 130 matched submit, dependency and predicate declarations
+routing 113 matched submit, dependency and predicate declarations
+Building O in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O
+Thu Dec 31 17:06:10 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34329297 sha256=1f8c7d00613a7cd3184839d4f9a623ed2340a382a4dc6fe4604c305243dbda69
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-s90th44r/wheels/56/21/48/4848cdc9e07b3a425c75728f2df227fa8d52d7096d6128b68b
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O/simpler_setup/__init__.py
+Thu Dec 31 17:08:00 UTC 2026
+Building F in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F
+Thu Dec 31 17:08:00 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34674021 sha256=86393013578dc190e5e1884e670e88e0feaffdf57ea0b3a114dc7a62423a7892
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-d3521ei3/wheels/e2/bc/4a/b78ca9de3a5d08adba76e70b2ccda84128707cf0dca4f68a55
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F/simpler_setup/__init__.py
+Thu Dec 31 17:09:52 UTC 2026
+Building C in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C
+Thu Dec 31 17:09:52 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36208059 sha256=941df2c3791bf63698cb243a089c5ce86a7397f975e6f30f935b4a6124518997
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-2sm668ik/wheels/80/db/d3/c4c89832ef0ccac9f7f7b2bce53f42643f5010643114dd358c
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C/simpler_setup/__init__.py
+Thu Dec 31 17:11:46 UTC 2026
+Building D2 in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2
+Thu Dec 31 17:11:46 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36601700 sha256=f109fd76845aca7c4685c30b0ca1d310e2e079465392978d6c72ecc53d9d340a
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-5wjbyzur/wheels/c2/42/00/b6fe83c2e3784917889f81c40a02baddc4aba0e5b4176115c0
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2/simpler_setup/__init__.py
+Thu Dec 31 17:13:38 UTC 2026
+Building ZW2 in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2
+Thu Dec 31 17:13:38 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34657104 sha256=46f7e4bc65b7912858ffab96f7441e1fc9246a60d4c57da157b06bc5f526fa4e
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-wcmf_0t6/wheels/d3/4e/c2/dd3be5d4e1a1656befa346d9e458c7b04c7380a3241c62f5bd
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2/simpler_setup/__init__.py
+Thu Dec 31 17:15:29 UTC 2026
+Building U in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler
+Thu Dec 31 17:15:29 UTC 2026
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=35559978 sha256=a0a15a1beb7772f7850e80ee798cc9c1dfee02c42792e99918d0679547f3f985
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-f3awz36p/wheels/39/78/38/3f53a4ab662875db15ef0c303557bb54bf8d182170a5916a51
+Successfully built simpler
+Installing collected packages: simpler
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler/simpler_setup/__init__.py
+Thu Dec 31 17:17:19 UTC 2026
+Compiling Qwen O
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified d04ea44766
+Compiling Qwen F
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified 80f6f71048
+Compiling Qwen C
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified dc3e44ebf0
+Compiling Qwen D2
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified 984ca06a3b
+Compiling Qwen ZW2
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified 169253e030
+Compiling Qwen U
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified b8708a9369
+Compiling attention_flat 4
+Compiled attention_flat 6fda6b86f3
+Compiling attention_graph 4
+Compiled attention_graph a20202c7ed
+Compiling bgemm_flat 2
+Compiled bgemm_flat c36bd809b2
+Compiling bgemm_graph 2
+Compiled bgemm_graph 0c57327844
+Compiling stack 368
+Compiled stack 61880be1b8
+Compiling local 368
+Compiled local 5268a025a0
+Compiling routing 368
+Compiled routing 7ea1db423b
+optimized
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive
+Verified libasan-12.3.1-99.oe2403sp2.aarch64.rpm libasan.so.8
+Verified libubsan-12.3.1-99.oe2403sp2.aarch64.rpm libubsan.so.1
+sanitized
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive
+verified gtest-1.14.0-2.oe2403sp2.aarch64.rpm
+verified gtest-devel-1.14.0-2.oe2403sp2.aarch64.rpm
+verified hbg_graph_image_test_support.h 24bb7641a951
+building graph_cache
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 50 tests from 11 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from GraphCache
+[ RUN      ] GraphCache.AcceptsABoundaryWithNoTensor
+[       OK ] GraphCache.AcceptsABoundaryWithNoTensor (0 ms)
+[ RUN      ] GraphCache.RejectsABoundaryBeyondTheTensorCap
+[       OK ] GraphCache.RejectsABoundaryBeyondTheTensorCap (0 ms)
+[ RUN      ] GraphCache.AcceptsBoundaryScalars
+[       OK ] GraphCache.AcceptsBoundaryScalars (0 ms)
+[ RUN      ] GraphCache.ConfigValuesSelectDifferentDefinitions
+[       OK ] GraphCache.ConfigValuesSelectDifferentDefinitions (0 ms)
+[ RUN      ] GraphCache.NoConfigAndADefaultConfigShareOneKey
+[       OK ] GraphCache.NoConfigAndADefaultConfigShareOneKey (0 ms)
+[ RUN      ] GraphCache.ConfigComparesByValue
+[       OK ] GraphCache.ConfigComparesByValue (0 ms)
+[ RUN      ] GraphCache.RetainedConfigRecoversItsOwnTypeAndRefusesAnother
+[       OK ] GraphCache.RetainedConfigRecoversItsOwnTypeAndRefusesAnother (0 ms)
+[----------] 7 tests from GraphCache (0 ms total)
+
+[----------] 9 tests from GraphConfigRegistryTest
+[ RUN      ] GraphConfigRegistryTest.EqualConfigurationsReuseTheKey
+[       OK ] GraphConfigRegistryTest.EqualConfigurationsReuseTheKey (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingValuesKeepIndependentKeysAcrossRehash
+[       OK ] GraphConfigRegistryTest.CollidingValuesKeepIndependentKeysAcrossRehash (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingTypesKeepIndependentKeys
+[       OK ] GraphConfigRegistryTest.CollidingTypesKeepIndependentKeys (0 ms)
+[ RUN      ] GraphConfigRegistryTest.DerivedAndBaseConfigsRemainDistinctInEitherOrder
+[       OK ] GraphConfigRegistryTest.DerivedAndBaseConfigsRemainDistinctInEitherOrder (0 ms)
+[ RUN      ] GraphConfigRegistryTest.DifferentGraphsDoNotShareKeys
+[       OK ] GraphConfigRegistryTest.DifferentGraphsDoNotShareKeys (0 ms)
+[ RUN      ] GraphConfigRegistryTest.CollidingGraphAndConfigDigestsRemainDistinct
+[       OK ] GraphConfigRegistryTest.CollidingGraphAndConfigDigestsRemainDistinct (0 ms)
+[ RUN      ] GraphConfigRegistryTest.RetainedConfigOwnsItsValues
+[       OK ] GraphConfigRegistryTest.RetainedConfigOwnsItsValues (0 ms)
+[ RUN      ] GraphConfigRegistryTest.ConcurrentCollisionsReuseOneKeyPerIdentity
+[       OK ] GraphConfigRegistryTest.ConcurrentCollisionsReuseOneKeyPerIdentity (0 ms)
+[ RUN      ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace
+[       OK ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace (0 ms)
+[----------] 9 tests from GraphConfigRegistryTest (0 ms total)
+
+[----------] 11 tests from GraphScalarProvenance
+[ RUN      ] GraphScalarProvenance.ABoundaryParameterIsItsOwnOrigin
+[       OK ] GraphScalarProvenance.ABoundaryParameterIsItsOwnOrigin (0 ms)
+[ RUN      ] GraphScalarProvenance.ValueCategoryDoesNotDeclareAnything
+[       OK ] GraphScalarProvenance.ValueCategoryDoesNotDeclareAnything (0 ms)
+[ RUN      ] GraphScalarProvenance.ForwardedScalarRetainsBoundarySource
+[       OK ] GraphScalarProvenance.ForwardedScalarRetainsBoundarySource (0 ms)
+[ RUN      ] GraphScalarProvenance.ForwardedScalarNamesOriginThroughAnIntermediary
+[       OK ] GraphScalarProvenance.ForwardedScalarNamesOriginThroughAnIntermediary (0 ms)
+[ RUN      ] GraphScalarProvenance.ValueScalarHoldsItsOwnValue
+[       OK ] GraphScalarProvenance.ValueScalarHoldsItsOwnValue (0 ms)
+[ RUN      ] GraphScalarProvenance.ZeroInitialisedSlotsReadAsStaticZero
+[       OK ] GraphScalarProvenance.ZeroInitialisedSlotsReadAsStaticZero (0 ms)
+[ RUN      ] GraphScalarProvenance.PackCopiesEveryValue
+[       OK ] GraphScalarProvenance.PackCopiesEveryValue (0 ms)
+[ RUN      ] GraphScalarProvenance.AValueOutlivesItsOrigin
+[       OK ] GraphScalarProvenance.AValueOutlivesItsOrigin (0 ms)
+[ RUN      ] GraphScalarProvenance.TaskSlotsInheritFromEachOther
+[       OK ] GraphScalarProvenance.TaskSlotsInheritFromEachOther (0 ms)
+[ RUN      ] GraphScalarProvenance.InheritingAValueSlotNamesThatSlot
+[       OK ] GraphScalarProvenance.InheritingAValueSlotNamesThatSlot (0 ms)
+[ RUN      ] GraphScalarProvenance.EveryBoundaryParameterNamesItself
+[       OK ] GraphScalarProvenance.EveryBoundaryParameterNamesItself (0 ms)
+[----------] 11 tests from GraphScalarProvenance (0 ms total)
+
+[----------] 3 tests from GraphExecutionStorage
+[ RUN      ] GraphExecutionStorage.ComputesAlignedExactSize
+[       OK ] GraphExecutionStorage.ComputesAlignedExactSize (0 ms)
+[ RUN      ] GraphExecutionStorage.NarrowerArgTablesReserveLess
+[       OK ] GraphExecutionStorage.NarrowerArgTablesReserveLess (0 ms)
+[ RUN      ] GraphExecutionStorage.RejectsInvalidSubTaskCount
+[       OK ] GraphExecutionStorage.RejectsInvalidSubTaskCount (0 ms)
+[----------] 3 tests from GraphExecutionStorage (0 ms total)
+
+[----------] 1 test from GraphBoundaryPool
+[ RUN      ] GraphBoundaryPool.WidestBoundaryExceedsOneSlotBudget
+[       OK ] GraphBoundaryPool.WidestBoundaryExceedsOneSlotBudget (0 ms)
+[----------] 1 test from GraphBoundaryPool (0 ms total)
+
+[----------] 7 tests from GraphExecutionReplay
+[ RUN      ] GraphExecutionReplay.ResubmissionRebuildsFromDefinition
+[       OK ] GraphExecutionReplay.ResubmissionRebuildsFromDefinition (0 ms)
+[ RUN      ] GraphExecutionReplay.ReplaysABodyWithNoBoundaryTensor
+[       OK ] GraphExecutionReplay.ReplaysABodyWithNoBoundaryTensor (0 ms)
+[ RUN      ] GraphExecutionReplay.RootStagingVerdictWithholdsCandidate
+[       OK ] GraphExecutionReplay.RootStagingVerdictWithholdsCandidate (0 ms)
+[ RUN      ] GraphExecutionReplay.RejectsCandidateFlagWithoutItsConjunction
+[       OK ] GraphExecutionReplay.RejectsCandidateFlagWithoutItsConjunction (0 ms)
+[ RUN      ] GraphExecutionReplay.AcceptsTheSameImageWithoutTheDefect
+[       OK ] GraphExecutionReplay.AcceptsTheSameImageWithoutTheDefect (0 ms)
+[ RUN      ] GraphExecutionReplay.MaterializesBoundaryScalarPoolWiderThanTaskPayload
+[       OK ] GraphExecutionReplay.MaterializesBoundaryScalarPoolWiderThanTaskPayload (0 ms)
+[ RUN      ] GraphExecutionReplay.RejectsBoundaryScalarPoolBeyondContract
+[       OK ] GraphExecutionReplay.RejectsBoundaryScalarPoolBeyondContract (0 ms)
+[----------] 7 tests from GraphExecutionReplay (0 ms total)
+
+[----------] 5 tests from GraphImageObject
+[ RUN      ] GraphImageObject.RejectsDefinitionBeyondRetainedBytes
+[       OK ] GraphImageObject.RejectsDefinitionBeyondRetainedBytes (0 ms)
+[ RUN      ] GraphImageObject.RejectsHeaderFramingAnotherGraph
+[       OK ] GraphImageObject.RejectsHeaderFramingAnotherGraph (0 ms)
+[ RUN      ] GraphImageObject.RejectsNonPositiveSubTaskCount
+[       OK ] GraphImageObject.RejectsNonPositiveSubTaskCount (0 ms)
+[ RUN      ] GraphImageObject.RejectsNegativeSubTaskArgOffset
+[       OK ] GraphImageObject.RejectsNegativeSubTaskArgOffset (0 ms)
+[ RUN      ] GraphImageObject.RejectsHighLaneBitsInWireImage
+[       OK ] GraphImageObject.RejectsHighLaneBitsInWireImage (0 ms)
+[----------] 5 tests from GraphImageObject (0 ms total)
+
+[----------] 2 tests from GraphExecutionPhase
+[ RUN      ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges
+[       OK ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges (56 ms)
+[ RUN      ] GraphExecutionPhase.ReadinessIsIndependentOfPhase
+[       OK ] GraphExecutionPhase.ReadinessIsIndependentOfPhase (0 ms)
+[----------] 2 tests from GraphExecutionPhase (56 ms total)
+
+[----------] 1 test from GraphExecutionErrors
+[ RUN      ] GraphExecutionErrors.ReadyQueueOverflowHasTriageText
+[       OK ] GraphExecutionErrors.ReadyQueueOverflowHasTriageText (0 ms)
+[----------] 1 test from GraphExecutionErrors (0 ms total)
+
+[----------] 1 test from GraphExecutionMaterialize
+[ RUN      ] GraphExecutionMaterialize.DirtyStorageYieldsValidExecution
+[       OK ] GraphExecutionMaterialize.DirtyStorageYieldsValidExecution (0 ms)
+[----------] 1 test from GraphExecutionMaterialize (0 ms total)
+
+[----------] 3 tests from GraphImageSection
+[ RUN      ] GraphImageSection.DecodesAtAnUnalignedBase
+[       OK ] GraphImageSection.DecodesAtAnUnalignedBase (0 ms)
+[ RUN      ] GraphImageSection.RefusesReadsOutsideTheObjectOrTheSection
+[       OK ] GraphImageSection.RefusesReadsOutsideTheObjectOrTheSection (0 ms)
+[ RUN      ] GraphImageSection.ExecutionSurvivesTheLocalizersPackage
+[       OK ] GraphImageSection.ExecutionSurvivesTheLocalizersPackage (0 ms)
+[----------] 3 tests from GraphImageSection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 50 tests from 11 test suites ran. (57 ms total)
+[  PASSED  ] 50 tests.
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from LinkedImage
+[ RUN      ] LinkedImage.AcceptsUpstreamFixturesWithoutCopyingNativeCsr
+[       OK ] LinkedImage.AcceptsUpstreamFixturesWithoutCopyingNativeCsr (0 ms)
+[ RUN      ] LinkedImage.RejectsCorruptionBeforeAdmission
+[       OK ] LinkedImage.RejectsCorruptionBeforeAdmission (0 ms)
+[ RUN      ] LinkedImage.TwoDefinitionsAlternatingBindingsAndPredicateReads
+[       OK ] LinkedImage.TwoDefinitionsAlternatingBindingsAndPredicateReads (0 ms)
+[ RUN      ] LinkedImage.RejectsTensorAddressBeyondFramedObject
+[       OK ] LinkedImage.RejectsTensorAddressBeyondFramedObject (0 ms)
+[ RUN      ] LinkedImage.ExactComparisonOnSameIdentityAndGeometryChange
+[       OK ] LinkedImage.ExactComparisonOnSameIdentityAndGeometryChange (0 ms)
+[----------] 5 tests from LinkedImage (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.
+building stall_dump_level
+Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
+[==========] Running 6 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 4 tests from StallDumpLevelTest
+[ RUN      ] StallDumpLevelTest.AShutdownSnapshotEmitsAboveTheDefaultLogLevel
+[       OK ] StallDumpLevelTest.AShutdownSnapshotEmitsAboveTheDefaultLogLevel (0 ms)
+[ RUN      ] StallDumpLevelTest.APeriodicRoundStaysBehindTheLogLevel
+[       OK ] StallDumpLevelTest.APeriodicRoundStaysBehindTheLogLevel (0 ms)
+[ RUN      ] StallDumpLevelTest.ShutdownIdentifiesBothPublishedDispatchBanksAndThePhysicalCore
+[       OK ] StallDumpLevelTest.ShutdownIdentifiesBothPublishedDispatchBanksAndThePhysicalCore (0 ms)
+[ RUN      ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads
+[       OK ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads (0 ms)
+[----------] 4 tests from StallDumpLevelTest (0 ms total)
+
+[----------] 2 tests from SchedulerCompletionTest
+[ RUN      ] SchedulerCompletionTest.FinalEmptyGraphCompletes
+[INFO] check_exit_conditions: [scheduler_cold_path.cpp:92] Thread 0: completed tasks 0/0
+[       OK ] SchedulerCompletionTest.FinalEmptyGraphCompletes (0 ms)
+[ RUN      ] SchedulerCompletionTest.NonemptyGraphWaitsForItsLastTask
+[INFO] check_exit_conditions: [scheduler_cold_path.cpp:92] Thread 0: completed tasks 1/1
+[       OK ] SchedulerCompletionTest.NonemptyGraphWaitsForItsLastTask (0 ms)
+[----------] 2 tests from SchedulerCompletionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 6 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 6 tests.
+16 entry functions 25 sites 19 reachable by a direct path including errors
+qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
+deepseek 368 full payload matching reference [368, 368, 368]
+attention 4 full payload matching reference [4, 4]
+bgemm 2 full payload matching reference [2, 2]
+Thu Dec 31 17:29:11 UTC 2026

@@ -1,0 +1,27 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 3     910B2               | OK            | 91.0                 42                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                3402 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 3                                                                              |
++===========================+===============+======================================================================+
+2026-12-31T17:03:47Z
+stack all U 4 0 matrix 2
+2026-12-31T17:03:47Z
+2026-12-31T17:07:25Z
+RESULT {"event": "check", "exact": 5767168, "index": 0, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "check", "exact": 5767168, "index": 1, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "check", "exact": 5767168, "index": 0, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "check", "exact": 5767168, "index": 1, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "check", "exact": 5767168, "index": 0, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "check", "exact": 5767168, "index": 1, "maximum": 0.0, "n": 5767168, "name": "states", "passed": true, "shape": "all"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 10361352192}
+RESULT {"event": "pass", "rounds": 2, "shape": "all"}
+SUCCESS stack all U 4 0 matrix 2

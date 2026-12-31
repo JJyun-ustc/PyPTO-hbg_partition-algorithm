@@ -18,12 +18,19 @@ git clone --quiet --local --no-hardlinks "$here" "$out/delivery"
 cd "$out/delivery"
 sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
+    # Recreate from raw logs. No pre-existing summary may satisfy a comparison.
+    mkdir "$out/published"
+    for table in verified study1; do
+        mv "results/$table" "$out/published/$table"
+    done
     python3 -B tools/rounds.py
     python3 -B tools/pack_validation.py verified --reparse
     python3 -B tools/slices.py
     python3 -B tools/structure.py --matrix verified
     python3 -B tools/admission.py verified
+    python3 -B tools/heap_sites.py verified
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
+    python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else

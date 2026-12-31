@@ -63,6 +63,9 @@ def operator_cases(matrix, calls, name):
         matches=[c for c in calls if c["suite"]==name+"_graph" and c["shape"]==shape and int(c["level"])]
         insist(len(matches)==12,shape,"missing calls")
         for c in matches:
+            if name=="bgemm" and c["cross_csr"]!="":
+                expected=(k-1)*groups*(2 if c["level"]=="1" else 1)
+                insist(int(c["cross_csr"])==expected,shape,"unexpected K-step frontier",c["level"])
             for key,value in dict(graphs=graphs,defs=defs,nodes=nodes,lanes=lanes).items():
                 if key=="lanes" and not c[key]:
                     continue
