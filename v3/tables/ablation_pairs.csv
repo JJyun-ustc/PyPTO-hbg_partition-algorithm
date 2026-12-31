@@ -1,0 +1,61 @@
+axis,batch,base,candidate,width_only,changed,ids,executor_load_equal,directions_equal,same_aicpu,same_receipt
+role,mt,ZP06,ZM16,0,0,,1,1,0,0
+role,mt,ZP06,ZT16,0,0,,1,1,0,0
+role,mt,ZP06,ZX16,0,0,,1,1,0,0
+role,mt,ZM16,ZT16,0,0,,1,1,0,0
+role,mt,ZM16,ZX16,0,0,,1,1,0,0
+role,mt,ZT16,ZX16,0,0,,1,1,0,0
+static,ay,ZU06,ZA6,0,0,,1,1,0,0
+static,ay,ZU06,ZY6,0,0,,1,1,0,0
+static,ay,ZU06,ZAY6,0,0,,1,1,0,0
+static,ay,ZA6,ZY6,0,0,,1,1,0,0
+static,ay,ZA6,ZAY6,0,0,,1,1,0,0
+static,ay,ZY6,ZAY6,0,0,,1,1,0,0
+assist,i2x,ZWM16,ZWEM16,0,0,,1,1,0,0
+assist,i2x,ZWM16,ZWM26,0,0,,1,1,0,0
+assist,i2x,ZWM16,ZWEM26,0,0,,1,1,0,0
+assist,i2x,ZWEM16,ZWM26,0,0,,1,1,0,0
+assist,i2x,ZWEM16,ZWEM26,0,0,,1,1,0,0
+assist,i2x,ZWM26,ZWEM26,0,0,,1,1,0,0
+lazy,i1c,ZB6,ZCL6,0,0,,1,1,0,0
+lazy,i1c,ZB6,ZCA6,0,0,,1,1,0,0
+lazy,i1c,ZB6,ZCLA6,0,0,,1,1,0,0
+lazy,i1c,ZCL6,ZCA6,0,0,,1,1,0,0
+lazy,i1c,ZCL6,ZCLA6,0,0,,1,1,0,0
+lazy,i1c,ZCA6,ZCLA6,0,0,,1,1,0,0
+reuse,i2c,ZWK6,ZWH6,0,0,,1,1,0,0
+reuse,i2c,ZWK6,ZWKL6,0,0,,1,1,0,0
+reuse,i2c,ZWK6,ZWHL6,0,0,,1,1,0,0
+reuse,i2c,ZWH6,ZWKL6,0,0,,1,1,0,0
+reuse,i2c,ZWH6,ZWHL6,0,0,,1,1,0,0
+reuse,i2c,ZWKL6,ZWHL6,0,0,,1,1,0,0
+pipe,kg,ZKS26,ZKA26,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+pipe,kg,ZKS26,ZKS36,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+pipe,kg,ZKS26,ZKA36,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+pipe,kg,ZKA26,ZKS36,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+pipe,kg,ZKA26,ZKA36,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+pipe,kg,ZKS36,ZKA36,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+dispatch,kg,ZTP6,ZKA26,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+dispatch,kg,ZTP6,ZTP4,1,0,,1,1,1,1
+dispatch,kg,ZTP6,ZKA24,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+dispatch,kg,ZKA26,ZTP4,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+dispatch,kg,ZKA26,ZKA24,1,0,,1,1,1,1
+dispatch,kg,ZTP4,ZKA24,0,13,21 22 23 24 25 26 27 28 29 30 31 32 34,1,1,0,0
+projection,ko,ZKA26,ZKO6,0,2,13 14,1,1,0,0
+projection,ko,ZKA26,ZKA24,1,0,,1,1,1,1
+projection,ko,ZKA26,ZKO4,0,2,13 14,1,1,0,0
+projection,ko,ZKO6,ZKA24,0,2,13 14,1,1,0,0
+projection,ko,ZKO6,ZKO4,1,0,,1,1,1,1
+projection,ko,ZKA24,ZKO4,0,2,13 14,1,1,0,0
+cut,wu,ZU06,ZW16,0,0,,1,1,0,0
+cut,wu,ZU06,ZWC6,0,0,,1,1,0,0
+cut,wu,ZU06,ZW26,0,0,,1,1,0,0
+cut,wu,ZW16,ZWC6,0,0,,1,1,0,0
+cut,wu,ZW16,ZW26,0,0,,1,1,0,0
+cut,wu,ZWC6,ZW26,0,0,,1,1,0,0
+terminal,i2f,ZKA26,ZFD16,0,3,0 11 12,1,1,0,0
+terminal,i2f,ZKA26,ZFD26,0,3,0 11 12,1,1,0,0
+terminal,i2f,ZKA26,ZFD36,0,3,0 11 12,1,1,0,0
+terminal,i2f,ZFD16,ZFD26,0,3,0 11 12,1,1,0,0
+terminal,i2f,ZFD16,ZFD36,0,3,0 11 12,1,1,0,0
+terminal,i2f,ZFD26,ZFD36,0,3,0 11 12,1,1,0,0

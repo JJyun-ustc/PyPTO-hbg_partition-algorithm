@@ -1,0 +1,11 @@
+# Local device state, site configuration and unpacked data stay outside the release.
+/code/work/
+/code/env/site.local.sh
+/deps/
+/evidence/raw/
+/evidence/excluded/
+/logs/*.jsonl
+/tmp/
+/uploads/
+__pycache__/
+*.py[cod]

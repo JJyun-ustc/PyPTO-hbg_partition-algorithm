@@ -1,0 +1,36 @@
+{
+  "python": "3.10.9",
+  "machine": "aarch64",
+  "packages": {
+    "torch": "2.8.0+cpu",
+    "numpy": "2.2.6",
+    "cloudpickle": "3.1.2",
+    "nanobind": "2.13.0",
+    "scikit-build-core": "0.12.2",
+    "setuptools": "60.9.3",
+    "packaging": "25.0",
+    "pyyaml": "6.0.3",
+    "pytest": "9.1.1",
+    "pip": "22.3.1",
+    "cmake": "4.3.4",
+    "ptoas": "0.70"
+  },
+  "c++": "c++ (GCC) 10.3.1",
+  "cmake": "cmake version 3.24.3",
+  "ninja": "1.11.1",
+  "git": "git version 2.39.1",
+  "pto_isa_pin": "83b1b2b52ded9ec5d91e02532a57cd95e497ba86",
+  "cann": "9.3.0",
+  "bisheng": "15.0.5",
+  "ccec": "15.0.5",
+  "target": "a2a3",
+  "thread_counts": [
+    4,
+    6
+  ],
+  "compute_cores": {
+    "Cube": 24,
+    "Vector": 48
+  },
+  "notes": "Versions captured during the CPU rebuild. CANN version also checked against all three archived host compile commands. PTOAS package metadata only."
+}

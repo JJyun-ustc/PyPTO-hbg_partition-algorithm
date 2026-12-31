@@ -1,0 +1,17 @@
+tag,execution,status,category,rerun,disposition
+bridge0,device,completed (exit=1),bridge,warmb0 warmb1 warmb2 warmb3,七次计时后日志输出换位置，整份作业排除。固定启动日志目录，逐进程检查 29 次。
+checkG1,cpu,completed (exit=1),cross-host,checkDec,首次跨 Python 版本复算的极小点偏离约 0.00000047。用 Decimal 固定求极小点，不调宽比较阈值。重新在板端 CPU 验证 101 表。
+prepIMG,cpu,completed (exit=1),receipts,snapIMG,同源文件多次编译，按旧键记录时选项冲突。按子目录、构建目标与出现序号全留。
+testZFX,cpu,completed (exit=1),host,testZFXd,系统缺链接用的 UBSan 运行库。使用编译器的未定义行为 trap 模式。
+testZFXb,cpu,completed (exit=2),host,testZFXd,首次链接的 TSan 在运行时崩溃。另测最小程序。该任务无放行资格。
+testZFXc,cpu,completed (exit=1),host,testZFXd,同一 TSan 连空程序也以 139 退出。该批 ZFX 记为不可用，后续显式选择工具链运行库逐臂记录。
+viewtest,cpu,completed (exit=1),host,viewtestb,独立视图测试缺 assert_impl 的定义。链接失败即停止，补仅供测试的致命断言实现。
+geoA,cpu,completed (exit=1),geometry,geoB,主机几何观察器的参数类构造函数受保护，改用生产中的 ChipTaskArgs。
+mapA,cpu,completed (exit=1),geometry,mapB,分析器假定维数不超过 2，被参数 19 的三维布局拒绝。按实际维数检查并重读全部 7 份。
+testR1C,cpu,completed (exit=1),host,testR1C2,预链接图独立测试在带检测的链接步骤未找到 assert_impl。seed_link 只给测试补致命断言，冷端三版完整重跑。
+exsp5dat,cpu,completed (exit=1),transport,exsp5bdat,整理空间回执时把只输出到队列终端的 cleanAY 也列为目录，导出器以缺目录拒绝。改为只归档三份有目录的空间记录，清理本身保留队列回执。
+i1wr0,device,completed (exit=2),admission,i1wr0b,ZW2 仅有 6T 准入，4T 被拒绝。前两进程共 50 次全部隔离。guR1X 补齐五组输入后，按原序整行重跑。
+testLM,cpu,completed (exit=1),host,testLMa,三线程诊断测试仅由调用者限制 m<3，编译器按形参全域推断出潜在越界。测试工作函数增加前置范围断言后原警告级别和同一对制品通过。
+mgBp3,device,completed (exit=1),storage,mgB2p3,专职物化反序 L3 在启动第六臂 ZMD16 时存储写满。保留已结束五臂和中断点的回执，整行隔离。用已校验的档案释放传输副本、无损压缩已结束的轨迹，同一顺序重新提交全八臂。
+exstorbdat,cpu,completed (exit=1),export,exstorbxdat,将传输分片回收也作为带日志目录的实验作业导出，导出器因缺少该目录而拒绝。传输回收只生成队列文本，保留原回执，改为只导出五个有文件的存储作业并重新核验。未涉及计分或上卡。
+directr0,device,completed (exit=1),storage,directr0b,官方同列十二臂的首行在第五个进程 ZW24 合并日志时空间不足。前四个完整进程和第五个残缺记录全部隔离。核对 50 个文件，按原二进制、用例和顺序整行重跑。

@@ -1,0 +1,126 @@
+{
+  "flags": {
+    "CACHE": 0,
+    "CHOICE": 0,
+    "CUT": 0,
+    "DIAG": 0,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 1,
+    "PREP": 0,
+    "ROUTE": 1,
+    "SPLIT": 0,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 1,
+    "TUNE": 0,
+    "YIELD": 0
+  },
+  "intent": "K1 split A and 2 B stages. F shape control",
+  "label": "ZKS2",
+  "overlays": {
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/down_proj.cpp": {
+      "revision": "ZKS2",
+      "sha256": "0bfcc5457f955e492e687c9bff16f1134f7f56009102de8b3c3d74a84ffac9ac"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj.cpp": {
+      "revision": "ZKS2",
+      "sha256": "f3914b39266ba2750d8471afaa8b5518e22126a6ee1c1e792deec0dc88c01d61"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_0.cpp": {
+      "revision": "ZKS2",
+      "sha256": "ee0e7ef828a30c50ec2c2211b683f40a67718128703ee0ec06bb0652635b90db"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_1.cpp": {
+      "revision": "ZKS2",
+      "sha256": "7e57d08924b31badac2b3d25ae4016f2ec98275868853fa36475ddb7d7c54591"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_2.cpp": {
+      "revision": "ZKS2",
+      "sha256": "0f07a000a4c98da620d208c9a30d48c24449b6aee1a3a8c8525356a954528520"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_3.cpp": {
+      "revision": "ZKS2",
+      "sha256": "77f22654efd435232ce3764f4ded6b28184bf28199d987fa1deddf979dcf7893"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_4.cpp": {
+      "revision": "ZKS2",
+      "sha256": "82a712831e21c15c699065e8517dff7115bdd1d525b4cbc6fd80a7e983bd7627"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj.cpp": {
+      "revision": "ZKS2",
+      "sha256": "a8b8fd118b12bbbf6b0bf521edbab2c4321368fcd12284ab25b81e1dc399b15f"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_0.cpp": {
+      "revision": "ZKS2",
+      "sha256": "8981a1bbf172b44a290715ae3a1d42303603bcc128d2652aab7d768dd5cc3527"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_1.cpp": {
+      "revision": "ZKS2",
+      "sha256": "c2af252af6dac8f62ff30efb19423cdaf9ae03781a318b525103bf90850a094a"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_2.cpp": {
+      "revision": "ZKS2",
+      "sha256": "97edff24ddbc7792c50cc586bd45f67f84aebdd96a8e5665e532dd5a10087f81"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_3.cpp": {
+      "revision": "ZKS2",
+      "sha256": "9931619c803e1ce95e193ce73f69918ba67eda84880630a61fc59a03b9b1ae08"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_4.cpp": {
+      "revision": "ZKS2",
+      "sha256": "7284dc483e8f84d9843f8551f97d3c06588838b81b85d241c04ddca7b26cea3f"
+    },
+    "src/a2a3/platform/onboard/host/aicpu_affinity_select.cpp": {
+      "revision": "ZFX",
+      "sha256": "ac92d2312271eba37bd70a5eda20601e12218483e29543967013041f0f4b6526"
+    },
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZFX",
+      "sha256": "b6550a0a922f70fbad3215bda258dc37823e00130c2b2fc3b2327f85d39daa46"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZFX",
+      "sha256": "9b42722a2b47643662c11138ed9d70224604b71f70d54fc3e125792dedec1915"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZFX",
+      "sha256": "05d06db4364c091247f7a72e0f2b4a597725d91a9b4a4fe12b7e5f7703ed2108"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZFX",
+      "sha256": "cfb0eb6165797937cbfad7aaa4ed28ad396e41418b3c53eff39382105e156155"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZFX",
+      "sha256": "82826a80360cc7aa2572d6dcdbf963ae5455b1586fc510f6157fdf66acd18adb"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZFX",
+      "sha256": "4a9384416be217b19c1d7f6f68818f224230fae398597ac021c8f80ce529c48d"
+    },
+    "src/common/host_build_graph/device/graph_execution.cpp": {
+      "revision": "ZFX",
+      "sha256": "75fe66a21ab5247fdf8d9b33b1b89d2440582fc428c10360d4a53cf7f1368c40"
+    },
+    "src/common/host_build_graph/graph_execution.h": {
+      "revision": "ZFX",
+      "sha256": "451c9407683b9fd053388310dbfbbdc919ac7b2a62ca73fc16273a9a6c994832"
+    },
+    "src/common/host_build_graph/host/graph_recording.cpp": {
+      "revision": "ZFX",
+      "sha256": "b06f3b88bdebaae646ae7ce56c2e6b6a3c38ad67f8f076f408ec807850623cad"
+    },
+    "src/common/host_build_graph/v3_protocol.h": {
+      "revision": "ZFX",
+      "sha256": "7cb2b5d26f986c75951849c886a55b40c2e1f3442e3edf2bfbfe01a139e1043d"
+    },
+    "src/common/host_build_graph/v3_schema.h": {
+      "revision": "ZFX",
+      "sha256": "c9ac3e4489bd0bfc32352dd17705e8c5566287ef54c5a2bdf470c059a649cc99"
+    }
+  },
+  "parent": "ZTP",
+  "source_hash": "653a4696c879502cf3e747bbf2020ea85829f8e872f56dca3db8a9137f3a17cf"
+}

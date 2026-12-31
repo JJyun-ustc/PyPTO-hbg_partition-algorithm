@@ -1,0 +1,61 @@
+{
+  "sha256": "875b50778cc45057026c807975dabbef173d129256d8f3631d71c7b9b55d7433",
+  "files": {
+    "buildZFT1/sources.sha256": [
+      93446,
+      "82a3c32fa56df01e6a66ff906fdda187001121fdbd1f359cf87fc63a8603e3bc"
+    ],
+    "buildZFT1/ZFT1.artifact": [
+      65,
+      "e4cb5ccc8f4791ce6249e8d896aa5e1d0ba0eadcfdaafcf805608d579cf6ff1c"
+    ],
+    "buildZFT1/ZFT1.sha": [
+      414,
+      "dfeb74245b3984a3edecbc6a316dfb64a13b599da1da97ff4df28b07fe6f5be9"
+    ],
+    "buildZFT1/build.log": [
+      30,
+      "31b3902ca1a395cf419950bbc830b556690e918e7eae4bb911880953965ae4d1"
+    ],
+    "buildZFT2/sources.sha256": [
+      93446,
+      "c1829e97ebc7bc2dfd95d7d8a75022fdcce57766354b328bc944c5650f074d3c"
+    ],
+    "buildZFT2/ZFT2.artifact": [
+      65,
+      "079aabd768f994c641878dadea39a3f1b80a47e428fe527b2840eab7cd371fc4"
+    ],
+    "buildZFT2/ZFT2.sha": [
+      414,
+      "de81503b9e676a1b10b803ed838b868ab50630f06dc784df1393bee29ee99120"
+    ],
+    "buildZFT2/build.log": [
+      30,
+      "6d4ef35601b9233ba541eb92549e2998925fb47932c0497d085fb5bc7b2c28f2"
+    ],
+    "buildZFT3/sources.sha256": [
+      93446,
+      "3edf5fcbd092c150f2882225590a44de02ea5b2d9456c55a1b76a7173e8880cc"
+    ],
+    "buildZFT3/ZFT3.artifact": [
+      65,
+      "c9137d9c69a9b94b1f694f10cd04394a676e26ab85399be18b19f9c7ca851f33"
+    ],
+    "buildZFT3/ZFT3.sha": [
+      414,
+      "c3373d488b7e7f28cfcb19cf60dcc9846738eee0bd71b39f3fa85c7bd62a8efb"
+    ],
+    "buildZFT3/build.log": [
+      30,
+      "2088397771d35d5f1269c53bad31f8113908d5badc2a4fb86465673eebe80a46"
+    ],
+    "testFT/host_records.json": [
+      4524,
+      "ba8cd455468df0c1294777e21fbcd5ddf1b567dfeb676b7f0770f4775175fda5"
+    ],
+    "proofFT/schedule.jsonl": [
+      11532,
+      "aae53c1696b1f3180e8845914a298ee477a96ce037a166ab0afa62e773dc0282"
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "sha256": "23759cefe5523481b6ef00e8e536f5a390675601a9d8cadf12742db694d92d06",
+  "files": {
+    "phaseBp3/run.log": [
+      205,
+      "ee8bdfefdc4f4c7477c10cf96f0578f52a1b0c6a5a1788c78feb9f537812dcaf"
+    ],
+    "phaseBp3/1_ZQPH6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseBp3/1_ZQPH6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseBp3/1_ZQPH6/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseBp3/1_ZQPH6/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseBp3/1_ZQPH6/stdout.log": [
+      802,
+      "a2ed2e55fa35297361dd0bf35c4f7da00ecff26e12c0d50bab5a1a811dd4d6e6"
+    ],
+    "phaseBp3/1_ZQPH6/events.log": [
+      86265,
+      "e9a296da0562e877e4fbb4f71b7f6853ade182a58985bd6bdd8f46563fa9028f"
+    ],
+    "phaseBp3/1_ZQPH6/full.log": [
+      2252,
+      "8e2d417f46de309b766c9b727ebeba78ac1b5aaf3af71094a316ce19d84fc350"
+    ],
+    "ascend/phaseBp3/1/placement.txt": [
+      301,
+      "7df0e6d38689fe5bd2b05915a3169a6bdd69e2f6816f2755998bb78304658c12"
+    ],
+    "phaseBp3/1_ZQPH6/trace/chip_swimlane_records.xz": [
+      624256,
+      "9d48e2315a58e471323eb437c9ef0d893fa382ea0361fb6f9e270eb1c2920ec7"
+    ],
+    "phaseBp3/2_ZQPH4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseBp3/2_ZQPH4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseBp3/2_ZQPH4/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseBp3/2_ZQPH4/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseBp3/2_ZQPH4/stdout.log": [
+      799,
+      "32f8e475c9a1885e5f860b4b12cfa039911cbed79e3c0af576aec7d343c14c07"
+    ],
+    "phaseBp3/2_ZQPH4/events.log": [
+      82545,
+      "f9d5c7ad936bfc1dc9af436a830f84b769c37efb75a79ec6c7aaf77f09144a86"
+    ],
+    "phaseBp3/2_ZQPH4/full.log": [
+      2249,
+      "fadc335fe089950a74fd5c941bd33bdda1fb93a3f86e2ac5acb32fbcc48adc97"
+    ],
+    "ascend/phaseBp3/2/placement.txt": [
+      263,
+      "d4a736a95b60fa01d1cfc035676b0d1c1a17f185c1a01c0a8fd00234490a2636"
+    ],
+    "phaseBp3/2_ZQPH4/trace/chip_swimlane_records.xz": [
+      625964,
+      "de4566033e13c545fa84effd15840b94923cef0fb59737726e4c79ef852ef421"
+    ],
+    "phaseCp3/run.log": [
+      205,
+      "4f33b78dc057199ff177dab84ca61b8b6834b6838a2f593b2bc296a4b524bd99"
+    ],
+    "phaseCp3/1_ZQPH4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseCp3/1_ZQPH4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseCp3/1_ZQPH4/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseCp3/1_ZQPH4/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseCp3/1_ZQPH4/stdout.log": [
+      802,
+      "e8de714dc208510e80591b33c6620fe7cd976e36bf91c140b3079802b21262be"
+    ],
+    "phaseCp3/1_ZQPH4/events.log": [
+      83015,
+      "99391231c469e28a06276079b8411577ec82f13eec7dad75bb6f221c914a066c"
+    ],
+    "phaseCp3/1_ZQPH4/full.log": [
+      2252,
+      "e2db65736a03c31218334d6d6c12e78a02a105224630634ac597f74a9c9f4a03"
+    ],
+    "ascend/phaseCp3/1/placement.txt": [
+      263,
+      "d1ea6d70b1b83f7f10b85cdc415798ee559d451822b4d4a8f2a3ad0b64c0c05e"
+    ],
+    "phaseCp3/1_ZQPH4/trace/chip_swimlane_records.xz": [
+      626792,
+      "391bc4baacce6e8ca207a0ba7d13ac5af0e7f2c1886192dfe2bdbae83c986dd4"
+    ],
+    "phaseCp3/2_ZQPH6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseCp3/2_ZQPH6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseCp3/2_ZQPH6/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseCp3/2_ZQPH6/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseCp3/2_ZQPH6/stdout.log": [
+      803,
+      "5fddd44672c2e0a1da4a3aee08d878645b95562475fb6fb259c0acc1c447a46c"
+    ],
+    "phaseCp3/2_ZQPH6/events.log": [
+      86647,
+      "18b6fcea9a775e07e98f70a5fbe9e7f9342a79131e93c574dc5cfde94444f43f"
+    ],
+    "phaseCp3/2_ZQPH6/full.log": [
+      2253,
+      "0c2d7cb87773c8aee5f36bde40ec1d316c4bf9184e55d728ed9e8fa1d3d89a28"
+    ],
+    "ascend/phaseCp3/2/placement.txt": [
+      301,
+      "b329eea70b0602c33fa832711b2670c74923e6366e6e151b96edfaa73d50d09b"
+    ],
+    "phaseCp3/2_ZQPH6/trace/chip_swimlane_records.xz": [
+      623648,
+      "0d985af174c73a73a6ac6c7cb4fe01567fb1ee7e14b83fb0441408013dca4098"
+    ],
+    "phaseDp3/run.log": [
+      205,
+      "4b910e45b547393aa2e5214ce0032b89aca22f3ee3e220078f882aca2539da85"
+    ],
+    "phaseDp3/1_ZQPH6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseDp3/1_ZQPH6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseDp3/1_ZQPH6/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseDp3/1_ZQPH6/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseDp3/1_ZQPH6/stdout.log": [
+      803,
+      "a1ca748c104149ca29e4c87d345d22cc71a0d158c85a487756a4018d1aa7d42a"
+    ],
+    "phaseDp3/1_ZQPH6/events.log": [
+      86364,
+      "9c96926c5854c9874a5724322efea6211a59a3eaa8a47e420c8593a4821f615b"
+    ],
+    "phaseDp3/1_ZQPH6/full.log": [
+      2253,
+      "9225d2e53693a4c2d2661dcbc6b68453f662478ebefa02569a1806c0d6969b93"
+    ],
+    "ascend/phaseDp3/1/placement.txt": [
+      301,
+      "ef175000cb80d43eda7a290eb2a92f4e6ad23b4dd38c1d9fe88b2a9bbb575a38"
+    ],
+    "phaseDp3/1_ZQPH6/trace/chip_swimlane_records.xz": [
+      620048,
+      "2b96f91878a98365fb768b539cedda308e77c58511b7d68026c93ed0d3fb335a"
+    ],
+    "phaseDp3/2_ZQPH4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "phaseDp3/2_ZQPH4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "phaseDp3/2_ZQPH4/ZQPH.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "phaseDp3/2_ZQPH4/ZQPH.sha": [
+      414,
+      "45fe3f5d900892ce95d856c45bc519dea49705c79be526023ab266e5e938dfe2"
+    ],
+    "phaseDp3/2_ZQPH4/stdout.log": [
+      801,
+      "6ee4d755b559188d38827adedce1f3b3a0cc806921898137f20dae77c2ac301e"
+    ],
+    "phaseDp3/2_ZQPH4/events.log": [
+      82850,
+      "ff8f5d03de90c58f219eff09127bfe3d8f5d6e3ed4f7cf0d77a4a096c27620e4"
+    ],
+    "phaseDp3/2_ZQPH4/full.log": [
+      2251,
+      "87a134bf021063b26dc507e6f57190fe51a2bd28bdb956c44aadc91754bae8f7"
+    ],
+    "ascend/phaseDp3/2/placement.txt": [
+      263,
+      "cdb390ce95d6840d10b59d564ab5368b06b4e2782f35119a9cf5bfd1df219eca"
+    ],
+    "phaseDp3/2_ZQPH4/trace/chip_swimlane_records.xz": [
+      626536,
+      "a5187f39981ec15b7107bc9ae4d0f35160487f25c91712d2187833626ca2215a"
+    ],
+    "buildZLMG/sources.sha256": [
+      93258,
+      "a0fc0012252f974133440416fa55575c090cef640986fc0a5b32681dbef05120"
+    ],
+    "buildZLMG/ZLMG.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "buildZLMG/ZLMG.sha": [
+      414,
+      "7bc4cad7c05e03368eab13563925a8a48dc03d8a64c3471dbab8bbc59c3a9eed"
+    ],
+    "buildZLMG/build.log": [
+      30,
+      "bc913d30efbd6c184ede17629eee6b4c81690287d26d83d199ef0e211af2bf17"
+    ],
+    "buildZLMP/sources.sha256": [
+      93363,
+      "f215de4dd7dbecc70a5c65598c2c1521b72af389b46a331bbc216f4dbd7d7bcb"
+    ],
+    "buildZLMP/ZLMP.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "buildZLMP/ZLMP.sha": [
+      414,
+      "c2931e39e9dbae2b5ff6882be479d1258f396bb0850a9de2f47a85297e772b7d"
+    ],
+    "buildZLMP/build.log": [
+      30,
+      "aefbd12620bc7449655c50905cfa3b05583012f7c03bb7580505959b1356041d"
+    ]
+  }
+}

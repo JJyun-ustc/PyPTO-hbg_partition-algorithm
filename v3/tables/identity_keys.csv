@@ -1,0 +1,7 @@
+fields,records,classes,matched,unequal,identical
+binding,27,5,69,36,33
+binding phase,27,5,69,36,33
+binding phase size nt edges,27,7,55,22,33
+binding phase size nt edges mem,27,9,42,9,33
+binding phase size nt edges mem prefix,27,12,33,0,33
+program phase binding,27,27,0,0,0

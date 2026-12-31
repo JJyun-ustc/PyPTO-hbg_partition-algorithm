@@ -1,0 +1,113 @@
+{
+  "flags": {
+    "CACHE": 1,
+    "CHOICE": 0,
+    "CUT": 0,
+    "DIAG": 0,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 0,
+    "PREP": 0,
+    "ROUTE": 1,
+    "SPLIT": 1,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 1,
+    "TUNE": 0,
+    "YIELD": 1
+  },
+  "intent": "Only dynamic 69 cells per layer",
+  "label": "ZY",
+  "overlays": {
+    "examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp": {
+      "revision": "ZU0",
+      "sha256": "a2ac60aba5887ec0852ef790fc6f3e6c71b5678e695bb60d3a5d63fd167f712e"
+    },
+    "src/a2a3/platform/onboard/host/aicpu_affinity_select.cpp": {
+      "revision": "ZFX",
+      "sha256": "ac92d2312271eba37bd70a5eda20601e12218483e29543967013041f0f4b6526"
+    },
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZFX",
+      "sha256": "b6550a0a922f70fbad3215bda258dc37823e00130c2b2fc3b2327f85d39daa46"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZA",
+      "sha256": "72b9caa361fe3ed644516ed47ac500467c5f35af2a5e80b0c3af885c70402de3"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZA",
+      "sha256": "3db9ac96e624a4f680fe401211ad2d5e784f100cfa34cd76a0c09a9c64f2ca14"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZFX",
+      "sha256": "cfb0eb6165797937cbfad7aaa4ed28ad396e41418b3c53eff39382105e156155"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZP0",
+      "sha256": "2b55b8bf913b74bfbf4b2fe4ba396374f072b5d4fb0b63024f7bb1fd6fd5b681"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZA",
+      "sha256": "358c8415d356eb1cadab8953c2a1e12e1f61f590be24660e07c4dba5cecf7cd0"
+    },
+    "src/common/host_build_graph/device/graph_execution.cpp": {
+      "revision": "ZU0",
+      "sha256": "1c21a7ee5b5e00d501d215021cfaa000abfa4f1629c4c77f97f6164862c26051"
+    },
+    "src/common/host_build_graph/graph_execution.h": {
+      "revision": "ZA",
+      "sha256": "39efd1df5151fbd0970ba02c51e7a50820473b9451cb5f9ea0999cbd398b7cc5"
+    },
+    "src/common/host_build_graph/host/graph_recording.cpp": {
+      "revision": "ZU0",
+      "sha256": "ac6843df2031898088bc8e62798eef3d85eb74b387d29f47ebfc2ba3f7c505fc"
+    },
+    "src/common/host_build_graph/host/graph_submit.cpp": {
+      "revision": "ZU0",
+      "sha256": "8b045c839e36ea05965f75626351f64891a184509511772982ae58133c2ffb34"
+    },
+    "src/common/host_build_graph/types.h": {
+      "revision": "ZB",
+      "sha256": "7aff11f262ea6056866dcca6e7b8e966b9fc3692ecdd30f7707abe19aac5649e"
+    },
+    "src/common/host_build_graph/v3_archive.h": {
+      "revision": "ZB",
+      "sha256": "c055c7b499f9b8647b885017cc413ebcf9af02cf260abe5968ce36fedd3d9f98"
+    },
+    "src/common/host_build_graph/v3_args.h": {
+      "revision": "ZU0",
+      "sha256": "3a58a6fc9c777de5c57831f857adffa34542bc052ae0992d30f7538243f4c246"
+    },
+    "src/common/host_build_graph/v3_control.h": {
+      "revision": "ZP0",
+      "sha256": "29dfa5ec1c296e5bc758a7568cd5d87f16563d5113efde3b7aca54fe77ee3365"
+    },
+    "src/common/host_build_graph/v3_layout.h": {
+      "revision": "ZU0",
+      "sha256": "0fadcfaaa9f9c22def621033682d56e5cccc5eeec18b747b9e321f068d4baacf"
+    },
+    "src/common/host_build_graph/v3_protocol.h": {
+      "revision": "ZFX",
+      "sha256": "7cb2b5d26f986c75951849c886a55b40c2e1f3442e3edf2bfbfe01a139e1043d"
+    },
+    "src/common/host_build_graph/v3_region.h": {
+      "revision": "ZA",
+      "sha256": "f49d04d1cc00e27d8a0bce56fbf77f82f64388ac4e55f9d6d596e6418fce6d62"
+    },
+    "src/common/host_build_graph/v3_rows.h": {
+      "revision": "ZA",
+      "sha256": "14e9d92f8db30263695887dcdcbd175d53943ee2a924c1d41c0b4d510c2e1fe1"
+    },
+    "src/common/host_build_graph/v3_schema.h": {
+      "revision": "ZFX",
+      "sha256": "c9ac3e4489bd0bfc32352dd17705e8c5566287ef54c5a2bdf470c059a649cc99"
+    },
+    "src/common/host_build_graph/v3_shape.h": {
+      "revision": "ZU0",
+      "sha256": "443901529b04f9d514ba89bd1370098de8c26a08d258399c66ce8a27778f6d1f"
+    }
+  },
+  "source_hash": "b44a1973f217a12ff43ae2c0f0e6fd32fb66467919bdf027b0c9a4e117ee6446"
+}

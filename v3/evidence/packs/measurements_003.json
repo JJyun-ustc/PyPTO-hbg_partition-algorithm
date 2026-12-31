@@ -1,0 +1,633 @@
+{
+  "sha256": "0a37f34fd3c613f7b3ea20ab5f9605e382c412ac89e3be69652e1eb6a2f26e31",
+  "files": {
+    "bkquals/run.log": [
+      208,
+      "65cf47f90c1f3404554c7d57ba2c797599cfb0a33abb6c211fd2153c2a86a64f"
+    ],
+    "bkquals/1_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquals/1_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquals/1_B4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "bkquals/1_B4/stdout.log": [
+      806,
+      "54228e1f1a43af323cc0de9bd07ad51af61b38a7e56c9e1b0c769d416677008b"
+    ],
+    "bkquals/1_B4/events.log": [
+      2160,
+      "cb5b26002d969d7222d48f236c09b482a251a884e0c706a3d4db9dc880bb7b84"
+    ],
+    "bkquals/1_B4/full.log": [
+      4631,
+      "dc4bc3871d8ee18f09aa55feee3312991c4855f747760333f4bf7162c58a737f"
+    ],
+    "bkquals/2_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquals/2_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquals/2_K4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "bkquals/2_K4/stdout.log": [
+      806,
+      "8bec03090de667d2b56ba30b60e28eba0e9d9b7b2f08a10cdf1e8e4eab5b7f3f"
+    ],
+    "bkquals/2_K4/events.log": [
+      2159,
+      "b24df42624fc51ece7b4aad722df7e1c6dc359932f3f17a77e9bc9ec73ee93df"
+    ],
+    "bkquals/2_K4/full.log": [
+      4624,
+      "c1f90173cd7fe42ebb372db400cf6e91f6345a1f8cdffadaf7f134e5a1900c45"
+    ],
+    "bkquals/3_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquals/3_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquals/3_T4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "bkquals/3_T4/stdout.log": [
+      804,
+      "7098b7736b78bcf02bc216efd4f8abb3236ddd490ebf70e9369df8261f46fcc5"
+    ],
+    "bkquals/3_T4/events.log": [
+      2192,
+      "a4b6df979d02903b0c6ad3012ded03d69b3be0440e6d7eba152830ba035c2408"
+    ],
+    "bkquals/3_T4/full.log": [
+      4632,
+      "407d3260f6e64ff6533f9e43451262781897ef47964d2a2285534f50b82fdefd"
+    ],
+    "bkquald/run.log": [
+      208,
+      "5c605dd787310e7257789905179f76a126445102ab176f5f0128ff15fe0f1804"
+    ],
+    "bkquald/1_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquald/1_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquald/1_B4/fixture_7301_2113.pt.sha256": [
+      87,
+      "53104eabcf6ee7fd019fba0b36f3ff2c7491781a53e1f4f61d2d5c1f940bfb94"
+    ],
+    "bkquald/1_B4/stdout.log": [
+      806,
+      "0eca49cc23e0fc0e74a4d38312f8da168353e078351acd01743439948a85b01b"
+    ],
+    "bkquald/1_B4/events.log": [
+      2163,
+      "6ca24cd7d6db3c4da7aa4d56245e479462e7d9920633615a0a05a936017af4a8"
+    ],
+    "bkquald/1_B4/full.log": [
+      4630,
+      "da0f81d35f45ed14a12677bfe733e6a9f3af680beb162a8fca8c2a5ef7847cb2"
+    ],
+    "bkquald/2_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquald/2_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquald/2_K4/fixture_7301_2113.pt.sha256": [
+      87,
+      "53104eabcf6ee7fd019fba0b36f3ff2c7491781a53e1f4f61d2d5c1f940bfb94"
+    ],
+    "bkquald/2_K4/stdout.log": [
+      806,
+      "d3d19ee6a8d1082292d3d39980bfc6d1703a5c9ade79ae3c944c391dd29147a5"
+    ],
+    "bkquald/2_K4/events.log": [
+      2160,
+      "18f7ee8013bbc799e4dc81874bb1d86cc6bbc3841c21c3f13768aca560080086"
+    ],
+    "bkquald/2_K4/full.log": [
+      4629,
+      "3def12e6fdabeb3defd2c8d0bbac826fbd9cb80d44f1c1277eb9e0f3a3d58ba6"
+    ],
+    "bkquald/3_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkquald/3_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkquald/3_T4/fixture_7301_2113.pt.sha256": [
+      87,
+      "53104eabcf6ee7fd019fba0b36f3ff2c7491781a53e1f4f61d2d5c1f940bfb94"
+    ],
+    "bkquald/3_T4/stdout.log": [
+      808,
+      "a8002615c26c7eea934d351212dc86fb97582d3064d8f02b8332568e38b295b9"
+    ],
+    "bkquald/3_T4/events.log": [
+      2191,
+      "59df89c1351be223eda1abf217d4137d7c435707fa4882feed89307a9c7b5469"
+    ],
+    "bkquald/3_T4/full.log": [
+      4637,
+      "f4e21fd45defdaf465fcc8eefc02ae19fcb231d838a5bfbcec89c94f13209d5d"
+    ],
+    "bkqualw/run.log": [
+      208,
+      "dcbd144c7f09d1317998afe56cb3facfb31b77512cbd766a5b7cae4c2ee05acb"
+    ],
+    "bkqualw/1_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkqualw/1_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkqualw/1_B4/fixture_9413_2057.pt.sha256": [
+      87,
+      "7c1047a60881a75b742700e505fda4a223bc41d384172c53953a453ae356a84e"
+    ],
+    "bkqualw/1_B4/stdout.log": [
+      807,
+      "528e94ecd813556a610b90d942d5601bfa057eb05bcc087050a18dda56fd3e26"
+    ],
+    "bkqualw/1_B4/events.log": [
+      2160,
+      "424eea3ac253630a3bcbcdad82fed0c0faea52ab2f2c495991b3fa11ee53f0d2"
+    ],
+    "bkqualw/1_B4/full.log": [
+      4633,
+      "99f74e3cfa337cbb01a2b3ba5cc6a99dce82c643402aa49a738b0f2f80d2b1d1"
+    ],
+    "bkqualw/2_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkqualw/2_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkqualw/2_K4/fixture_9413_2057.pt.sha256": [
+      87,
+      "7c1047a60881a75b742700e505fda4a223bc41d384172c53953a453ae356a84e"
+    ],
+    "bkqualw/2_K4/stdout.log": [
+      807,
+      "1b6c9f30e42531cdb47512b587c35d8b4591d530341e90a8d9e0e2efa5f1c511"
+    ],
+    "bkqualw/2_K4/events.log": [
+      2158,
+      "60ab6a8236ff3d73f19e0d7f67a33be13239d19f02bba4f299d96fee0d9809e0"
+    ],
+    "bkqualw/2_K4/full.log": [
+      4627,
+      "2642d34dbd2a15899f89a0ab735bf0d3573e6f9a85c9f68f2fc8bb8eb6f76a82"
+    ],
+    "bkqualw/3_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bkqualw/3_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bkqualw/3_T4/fixture_9413_2057.pt.sha256": [
+      87,
+      "7c1047a60881a75b742700e505fda4a223bc41d384172c53953a453ae356a84e"
+    ],
+    "bkqualw/3_T4/stdout.log": [
+      808,
+      "5ee555443e222b5468b71040574e6b823f79bba680fa36e7d41458431e8381ff"
+    ],
+    "bkqualw/3_T4/events.log": [
+      2185,
+      "f09ae5bbd0236ed78e340f905ed3031e9685af1d89a8524b81d25ce6c4792aff"
+    ],
+    "bkqualw/3_T4/full.log": [
+      4634,
+      "2511da03e15df689688d5570d98a891ae69299b68c201a384f2b7b0e3443db32"
+    ],
+    "bk4r0/run.log": [
+      246,
+      "a624d81120c22214ce20ff5294be60edb8688db720df8c479b3d06276b190695"
+    ],
+    "bk4r0/1_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r0/1_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r0/1_B4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r0/1_B4/stdout.log": [
+      579,
+      "8e9bb72cfff8486feeaf65fa5950c103be10f25aaba4f9fee33b1025a34f65e1"
+    ],
+    "bk4r0/1_B4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r0/1_B4/full.log": [
+      40841,
+      "124f410e4380d99a4ffe5711ebe15048639d7c484c11fec782c113cf0edb50c4"
+    ],
+    "bk4r0/2_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r0/2_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r0/2_K4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r0/2_K4/stdout.log": [
+      579,
+      "0f6e7776d2751ac885c3f83574073aa8395675817a372eba0e008339dc43571a"
+    ],
+    "bk4r0/2_K4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r0/2_K4/full.log": [
+      40837,
+      "8a9a4f006f3dc96a0bd9d11cb777eee6d91c14de6225bdb5585ff39c590b51fe"
+    ],
+    "bk4r0/3_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r0/3_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r0/3_D4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r0/3_D4/stdout.log": [
+      579,
+      "ac77472a8abf03fa7cc364894085aff636834e0684ce8a1956939fb6b1607b4c"
+    ],
+    "bk4r0/3_D4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r0/3_D4/full.log": [
+      40849,
+      "78ca9a28466670b5bf4929a2ccc8f555d394a577f7eafcc8f6f4c24cb2905d90"
+    ],
+    "bk4r0/4_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r0/4_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r0/4_T4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r0/4_T4/stdout.log": [
+      580,
+      "99fd5baed17021c32e6be475a15e223e6f23691c82a5bf45ec2dd2cab0e0947e"
+    ],
+    "bk4r0/4_T4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r0/4_T4/full.log": [
+      40904,
+      "df39c2d30ae31d2a9f8ddc62783fc691c49d2f1b88eff0d3406794b24480e927"
+    ],
+    "bk4r1/run.log": [
+      246,
+      "eef31350ede1ff608a7998e4f183c8107e93b48288a399110a6fb4dfed664f48"
+    ],
+    "bk4r1/1_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r1/1_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r1/1_K4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r1/1_K4/stdout.log": [
+      579,
+      "2dd9b068ee4f0b37eb52b2b4c184a425f7b94c2884a8c4345874f5887c581f4f"
+    ],
+    "bk4r1/1_K4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r1/1_K4/full.log": [
+      40845,
+      "7063e762a3398552ae945aa6e86a33adecd56b48820ddaf8f0f681abfab778db"
+    ],
+    "bk4r1/2_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r1/2_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r1/2_T4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r1/2_T4/stdout.log": [
+      578,
+      "453e5c4e90388b1373e0c300a7f33139f3d8a260f7408b9c4e997c2969b8cf1e"
+    ],
+    "bk4r1/2_T4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r1/2_T4/full.log": [
+      40903,
+      "e2f1ae9652b479ff9cd0c734a8648ac0a1d84423126d57f7d5c042ef5c5ffd4a"
+    ],
+    "bk4r1/3_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r1/3_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r1/3_B4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r1/3_B4/stdout.log": [
+      577,
+      "72d193e160a480c8f7a0657741a1b2dc64840e6a93b6f3250e73c416ffaf7f6a"
+    ],
+    "bk4r1/3_B4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r1/3_B4/full.log": [
+      40850,
+      "7f632fde160a4bf943ec2c66df6c9ff992e44e034f53203fcf0ef53c77b4c64c"
+    ],
+    "bk4r1/4_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r1/4_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r1/4_D4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r1/4_D4/stdout.log": [
+      575,
+      "fb6ef81fecb97cbc3b18cf2a96dba8001d5a6a87e2a1d0f1d1e1906da834727a"
+    ],
+    "bk4r1/4_D4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r1/4_D4/full.log": [
+      40808,
+      "4ceb1fba8024ea10c0c442b0f3a73c80fb0605a998a2f78dad25290a6016eb36"
+    ],
+    "bk4r2/run.log": [
+      246,
+      "edd32eecbcfcc023427e1c0bef075e645e145c9dca2bb4635763d1aded400333"
+    ],
+    "bk4r2/1_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r2/1_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r2/1_T4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r2/1_T4/stdout.log": [
+      578,
+      "e5284519fea70a57a5ee64a1a8b6da5b0f579b0d57353e3b2ca21b63f0429a36"
+    ],
+    "bk4r2/1_T4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r2/1_T4/full.log": [
+      40781,
+      "9d5c92145b79ae060817994ced223909314206a2999f226fdf7859d30e050b90"
+    ],
+    "bk4r2/2_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r2/2_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r2/2_D4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r2/2_D4/stdout.log": [
+      580,
+      "7c8b8700537e9c2d49abe7f17260c324fbb8cb1f5826522631f5f58e2d714ccc"
+    ],
+    "bk4r2/2_D4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r2/2_D4/full.log": [
+      40859,
+      "aab15bb161f400095d7eaef0557371cba849b9ae0aff08f6c53af51df7a4acc8"
+    ],
+    "bk4r2/3_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r2/3_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r2/3_K4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r2/3_K4/stdout.log": [
+      575,
+      "aeed608b0b1628e9ffa91809727007309adbf0155b8a11be62d6305f04da76b2"
+    ],
+    "bk4r2/3_K4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r2/3_K4/full.log": [
+      40837,
+      "848372ac36df20a9c0379da27c1a28ae371b6040c115868069972bbe1d29a5b2"
+    ],
+    "bk4r2/4_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r2/4_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r2/4_B4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r2/4_B4/stdout.log": [
+      576,
+      "6f70d8f45dd9c5adcc74613c7f547d5793f6b15355f052c009707b7ed9befa4f"
+    ],
+    "bk4r2/4_B4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r2/4_B4/full.log": [
+      40841,
+      "8b6f2886d56b0e0b5f2c6e6e28ed01247ef11b38dcd270f13df63035896e615f"
+    ],
+    "bk4r3/run.log": [
+      246,
+      "554d785b3f03bb690d221adbd5d3feb3dd748771755c07d577dedee47d07e669"
+    ],
+    "bk4r3/1_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r3/1_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r3/1_D4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r3/1_D4/stdout.log": [
+      580,
+      "824b32f543afcce2567cb7533b8509a61024a8551643f86c211f4ca99355b934"
+    ],
+    "bk4r3/1_D4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r3/1_D4/full.log": [
+      40841,
+      "f70b12f072d93b57520ce8f6cb260198baa15a4379f74f8e5e501bf16eff28cc"
+    ],
+    "bk4r3/2_B4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r3/2_B4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r3/2_B4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r3/2_B4/stdout.log": [
+      578,
+      "ccc7810ca72b3fb85434a034cc3f7cb65895f75422c8fd74df1857c2152417cf"
+    ],
+    "bk4r3/2_B4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r3/2_B4/full.log": [
+      40835,
+      "57158745e1cc91a92a7324723238537b076cc1a7f3f6108bde6ae68fdbd1c6da"
+    ],
+    "bk4r3/3_T4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r3/3_T4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r3/3_T4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r3/3_T4/stdout.log": [
+      577,
+      "3adba32aa800302e21d5ae822bbad26b883d94f5f5d0613e36dc3acad40d20ab"
+    ],
+    "bk4r3/3_T4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r3/3_T4/full.log": [
+      40849,
+      "a952f875690959d538da24a070153bf0462ac1471e279e91f12d6a9c45e23489"
+    ],
+    "bk4r3/4_K4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "bk4r3/4_K4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "bk4r3/4_K4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "bk4r3/4_K4/stdout.log": [
+      577,
+      "c0c932355bd29d93507efb0b266d4406fa14249c2ca2f94562fbaec22c9654be"
+    ],
+    "bk4r3/4_K4/events.log": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "bk4r3/4_K4/full.log": [
+      40837,
+      "41e7748b03365e76bb94c3994142773f6630606ca2d0e81608fcc755a17fd419"
+    ]
+  }
+}

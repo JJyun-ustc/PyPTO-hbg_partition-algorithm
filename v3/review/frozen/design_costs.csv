@@ -1,0 +1,103 @@
+arm,parent,graph,operation,case,count,ns,share,exposure,gross_us,other_us,total_work_us,charge_us,needs_us,net_us,ns_limit,owner,replaced,falsify,basis,count_type,tariff
+Bfix,F4,F,control RMW,low,2800,25,0.3333333333333333,0.01,0,0,70.0,0.23333333333333334,0.23333333333333334,-0.23333333333333334,0.0,S,load only,excess vs F,incumbent_control F4,measured F slices,stress not measured
+Bfix,F4,F,control RMW,mid,2800,50,0.5,0.05,0,0,140.0,3.5,3.5,-3.5,0.0,S,load only,excess vs F,incumbent_control F4,measured F slices,stress not measured
+Bfix,F4,F,control RMW,high,2800,100,1,0.2,0,0,280.0,56.0,56.0,-56.0,0.0,S,load only,excess vs F,incumbent_control F4,measured F slices,stress not measured
+Bfix,F4,F,atomic idle updates,low,1560,2,0.3333333333333333,0.01,0,0,3.12,0.010400000000000001,0.010400000000000001,-0.010400000000000001,0.0,S,peer reads,change vs poll,design_witness tracker_polls_proxy,scenario,stress not measured
+Bfix,F4,F,atomic idle updates,mid,12000,6,0.5,0.05,0,0,72.0,1.8,1.8,-1.8,0.0,S,peer reads,change vs poll,design_witness tracker_polls_proxy,scenario,stress not measured
+Bfix,F4,F,atomic idle updates,high,152445,25,1,0.2,0,0,3811.125,762.225,762.225,-762.225,0.0,S,peer reads,change vs poll,design_witness tracker_polls_proxy,scenario,stress not measured
+Bfix,F4,F,ticket deposit+return,low,5968,3,0.3333333333333333,0.01,0,0,17.904,0.059680000000000004,0.059680000000000004,-0.059680000000000004,0.0,"S,R",plain records,extra per ED,incumbent_control F4,productive count proxy,stress not measured
+Bfix,F4,F,ticket deposit+return,mid,5968,10,0.5,0.05,0,0,59.68,1.492,1.492,-1.492,0.0,"S,R",plain records,extra per ED,incumbent_control F4,productive count proxy,stress not measured
+Bfix,F4,F,ticket deposit+return,high,5968,25,1,0.2,0,0,149.2,29.84,29.84,-29.84,0.0,"S,R",plain records,extra per ED,incumbent_control F4,productive count proxy,stress not measured
+Bfix,F4,F,pre/post gated dsb,low,1088,5,0.3333333333333333,0.01,0,0,5.44,0.018133333333333335,0.018133333333333335,-0.018133333333333335,0.0,"S,R",no pre-ring edge,batch cost,design_witness ed_batches,proxy,stress not measured
+Bfix,F4,F,pre/post gated dsb,mid,1088,25,0.5,0.05,0,0,27.2,0.68,0.68,-0.68,0.0,"S,R",no pre-ring edge,batch cost,design_witness ed_batches,proxy,stress not measured
+Bfix,F4,F,pre/post gated dsb,high,1088,100,1,0.2,0,0,108.8,21.76,21.76,-21.76,0.0,"S,R",no pre-ring edge,batch cost,design_witness ed_batches,proxy,stress not measured
+Bfix,F4,F,stop barrier,low,4,25,1,1,0,0,0.1,0.1,0.1,-0.1,0.0,all,independent retire,retire span,n=4,derived,stress not measured
+Bfix,F4,F,stop barrier,mid,4,50,1,1,0,0,0.2,0.2,0.2,-0.2,0.0,all,independent retire,retire span,n=4,derived,stress not measured
+Bfix,F4,F,stop barrier,high,4,100,1,1,0,0,0.4,0.4,0.4,-0.4,0.0,all,independent retire,retire span,n=4,derived,stress not measured
+B6legacy,B6,F,cross deliveries,low,5241,1,1,1,0,0,5.241,5.241,5.241,-5.241,0.0,S to P,same-cluster,affinity shift,design_witness possible_cross,conditional replay,stress not measured
+B6legacy,B6,F,cross deliveries,mid,5241,3.16,1,1,0,0,16.56156,16.56156,16.56156,-16.56156,0.0,S to P,same-cluster,affinity shift,design_witness possible_cross,conditional replay,stress not measured
+B6legacy,B6,F,cross deliveries,high,5241,10,1,1,0,0,52.41,52.41,52.41,-52.41,0.0,S to P,same-cluster,affinity shift,design_witness possible_cross,conditional replay,stress not measured
+Broute,Bfix,F,range CAS,low,40,10,0.3333333333333333,0.01,0.3693333333333333,0,0.4,0.0013333333333333333,0.0013333333333333333,0.36799999999999994,2770.0,S/R,11080 per-item CAS,cursor vs slices,incumbent_prepare F4,range cases,stress not measured
+Broute,Bfix,F,range CAS,mid,160,25,0.5,0.05,6.925,0,4.0,0.1,0.1,6.825,1731.25,S/R,11080 per-item CAS,cursor vs slices,incumbent_prepare F4,range cases,stress not measured
+Broute,Bfix,F,range CAS,high,2800,50,1,0.2,110.8,0,140.0,28.0,28.0,82.8,197.85714285714286,S/R,11080 per-item CAS,cursor vs slices,incumbent_prepare F4,range cases,stress not measured
+Btop,Broute,F,hit reader guards,low,12,250,1,1,14.118688425925926,0,3.0,3.0,3.0,11.118688425925926,1176.5573688271604,reader,extra CSR,max reader classify,phase_means F4,scenario,stress not measured
+Btop,Broute,F,hit reader guards,mid,12,1000,1,1,70.59344212962964,0,12.0,12.0,12.0,58.593442129629636,5882.786844135803,reader,extra CSR,max reader classify,phase_means F4,scenario,stress not measured
+Btop,Broute,F,hit reader guards,high,12,2500,1,1,127.06819583333335,0,30.0,30.0,30.0,97.06819583333335,10589.016319444445,reader,extra CSR,max reader classify,phase_means F4,scenario,stress not measured
+B,Btop,W,copy bytes reuse,low,265718,0.2,1,1,250,10,53.143600000000006,53.143600000000006,63.143600000000006,186.8564,0.9032131808910198,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,copy bytes reuse,mid,265718,1,1,1,250,25,265.718,265.718,290.718,-40.71800000000002,0.8467623570853311,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,copy bytes reuse,high,265718,2,1,1,250,75,531.436,531.436,606.436,-356.43600000000004,0.658592944399702,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,copy bytes save and restore stress,low,531436,0.2,1,1,250,10,106.28720000000001,106.28720000000001,116.28720000000001,133.7128,0.4516065904455099,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,copy bytes save and restore stress,mid,531436,1,1,1,250,25,531.436,531.436,556.436,-306.43600000000004,0.42338117854266555,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,copy bytes save and restore stress,high,531436,2,1,1,250,75,1062.872,1062.872,1137.872,-887.8720000000001,0.329296472199851,host,repeat recording,bytes and hits,N T E R S conditional layout,size estimate,stress not measured
+B,Btop,W,slot lock+lookup,low,41,20,1,1,50,0,0.82,0.82,0.82,49.18,1219.5121951219512,host,lookup without archive,lock hold,41 graph submissions,derived,stress not measured
+B,Btop,W,slot lock+lookup,mid,41,100,1,1,50,0,4.1,4.1,4.1,45.9,1219.5121951219512,host,lookup without archive,lock hold,41 graph submissions,derived,stress not measured
+B,Btop,W,slot lock+lookup,high,41,1000,1,1,50,0,41.0,41.0,41.0,9.0,1219.5121951219512,host,lookup without archive,lock hold,41 graph submissions,derived,stress not measured
+Biso,B,F,extra cacheline writes,low,1000,5,0.3333333333333333,0.01,10,0,5.0,0.016666666666666666,0.016666666666666666,9.983333333333333,3000.0000000000005,S/M/P,adjacent words,compact pair,layout stress,scenario,stress not measured
+Biso,B,F,extra cacheline writes,mid,4000,25,0.5,0.05,10,0,100.0,2.5,2.5,7.5,100.0,S/M/P,adjacent words,compact pair,layout stress,scenario,stress not measured
+Biso,B,F,extra cacheline writes,high,12000,75,1,0.2,10,0,900.0,180.0,180.0,-170.0,4.166666666666667,S/M/P,adjacent words,compact pair,layout stress,scenario,stress not measured
+Mh,B6,F,held graph / owner change,low,195,25,0.3333333333333333,0.01,0,0,4.875,0.01625,0.01625,-0.01625,0.0,S,handoff,ownership transitions,design_witness holder_changes,possible avoided work,stress not measured
+Mh,B6,F,held graph / owner change,mid,195,50,0.5,0.05,0,0,9.75,0.24375000000000002,0.24375000000000002,-0.24375000000000002,0.0,S,handoff,ownership transitions,design_witness holder_changes,possible avoided work,stress not measured
+Mh,B6,F,held graph / owner change,high,195,100,1,0.2,0,0,19.5,3.9000000000000004,3.9000000000000004,-3.9000000000000004,0.0,S,handoff,ownership transitions,design_witness holder_changes,possible avoided work,stress not measured
+Ms,Mh,F,removed control handshakes,low,2400,25,0.3333333333333333,0.01,0,0,60.0,0.2,0.2,-0.2,0.0,S,4 vs 12/32,slice counts,incumbent_control F4,possible avoided work,stress not measured
+Ms,Mh,F,removed control handshakes,mid,2400,50,0.5,0.05,0,0,120.0,3.0,3.0,-3.0,0.0,S,4 vs 12/32,slice counts,incumbent_control F4,possible avoided work,stress not measured
+Ms,Mh,F,removed control handshakes,high,2400,100,1,0.2,0,0,240.0,48.0,48.0,-48.0,0.0,S,4 vs 12/32,slice counts,incumbent_control F4,possible avoided work,stress not measured
+M1,Ms,F,graph handoff,low,40,250,1,1,0.0,5,10.0,10.0,15.0,-15.0,-125.0,M,S-held 12/32,first prefix stall,incumbent_control F4,scenario,stress not measured
+M1,Ms,F,graph handoff,mid,40,500,1,1,122.79933333333334,20,20.0,20.0,40.0,82.79933333333334,2569.9833333333336,M,S-held 12/32,first prefix stall,incumbent_control F4,scenario,stress not measured
+M1,Ms,F,graph handoff,high,40,1500,1,1,245.59866666666667,80,60.0,60.0,140.0,105.59866666666667,4139.966666666667,M,S-held 12/32,first prefix stall,incumbent_control F4,scenario,stress not measured
+M2,M1,F,credit checks,low,3686,3,1,0.02,20,0,11.058,0.22116,0.22116,19.77884,271.2967986977754,M,no credit,p95 prefix and wait,38 waits x 97 upper,bounded,stress not measured
+M2,M1,F,credit checks,mid,3686,15,1,0.1,20,5,55.29,5.529,10.529,9.471,40.6945198046663,M,no credit,p95 prefix and wait,38 waits x 97 upper,bounded,stress not measured
+M2,M1,F,credit checks,high,3686,40,1,1,20,30,147.44,147.44,177.44,-157.44,-2.7129679869777537,M,no credit,p95 prefix and wait,38 waits x 97 upper,bounded,stress not measured
+M2,M1,W,credit checks,low,3783,3,1,0.02,20,0,11.349,0.22698000000000002,0.22698000000000002,19.77302,264.34047052603756,M,no credit,p95 prefix and wait,39 waits x 97 upper,bounded,stress not measured
+M2,M1,W,credit checks,mid,3783,15,1,0.1,20,5,56.745,5.6745,10.6745,9.3255,39.65107057890563,M,no credit,p95 prefix and wait,39 waits x 97 upper,bounded,stress not measured
+M2,M1,W,credit checks,high,3783,40,1,1,20,30,151.32,151.32,181.32,-161.32,-2.6434047052603753,M,no credit,p95 prefix and wait,39 waits x 97 upper,bounded,stress not measured
+T1,T0,F,chain nodes,low,280,25,1,0.1,0.0,5,7.0,0.7000000000000001,5.7,-5.7,-178.57142857142858,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T1,T0,F,chain nodes,mid,544,50,1,0.5,48.476,15,27.2,13.6,28.6,19.875999999999998,123.07352941176471,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T1,T0,F,chain nodes,high,2500,100,1,1,96.952,60,250.0,250.0,310.0,-213.048,14.7808,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,F,intake scan,low,11080,3,1,0.1,0.0,5,33.24,3.3240000000000003,8.324,-8.324,-4.512635379061372,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,F,intake scan,mid,11720,10,1,0.5,48.476,15,117.2,58.6,73.6,-25.124000000000002,5.712627986348123,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,F,intake scan,high,12348,30,1,1,96.952,60,370.44,370.44,430.44,-333.488,2.992549400712666,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T1,T0,U,chain nodes,low,280,25,1,0.1,0.0,5,7.0,0.7000000000000001,5.7,-5.7,-178.57142857142858,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T1,T0,U,chain nodes,mid,544,50,1,0.5,32.00933333333334,15,27.2,13.6,28.6,3.409333333333336,62.53431372549022,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T1,T0,U,chain nodes,high,2500,100,1,1,64.01866666666668,60,250.0,250.0,310.0,-245.98133333333334,1.6074666666666702,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,U,intake scan,low,11080,3,1,0.1,0.0,5,33.24,3.3240000000000003,8.324,-8.324,-4.512635379061372,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,U,intake scan,mid,11720,10,1,0.5,32.00933333333334,15,117.2,58.6,73.6,-41.590666666666664,2.902616609783846,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+T2,T0,U,intake scan,high,12348,30,1,1,64.01866666666668,60,370.44,370.44,430.44,-366.42133333333334,0.3254508152467343,T,S rescan,productive and empty counts,incumbent_control F4 design_witness,scenario,stress not measured
+U,B,F,added prep entries,low,640,664.9783393501805,1,0.01,85,0,425.5861371841155,4.255861371841155,4.255861371841155,80.74413862815885,13281.25,M/S,F277,outside pipeline,incumbent_control F4,slope estimate,stress not measured
+U,B,F,added prep entries,mid,640,664.9783393501805,1,0.1,85,0,425.5861371841155,42.55861371841155,42.55861371841155,42.44138628158845,1328.125,M/S,F277,outside pipeline,incumbent_control F4,slope estimate,stress not measured
+U,B,F,added prep entries,high,640,664.9783393501805,1,0.3,85,0,425.5861371841155,127.67584115523465,127.67584115523465,-42.67584115523465,442.7083333333333,M/S,F277,outside pipeline,incumbent_control F4,slope estimate,stress not measured
+A,U00,U,publication,low,880,25,1,1,68.26781249999998,16,22.0,22.0,38.0,30.267812499999977,59.395241477272705,P,stable task queue,coverage and order,design_witness,scenario,stress not measured
+A,U00,U,publication,mid,880,50,1,1,51.498802083333345,16,44.0,44.0,60.0,-8.501197916666655,40.33954782196971,P,stable task queue,coverage and order,design_witness,scenario,stress not measured
+A,U00,U,publication,high,880,100,1,1,25.707864583333343,16,88.0,88.0,104.0,-78.29213541666665,11.031664299242435,P,stable task queue,coverage and order,design_witness,scenario,stress not measured
+A,U00,U,local selection,low,7440,2,0.3333333333333333,0.01,16,0,14.88,0.0496,0.0496,15.9504,645.1612903225806,S,native dequeue,poll time and order,training budget,scenario,stress not measured
+A,U00,U,local selection,mid,7440,10,0.5,0.05,16,0,74.4,1.8600000000000003,1.8600000000000003,14.14,86.02150537634408,S,native dequeue,poll time and order,training budget,scenario,stress not measured
+A,U00,U,local selection,high,7440,35,1,0.2,16,0,260.4,52.08,52.08,-36.08,10.75268817204301,S,native dequeue,poll time and order,training budget,scenario,stress not measured
+Y,U00,U,CAS and failures,low,1380,24,0.3333333333333333,1,67.24,44,33.12,11.04,55.04,12.199999999999996,50.521739130434774,S,dynamic fallback,max S and failures,"69*40, one/two items, <=two rival failures",bounded,stress not measured
+Y,U00,U,CAS and failures,mid,2760,24,0.5,1,67.24,44,66.24,33.12,77.12,-9.880000000000003,16.840579710144926,S,dynamic fallback,max S and failures,"69*40, one/two items, <=two rival failures",bounded,stress not measured
+Y,U00,U,CAS and failures,high,8280,50,1,1,67.24,44,414.0,414.0,458.0,-390.76,2.806763285024154,S,dynamic fallback,max S and failures,"69*40, one/two items, <=two rival failures",bounded,stress not measured
+AY,U00,U,empty scans,low,5000,2,0.3333333333333333,0.01,16,0,10.0,0.03333333333333333,0.03333333333333333,15.966666666666667,960.0000000000001,S,ready checks,per S calls,sensitivity,scenario,stress not measured
+AY,U00,U,empty scans,mid,25000,10,0.5,0.05,16,0,250.0,6.25,6.25,9.75,25.6,S,ready checks,per S calls,sensitivity,scenario,stress not measured
+AY,U00,U,empty scans,high,100000,40,1,0.2,16,0,4000.0,800.0,800.0,-784.0,0.8,S,ready checks,per S calls,sensitivity,scenario,stress not measured
+W1,W0,U,graph expansion net,low,628,664.9783393501806,1,0,195,244.79249999999996,417.6063971119134,0.0,244.79249999999996,-49.79249999999996,,S/M,compact W0,outside steady,flow_summary + incumbent_control F4,slope estimate,stress not measured
+W1,W0,U,graph expansion net,mid,628,664.9783393501806,1,0.1,195,244.79249999999996,417.6063971119134,41.760639711191345,286.5531397111913,-91.5531397111913,-792.8742038216554,S/M,compact W0,outside steady,flow_summary + incumbent_control F4,slope estimate,stress not measured
+W1,W0,U,graph expansion net,high,628,664.9783393501806,1,0.3,195,244.79249999999996,417.6063971119134,125.28191913357401,370.074419133574,-175.07441913357397,-264.2914012738851,S/M,compact W0,outside steady,flow_summary + incumbent_control F4,slope estimate,stress not measured
+W2,W1,W,batch adds,low,708,25,0.3333333333333333,1,117,0,17.7,5.8999999999999995,5.8999999999999995,111.1,495.76271186440675,S,none,actual batching,design_witness sink_groups,range and proxy,stress not measured
+W2,W1,W,batch adds,mid,1605,50,0.5,1,117,0,80.25,40.125,40.125,76.875,145.79439252336448,S,none,actual batching,design_witness sink_groups,range and proxy,stress not measured
+W2,W1,W,batch adds,high,2920,100,1,1,117,0,292.0,292.0,292.0,-175.0,40.06849315068493,S,none,actual batching,design_witness sink_groups,range and proxy,stress not measured
+W2,W1,W,sink final updates,low,708,25,0.3333333333333333,1,117,0,17.7,5.8999999999999995,5.8999999999999995,111.1,495.76271186440675,S,none,one terminal per sink,6+39*18,derived,stress not measured
+W2,W1,W,sink final updates,mid,708,50,0.5,1,117,0,35.4,17.7,17.7,99.3,330.50847457627117,S,none,one terminal per sink,6+39*18,derived,stress not measured
+W2,W1,W,sink final updates,high,708,100,1,1,117,0,70.8,70.8,70.8,46.2,165.25423728813558,S,none,one terminal per sink,6+39*18,derived,stress not measured
+W2,W1,W,sink state store,low,708,5,0.3333333333333333,1,117,0,3.54,1.18,1.18,115.82,495.76271186440675,S,none,publication,6+39*18,derived,stress not measured
+W2,W1,W,sink state store,mid,708,15,0.5,1,117,0,10.62,5.31,5.31,111.69,330.50847457627117,S,none,publication,6+39*18,derived,stress not measured
+W2,W1,W,sink state store,high,708,50,1,1,117,0,35.4,35.4,35.4,81.6,165.25423728813558,S,none,publication,6+39*18,derived,stress not measured
+W2,W1,W,outer sealing and root,low,40,250,1,1,117,0,10.0,10.0,10.0,107.0,2925.0,S/T,completion-only,true earlier MIX,1+39,derived,stress not measured
+W2,W1,W,outer sealing and root,mid,40,500,1,1,117,0,20.0,20.0,20.0,97.0,2925.0,S/T,completion-only,true earlier MIX,1+39,derived,stress not measured
+W2,W1,W,outer sealing and root,high,40,1500,1,1,117,0,60.0,60.0,60.0,57.0,2925.0,S/T,completion-only,true earlier MIX,1+39,derived,stress not measured
+K1,K0,F,extra pipeline,low,10200.0,500.0,0.041666666666666664,1,0.0,0,5100.0,212.5,212.5,-212.5,0.0,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K1,K0,F,extra pipeline,mid,10200.0,500.0,0.041666666666666664,1,251.7279014423077,0,5100.0,212.5,212.5,39.22790144230771,592.3009445701358,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K1,K0,F,extra pipeline,high,10200.0,500.0,0.041666666666666664,1,503.4558028846154,0,5100.0,212.5,212.5,290.9558028846154,1184.6018891402716,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2O,K1,F,extra pipeline,low,2000.0,250.0,0.041666666666666664,1,0.0,0,500.0,20.833333333333332,20.833333333333332,-20.833333333333332,0.0,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2O,K1,F,extra pipeline,mid,2000.0,250.0,0.041666666666666664,1,17.71450106837607,0,500.0,20.833333333333332,20.833333333333332,-3.1188322649572626,212.57401282051285,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2O,K1,F,extra pipeline,high,2000.0,250.0,0.041666666666666664,1,35.42900213675214,0,500.0,20.833333333333332,20.833333333333332,14.595668803418807,425.1480256410257,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2Q,K1,F,extra pipeline,low,2800.0,250.0,0.041666666666666664,1,0.0,0,700.0,29.166666666666664,29.166666666666664,-29.166666666666664,0.0,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2Q,K1,F,extra pipeline,mid,2800.0,250.0,0.041666666666666664,1,25.76505608974359,0,700.0,29.166666666666664,29.166666666666664,-3.4016105769230727,220.84333791208792,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured
+K2Q,K1,F,extra pipeline,high,2800.0,250.0,0.041666666666666664,1,51.53011217948718,0,700.0,29.166666666666664,29.166666666666664,22.36344551282052,441.68667582417584,Cube,old transfers,service and last completion,flow_role F4,scenario,stress not measured

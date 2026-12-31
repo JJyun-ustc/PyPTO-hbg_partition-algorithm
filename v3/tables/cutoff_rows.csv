@@ -1,0 +1,159 @@
+batch,tag,position,planned,order,shape,status,calls
+final,finalr0,1,8,ZFD34 ZFD36 D6 F4 D4 F6 C6 C4,m,balanced,840
+final,finalr1,2,8,ZFD36 F4 ZFD34 F6 D6 C4 D4 C6,m,balanced,840
+final,finalr2,3,8,F4 F6 ZFD36 C4 ZFD34 C6 D6 D4,m,balanced,840
+final,finalr3,4,8,F6 C4 F4 C6 ZFD36 D4 ZFD34 D6,m,balanced,840
+final,finalr4,5,8,C4 C6 F6 D4 F4 D6 ZFD36 ZFD34,m,balanced,840
+final,finalr5,6,8,C6 D4 C4 D6 F6 ZFD34 F4 ZFD36,m,balanced,840
+final,finalr6,7,8,D4 D6 C6 ZFD34 C4 ZFD36 F6 F4,m,balanced,840
+final,finalr7,8,8,D6 ZFD34 D4 ZFD36 C6 F4 C4 F6,m,balanced,840
+direct,directr0b,1,12,ZFD34 ZFD36 ZW26 F4 ZW24 F6 ZKO4 C4 O4 C6 D6 D4,m,balanced,1260
+direct,directr1,2,12,ZFD36 F4 ZFD34 F6 ZW26 C4 ZW24 C6 ZKO4 D4 O4 D6,m,balanced,1260
+direct,directr2,3,12,F4 F6 ZFD36 C4 ZFD34 C6 ZW26 D4 ZW24 D6 ZKO4 O4,m,balanced,1260
+direct,directr3,4,12,F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 ZW26 O4 ZW24 ZKO4,m,balanced,1260
+direct,directr4,5,12,C4 C6 F6 D4 F4 D6 ZFD36 O4 ZFD34 ZKO4 ZW26 ZW24,m,balanced,1260
+direct,directr5,6,12,C6 D4 C4 D6 F6 O4 F4 ZKO4 ZFD36 ZW24 ZFD34 ZW26,m,balanced,1260
+direct,directr6,7,12,D4 D6 C6 O4 C4 ZKO4 F6 ZW24 F4 ZW26 ZFD36 ZFD34,m,balanced,1260
+direct,directr7,8,12,D6 O4 D4 ZKO4 C6 ZW24 C4 ZW26 F6 ZFD34 F4 ZFD36,m,balanced,1260
+direct,directr8,9,12,O4 ZKO4 D6 ZW24 D4 ZW26 C6 ZFD34 C4 ZFD36 F6 F4,m,balanced,1260
+direct,directr9,10,12,ZKO4 ZW24 O4 ZW26 D6 ZFD34 D4 ZFD36 C6 F4 C4 F6,m,balanced,1260
+direct,directr10,11,12,ZW24 ZW26 ZKO4 ZFD34 O4 ZFD36 D6 F4 D4 F6 C6 C4,m,balanced,1260
+direct,directr11,12,12,ZW26 ZFD34 ZW24 ZFD36 ZKO4 F4 O4 F6 D6 C4 D4 C6,m,balanced,1260
+crosss,crosssr0,1,8,ZFD34 ZFD36 D6 F4 D4 F6 C6 C4,s,balanced,520
+crosss,crosssr1,2,8,ZFD36 F4 ZFD34 F6 D6 C4 D4 C6,s,balanced,520
+crosss,crosssr2,3,8,F4 F6 ZFD36 C4 ZFD34 C6 D6 D4,s,balanced,520
+crosss,crosssr3,4,8,F6 C4 F4 C6 ZFD36 D4 ZFD34 D6,s,balanced,520
+crosss,crosssr4,5,8,C4 C6 F6 D4 F4 D6 ZFD36 ZFD34,s,balanced,520
+crosss,crosssr5,6,8,C6 D4 C4 D6 F6 ZFD34 F4 ZFD36,s,balanced,520
+crosss,crosssr6,7,8,D4 D6 C6 ZFD34 C4 ZFD36 F6 F4,s,balanced,520
+crosss,crosssr7,8,8,D6 ZFD34 D4 ZFD36 C6 F4 C4 F6,s,balanced,520
+crossd,crossdr0,1,8,ZFD34 ZFD36 D6 F4 D4 F6 C6 C4,d,descriptive,520
+crossd,crossdr1,2,8,ZFD36 F4 ZFD34 F6 D6 C4 D4 C6,d,unrun,0
+crossd,crossdr2,3,8,F4 F6 ZFD36 C4 ZFD34 C6 D6 D4,d,unrun,0
+crossd,crossdr3,4,8,F6 C4 F4 C6 ZFD36 D4 ZFD34 D6,d,unrun,0
+crossd,crossdr4,5,8,C4 C6 F6 D4 F4 D6 ZFD36 ZFD34,d,unrun,0
+crossd,crossdr5,6,8,C6 D4 C4 D6 F6 ZFD34 F4 ZFD36,d,unrun,0
+crossd,crossdr6,7,8,D4 D6 C6 ZFD34 C4 ZFD36 F6 F4,d,unrun,0
+crossd,crossdr7,8,8,D6 ZFD34 D4 ZFD36 C6 F4 C4 F6,d,unrun,0
+crossw,crosswr0,1,8,ZFD34 ZFD36 D6 F4 D4 F6 C6 C4,w,unrun,0
+crossw,crosswr1,2,8,ZFD36 F4 ZFD34 F6 D6 C4 D4 C6,w,unrun,0
+crossw,crosswr2,3,8,F4 F6 ZFD36 C4 ZFD34 C6 D6 D4,w,unrun,0
+crossw,crosswr3,4,8,F6 C4 F4 C6 ZFD36 D4 ZFD34 D6,w,unrun,0
+crossw,crosswr4,5,8,C4 C6 F6 D4 F4 D6 ZFD36 ZFD34,w,unrun,0
+crossw,crosswr5,6,8,C6 D4 C4 D6 F6 ZFD34 F4 ZFD36,w,unrun,0
+crossw,crosswr6,7,8,D4 D6 C6 ZFD34 C4 ZFD36 F6 F4,w,unrun,0
+crossw,crosswr7,8,8,D6 ZFD34 D4 ZFD36 C6 F4 C4 F6,w,unrun,0
+role,roler0,1,4,ZP06 ZM16 ZX16 ZT16,m,unrun,0
+role,roler1,2,4,ZM16 ZT16 ZP06 ZX16,m,unrun,0
+role,roler2,3,4,ZT16 ZX16 ZM16 ZP06,m,unrun,0
+role,roler3,4,4,ZX16 ZP06 ZT16 ZM16,m,unrun,0
+static,staticr0,1,4,ZU06 ZA6 ZAY6 ZY6,m,unrun,0
+static,staticr1,2,4,ZA6 ZY6 ZU06 ZAY6,m,unrun,0
+static,staticr2,3,4,ZY6 ZAY6 ZA6 ZU06,m,unrun,0
+static,staticr3,4,4,ZAY6 ZU06 ZY6 ZA6,m,unrun,0
+cut,cutr0,1,4,ZU06 ZW16 ZW26 ZWC6,m,unrun,0
+cut,cutr1,2,4,ZW16 ZWC6 ZU06 ZW26,m,unrun,0
+cut,cutr2,3,4,ZWC6 ZW26 ZW16 ZU06,m,unrun,0
+cut,cutr3,4,4,ZW26 ZU06 ZWC6 ZW16,m,unrun,0
+pipe,piper0,1,4,ZKS26 ZKA26 ZKA36 ZKS36,m,unrun,0
+pipe,piper1,2,4,ZKA26 ZKS36 ZKS26 ZKA36,m,unrun,0
+pipe,piper2,3,4,ZKS36 ZKA36 ZKA26 ZKS26,m,unrun,0
+pipe,piper3,4,4,ZKA36 ZKS26 ZKS36 ZKA26,m,unrun,0
+upstream,upstreamr0,1,6,O4 R5 ZFD36 R4 ZFD34 F4,m,balanced,630
+upstream,upstreamr1,2,6,R5 R4 O4 F4 ZFD36 ZFD34,m,balanced,630
+upstream,upstreamr2,3,6,R4 F4 R5 ZFD34 O4 ZFD36,m,balanced,630
+upstream,upstreamr3,4,6,F4 ZFD34 R4 ZFD36 R5 O4,m,balanced,630
+upstream,upstreamr4,5,6,ZFD34 ZFD36 F4 O4 R4 R5,m,balanced,630
+upstream,upstreamr5,6,6,ZFD36 O4 ZFD34 R5 F4 R4,m,balanced,630
+neutral,neutralr0,1,8,F4 F6 ZW26 ZFX4 ZW24 ZFX6 ZB6 ZB4,m,unrun,0
+neutral,neutralr1,2,8,F6 ZFX4 F4 ZFX6 ZW26 ZB4 ZW24 ZB6,m,unrun,0
+neutral,neutralr2,3,8,ZFX4 ZFX6 F6 ZB4 F4 ZB6 ZW26 ZW24,m,unrun,0
+neutral,neutralr3,4,8,ZFX6 ZB4 ZFX4 ZB6 F6 ZW24 F4 ZW26,m,unrun,0
+neutral,neutralr4,5,8,ZB4 ZB6 ZFX6 ZW24 ZFX4 ZW26 F6 F4,m,unrun,0
+neutral,neutralr5,6,8,ZB6 ZW24 ZB4 ZW26 ZFX6 F4 ZFX4 F6,m,unrun,0
+neutral,neutralr6,7,8,ZW24 ZW26 ZB6 F4 ZB4 F6 ZFX6 ZFX4,m,unrun,0
+neutral,neutralr7,8,8,ZW26 F4 ZW24 F6 ZB6 ZFX4 ZB4 ZFX6,m,unrun,0
+separate,separater0,1,6,F4 F6 ZKO6 ZFD34 ZKO4 ZFD36,m,balanced,630
+separate,separater1,2,6,F6 ZFD34 F4 ZFD36 ZKO6 ZKO4,m,balanced,630
+separate,separater2,3,6,ZFD34 ZFD36 F6 ZKO4 F4 ZKO6,m,balanced,630
+separate,separater3,4,6,ZFD36 ZKO4 ZFD34 ZKO6 F6 F4,m,balanced,630
+separate,separater4,5,6,ZKO4 ZKO6 ZFD36 F4 ZFD34 F6,m,balanced,630
+separate,separater5,6,6,ZKO6 F4 ZKO4 F6 ZFD36 ZFD34,m,balanced,630
+duty,dutyr0,1,6,F4 F6 ZWEM26 ZWE4 ZWK6 ZWE6,m,unrun,0
+duty,dutyr1,2,6,F6 ZWE4 F4 ZWE6 ZWEM26 ZWK6,m,unrun,0
+duty,dutyr2,3,6,ZWE4 ZWE6 F6 ZWK6 F4 ZWEM26,m,unrun,0
+duty,dutyr3,4,6,ZWE6 ZWK6 ZWE4 ZWEM26 F6 F4,m,unrun,0
+duty,dutyr4,5,6,ZWK6 ZWEM26 ZWE6 F4 ZWE4 F6,m,unrun,0
+duty,dutyr5,6,6,ZWEM26 F4 ZWK6 F6 ZWE6 ZWE4,m,unrun,0
+start,startr0,1,6,F4 F6 ZWHL6 ZCLA4 ZWHL4 ZCLA6,m,unrun,0
+start,startr1,2,6,F6 ZCLA4 F4 ZCLA6 ZWHL6 ZWHL4,m,unrun,0
+start,startr2,3,6,ZCLA4 ZCLA6 F6 ZWHL4 F4 ZWHL6,m,unrun,0
+start,startr3,4,6,ZCLA6 ZWHL4 ZCLA4 ZWHL6 F6 F4,m,unrun,0
+start,startr4,5,6,ZWHL4 ZWHL6 ZCLA6 F4 ZCLA4 F6,m,unrun,0
+start,startr5,6,6,ZWHL6 F4 ZWHL4 F6 ZCLA6 ZCLA4,m,unrun,0
+lazy,lazyr0,1,4,ZB6 ZCL6 ZCLA6 ZCA6,m,unrun,0
+lazy,lazyr1,2,4,ZCL6 ZCA6 ZB6 ZCLA6,m,unrun,0
+lazy,lazyr2,3,4,ZCA6 ZCLA6 ZCL6 ZB6,m,unrun,0
+lazy,lazyr3,4,4,ZCLA6 ZB6 ZCA6 ZCL6,m,unrun,0
+reuse,reuser0,1,4,ZWK6 ZWH6 ZWHL6 ZWKL6,m,unrun,0
+reuse,reuser1,2,4,ZWH6 ZWKL6 ZWK6 ZWHL6,m,unrun,0
+reuse,reuser2,3,4,ZWKL6 ZWHL6 ZWH6 ZWK6,m,unrun,0
+reuse,reuser3,4,4,ZWHL6 ZWK6 ZWKL6 ZWH6,m,unrun,0
+assist,assistr0,1,4,ZWK6 ZWE6 ZWEM26 ZWM26,m,unrun,0
+assist,assistr1,2,4,ZWE6 ZWM26 ZWK6 ZWEM26,m,unrun,0
+assist,assistr2,3,4,ZWM26 ZWEM26 ZWE6 ZWK6,m,unrun,0
+assist,assistr3,4,4,ZWEM26 ZWK6 ZWM26 ZWE6,m,unrun,0
+terminal,terminalr0,1,4,ZKA26 ZFD16 ZFD36 ZFD26,m,unrun,0
+terminal,terminalr1,2,4,ZFD16 ZFD26 ZKA26 ZFD36,m,unrun,0
+terminal,terminalr2,3,4,ZFD26 ZFD36 ZFD16 ZKA26,m,unrun,0
+terminal,terminalr3,4,4,ZFD36 ZKA26 ZFD26 ZFD16,m,unrun,0
+dispatch,dispatchr0,1,4,ZTP6 ZKA26 ZKA24 ZTP4,m,unrun,0
+dispatch,dispatchr1,2,4,ZKA26 ZTP4 ZTP6 ZKA24,m,unrun,0
+dispatch,dispatchr2,3,4,ZTP4 ZKA24 ZKA26 ZTP6,m,unrun,0
+dispatch,dispatchr3,4,4,ZKA24 ZTP6 ZTP4 ZKA26,m,unrun,0
+projection,projectionr0,1,4,ZKA26 ZKO6 ZKO4 ZKA24,m,unrun,0
+projection,projectionr1,2,4,ZKO6 ZKA24 ZKA26 ZKO4,m,unrun,0
+projection,projectionr2,3,4,ZKA24 ZKO4 ZKO6 ZKA26,m,unrun,0
+projection,projectionr3,4,4,ZKO4 ZKA26 ZKA24 ZKO6,m,unrun,0
+transfers,transfersr0,1,6,ZW24 ZW26 ZFD36 ZKO4 F4 O4,s,balanced,390
+transfers,transfersr1,2,6,ZW26 ZKO4 ZW24 O4 ZFD36 F4,s,balanced,390
+transfers,transfersr2,3,6,ZKO4 O4 ZW26 F4 ZW24 ZFD36,s,balanced,390
+transfers,transfersr3,4,6,O4 F4 ZKO4 ZFD36 ZW26 ZW24,s,balanced,390
+transfers,transfersr4,5,6,F4 ZFD36 O4 ZW24 ZKO4 ZW26,s,balanced,390
+transfers,transfersr5,6,6,ZFD36 ZW24 F4 ZW26 O4 ZKO4,s,balanced,390
+transferd,transferdr0,1,6,ZW24 ZW26 ZFD36 ZKO4 F4 O4,d,unrun,0
+transferd,transferdr1,2,6,ZW26 ZKO4 ZW24 O4 ZFD36 F4,d,unrun,0
+transferd,transferdr2,3,6,ZKO4 O4 ZW26 F4 ZW24 ZFD36,d,unrun,0
+transferd,transferdr3,4,6,O4 F4 ZKO4 ZFD36 ZW26 ZW24,d,unrun,0
+transferd,transferdr4,5,6,F4 ZFD36 O4 ZW24 ZKO4 ZW26,d,unrun,0
+transferd,transferdr5,6,6,ZFD36 ZW24 F4 ZW26 O4 ZKO4,d,unrun,0
+transferw,transferwr0,1,6,ZW24 ZW26 ZFD36 ZKO4 F4 O4,w,unrun,0
+transferw,transferwr1,2,6,ZW26 ZKO4 ZW24 O4 ZFD36 F4,w,unrun,0
+transferw,transferwr2,3,6,ZKO4 O4 ZW26 F4 ZW24 ZFD36,w,unrun,0
+transferw,transferwr3,4,6,O4 F4 ZKO4 ZFD36 ZW26 ZW24,w,unrun,0
+transferw,transferwr4,5,6,F4 ZFD36 O4 ZW24 ZKO4 ZW26,w,unrun,0
+transferw,transferwr5,6,6,ZFD36 ZW24 F4 ZW26 O4 ZKO4,w,unrun,0
+perma,permar0,1,4,F4 F6 ZFD36 ZFD34,m,unrun,0
+perma,permar1,2,4,F6 ZFD34 F4 ZFD36,m,unrun,0
+perma,permar2,3,4,ZFD34 ZFD36 F6 F4,m,unrun,0
+perma,permar3,4,4,ZFD36 F4 ZFD34 F6,m,unrun,0
+permb,permbr0,1,4,F6 ZFD36 F4 ZFD34,m,unrun,0
+permb,permbr1,2,4,ZFD36 ZFD34 F6 F4,m,unrun,0
+permb,permbr2,3,4,ZFD34 F4 ZFD36 F6,m,unrun,0
+permb,permbr3,4,4,F4 F6 ZFD34 ZFD36,m,unrun,0
+permc,permcr0,1,4,F6 ZFD36 ZFD34 F4,m,unrun,0
+permc,permcr1,2,4,ZFD36 F4 F6 ZFD34,m,unrun,0
+permc,permcr2,3,4,F4 ZFD34 ZFD36 F6,m,unrun,0
+permc,permcr3,4,4,ZFD34 F6 F4 ZFD36,m,unrun,0
+permd,permdr0,1,4,F6 F4 ZFD36 ZFD34,m,unrun,0
+permd,permdr1,2,4,F4 ZFD34 F6 ZFD36,m,unrun,0
+permd,permdr2,3,4,ZFD34 ZFD36 F4 F6,m,unrun,0
+permd,permdr3,4,4,ZFD36 F6 ZFD34 F4,m,unrun,0
+perme,permer0,1,4,F4 ZFD36 ZFD34 F6,m,unrun,0
+perme,permer1,2,4,ZFD36 F6 F4 ZFD34,m,unrun,0
+perme,permer2,3,4,F6 ZFD34 ZFD36 F4,m,unrun,0
+perme,permer3,4,4,ZFD34 F4 F6 ZFD36,m,unrun,0
+permf,permfr0,1,4,ZFD36 ZFD34 F4 F6,m,unrun,0
+permf,permfr1,2,4,ZFD34 F6 ZFD36 F4,m,unrun,0
+permf,permfr2,3,4,F6 F4 ZFD34 ZFD36,m,unrun,0
+permf,permfr3,4,4,F4 ZFD36 F6 ZFD34,m,unrun,0

@@ -1,0 +1,24 @@
+{
+  "tag": "i1wr0",
+  "completed": [
+    "ZB4",
+    "ZBK4"
+  ],
+  "missing": "ZW24",
+  "blocked": "Missing guard approval for ZW24 m",
+  "restart": "i1wr0b",
+  "fixed": "guR1X",
+  "order": [
+    "ZB4",
+    "ZBK4",
+    "ZW24",
+    "ZWK4",
+    "ZB6",
+    "ZBK6",
+    "ZW26",
+    "ZWK6",
+    "ZWL6"
+  ],
+  "issued": "2026-12-30 17:05:44 UTC",
+  "reason": "ZW2 had a valid qualification only at width six. No prefix was admitted. Validate width four on all inputs and restart this entire row unchanged."
+}

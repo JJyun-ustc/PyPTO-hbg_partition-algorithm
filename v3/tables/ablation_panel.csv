@@ -1,0 +1,11 @@
+axis,batch,common,tags,declared_factor,arms,mode,n,axes,files,varying_kernels,images
+role,mt,2,mtr0 mtr1,1,ZP06 ZM16 ZT16 ZX16,2x2,25,"PREP=0,3,0,3 TAIL=0,0,1,1",0,,4
+static,ay,2,ayr0 ayr1,1,ZU06 ZA6 ZY6 ZAY6,2x2,25,"STATIC=0,1,0,1 YIELD=0,0,1,1",6,,4
+assist,i2x,2,i2xr0 i2xr1,1,ZWM16 ZWEM16 ZWM26 ZWEM26,2x2,25,"PASS=0,32,0,32 PREP=3,3,5,5",5,,4
+lazy,i1c,2,i1cr0 i1cr1,1,ZB6 ZCL6 ZCA6 ZCLA6,2x2,25,"PASS=0,4,8,12",5,,4
+reuse,i2c,4,i2cr0 i2cr1 i2cr2 i2cr3,1,ZWK6 ZWH6 ZWKL6 ZWHL6,2x2,25,"CACHE=1,0,1,0 PASS=0,0,4,4",2,,4
+pipe,kg,4,kgr0 kgr1 kgr2 kgr3,1,ZKS26 ZKA26 ZKS36 ZKA36,2x2,25,"PIPE=1,2,3,4",13,21 22 23 24 25 26 27 28 29 30 31 32 34,4
+dispatch,kg,2,kgr0 kgr1,0,ZTP6 ZKA26 ZTP4 ZKA24,2x2,25,"PIPE=0,2,0,2 width=6,6,4,4",13,21 22 23 24 25 26 27 28 29 30 31 32 34,2
+projection,ko,2,kor0 kor1,0,ZKA26 ZKO6 ZKA24 ZKO4,2x2,25,"PIPE=2,10,2,10 width=6,6,4,4",2,13 14,2
+cut,wu,2,wur0 wur1,0,ZU06 ZW16 ZWC6 ZW26,ordered,25,"CUT=0,3,4,5",0,,4
+terminal,i2f,2,i2fr0 i2fr1,0,ZKA26 ZFD16 ZFD26 ZFD36,ordered,25,"TUNE=0,12,4,8",7,0 11 12,4

@@ -1,0 +1,132 @@
+label,parent,intent,deployed,receipt,files,overlay,manifest,CACHE,CHOICE,CUT,DIAG,ISOLATE,LEGACY,PASS,PIPE,PREP,ROUTE,SPLIT,STATIC,TAIL,TOPO,TUNE,YIELD
+ZA,,Only private 186 cells per layer,1,1,745,22,be9e9bdf859337f972bfe584b652b6ded8b5b35486df0349d2697cbd4a8fdb01,1,0,0,0,0,0,0,0,0,1,1,1,0,1,0,0
+ZAD,,Paired diagnostic runtime for ZAY with issue timestamps and per-claim validation,1,1,745,22,cfec4b11ef4b603e8074fb89fe1fe6d7bfd42ad0427e38e7f7d3555d088aca43,1,0,0,1,0,0,0,0,0,1,1,1,0,1,0,1
+ZAF,,Fixed owner remainder as schedule-matched control,1,1,745,22,967f51aead775cc984268b7c1528d0853a29a9b2d00eb85610aadf1991fc0d47,1,1,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+ZAI,,"Index selection instead of slack ranking, same phase and cardinalities",1,1,745,22,ec323cf1f856999541d54e8b12f46095e445d9628017377ebd622d3c995002b2,1,2,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+ZAR,,"Rotate budgets right 2 and 8, retain phase and ranking",1,1,745,22,ac35f19b08a0231053048d5b72facb1564120efb4c01bdfd8b561604abfb1217,1,3,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+ZAY,,Private plus dynamic jointly on the fixed single-block graph,1,1,745,22,fe790cc9e9bf3a1ca3047449540ffb35b0e7dbf45f267bc6397d11c0d793f00e,1,0,0,0,0,0,0,0,0,1,1,1,0,1,0,1
+ZB,,Bounded relocation archive in the orchestration DSO,1,1,739,16,3cd488402e11d8eec7d0c04cdb7d1c456a603d5e282a2cb224e85f052f8b123d,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0
+ZBK,ZB,K1 resident A on unmodified B,1,1,739,29,4065d3cb2d68be8445666bf5e5f17e4517fe826bd0c780095af42e6f28388ef1,1,0,0,0,0,0,0,2,0,1,0,0,0,1,0,0
+ZCA,ZB,Compiled normalized graph seed with exact restore checks,1,1,740,17,10b72ec99fd862cb3e33d74bfdb2810eecd119ce9c8a357abcb4a9691904bbc6,1,0,0,0,0,0,8,0,0,1,0,0,0,1,0,0
+ZCL,ZB,Keep fixed capacity with on-demand C++ lifetime,1,1,739,18,f32fc865ffe8250a05827895497a61b0ff3e592b1127cf9b1d846845eabd5ead,1,0,0,0,0,0,4,0,0,1,0,0,0,1,0,0
+ZCLA,ZB,Normalized seed and lazy lifetimes,1,1,740,19,df9a27f3a1bbc852b78547c2ef429c76069feeab916a458ff21bcadca2a8da7b,1,0,0,0,0,0,12,0,0,1,0,0,0,1,0,0
+ZDC,ZKA2,Drain 72 atomic tickets before any full gate MMIO,1,1,739,26,b893a51bd928cb5763d1659301773873a9e14a662b1aae966c82acafbcd63c06,0,0,0,0,0,0,1,2,0,1,0,0,0,1,0,0
+ZDP,ZKA2,Single-instance board with mask publication instead of per-MIX ticket,1,1,739,26,e7a460e26083b48c0a021e99b7b6b49280079059b12f0601c78d4228d6c4d468,0,0,0,0,0,0,2,2,0,1,0,0,0,1,0,0
+ZFD1,ZKA2,Five complete heads plus a terminal group of eight uncut heads with the partitioned entry and barrier,1,1,739,32,753ee531a321ff14d1c7879751947efce2657eb4a13ac0151df96d53fb5561ad,0,0,0,0,0,0,0,2,0,1,0,0,0,1,12,0
+ZFD2,ZKA2,Split eight terminal heads in two over full stack boundaries,1,1,739,32,98bfe0303e0fd1585e8d1975aea85d8568a821d31070d4ec6176a6f0a1e72fec,0,0,0,0,0,0,0,2,0,1,0,0,0,1,4,0
+ZFD3,ZKA2,Split eight terminal heads in three over full stack boundaries,1,1,739,32,081494d044e045298501dd9516946c0c3153924092c2ad106337129187c7bcf5,0,0,0,0,0,0,0,2,0,1,0,0,0,1,8,0
+ZFT1,ZFD1,"Measure actual tiler metadata and terminal scratch coverage, guard only, 1 part(s)",1,1,740,35,82a3c32fa56df01e6a66ff906fdda187001121fdbd1f359cf87fc63a8603e3bc,0,0,0,8,0,0,0,2,0,1,0,0,0,1,12,0
+ZFT2,ZFD2,"Measure actual tiler metadata and terminal scratch coverage, guard only, 2 part(s)",1,1,740,35,c1829e97ebc7bc2dfd95d7d8a75022fdcce57766354b328bc944c5650f074d3c,0,0,0,8,0,0,0,2,0,1,0,0,0,1,4,0
+ZFT3,ZFD3,"Measure actual tiler metadata and terminal scratch coverage, guard only, 3 part(s)",1,1,740,35,3edf5fcbd092c150f2882225590a44de02ea5b2d9456c55a1b76a7173e8880cc,0,0,0,8,0,0,0,2,0,1,0,0,0,1,8,0
+ZFW1,ZFD1,Host-only FD prefix and end-of-workspace sentinel audit. No ranking.,1,1,740,35,105c550e7c6a8b39a3ee30699381b0df3c5d3e86eebf2cf0cd62e177667df95f,0,0,0,8,0,0,0,2,0,1,0,0,0,1,12,0
+ZFW2,ZFD2,Host-only FD prefix and end-of-workspace sentinel audit. No ranking.,1,1,740,35,41cebee8e61efe00296635dadf68cc467e432a8be9240c13c6ec2b8cb3fe184e,0,0,0,8,0,0,0,2,0,1,0,0,0,1,4,0
+ZFW3,ZFD3,Host-only FD prefix and end-of-workspace sentinel audit. No ranking.,1,1,740,35,3d915fb6749c644a1e5184b6a75555c6051606eb91a3dbaa8fa9166f3539f5e2,0,0,0,8,0,0,0,2,0,1,0,0,0,1,8,0
+ZFX,,"Bfix matched primary quartet, immutable per-core ownership, completion protocol and native DAG",1,1,738,12,a8397348aaf3396db55bd8a0000ee53271ad501a04ea60f7f8b588661bc6cc02,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+ZGLD,ZWM2,Clock W2 dual materializer intake without inline reports,1,1,744,24,c21ddaa26c29d8394b411e88c09515609ae48e642b8285f2fa0c2ae8fa619c61,1,0,5,5,0,0,0,2,5,1,1,0,0,1,0,0
+ZGLI,ZKA2,"Same clock, record the two per-worker ABI reports in classification",1,1,739,26,6bcb7588d18efaa2b81f9f6949a3c8ee307f88455ac3c935ea313fb6253eb26e,0,0,0,6,0,0,0,2,0,1,0,0,0,1,0,0
+ZGLO,ZKA2,"Clock outer classification operations, no inline ABI reports",1,1,739,26,0ad219c310d773fb22b898f84c9580c15fd7ef25b9149cd7b95a70c93c8414c4,0,0,0,5,0,0,0,2,0,1,0,0,0,1,0,0
+ZGLS,ZWS2,Clock W2 ordered S intake without inline reports,1,1,744,24,8679f6e0102f49c4814aef15447e70d3cf913059cd7e7e42e67a11e77de54b05,1,0,5,5,0,0,0,2,2,1,1,0,0,1,0,0
+ZGLW,ZWK,"Clock outer classification operations on W2, no inline reports",1,1,744,24,48fc70f113663988e84503e6a4c8f1c8db86b690feb09c3787d11cd0ac0681c5,1,0,5,5,0,0,0,2,0,1,1,0,0,1,0,0
+ZHB,ZB,"Non-ranking host bind intervals, self time and page deltas. Companion of ZB",1,1,739,17,999da6bd4445ac645dbd7bf90cd0571b3306dc07a74acf5f453f8b943efb6ad8,1,0,0,3,0,0,0,0,0,1,0,0,0,1,0,0
+ZHCA,ZCA,"Non-ranking host bind intervals, self time and page deltas. Companion of ZCA",1,1,740,18,96bce08b7b3f38cf8b088f3ea41ab140cdc5f3c6ebf52e4ba49664ca52962b32,1,0,0,3,0,0,8,0,0,1,0,0,0,1,0,0
+ZHCL,ZCL,"Non-ranking host bind intervals, self time and page deltas. Companion of ZCL",1,1,739,19,87ec5fbe31af8955afab4a015e852089558db3abfbeb59b74bba7bafe2b423d1,1,0,0,3,0,0,4,0,0,1,0,0,0,1,0,0
+ZHCS,ZCLA,"Non-ranking host bind intervals, self time and page deltas. Companion of ZCLA",1,1,740,20,bd62d1426f5180994a8b1ef88be4b691caeaa25ecac35fa16c3bf60c025ddbf3,1,0,0,3,0,0,12,0,0,1,0,0,0,1,0,0
+ZHP,ZTP,"Non-ranking host bind intervals, self time and page deltas. Companion of ZTP",1,1,738,13,7b2789959cf891538b3c28d009504370233875cdd354eeb48cc55110fb76ebac,0,0,0,3,0,0,0,0,0,1,0,0,0,1,0,0
+ZI,ZKA2,Decode-only TND closed-form index,1,1,738,26,2b0adc11524b2287bbda430b8651e4dc404fa92f26810b83836075c065b9147d,0,0,0,0,0,0,0,2,0,1,0,0,0,1,1,0
+ZIC0,ZKA2,"Unranked in-kernel MIX clocks, layer 9 and 39 only, parent ZKA2",1,1,739,31,e1d9b264cd742bce249666348c9d9cea41c6fd8efb3c1e632279d9df36fe6b98,0,0,0,9,0,0,0,2,0,1,0,0,0,1,0,0
+ZIC1,ZFD1,"Unranked in-kernel MIX clocks, layer 9 and 39 only, parent ZFD1",1,1,740,35,d6d78df3f2f57bcd7ff84c764e49cdfd2f67070cdf3d74fafe2b143a2e8648e1,0,0,0,9,0,0,0,2,0,1,0,0,0,1,12,0
+ZIC2,ZFD2,"Unranked in-kernel MIX clocks, layer 9 and 39 only, parent ZFD2",1,1,740,35,77a3acab08838573c216b9e36ed85e7b8e83fbcaa39686bb41812ef10b7271b3,0,0,0,9,0,0,0,2,0,1,0,0,0,1,4,0
+ZIC3,ZFD3,"Unranked in-kernel MIX clocks, layer 9 and 39 only, parent ZFD3",1,1,740,35,15f03bd2faa6dd51ee6410155ed3148ee5c532ffbc63848354303d2c3cdc643e,0,0,0,9,0,0,0,2,0,1,0,0,0,1,8,0
+ZIR,ZKA2,Joint direct TND index and 48-way RoPE,1,1,738,28,2c4ee9a2fea91e2af88c254062a44a3e686fafdcbb5c1061fa47822915022e2d,0,0,0,0,0,0,0,2,0,1,0,0,0,1,3,0
+ZIS,,ZB with 128-byte separation of control fields,1,1,739,16,6d8cd117ffd98e183c1ae73da91f8787bfd33804ece368dfc7b786fee55bf057,1,0,0,0,1,0,0,0,0,1,0,0,0,1,0,0
+ZKA2,ZTP,K1 resident A and 2 B stages. F shape control,1,1,738,25,c69754f6c18adfdb1695e6571e29881b1d8d99163f62143d78868fc38b02de44,0,0,0,0,0,0,0,2,0,1,0,0,0,1,0,0
+ZKA3,ZTP,K1 resident A and 3 B stages. F shape control,1,1,738,25,42470d8ac3821c3e2802bd8fa1e12000eb77577fd281b06035f072ccf9517888,0,0,0,0,0,0,0,4,0,1,0,0,0,1,0,0
+ZKL,ZKA2,Delayed lifetime on K1 with no archived path,1,1,738,27,c1d0dc52779d07be4e87ac1d07feaa70554cb4a60f364fd9f9b067c204d0a4c2,0,0,0,0,0,0,4,2,0,1,0,0,0,1,0,0
+ZKM,ZKA2,"Single-write L0A at full width, resident A and two B slots",1,1,738,25,1e1ee50c6fb5cf66aa98090660dbcc6db3d80f2ae3abfa7323cc48863451cfee,0,0,0,0,0,0,0,5,0,1,0,0,0,1,0,0
+ZKMO,ZKO,Full-width L0A on dense layers with output projection schedule,1,1,738,27,16d6c83b4714d7564c74b58931b8d4a4b79df14ffa22d5e343c3a926792c1d2f,0,0,0,0,0,0,0,13,0,1,0,0,0,1,0,0
+ZKO,ZKA2,K2 conditional on ZKA2. O only,1,1,738,27,371e76499cccedae76a07f0b26d8a2dd669c9fbe89d4f6ab6a01482a9fa89f18,0,0,0,0,0,0,0,10,0,1,0,0,0,1,0,0
+ZKQ,ZKA2,K2 conditional on ZKA2. Q/K/V only,1,1,738,28,101ef845c4834fe85c13f6046144bdb45f2c6426084879896a2864e35089e23a,0,0,0,0,0,0,0,18,0,1,0,0,0,1,0,0
+ZKS2,ZTP,K1 split A and 2 B stages. F shape control,1,1,738,25,653a4696c879502cf3e747bbf2020ea85829f8e872f56dca3db8a9137f3a17cf,0,0,0,0,0,0,0,1,0,1,0,0,0,1,0,0
+ZKS3,ZTP,K1 split A and 3 B stages. F shape control,1,1,738,25,e90f152eaf058a239a6f496c949e7c0f6a8720a7d83edad9c12a3976bad871bb,0,0,0,0,0,0,0,3,0,1,0,0,0,1,0,0
+ZKX,ZKA2,K2 conditional on ZKA2. both O and Q/K/V,1,1,738,30,fb8755b8c32a7c2a9de5c0b16e82a94bb620a1a8a1cf81a4cf19f2a75039b846,0,0,0,0,0,0,0,26,0,1,0,0,0,1,0,0
+ZLG,,ZB with the F6 mapping of the permitted CPUs,1,1,739,16,da56156b10e49baea3a5567f07cce317251f8e7a85b1bce6cf5e1e3573134b4a,1,0,0,0,0,1,0,0,0,1,0,0,0,1,0,0
+ZLMG,ZKA2,Unranked readout of logical MIX assignment on K1,1,1,739,26,a0fc0012252f974133440416fa55575c090cef640986fc0a5b32681dbef05120,0,0,0,4,0,0,0,2,0,1,0,0,0,1,0,0
+ZLMP,ZDP,Unranked readout of logical MIX assignment on the one-shot board,1,1,740,27,f215de4dd7dbecc70a5c65598c2c1521b72af389b46a331bbc216f4dbd7d7bcb,0,0,0,4,0,0,2,2,0,1,0,0,0,1,0,0
+ZM1,,Private ordered preparation on the first helper,1,1,740,17,78486056541fb59ea895c560aa0e95ce309b06d64c59e0b6947c6aa6f801e238,1,0,0,0,0,0,0,0,3,1,0,0,0,1,0,0
+ZM2,,Private ordered preparation with cancelable g-2 credit,1,1,740,17,522225b17196b7b6a04ba4e4ecd1248437828a6daf8bc135f0b93e9b6427c65e,1,0,0,0,0,0,0,0,4,1,0,0,0,1,0,0
+ZMD1,ZWDM,L3-only final flush of materializer timing stream on ZWDM,1,1,744,24,54d6f2f096423b7a69914f919cb4b6812898924f9c1b801a831acdbc108325b5,1,0,5,7,0,0,64,2,3,1,1,0,0,1,0,0
+ZMD2,ZWD2,L3-only final flush of materializer timing stream on ZWD2,1,1,744,24,652809bfb3e27b999d078996eedff3330b9d48b745556aa7fe3187d09a721ee5,1,0,5,7,0,0,64,2,5,1,1,0,0,1,0,0
+ZMG1,ZWM1,L3-only final flush of materializer timing stream on ZWM1,1,1,744,24,fac99d12c8b0d5ad65fcd63cfcc9b248ee94c2a4d5f08186cb57daf2a37ddd18,1,0,5,7,0,0,0,2,3,1,1,0,0,1,0,0
+ZMG2,ZWM2,L3-only final flush of materializer timing stream on ZWM2,1,1,744,24,ec8203ca0a7ff0a562a1661754c96ebb594ba2eeff705948adef311fc5f1e80f,1,0,5,7,0,0,0,2,5,1,1,0,0,1,0,0
+ZMH,,"Hold acquired graph, ascending queue, four entries per slice",1,1,740,17,01fb3ca8811b579c5bbeec03528bc84f850021b99ccae6adcb7a9bb2eb61e2cd,1,0,0,0,0,0,0,0,1,1,0,0,0,1,0,0
+ZMK,ZM1,Same ordered slices with K1 on dedicated M,1,1,740,30,7e281da3a1287d7b39375b9a1b8285e4a78e77d9c6a693d8f7986a6c2cebea88,1,0,0,0,0,0,0,2,3,1,0,0,0,1,0,0
+ZMS,,"Hold acquired graph, ascending queue, first 12 then 32",1,1,740,17,169bfed6897c0b50c1175db75217d8da0fb89ab7f116b68eab66a3b794f16550,1,0,0,0,0,0,0,0,2,1,0,0,0,1,0,0
+ZMV1,ZWEM1,L3-only final flush of materializer timing stream on ZWEM1,1,1,746,26,5bb7924133592206fb7facf714e6a6aa0acd8858f532649c47412e665a65ca61,1,0,5,7,0,0,32,2,3,1,1,0,0,1,0,0
+ZMV2,ZWEM2,L3-only final flush of materializer timing stream on ZWEM2,1,1,746,26,352d431e7a831b1bd33825e40309c7f39fd38b7f00047bcdbf21fb49f797451e,1,0,5,7,0,0,32,2,5,1,1,0,0,1,0,0
+ZMX1,ZWED,L3-only final flush of materializer timing stream on ZWED,1,1,746,26,9f681dfadc23abcfb25252bfae8b18b324bc0c864c5597bcfcfaa72368025e0c,1,0,5,7,0,0,96,2,3,1,1,0,0,1,0,0
+ZMX2,ZWED2,L3-only final flush of materializer timing stream on ZWED2,1,1,746,26,d109ae4bcf16f0e3cbd456b9c43d76e6ea0d3980c082e0e6cab16af3bcee24b5,1,0,5,7,0,0,96,2,5,1,1,0,0,1,0,0
+ZP0,,"Identical compilation context, disabled controller",1,1,740,17,0990b9151279befedfa09c4e421990cd8c97aced68f4891da7f382ef2a1eeb87,1,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0
+ZPK,ZP0,M/T switch-off image with K1,1,1,740,30,539b523421189703c34d37727a54e2e81fb0aef2ee3f75b61ca4dbd84bbb0e2e,1,0,0,0,0,0,0,2,0,1,0,0,0,1,0,0
+ZQB,ZB,Independent CPU counter companion to ZB. Not admissible for ranking.,1,1,740,17,26a964215098b65e79d74cc641a034d24f5a6d3c8e9cc7a318c50a0f15793ed3,1,0,0,2,0,0,0,0,0,1,0,0,0,1,0,0
+ZQDC,ZDC,Independent CPU counter companion to ZDC. Not admissible for ranking.,1,1,740,27,18340448490063f01a3afa4070b8185df3f01b671f37afc06903ada68ef27f1d,0,0,0,2,0,0,1,2,0,1,0,0,0,1,0,0
+ZQDP,ZDP,Independent CPU counter companion to ZDP. Not admissible for ranking.,1,1,740,27,46e2cde33b71fb72f1639b6566f0179c1b7153a5bc2d450b9b52bc6e9b1beece,0,0,0,2,0,0,2,2,0,1,0,0,0,1,0,0
+ZQE,ZKA2,One immutable self-checking descriptor prefix with native graph,1,1,740,27,1c82c82c9244bdde7d7aa2d9ed280ee80b50ae56f5ea518ae03bf7d84e404e90,0,0,0,0,0,0,32,2,0,1,0,0,0,1,0,0
+ZQF,F,Independent CPU counter companion to F. Not admissible for ranking.,1,1,737,7,13c1719f8de94c06c869a98cc77793c69422b1a1e0eba04d6dd3a9b6332ffebe,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+ZQFF,F,Independent CPU counter companion to F. Not admissible for ranking.,1,1,737,7,beaa477afbd46b933096ef56dd440803308e3535f62cb3a13d20ed8740cd5774,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+ZQFX,ZFX,Independent CPU counter companion to ZFX. Not admissible for ranking.,1,1,739,13,1ba4e3b8f3da6ad2dfe06e32e27f334a48e6217bcc823a6b1c48db2f0f9ec34c,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0
+ZQIS,ZIS,Independent CPU counter companion to ZIS. Not admissible for ranking.,1,1,740,17,194388a2c8d9a9d7686d90a2f5755be7b31673eba122bc6c06764fae48349050,1,0,0,2,1,0,0,0,0,1,0,0,0,1,0,0
+ZQKA,ZKA2,Independent CPU counter companion to ZKA2. Not admissible for ranking.,1,1,739,26,0f82157c5372ebffaa33f6e27ca4b0aed787f43ffd48f5e52e7bb8db29507cd2,0,0,0,2,0,0,0,2,0,1,0,0,0,1,0,0
+ZQM1,ZM1,Independent CPU counter companion to ZM1. Not admissible for ranking.,1,1,741,18,e4188c518a17f8133e39b92d0f94ee6baeaed466917799019eb790167cc7d7e4,1,0,0,2,0,0,0,0,3,1,0,0,0,1,0,0
+ZQM2,ZM2,Independent CPU counter companion to ZM2. Not admissible for ranking.,1,1,741,18,ab0b980cc7ae959a5cc8c83ba3c31312958070df55ca2305ef8495b45d489a80,1,0,0,2,0,0,0,0,4,1,0,0,0,1,0,0
+ZQMH,ZMH,Independent CPU counter companion to ZMH. Not admissible for ranking.,1,1,741,18,9a5c5715dc697bf7d9821c15049cb0516ab09d6efefaee3cc76f1baafc8ae9be,1,0,0,2,0,0,0,0,1,1,0,0,0,1,0,0
+ZQMS,ZMS,Independent CPU counter companion to ZMS. Not admissible for ranking.,1,1,741,18,411e9bdf36e4ba76f1b0783296e437fbb27c03ee8e00442a526a7cb2bf8c358e,1,0,0,2,0,0,0,0,2,1,0,0,0,1,0,0
+ZQP0,ZP0,Independent CPU counter companion to ZP0. Not admissible for ranking.,1,1,741,18,71e4da2bfb248cb89e699cbcdb92f25022cb4a79733ddcb20987ceb067160daa,1,0,0,2,0,0,0,0,0,1,0,0,0,1,0,0
+ZQPB,ZP0,Independent CPU counter companion to ZP0. Not admissible for ranking.,1,1,741,18,930cabe1cf4e97398cb4eff1a72d39628c70613bb53c03a23610f75b081105a3,1,0,0,2,0,0,0,0,0,1,0,0,0,1,0,0
+ZQPH,ZKA2,"Localize, topology and materialization attribution only. No ranking.",1,1,739,26,9a066f493f3d9a68f3df9c0f49d868a058817c0df3b255a360c6029dae10703e,0,0,0,2,0,0,0,2,0,1,0,0,0,1,0,0
+ZQT1,ZT1,Independent CPU counter companion to ZT1. Not admissible for ranking.,1,1,741,18,b4d55eabaef4fd3e48e25b29c9d0ec4c718e6c39920e228dbc9a1c3a99664023,1,0,0,2,0,0,0,0,0,1,0,0,1,1,0,0
+ZQT2,ZT2,Independent CPU counter companion to ZT2. Not admissible for ranking.,1,1,741,18,e928cd4719dcddbfb88defbfb132211239e872bff07989148a395efd5e952c54,1,0,0,2,0,0,0,0,0,1,0,0,2,1,0,0
+ZQTI,ZTI,Independent CPU counter companion to ZTI. Not admissible for ranking.,1,1,741,18,431afc7483b477c240496c64fd41394cbac167d8b388e35af88fbebd6739c352,1,0,0,2,0,0,0,0,0,1,0,0,3,1,0,0
+ZQTP,ZTP,Independent CPU counter companion to ZTP. Not admissible for ranking.,1,1,739,13,510f501fe679aa7eabc01309fc8a4386b90f3a1a31672a5f0c2815b389558d88,0,0,0,2,0,0,0,0,0,1,0,0,0,1,0,0
+ZQW1,ZW1,Independent CPU counter companion to ZW1. Not admissible for ranking.,1,1,744,21,dfb18278c876ef00bb42bd68515e5f29e401a473d0891fb64da157dfb26b742c,1,0,3,2,0,0,0,0,0,1,1,0,0,1,0,0
+ZQW2,ZW2,Independent CPU counter companion to ZW2. Not admissible for ranking.,1,1,744,21,4f906d31441116cde720b1e59ab0ad138beab4123bbc37ad80b3a3ba37457b07,1,0,5,2,0,0,0,0,0,1,1,0,0,1,0,0
+ZQWC,ZWC,Independent CPU counter companion to ZWC. Not admissible for ranking.,1,1,744,21,86b9f656ced62f8286f375c0067ac251b349023a1856d9e99d55131f6066c013,1,0,4,2,0,0,0,0,0,1,1,0,0,1,0,0
+ZR,ZKA2,All 48 RoPE lanes with exact modulo partition,1,1,738,27,0e1dad17bd6152e7972e8a2bec3fc4a35ab33514ccfc73419986f01bb2c7811e,0,0,0,0,0,0,0,2,0,1,0,0,0,1,2,0
+ZRT,,"Broute, exclusive range CAS on the verified roots",1,1,738,12,3d88d1bba92323b62c0b6d3e4665c75c706a5e57e01c46e6e06238aa5c31b400,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0
+ZSK,ZP0,Same ordered slices with K1 on S,1,1,740,30,ddf9d62eae0aaebc107ae84aa22237239fd14bcefd3b29232721c285976fbd88,1,0,0,0,0,0,0,2,2,1,0,0,0,1,0,0
+ZT1,,Waiter delegation on the second helper,1,1,740,17,f9a4bcb7340974025028929b70977025be939ec27682ac960272d85f723b653a,1,0,0,0,0,0,0,0,0,1,0,0,1,1,0,0
+ZT2,,Separate external waiter and private cyclic graph scan,1,1,740,17,7f628b30cc3344b8e34f20f7e8c9df324254bca7ba67dff27c7bfe294d2a31f3,1,0,0,0,0,0,0,0,0,1,0,0,2,1,0,0
+ZTI,,No-change ED with a read-only heartbeat on the second helper,1,1,740,17,af2e1bbb74a9b36112d599ffc404ccd6b8cb9023fccee5543440f59ff21b975d,1,0,0,0,0,0,0,0,0,1,0,0,3,1,0,0
+ZTO,ZTP,Topology-only control for the route x topology interaction before composition,1,1,738,12,1c6623e1c7a5238152b7f8d35972a136c77d74bd9dd8d0d1807fc18749f5262e,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0
+ZTP,,"Btop, per-reader immutable CSR on a repeated definition",1,1,738,12,f4310440f14fab374580bb36707006978d2452eaa64cf214f3c340348147e006,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0
+ZU0,,U00 uncut W0. Same-row single jobs through native queues,1,1,743,20,e31aaffc9af6b4512838f66a79ea62a83f2488ac4247d982fc606c8d3bfe611f,1,0,0,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZW1,,Retimed projection released per band,1,1,743,20,9292fba533a5f783a36457d15b25a317d8ebe84ca278d7e6d3a404212a17540c,1,0,3,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZW2,,Gated root staging on certified shell placement,1,1,743,20,f6f8667fa1d4c50c835b6f79560e12a60d0180e4bc63617e2ff71bfe1071cfb8,1,0,5,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZWB,,Retimed projection waits for all residual bands,1,1,743,20,20c26771ed617ee125d79cf742e256303539c12a197899295c58c6567425adb5,1,0,2,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZWC,,W1 with placement and sealing only,1,1,743,20,bd5b5bc56415f1d32cd18809ec1c94cc7c81a5fedd92d913af133c8348437aba,1,0,4,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZWD2,ZWK,Deferred topology materialization on two W2 preparers,1,1,743,23,d92d358cf44de012f19330ddbbff4984fe1b33adbf9f665005bc716749b44d96,1,0,5,0,0,0,64,2,5,1,1,0,0,1,0,0
+ZWDM,ZWK,Deferred topology materialization on one ordered W2 preparer,1,1,743,23,68b1590a0f0f2ee68af7ba3abbf0b79da96dba3ca6b6c2e5540ae0f59f578367,1,0,5,0,0,0,64,2,3,1,1,0,0,1,0,0
+ZWDS,ZWK,Defer the W2 walk to the in-order scheduler preparing each graph,1,1,743,23,7be0f56c4d35ff268994c5b623682f8f74e33b9c27fd5be20849764b1b260ff7,1,0,5,0,0,0,64,2,2,1,1,0,0,1,0,0
+ZWE,ZWK,Three immutable self-checking descriptor prefixes with W2,1,1,745,25,2ed4264596ff107af8ca553f5e8cd3504bd45c0a6f2165d8849ca508569869d4,1,0,5,0,0,0,32,2,0,1,1,0,0,1,0,0
+ZWED,ZWK,Deferred certified binding on one W2 preparer,1,1,745,25,bef8c07c26fcd1711f244ef1cdb0851c06ba63ac5fcdb19e242ca5ab2bd8909e,1,0,5,0,0,0,96,2,3,1,1,0,0,1,0,0
+ZWED2,ZWK,Deferred certified binding on both W2 preparers,1,1,745,25,2daa5115482255a10ba62723ab8030f8e319bc6673d13ffba859e121f01fc155,1,0,5,0,0,0,96,2,5,1,1,0,0,1,0,0
+ZWEDS,ZWK,Defer the W2 certified walk to the in-order scheduler preparing each graph,1,1,745,25,6e96847b2dc6badacb1fe19a8736b4d33221d07678deda41030e7d5ab37c80f0,1,0,5,0,0,0,96,2,2,1,1,0,0,1,0,0
+ZWEM1,ZWK,One ordered preparer plus certified upfront W2 startup,1,1,745,25,6f17682d8503445c7ffd8566fa7b43570717ea48b10d711f375df3b67aedc8e3,1,0,5,0,0,0,32,2,3,1,1,0,0,1,0,0
+ZWEM2,ZWK,Two striped preparers plus certified upfront W2 startup,1,1,745,25,7d2ee4d2b6aa23c1079bcb3fc964d3761a8030639e1bc2209b1249cb57632980,1,0,5,0,0,0,32,2,5,1,1,0,0,1,0,0
+ZWES2,ZWK,Ordered slices on S with prechecked descriptor prefixes,1,1,745,25,9576d699409e00097aba5563703d6b299c0ca2082b80b1cbcdf51e2219aa14bc,1,0,5,0,0,0,32,2,2,1,1,0,0,1,0,0
+ZWH,ZWK,W2 K1 with replay of host graph recording,1,1,743,23,2a98d1d4cba801f8bcca218c84963686f85a83874fe9257f3755c520193ab04c,0,0,5,0,0,0,0,2,0,1,1,0,0,1,0,0
+ZWHL,ZWK,"W2 K1 with host replay, delayed lifetime",1,1,743,25,374e593f333955e7792f423421af9404afab8a95e1f58a9867091bc08c76b97e,0,0,5,0,0,0,4,2,0,1,1,0,0,1,0,0
+ZWK,ZW2,K1 conditioned on the W2 cross-shell cut,1,1,743,23,81666cb4dad4548ab024be0a92808f08deb187f0008940b944366d3fa0c84d63,1,0,5,0,0,0,0,2,0,1,1,0,0,1,0,0
+ZWKL,ZWK,W2 K1 with lazy entry lifetime,1,1,743,25,db27b17c02413b1c46c8a8c594453ee0b26285e976f7997166f3d14f08a48bc8,1,0,5,0,0,0,4,2,0,1,1,0,0,1,0,0
+ZWL,ZW2,Retain W2 and K1 but require every exit before any next projection,1,1,743,23,9a532401d395459d39d1315f16c1299c0e6e9ccc44bebe5c178a73e84e7c77bb,1,0,5,0,0,0,16,2,0,1,1,0,0,1,0,0
+ZWM,ZWK,W2 with single-write L0A on 255 blocks per layer,1,1,743,23,f0867ffca77e284130e6953a218abf9a2a12a9c4676dc95bfceba351082f5551,1,0,5,0,0,0,0,5,0,1,1,0,0,1,0,0
+ZWM1,ZWK,One ordered preparer on W2,1,1,743,23,2c89e884345bef723deaa0096e8505bd4d8037c099d4938ab764ebbab0693226,1,0,5,0,0,0,0,2,3,1,1,0,0,1,0,0
+ZWM2,ZWK,Two ordered preparers on W2 striped by graph,1,1,743,23,a0dcf42d50aa09c3dbd9b36e18910520fe995aaaaba1fc9f1f86c349034d3a48,1,0,5,0,0,0,0,2,5,1,1,0,0,1,0,0
+ZWMO,ZWK,W2 with both output projection and wide left write,1,1,743,24,f4e4f61656d774607f709431298e885889355de84774880a045abcf93408ff91,1,0,5,0,0,0,0,13,0,1,1,0,0,1,0,0
+ZWO,ZWK,W2 plus output projection schedule,1,1,743,24,44e9798cf682d09ab80ee736462350b892a7590ec82b3602aaa7bdb471e548bb,1,0,5,0,0,0,0,10,0,1,1,0,0,1,0,0
+ZWS,,"Same layer, split QKV and residual, without moving the cut",1,1,743,20,8dfcc7e5c7ec3e5640c99dd5a242f270704f687af1335fdf9e5fb4a678ce37e7,1,0,1,0,0,0,0,0,0,1,1,0,0,1,0,0
+ZWS1,ZWK,One graph until finished in scheduler order with original four-record slices,1,1,743,23,5e7fe935ceee08819482620a9780b1b8385ddf0cb110cfd206442702c8b5bc95,1,0,5,0,0,0,0,2,1,1,1,0,0,1,0,0
+ZWS2,ZWK,Ordered 12/32 slices on ordinary schedulers W2,1,1,743,23,fe4227fb60131403a5069d84346abc59db498e2cda0151580933335a568d058c,1,0,5,0,0,0,0,2,2,1,1,0,0,1,0,0
+ZX1,,Full interaction. Unthrottled ordered Prep and waiter Tail,1,1,740,17,03d0e48f35ad0294203a5c8e09bafebc80186d569b14dcb3855a2651f6e6d8e4,1,0,0,0,0,0,0,0,3,1,0,0,1,1,0,0
+ZX2,,Full interaction. Credit Prep and scanning Tail,1,1,740,17,f72d5f4b1d7f49f460e0b67741a9703252695b6a26774bb4952068f0304dadaf,1,0,0,0,0,0,0,0,4,1,0,0,2,1,0,0
+ZXI,,"128B control spacing, same interaction as ZX1",1,1,740,17,88e5ddc7dbc4a585ecee9416ad9692bea18d0694250489c58e4f0a7c86176d1a,1,0,0,0,1,0,0,0,3,1,0,0,1,1,0,0
+ZY,,Only dynamic 69 cells per layer,1,1,745,22,b44a1973f217a12ff43ae2c0f0e6fd32fb66467919bdf027b0c9a4e117ee6446,1,0,0,0,0,0,0,0,0,1,1,0,0,1,0,1

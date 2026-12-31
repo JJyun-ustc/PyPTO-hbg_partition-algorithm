@@ -1,0 +1,744 @@
+/*
+ * Copyright (c) PyPTO Contributors.
+ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+ * CANN Open Software License Agreement Version 2.0 (the "License").
+ * Please refer to the License for details. You may not use this file except in compliance with the License.
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+ * See LICENSE in the root of the software repository for the full text of the License.
+ * -----------------------------------------------------------------------------------------------------------
+ */
+
+#include "runtime.h"
+#include "orchestration_api.h"
+#include "host_build_graph/v3_layout.h"
+#include "host_build_graph/v3_config.h"
+#if V3_CACHE
+#include "host_build_graph/v3_archive.h"
+#endif
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+
+namespace {
+
+using HbgTensor = simpler::hbg::Tensor;
+constexpr uint64_t kScratchAlignmentBytes = 1024;
+constexpr uint32_t kBfloat16ScratchElements = 524288;
+constexpr uint32_t kFloat32ScratchElements = 918016;
+constexpr uint32_t kLayers = 40;
+constexpr uint32_t kBatch = 16;
+constexpr uint32_t kHidden = 5120;
+constexpr uint32_t kIntermediate = 17408;
+constexpr uint32_t kKvWidth = 1024;
+constexpr uint32_t kCacheRowsPerPage = 128 * 8;
+constexpr uint32_t kBandWidth = 1024;
+constexpr uint32_t kProjectionWidth = 512;
+constexpr int32_t kNextWeightIndex = 22;
+constexpr uint8_t kBands = kHidden / kBandWidth;
+constexpr uint8_t kDownSplits = kIntermediate / kBandWidth;
+constexpr std::array<int32_t, 3> kProjectionKernels{6, 9, 10};
+constexpr std::array<uint8_t, 3> kProjectionTiles{
+    kHidden / kProjectionWidth, kKvWidth / kProjectionWidth, kKvWidth / kProjectionWidth
+};
+
+static_assert(kBands == 5 && kDownSplits == 17);
+static_assert(kBands * kBandWidth == kHidden && kDownSplits * kBandWidth == kIntermediate);
+static_assert(kProjectionTiles[0] * kProjectionWidth == kHidden && kProjectionTiles[1] * kProjectionWidth == kKvWidth);
+static_assert(kProjectionTiles[2] * kProjectionWidth == kKvWidth);
+static_assert(kBfloat16ScratchElements == kBatch * (3 * kHidden + kIntermediate));
+static_assert(
+    kFloat32ScratchElements ==
+    kBatch * (4 * kHidden + 2 * kKvWidth + 2 * kIntermediate) + 2 * kScratchAlignmentBytes / sizeof(float)
+);
+
+enum class Phase : uint8_t { Prefix, Body, Final };
+constexpr bool kProjectAhead = V3_CUT>=2;
+constexpr bool kInitAhead = kProjectAhead;
+struct Frame {
+    Phase phase;
+    bool has_current,has_next;
+    uint32_t current,next;
+};
+struct Pipeline {
+    static constexpr uint32_t shells(uint32_t n) {return n+uint32_t(kProjectAhead);}
+    static constexpr Frame frame(uint32_t shell,uint32_t n) {
+        if(kProjectAhead && !shell)return {Phase::Prefix,false,true,0,0};
+        uint32_t i=shell-uint32_t(kProjectAhead), nxt=i+1<n?i+1:i;
+        return {kProjectAhead && i==n-1?Phase::Final:Phase::Body,true,nxt!=i,i,nxt};
+    }
+};
+constexpr Pipeline kPipeline{};
+struct DecodeConfig final : simpler::hbg::ConfigBase {
+    explicit DecodeConfig(Phase v):phase(v){}
+    Phase phase;
+    uint64_t hash() const {return simpler::hbg::config_hash(static_cast<uint32_t>(phase));}
+    bool operator==(const DecodeConfig &b) const {return phase==b.phase;}
+};
+void bind_program(GraphTaskArgs &q, Phase phase) {
+#if V3_CACHE
+    static hbg3::Archive intro(1),middle(2),last(3);
+    q.v3_archive=phase==Phase::Prefix?&intro:(phase==Phase::Body?&middle:&last);
+#else
+    (void)q;(void)phase;
+#endif
+}
+class ScratchArena {
+public:
+    explicit ScratchArena(const simpler::hbg::Tensor &storage) :
+        storage_(storage) {}
+
+    simpler::hbg::Tensor allocate(const TensorCreateInfo &create_info) {
+        always_assert(create_info.dtype == storage_.dtype);
+        const uint64_t element_size = get_element_size(storage_.dtype);
+        const uint64_t alignment = kScratchAlignmentBytes / element_size;
+        cursor_ = (cursor_ + alignment - 1) / alignment * alignment;
+        const uint64_t tensor_elements = create_info.buffer_size_bytes() / element_size;
+        const uint64_t aligned_elements = (tensor_elements + alignment - 1) / alignment * alignment;
+        always_assert((cursor_ + aligned_elements) * element_size <= storage_.buffer.size);
+
+        simpler::hbg::Tensor tensor;
+        init_tensor_from_create_info(
+            tensor, create_info, reinterpret_cast<void *>(static_cast<uintptr_t>(storage_.buffer.addr)),
+            storage_.buffer.size
+        );
+        tensor.owner_task_id = storage_.owner_task_id;
+        tensor.start_offset = storage_.start_offset + cursor_;
+        cursor_ += aligned_elements;
+        return tensor;
+    }
+
+private:
+    const simpler::hbg::Tensor &storage_;
+    uint64_t cursor_{0};
+};
+
+HbgTensor layer_view(const HbgTensor &tensor, uint32_t layer, uint32_t rows) {
+    const uint32_t offsets[2] = {layer * rows, 0};
+    const uint32_t shapes[2] = {rows, tensor.shapes[1]};
+    return tensor.view(shapes, offsets);
+}
+
+// Compare each *actual* external view to the independent source identity.
+// This includes layers whose compiled, address-free template was reused.
+bool checked_slice(const HbgTensor &actual, const HbgTensor &src, unsigned layer, unsigned rows) {
+    return layer < kLayers && actual.buffer.addr == src.buffer.addr &&
+           actual.start_offset == src.start_offset + static_cast<uint64_t>(layer) * rows * src.strides[0] &&
+           actual.ndims == 2 && actual.dtype == src.dtype && actual.shapes[0] == rows &&
+           actual.shapes[1] == src.shapes[1] && actual.strides[0] == src.strides[0] &&
+           actual.strides[1] == src.strides[1] && actual.strides[1] == 1;
+}
+
+// Both Graph bodies reserve the aligned row of RMS reciprocals ahead of the FP32 accumulators.
+struct ProjectionScratch {
+    explicit ProjectionScratch(ScratchArena &arena) {
+        const uint32_t rms_shape[] = {kBatch, 1};
+        const uint32_t q_shape[] = {kBatch, kHidden};
+        const uint32_t kv_shape[] = {kBatch, kKvWidth};
+        inv_rms = arena.allocate(TensorCreateInfo(rms_shape, 2, DataType::FLOAT32));
+        output[0] = arena.allocate(TensorCreateInfo(q_shape, 2, DataType::FLOAT32));
+        output[1] = arena.allocate(TensorCreateInfo(kv_shape, 2, DataType::FLOAT32));
+        output[2] = arena.allocate(TensorCreateInfo(kv_shape, 2, DataType::FLOAT32));
+    }
+
+    HbgTensor inv_rms;
+    std::array<HbgTensor, 3> output;
+};
+
+using ProjectionSeeds = std::array<TaskId, 3>;
+using ResidualTasks = std::array<TaskId, kBands>;
+using DownTasks = std::array<TaskId, kBands * kDownSplits>;
+
+ProjectionSeeds submit_seeds(const ProjectionScratch &scratch, TaskId last_reader) {
+    CoreTaskArgs q;
+    q.add_inout(scratch.output[0]);
+    if (last_reader.is_valid()) q.set_dependencies(&last_reader, 1);
+    q.set_allow_early_resolve(true);
+    const TaskId q_id = rt_submit_aiv_task(5, q).task_id();
+
+    CoreTaskArgs kv;
+    kv.add_inout(scratch.output[1], scratch.output[2]);
+    if (last_reader.is_valid()) kv.set_dependencies(&last_reader, 1);
+    const TaskId kv_id = rt_submit_aiv_task(7, kv).task_id();
+    return {q_id, kv_id, kv_id};
+}
+
+// Exactly the same scratch partition is bound in prologue, steady and drain.
+// MIX reads each group from the preceding shell or its own local prefix.
+// The arena prefix can be recycled only after the corresponding last reader.
+struct Prefix {
+    Prefix(ScratchArena &bf16, ScratchArena &fp32) : projection(fp32) {
+        const uint32_t query_shape[] = {kBatch * kHidden / 128, 128};
+        const uint32_t hidden_shape[] = {kBatch, kHidden};
+        const uint32_t ff_shape[] = {kBatch, kIntermediate};
+        query = bf16.allocate(TensorCreateInfo(query_shape, 2, DataType::BFLOAT16));
+        attention = bf16.allocate(TensorCreateInfo(hidden_shape, 2, DataType::BFLOAT16));
+        down = fp32.allocate(TensorCreateInfo(hidden_shape, 2, DataType::FLOAT32));
+        gate = fp32.allocate(TensorCreateInfo(ff_shape, 2, DataType::FLOAT32));
+        up = fp32.allocate(TensorCreateInfo(ff_shape, 2, DataType::FLOAT32));
+        output = fp32.allocate(TensorCreateInfo(hidden_shape, 2, DataType::FLOAT32));
+    }
+    ProjectionScratch projection;
+    HbgTensor query, attention, down, gate, up, output;
+};
+
+using PrefixTasks = std::array<TaskId, 3>;
+
+PrefixTasks prime(const Prefix &buf, const HbgTensor &hidden, const ResidualTasks *after = nullptr) {
+    CoreTaskArgs attn, rms, mlp;
+    attn.add_inout(buf.attention);
+    rms.add_input(hidden);
+    rms.add_inout(buf.projection.inv_rms);
+    mlp.add_inout(buf.down, buf.gate, buf.up, buf.output);
+    for (auto *task : {&attn, &rms, &mlp}) {
+        if (after) task->set_dependencies(after->data(), kBands);
+        task->set_allow_early_resolve(true);
+    }
+    return {rt_submit_aiv_task(8, mlp).task_id(), rt_submit_aiv_task(4, rms).task_id(),
+            rt_submit_aiv_task(3, attn).task_id()};
+}
+
+// Full grids produce the first iteration and any cut with no Q/K/V advance.
+PrefixTasks full_projection(
+    const ProjectionScratch &scratch, const HbgTensor &normed, const GraphTaskArgs &args, int32_t weight_index
+) {
+    const ProjectionSeeds seeds = submit_seeds(scratch, TaskId::invalid());
+    PrefixTasks tasks{};
+    for (uint32_t p = 0; p < kProjectionKernels.size(); ++p) {
+        CoreTaskArgs projection;
+        projection.add_inout(scratch.output[p]);
+        projection.add_input(normed, args.tensor(weight_index + p).ref());
+        projection.add_scalar(int64_t{0});
+        projection.set_dependencies(&seeds[p], 1);
+        projection.launch_spec.set_block_num(kBands * kProjectionTiles[p]);
+        projection.set_allow_early_resolve(true);
+        tasks[p] = rt_submit_aic_task(kProjectionKernels[p], projection).task_id();
+    }
+    return tasks;
+}
+
+void projection_prologue(const GraphTaskArgs &args) {
+    ScratchArena fp32(args.tensor(4).ref()), bf16(args.tensor(5).ref());
+    const Prefix prefix(bf16, fp32);
+    SIMPLER_SCOPE(ScopeMode::MANUAL) {
+        if constexpr (kInitAhead) prime(prefix, args.tensor(6).ref());
+        if constexpr (kProjectAhead) full_projection(prefix.projection, args.tensor(0).ref(), args, 1);
+    }
+}
+
+HbgTensor band_view(const HbgTensor &tensor, uint8_t band) {
+    const uint32_t start = band * kBandWidth;
+    return tensor.slice(1, start, start + kBandWidth);
+}
+
+ResidualTasks submit_residuals(
+    const HbgTensor &down, const HbgTensor &post, const HbgTensor &hidden, const HbgTensor &gamma,
+    const HbgTensor &normed, const DownTasks &contributions
+) {
+    ResidualTasks ready{};
+    for (uint8_t c = 0; c < kBands; ++c) {
+        const auto down_band = band_view(down, c);
+        const auto post_band = band_view(post, c);
+        const auto hidden_band = band_view(hidden, c);
+        const auto gamma_band = band_view(gamma, c);
+        const auto normed_band = band_view(normed, c);
+        CoreTaskArgs residual;
+        residual.add_input(down_band, post_band);
+        residual.add_inout(hidden_band);
+        residual.add_input(gamma_band);
+        residual.add_inout(normed_band);
+        residual.add_scalar(int64_t{0});
+        residual.launch_spec.set_block_num(1);
+        residual.set_dependencies(&contributions[c * kDownSplits], kDownSplits);
+        residual.set_allow_early_resolve(true);
+        ready[c] = rt_submit_aiv_task(35, residual).task_id();
+    }
+    return ready;
+}
+
+
+// Band c covers flattened block IDs c,c+5,... . The physical remap is
+// performed only after the device has verified the exact graph shape.
+using ProjectionTiles = std::array<TaskId,15>;
+ProjectionTiles submit_projection_tiles(
+    const ProjectionScratch &scratch, const HbgTensor &normed, const GraphTaskArgs &args,
+    const ProjectionSeeds &seed, const ResidualTasks *ready
+){
+    ProjectionTiles result{};
+    for(unsigned p=0;p<3;++p){
+        const auto &weight=args.tensor(kNextWeightIndex+p).ref();
+        for(unsigned c=0;c<kBands;++c){
+            CoreTaskArgs command;
+            command.add_inout(scratch.output[p]);
+            command.add_input(normed,weight);
+            command.add_scalar(int64_t{0});
+            command.launch_spec.set_block_num(kProjectionTiles[p]);
+            std::array<TaskId,6> deps{};
+            deps[0]=seed[p];
+            int n=1;
+            if(ready){
+                if constexpr(V3_CUT==2 || ((V3_PASS&16) && V3_CUT==5)){
+                    for(const auto &id:*ready)deps[n++]=id;
+                }else deps[n++]=(*ready)[c];
+            }
+            command.set_dependencies(deps.data(),n);
+            command.set_allow_early_resolve(true);
+            result[p*kBands+c]=rt_submit_aic_task(kProjectionKernels[p],command).task_id();
+        }
+    }
+    return result;
+}
+
+}  // namespace
+
+extern "C" {
+
+__attribute__((visibility("default"))) OrchestrationConfig aicpu_orchestration_config(const ChipTaskArgs &orch_args) {
+    (void)orch_args;
+    return OrchestrationConfig{
+        .expected_arg_count = 20,
+    };
+}
+
+__attribute__((visibility("default"))) void aicpu_orchestration_entry(const ChipTaskArgs &orch_args) {
+    // External tensors
+    const simpler::hbg::Tensor &ext_hidden_states = orch_args.tensor(0).ref();
+    const simpler::hbg::Tensor &ext_input_rms_weight = orch_args.tensor(1).ref();
+    const simpler::hbg::Tensor &ext_wq = orch_args.tensor(2).ref();
+    const simpler::hbg::Tensor &ext_wk = orch_args.tensor(3).ref();
+    const simpler::hbg::Tensor &ext_wv = orch_args.tensor(4).ref();
+    const simpler::hbg::Tensor &ext_q_norm_weight = orch_args.tensor(5).ref();
+    const simpler::hbg::Tensor &ext_k_norm_weight = orch_args.tensor(6).ref();
+    const simpler::hbg::Tensor &ext_seq_lens = orch_args.tensor(7).ref();
+    const simpler::hbg::Tensor &ext_block_table = orch_args.tensor(8).ref();
+    const simpler::hbg::Tensor &ext_slot_mapping = orch_args.tensor(9).ref();
+    const simpler::hbg::Tensor &ext_rope_cos = orch_args.tensor(10).ref();
+    const simpler::hbg::Tensor &ext_rope_sin = orch_args.tensor(11).ref();
+    const simpler::hbg::Tensor &ext_k_cache = orch_args.tensor(12).ref();
+    const simpler::hbg::Tensor &ext_v_cache = orch_args.tensor(13).ref();
+    const simpler::hbg::Tensor &ext_wo = orch_args.tensor(14).ref();
+    const simpler::hbg::Tensor &ext_w_gate = orch_args.tensor(15).ref();
+    const simpler::hbg::Tensor &ext_w_up = orch_args.tensor(16).ref();
+    const simpler::hbg::Tensor &ext_w_down = orch_args.tensor(17).ref();
+    const simpler::hbg::Tensor &ext_post_rms_weight = orch_args.tensor(18).ref();
+    const simpler::hbg::Tensor &ext_out = orch_args.tensor(19).ref();
+
+    constexpr auto inputs = simpler::hbg::v3layout::qwen_decode_layout();
+    for (uint32_t i = 0; i < inputs.size(); ++i) {
+        if (!inputs[i].matches(orch_args.tensor(i).ref())) {
+            rt_report_fatal(SIMPLER_ERROR_INVALID_ARGS, "Invalid fixed decoder layout at argument %u", i);
+            return;
+        }
+    }
+    const uint32_t cache_rows = ext_k_cache.shapes[0] / kLayers;
+
+    SIMPLER_SCOPE() {
+        uint32_t pa_metadata_ci_shapes[1] = {27840};
+        TensorCreateInfo pa_metadata_ci(pa_metadata_ci_shapes, 1, DataType::UINT8);
+        uint32_t pa_workspace_ci_shapes[1] = {66132544};
+        TensorCreateInfo pa_workspace_ci(pa_workspace_ci_shapes, 1, DataType::UINT8);
+        uint32_t cur_ci_shapes[2] = {16, 5120};
+        TensorCreateInfo cur_ci(cur_ci_shapes, 2, DataType::FLOAT32);
+        uint32_t normed_ci_shapes[2] = {16, 5120};
+        TensorCreateInfo normed_ci(normed_ci_shapes, 2, DataType::BFLOAT16);
+        TaskOutputTensors alloc_0 = alloc_tensors(pa_metadata_ci, pa_workspace_ci, cur_ci, normed_ci);
+        if (alloc_0.empty()) return;
+        const simpler::hbg::Tensor &pa_metadata = alloc_0.get_ref(0);
+        const simpler::hbg::Tensor &pa_workspace = alloc_0.get_ref(1);
+        const simpler::hbg::Tensor &cur = alloc_0.get_ref(2);
+        const simpler::hbg::Tensor &normed = alloc_0.get_ref(3);
+        const int32_t pa_num_pages_i32 = static_cast<int32_t>(cache_rows / kCacheRowsPerPage);
+        const int32_t pa_max_blocks_i32 = static_cast<int32_t>(ext_block_table.shapes[0] / kBatch);
+
+        // Spmd pa_tiling: paged_attention_tiling_cce
+        CoreTaskArgs params_t0;
+        params_t0.add_input(ext_seq_lens);
+        params_t0.add_output(pa_metadata);
+        params_t0.add_scalar(pa_max_blocks_i32);
+        params_t0.add_scalar(pa_num_pages_i32);
+        params_t0.launch_spec.set_block_num(1);
+        params_t0.set_allow_early_resolve(true);
+        TaskOutputTensors task_0_outs = rt_submit_aiv_task(0, params_t0);
+        TaskId tiling_tid_inline0 = task_0_outs.task_id();
+        TaskId pa_tiling_tid = tiling_tid_inline0;
+        TaskId prev_out_tid[1];
+        for (int64_t __init_i = 0; __init_i < 1; ++__init_i)
+            prev_out_tid[__init_i] = TaskId::invalid();
+
+        // Phase-fence barrier 0: dependency-only dummy task
+        CoreTaskArgs params_phase_fence_barrier_0;
+        TaskOutputTensors phase_fence_barrier_0_outs = rt_submit_dummy_task(params_phase_fence_barrier_0);
+        TaskId t = phase_fence_barrier_0_outs.task_id();
+        prev_out_tid[0] = t;
+        for (int64_t cb0 = 0; cb0 < 16; cb0 += 16) {
+            SIMPLER_SCOPE() {
+                // Task 1: copy_hidden
+                CoreTaskArgs params_t1;
+                params_t1.add_output(cur);
+                params_t1.add_input(ext_hidden_states);
+                params_t1.add_scalar(cb0);
+                TaskOutputTensors task_1_outs = rt_submit_aiv_task(1, params_t1);
+                TaskId ch_tid = task_1_outs.task_id();
+                prev_out_tid[0] = ch_tid;
+            }
+        }
+        TaskId prev_normed_tid[1];
+        for (int64_t __init_i = 0; __init_i < 1; ++__init_i)
+            prev_normed_tid[__init_i] = TaskId::invalid();
+        SIMPLER_SCOPE(ScopeMode::MANUAL) {
+            TaskId _submit_deps_buf[1];
+            for (int64_t __init_i = 0; __init_i < 1; ++__init_i)
+                _submit_deps_buf[__init_i] = TaskId::invalid();
+            TaskId t__tmp_v3 = prev_out_tid[0];
+            _submit_deps_buf[0] = t__tmp_v3;
+
+            // Spmd x_gamma0_spmd: x_gamma0
+            CoreTaskArgs params_t2;
+            params_t2.add_output(normed);
+            params_t2.add_input(cur);
+            params_t2.add_input(ext_input_rms_weight);
+            params_t2.launch_spec.set_block_num(5);
+            params_t2.set_allow_early_resolve(true);
+            TaskId params_t2_deps[1];
+            uint32_t params_t2_deps_count = 0;
+            if (_submit_deps_buf[0].is_valid()) params_t2_deps[params_t2_deps_count++] = _submit_deps_buf[0];
+            params_t2.set_dependencies(params_t2_deps, params_t2_deps_count);
+            TaskOutputTensors task_2_outs = rt_submit_aiv_task(2, params_t2);
+            TaskId xgamma_tid = task_2_outs.task_id();
+            prev_normed_tid[0] = xgamma_tid;
+        }
+        simpler::hbg::Tensor cur__rv_v7 = cur;
+        uint32_t bf16_scratch_shapes[1] = {kBfloat16ScratchElements};
+        TensorCreateInfo bf16_scratch_ci(bf16_scratch_shapes, 1, DataType::BFLOAT16);
+        uint32_t fp32_scratch_shapes[1] = {kFloat32ScratchElements};
+        TensorCreateInfo fp32_scratch_ci(fp32_scratch_shapes, 1, DataType::FLOAT32);
+        uint32_t next_hidden_ci_shapes[2] = {16, 5120};
+        TensorCreateInfo next_hidden_ci(next_hidden_ci_shapes, 2, DataType::FLOAT32);
+        uint32_t next_normed_ci_shapes[2] = {16, 5120};
+        TensorCreateInfo next_normed_ci(next_normed_ci_shapes, 2, DataType::BFLOAT16);
+
+        // The shell edge protects both shared arenas. Hidden state alternates between two disjoint slots.
+        TaskOutputTensors layer_storage = alloc_tensors(
+            next_hidden_ci, next_normed_ci, next_hidden_ci, next_normed_ci, bf16_scratch_ci, fp32_scratch_ci
+        );
+        if (layer_storage.empty()) return;
+        const HbgTensor &bf16_scratch = layer_storage.get_ref(4);
+        const HbgTensor &fp32_scratch = layer_storage.get_ref(5);
+        TaskId previous_shell = prev_normed_tid[0];
+        HbgTensor current_normed = normed;
+        for (uint64_t shell = 0; shell < kPipeline.shells(kLayers); ++shell) {
+            const auto frame = kPipeline.frame(shell, kLayers);
+            if (!frame.has_current) {
+                SIMPLER_SCOPE() {
+                    const auto wq = layer_view(ext_wq, frame.next, kHidden);
+                    const auto wk = layer_view(ext_wk, frame.next, kHidden);
+                    const auto wv = layer_view(ext_wv, frame.next, kHidden);
+                    GraphTaskArgs prologue;
+                    bind_program(prologue, frame.phase);
+                    prologue.add_input(normed, wq, wk, wv);
+                    prologue.add_inout(fp32_scratch, bf16_scratch);
+                    prologue.add_input(cur);
+                    {
+                        always_assert(!shell && frame.next == 0);
+                        for (uint32_t i = 0; i < 3; ++i) {
+                            always_assert(checked_slice(prologue.tensor(1 + i).ref(), orch_args.tensor(2 + i).ref(),
+                                                       0, kHidden));
+                        }
+                    }
+                    prologue.set_dependencies(prev_normed_tid, 1);
+                    const auto result = rt_submit_graph(&projection_prologue, prologue, DecodeConfig(frame.phase));
+                    if (result.has_error) return;
+                    previous_shell = result.task_id;
+                }
+                continue;
+            }
+            const uint32_t layer = frame.current;
+            SIMPLER_SCOPE() {
+                const uint32_t storage_base = (layer % 2) * 2;
+                const simpler::hbg::Tensor &next_hidden = layer_storage.get_ref(storage_base);
+                const simpler::hbg::Tensor &next_normed = layer_storage.get_ref(storage_base + 1);
+                const Phase phase = frame.phase;
+                const auto next_input_rms_weight =
+                    layer_view(ext_input_rms_weight, frame.next, 1);
+                simpler::hbg::Tensor q_norm_w_inline124 = layer_view(ext_q_norm_weight, layer, 1);
+                simpler::hbg::Tensor k_norm_w_inline114 = layer_view(ext_k_norm_weight, layer, 1);
+                simpler::hbg::Tensor k_cache = layer_view(ext_k_cache, layer, cache_rows);
+                simpler::hbg::Tensor v_cache = layer_view(ext_v_cache, layer, cache_rows);
+                simpler::hbg::Tensor wo = layer_view(ext_wo, layer, 5120);
+                simpler::hbg::Tensor w_gate = layer_view(ext_w_gate, layer, 5120);
+                simpler::hbg::Tensor w_up = layer_view(ext_w_up, layer, 5120);
+                simpler::hbg::Tensor w_down = layer_view(ext_w_down, layer, 17408);
+                simpler::hbg::Tensor post_rms_weight = layer_view(ext_post_rms_weight, layer, 1);
+
+                GraphTaskArgs graph_args;
+                bind_program(graph_args, phase);
+                graph_args.add_input(cur__rv_v7);
+                graph_args.add_inout(next_hidden, next_normed);
+                graph_args.add_input(next_input_rms_weight, q_norm_w_inline124, k_norm_w_inline114);
+                graph_args.add_input(ext_seq_lens, ext_block_table, ext_slot_mapping, ext_rope_cos, ext_rope_sin);
+                graph_args.add_inout(k_cache, v_cache);
+                graph_args.add_input(wo, w_gate, w_up, w_down, post_rms_weight);
+                graph_args.add_inout(pa_workspace, pa_metadata, bf16_scratch, fp32_scratch);
+                always_assert(graph_args.tensor_count() == kNextWeightIndex);
+                std::array<HbgTensor, 3> weights{};
+                if (!kProjectAhead || frame.has_next) {
+                    const uint32_t source = kProjectAhead ? frame.next : layer;
+                    weights[0] = layer_view(ext_wq, source, kHidden);
+                    weights[1] = layer_view(ext_wk, source, kHidden);
+                    weights[2] = layer_view(ext_wv, source, kHidden);
+                    graph_args.add_input(weights[0], weights[1], weights[2]);
+                    if constexpr (!kProjectAhead) graph_args.add_input(current_normed);
+                }
+                {
+                    const unsigned next = std::min(layer + 1, kLayers - 1);
+                    always_assert(shell == layer + uint32_t(kProjectAhead) && frame.next == next);
+                    always_assert(frame.has_next == (layer + 1 < kLayers));
+                    auto slice = [&](unsigned inner, unsigned outer, unsigned k, unsigned count) {
+                        return checked_slice(graph_args.tensor(inner).ref(), orch_args.tensor(outer).ref(), k, count);
+                    };
+                    always_assert(slice(3, 1, next, 1) && slice(4, 5, layer, 1) && slice(5, 6, layer, 1));
+                    always_assert(slice(11, 12, layer, cache_rows) && slice(12, 13, layer, cache_rows));
+                    for (unsigned i = 0; i < 5; ++i) {
+                        const unsigned rows = i == 4 ? 1 : i == 3 ? kIntermediate : kHidden;
+                        always_assert(slice(13 + i, 14 + i, layer, rows));
+                    }
+                    if(!kProjectAhead || frame.has_next) for(unsigned i=0;i<3;++i)
+                        always_assert(slice(22+i,2+i,kProjectAhead?layer+1:layer,kHidden));
+                    always_assert(storage_base == (layer & 1U)*2U);
+                    for (unsigned i = 0; i < 2; ++i) {
+                        const auto &x = graph_args.tensor(1 + i).ref();
+                        const auto &y = layer_storage.get_ref(storage_base + i);
+                        always_assert(x.buffer.addr == y.buffer.addr && x.start_offset == y.start_offset);
+                    }
+                }
+                const TaskId predecessors[] = {previous_shell, pa_tiling_tid};
+                graph_args.set_dependencies(predecessors, layer == 0 ? 2 : 1);
+
+                auto layer_definition = [](const GraphTaskArgs &args, const DecodeConfig &config) {
+                    const simpler::hbg::Tensor &cur__rv_v7 = args.tensor(0).ref();
+                    const simpler::hbg::Tensor &next_hidden = args.tensor(1).ref();
+                    const simpler::hbg::Tensor &next_normed = args.tensor(2).ref();
+                    const simpler::hbg::Tensor &ext_input_rms_weight = args.tensor(3).ref();
+                    const simpler::hbg::Tensor &q_norm_w_inline124 = args.tensor(4).ref();
+                    const simpler::hbg::Tensor &k_norm_w_inline114 = args.tensor(5).ref();
+                    const simpler::hbg::Tensor &ext_seq_lens = args.tensor(6).ref();
+                    const simpler::hbg::Tensor &ext_block_table = args.tensor(7).ref();
+                    const simpler::hbg::Tensor &ext_slot_mapping = args.tensor(8).ref();
+                    const simpler::hbg::Tensor &ext_rope_cos = args.tensor(9).ref();
+                    const simpler::hbg::Tensor &ext_rope_sin = args.tensor(10).ref();
+                    const simpler::hbg::Tensor &ext_k_cache = args.tensor(11).ref();
+                    const simpler::hbg::Tensor &ext_v_cache = args.tensor(12).ref();
+                    const simpler::hbg::Tensor &ext_wo = args.tensor(13).ref();
+                    const simpler::hbg::Tensor &ext_w_gate = args.tensor(14).ref();
+                    const simpler::hbg::Tensor &ext_w_up = args.tensor(15).ref();
+                    const simpler::hbg::Tensor &ext_w_down = args.tensor(16).ref();
+                    const simpler::hbg::Tensor &ext_post_rms_weight = args.tensor(17).ref();
+                    const simpler::hbg::Tensor &pa_workspace = args.tensor(18).ref();
+                    const simpler::hbg::Tensor &pa_metadata = args.tensor(19).ref();
+                    const simpler::hbg::Tensor &bf16_scratch = args.tensor(20).ref();
+                    const simpler::hbg::Tensor &fp32_scratch = args.tensor(21).ref();
+                    ScratchArena bf16_arena(bf16_scratch);
+                    ScratchArena fp32_arena(fp32_scratch);
+
+                    constexpr int64_t layer_cache_base_inline193 = 0;
+
+                    uint32_t post_norm_partial_inline118_ci_shapes[2] = {16, 5120};
+                    TensorCreateInfo post_norm_partial_inline118_ci(
+                        post_norm_partial_inline118_ci_shapes, 2, DataType::FLOAT32
+                    );
+                    uint32_t mlp_norm_in_inline71_ci_shapes[2] = {16, 5120};
+                    TensorCreateInfo mlp_norm_in_inline71_ci(mlp_norm_in_inline71_ci_shapes, 2, DataType::BFLOAT16);
+                    uint32_t inv_rms_tile_inline126_ci_shapes[2] = {16, 1};
+                    TensorCreateInfo inv_rms_tile_inline126_ci(inv_rms_tile_inline126_ci_shapes, 2, DataType::FLOAT32);
+                    uint32_t mlp_tile_inline149_ci_shapes[2] = {16, 17408};
+                    TensorCreateInfo mlp_tile_inline149_ci(mlp_tile_inline149_ci_shapes, 2, DataType::BFLOAT16);
+
+                    const Prefix prefix(bf16_arena, fp32_arena);
+                    const auto &projection = prefix.projection;
+                    const auto &q_tnd_flat_inline127 = prefix.query;
+                    const auto &attn_out_inline282 = prefix.attention;
+                    const auto &down_acc_all_inline168 = prefix.down;
+                    const auto &gate_acc_all_inline203 = prefix.gate;
+                    const auto &up_acc_all_inline303 = prefix.up;
+                    const auto &attn_proj_fp32_inline220 = prefix.output;
+                    simpler::hbg::Tensor post_norm_partial_inline118 =
+                        fp32_arena.allocate(post_norm_partial_inline118_ci);
+                    simpler::hbg::Tensor mlp_norm_in_inline71 = bf16_arena.allocate(mlp_norm_in_inline71_ci);
+                    simpler::hbg::Tensor inv_rms_tile_inline126 = fp32_arena.allocate(inv_rms_tile_inline126_ci);
+                    simpler::hbg::Tensor mlp_tile_inline149 = bf16_arena.allocate(mlp_tile_inline149_ci);
+
+                    DownTasks down_tids_inline156{};
+                    SIMPLER_SCOPE(ScopeMode::MANUAL) {
+                        uint32_t q_tnd_inline191_shapes[3] = {16, 40, 128};
+                        simpler::hbg::Tensor q_tnd_inline191 = q_tnd_flat_inline127.reshape(q_tnd_inline191_shapes, 3);
+                        uint32_t attn_out_tnd_inline79_shapes[3] = {16, 40, 128};
+                        simpler::hbg::Tensor attn_out_tnd_inline79 =
+                            attn_out_inline282.reshape(attn_out_tnd_inline79_shapes, 3);
+                        int64_t attention_core_num_inline188 = 24;
+
+                        // Group paged_attention_rope_cce: MixedKernels (AIC + AIV lanes)
+                        CoreTaskArgs params_t11;
+                        params_t11.add_inout(attn_out_tnd_inline79);
+                        params_t11.add_inout(q_tnd_inline191);
+                        params_t11.add_inout(ext_k_cache);
+                        params_t11.add_inout(ext_v_cache);
+                        params_t11.add_input(ext_block_table);
+                        params_t11.add_inout(pa_workspace);
+                        params_t11.add_inout(pa_metadata);
+                        params_t11.add_input(projection.output[0], projection.output[1], projection.output[2]);
+                        params_t11.add_input(q_norm_w_inline124);
+                        params_t11.add_input(k_norm_w_inline114);
+                        params_t11.add_input(ext_rope_cos);
+                        params_t11.add_input(ext_rope_sin);
+                        params_t11.add_input(projection.inv_rms);
+                        params_t11.add_input(ext_slot_mapping);
+                        params_t11.add_input(ext_seq_lens);
+                        params_t11.add_scalar(layer_cache_base_inline193);
+                        MixedKernels mixed_11 = {11, 12, 12};
+                        params_t11.launch_spec.set_block_num(attention_core_num_inline188);
+                        params_t11.launch_spec.set_require_sync_start(true);
+                        params_t11.set_allow_early_resolve(true);
+                        std::array<TaskId,18> local{};
+                        uint32_t count=0;
+                        if constexpr(!kInitAhead)
+                            for(auto t:prime(prefix,cur__rv_v7))local[count++]=t;
+                        if constexpr(!kProjectAhead){
+                            const auto &input=args.tensor(kNextWeightIndex+3).ref();
+                            if constexpr (V3_CUT==1) {
+                                auto seeds=submit_seeds(projection,TaskId::invalid());
+                                for(auto t:submit_projection_tiles(projection,input,args,seeds,nullptr))local[count++]=t;
+                            }else{
+                                for(auto t:full_projection(projection,input,args,kNextWeightIndex))local[count++]=t;
+                            }
+                        }
+                        if (count) params_t11.set_dependencies(local.data(), count);
+                        TaskOutputTensors task_11_outs = rt_submit_task(mixed_11, params_t11);
+                        const simpler::hbg::Tensor &attn_out_tnd_inline79__ssa_v1 = attn_out_tnd_inline79;
+                        TaskId attn_done_tid_inline78 = task_11_outs.task_id();
+
+                        // All 24 MIX blocks must retire before the shared Q/K/V accumulators can be zeroed.
+                        ProjectionSeeds next_seeds{};
+                        if (kProjectAhead && config.phase == Phase::Body) {
+                            next_seeds = submit_seeds(projection, attn_done_tid_inline78);
+                        }
+                        uint32_t attn_out_inline282__ssa_v4_shapes[2] = {16, 5120};
+                        simpler::hbg::Tensor attn_out_inline282__ssa_v4 =
+                            attn_out_tnd_inline79__ssa_v1.reshape(attn_out_inline282__ssa_v4_shapes, 2);
+                        // One O-projection group covers two 512-wide output tiles.
+                        // Its completion releases exactly one 1024-wide cast.
+                        std::array<TaskId, kBands> out{}, casts{};
+                        for (uint8_t c = 0; c < kBands; ++c) {
+                            CoreTaskArgs o;
+                            o.add_input(attn_out_inline282__ssa_v4, ext_wo);
+                            o.add_inout(attn_proj_fp32_inline220);
+                            o.add_scalar(int64_t{10} * c);
+                            o.add_scalar(int64_t{0});
+                            o.launch_spec.set_block_num(10);
+                            o.set_dependencies(&attn_done_tid_inline78, 1);
+                            out[c] = rt_submit_aic_task(14, o).task_id();
+                        }
+                        for (uint8_t c = 0; c < kBands; ++c) {
+                            CoreTaskArgs cast;
+                            cast.add_inout(mlp_norm_in_inline71, post_norm_partial_inline118);
+                            cast.add_input(attn_proj_fp32_inline220, cur__rv_v7, ext_post_rms_weight);
+                            cast.add_scalar(static_cast<int64_t>(c) * kBandWidth);
+                            cast.add_scalar(int64_t{0});
+                            cast.set_dependencies(&out[c], 1);
+                            casts[c] = rt_submit_aiv_task(15 + c, cast).task_id();
+                        }
+                        CoreTaskArgs reduce;
+                        reduce.add_input(attn_proj_fp32_inline220, cur__rv_v7);
+                        reduce.add_inout(inv_rms_tile_inline126);
+                        reduce.set_dependencies(out.data(), out.size());
+                        const TaskId reduce_id = rt_submit_aiv_task(20, reduce).task_id();
+
+                        // Exactly one GU row per Cast and one Down row per SiLU.
+                        std::array<std::array<TaskId,10>,kDownSplits> inputs{};
+                        for(uint8_t c=0;c<kBands;++c){
+                            for(uint8_t k=0;k<kDownSplits;++k){
+                                for(uint8_t op=0;op<2;++op){
+                                    CoreTaskArgs p;
+                                    p.add_input(mlp_norm_in_inline71,op?ext_w_up:ext_w_gate);
+                                    p.add_inout(op?up_acc_all_inline303:gate_acc_all_inline203);
+                                    p.add_scalar(int64_t{c}*kBandWidth);
+                                    p.add_scalar(int64_t{0});
+                                    p.add_scalar(int64_t{k}*kBandWidth);
+                                    p.set_dependencies(&casts[c],1);
+                                    inputs[k][2*c+op]=rt_submit_aic_task(31+op,p).task_id();
+                                }
+                            }
+                        }
+                        std::array<TaskId,kDownSplits> silus{};
+                        for(uint8_t tile=0;tile<kDownSplits;++tile){
+                            std::array<TaskId,11> deps{};
+                            deps[0]=reduce_id;
+                            std::copy(inputs[tile].begin(),inputs[tile].end(),deps.begin()+1);
+                        CoreTaskArgs silu;
+                        silu.add_input(inv_rms_tile_inline126);
+                        silu.add_inout(mlp_tile_inline149);
+                        silu.add_input(gate_acc_all_inline203, up_acc_all_inline303);
+                        silu.add_scalar(static_cast<int64_t>(tile) * kBandWidth);
+                        silu.set_dependencies(deps.data(), deps.size());
+                        silus[tile] = rt_submit_aiv_task(33, silu).task_id();
+                        }
+                        for(uint8_t k=0;k<kDownSplits;++k){
+                            for(uint8_t c=0;c<kBands;++c){
+                                CoreTaskArgs down;
+                                down.add_input(mlp_tile_inline149, ext_w_down);
+                                down.add_inout(down_acc_all_inline168);
+                                down.add_scalar(static_cast<int64_t>(k) * kBandWidth);
+                                down.add_scalar(int64_t{0});
+                                down.add_scalar(static_cast<int64_t>(c) * kBandWidth);
+                                down.set_dependencies(&silus[k], 1);
+                                down.set_allow_early_resolve(true);
+                                down_tids_inline156[c * kDownSplits + k] = rt_submit_aic_task(34, down).task_id();
+                            }
+                        }
+                        if constexpr(V3_CUT==0){
+                            CoreTaskArgs r;
+                            r.add_input(down_acc_all_inline168,post_norm_partial_inline118);
+                            r.add_inout(next_hidden);
+                            r.add_input(ext_input_rms_weight);
+                            r.add_inout(next_normed);
+                            r.add_scalar(int64_t{0});
+                            r.launch_spec.set_block_num(kBands);
+                            r.set_allow_early_resolve(true);
+                            r.set_dependencies(down_tids_inline156.data(),down_tids_inline156.size());
+                            rt_submit_aiv_task(35,r);
+                        }else{
+                            const ResidualTasks ready = submit_residuals(
+                                down_acc_all_inline168, post_norm_partial_inline118, next_hidden, ext_input_rms_weight,
+                                next_normed, down_tids_inline156
+                            );
+                            if (config.phase == Phase::Body) {
+                                if constexpr (kInitAhead) prime(prefix, next_hidden, &ready);
+                                if constexpr (kProjectAhead) {
+                                    submit_projection_tiles(projection, next_normed, args, next_seeds, &ready);
+                                }
+                            }
+                        }
+                    }
+                };
+                const auto result = rt_submit_graph(+layer_definition, graph_args, DecodeConfig(phase));
+                if (result.has_error) return;
+                previous_shell = result.task_id;
+                cur__rv_v7 = next_hidden;
+                if constexpr (!kProjectAhead) current_normed = next_normed;
+            }
+        }
+        for (int64_t ob0 = 0; ob0 < 16; ob0 += 16) {
+            SIMPLER_SCOPE() {
+                // Task 35: copy_out
+                CoreTaskArgs params_t35;
+                params_t35.add_output(ext_out);
+                params_t35.add_input(cur__rv_v7);
+                params_t35.add_scalar(ob0);
+                params_t35.set_dependencies(&previous_shell, 1);
+                rt_submit_aiv_task(36, params_t35);
+            }
+        }
+    }
+}
+
+}  // extern "C"

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="1026" viewBox="0 0 1152 1026">
+<style>text{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1152" height="1026" fill="#fff"/>
+<text x="34.0" y="43.0" font-size="28" font-weight="700" fill="#122e47" text-anchor="start">主输入与短上下文，收益能否复现？</text>
+<text x="34.0" y="76.0" font-size="17" font-weight="400" fill="#44566b" text-anchor="start">每格给出配对设备用时的中位节省量（微秒）和胜次。所有进程仅取第 6–65 次。</text>
+<text x="34.0" y="125.0" font-size="17" font-weight="600" fill="#244058" text-anchor="start">对照 → 候选</text>
+<text x="457.0" y="125.0" font-size="17" font-weight="600" fill="#244058" text-anchor="middle">m · 3500</text>
+<text x="878.0" y="125.0" font-size="17" font-weight="600" fill="#244058" text-anchor="middle">s · 2049</text>
+<line x1="34" y1="145" x2="1117" y2="145" stroke="#a4b7c5" stroke-width="1.2" />
+<text x="34.0" y="171.0" font-size="17" font-weight="600" fill="#344f64" text-anchor="start">八臂同卡对照</text>
+<text x="34.0" y="213.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F4 → ZFD36</text>
+<rect x="254.0" y="184.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="212.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,176.4</text>
+<text x="564.0" y="211.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<rect x="675.0" y="184.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="212.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+741.3</text>
+<text x="985.0" y="211.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<text x="34.0" y="261.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F6 → ZFD36</text>
+<rect x="254.0" y="232.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="260.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,667.7</text>
+<text x="564.0" y="259.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<rect x="675.0" y="232.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="260.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,202.3</text>
+<text x="985.0" y="259.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<text x="34.0" y="309.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F4 → ZFD34</text>
+<rect x="254.0" y="280.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="308.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,143.6</text>
+<text x="564.0" y="307.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<rect x="675.0" y="280.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="308.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+816.6</text>
+<text x="985.0" y="307.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">8/8</text>
+<text x="34.0" y="357.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">ZFD34 → ZFD36</text>
+<rect x="254.0" y="328.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="356.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+25.0</text>
+<text x="564.0" y="355.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">5/8</text>
+<rect x="675.0" y="328.0" width="406.0" height="42.0" rx="2" fill="#fae0d5"/>
+<text x="860.0" y="356.0" font-size="19" font-weight="600" fill="#8c3417" text-anchor="end">-92.0</text>
+<text x="985.0" y="355.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">3/8</text>
+<line x1="34" y1="384" x2="1117" y2="384" stroke="#a4b7c5" stroke-width="1.2" />
+<text x="34.0" y="410.0" font-size="17" font-weight="600" fill="#344f64" text-anchor="start">保持计算核不变</text>
+<text x="34.0" y="452.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F4 → ZW24</text>
+<rect x="254.0" y="423.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="451.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+142.1</text>
+<text x="564.0" y="450.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">11/12</text>
+<rect x="675.0" y="423.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="451.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+117.7</text>
+<text x="985.0" y="450.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">5/6</text>
+<text x="34.0" y="500.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F4 → ZW26</text>
+<rect x="254.0" y="471.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="499.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+127.0</text>
+<text x="564.0" y="498.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">11/12</text>
+<rect x="675.0" y="471.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="499.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+49.7</text>
+<text x="985.0" y="498.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">5/6</text>
+<text x="34.0" y="548.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">ZW24 → ZW26</text>
+<rect x="254.0" y="519.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="547.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+24.4</text>
+<text x="564.0" y="546.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">7/12</text>
+<rect x="675.0" y="519.0" width="406.0" height="42.0" rx="2" fill="#fae0d5"/>
+<text x="860.0" y="547.0" font-size="19" font-weight="600" fill="#8c3417" text-anchor="end">-44.9</text>
+<text x="985.0" y="546.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">1/6</text>
+<line x1="34" y1="575" x2="1117" y2="575" stroke="#a4b7c5" stroke-width="1.2" />
+<text x="34.0" y="601.0" font-size="17" font-weight="600" fill="#344f64" text-anchor="start">全栈与官方原生</text>
+<text x="34.0" y="643.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">F4 → ZKO4</text>
+<rect x="254.0" y="614.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="642.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,138.4</text>
+<text x="564.0" y="641.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">12/12</text>
+<rect x="675.0" y="614.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="642.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,114.6</text>
+<text x="985.0" y="641.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/6</text>
+<text x="34.0" y="691.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">ZKO4 → ZFD36</text>
+<rect x="254.0" y="662.0" width="406.0" height="42.0" rx="2" fill="#edf1f5"/>
+<text x="439.0" y="690.0" font-size="19" font-weight="600" fill="#8c3417" text-anchor="end">-10.7</text>
+<text x="564.0" y="689.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/12</text>
+<rect x="675.0" y="662.0" width="406.0" height="42.0" rx="2" fill="#fae0d5"/>
+<text x="860.0" y="690.0" font-size="19" font-weight="600" fill="#8c3417" text-anchor="end">-410.2</text>
+<text x="985.0" y="689.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">0/6</text>
+<text x="34.0" y="739.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">O4 → ZFD36</text>
+<rect x="254.0" y="710.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="738.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+2,925.2</text>
+<text x="564.0" y="737.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">12/12</text>
+<rect x="675.0" y="710.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="738.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+2,539.2</text>
+<text x="985.0" y="737.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/6</text>
+<text x="34.0" y="787.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">O4 → ZKO4</text>
+<rect x="254.0" y="758.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="786.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+2,927.7</text>
+<text x="564.0" y="785.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">12/12</text>
+<rect x="675.0" y="758.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="786.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+2,931.1</text>
+<text x="985.0" y="785.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/6</text>
+<text x="34.0" y="835.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">ZW24 → ZKO4</text>
+<rect x="254.0" y="806.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="834.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+998.5</text>
+<text x="564.0" y="833.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">12/12</text>
+<rect x="675.0" y="806.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="834.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,025.9</text>
+<text x="985.0" y="833.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/6</text>
+<text x="34.0" y="883.0" font-size="17" font-weight="600" fill="#1a344f" text-anchor="start">ZW26 → ZFD36</text>
+<rect x="254.0" y="854.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="439.0" y="882.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+1,022.3</text>
+<text x="564.0" y="881.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">12/12</text>
+<rect x="675.0" y="854.0" width="406.0" height="42.0" rx="2" fill="#d4efe6"/>
+<text x="860.0" y="882.0" font-size="19" font-weight="600" fill="#005640" text-anchor="end">+630.8</text>
+<text x="985.0" y="881.0" font-size="16" font-weight="400" fill="#30485e" text-anchor="end">6/6</text>
+<line x1="34" y1="911" x2="1117" y2="911" stroke="#a4b7c5" stroke-width="1.2" />
+<text x="34.0" y="942.0" font-size="16" font-weight="400" fill="#344f64" text-anchor="start">正值为候选更快，负值为更慢。灰底表示双方均未过半。计数单位为一次同卡分配。</text>
+<text x="34.0" y="971.0" font-size="16" font-weight="400" fill="#344f64" text-anchor="start">上组两列均为八臂。下两组在 m 取十二臂，s 取六臂。仅使用完整方阵。</text>
+<text x="34.0" y="1000.0" font-size="15" font-weight="400" fill="#536b7e" text-anchor="start">长度和种子同时变化。d 只完成一个次序，w 未启动长测，两者均未纳入此图。</text>
+</svg>

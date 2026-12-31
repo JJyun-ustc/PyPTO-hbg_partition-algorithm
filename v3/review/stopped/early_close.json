@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-31 03:23:40 UTC",
+  "reason": "User ended validation after six complete Williams groups. No further device jobs. Retain the single d row only as descriptive data.",
+  "last_device": "crossdr0",
+  "first_unused": "crossdr1",
+  "balanced": [
+    "crosss",
+    "direct",
+    "final",
+    "separate",
+    "transfers",
+    "upstream"
+  ],
+  "partial": [
+    "crossdr0"
+  ],
+  "unstarted": [
+    "assist",
+    "crossw",
+    "cut",
+    "dispatch",
+    "duty",
+    "lazy",
+    "neutral",
+    "perma",
+    "permb",
+    "permc",
+    "permd",
+    "perme",
+    "permf",
+    "pipe",
+    "projection",
+    "reuse",
+    "role",
+    "start",
+    "static",
+    "terminal",
+    "transferd",
+    "transferw"
+  ],
+  "orders": "bb8647573581917b3241435a157883708aa197688750e0349c011068ff139eea",
+  "scored": "e7f0fa5736235d5da548fb5267d1ae2fbb109deee2d469ec70bd52a32cb26079",
+  "pins": {
+    "pinFormal": "d1467132d38f4aa90d4e9cf5d59a6694e17ee0fd7019777bdeaf0e55e2f85a60",
+    "pinValidation": "7c42e928bf1c0963f00ad8691baf861a65c11717ecfb0ee6e7c1fa819822d9ff"
+  }
+}

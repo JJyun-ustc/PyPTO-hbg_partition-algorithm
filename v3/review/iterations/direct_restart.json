@@ -1,0 +1,28 @@
+{
+  "tag": "directr0",
+  "completed": [
+    "ZFD34",
+    "ZFD36",
+    "ZW26",
+    "F4"
+  ],
+  "missing": "ZW24",
+  "blocked": "cat: write error: No space left on device",
+  "restart": "directr0b",
+  "order": [
+    "ZFD34",
+    "ZFD36",
+    "ZW26",
+    "F4",
+    "ZW24",
+    "F6",
+    "ZKO4",
+    "C4",
+    "O4",
+    "C6",
+    "D6",
+    "D4"
+  ],
+  "issued": "2026-12-31 01:47:07 UTC",
+  "reason": "The fifth process did not yield a complete log or validation receipt. Discard all outcomes for this allocation. Preserve the assigned order and run the entire row again after storage recovery."
+}

@@ -1,0 +1,117 @@
+{
+  "job": "pinK2",
+  "stage": "explore",
+  "condition": "在读取 K1 性能前固定 K2 的选择规则。对 6T 的四个 K1，各自只对同上下文 ZTP6 考察。原判晋级或备选、全行节省中位至少 35 µs、墙钟不倒退 35 µs 以上，严格胜行过半，依次按设备节省、墙钟节省降序，等价开关再按标签排序。无人通过则用 ZTP。4T 按同样条件单列，不改变共同 K2 父臂。O 和 Q/K/V 单独开启后必测二者组合，保留两种宽度及配对的关闭臂。与所有初筛相同，正反各一次，只有待定的比较追加两行。",
+  "binary": true,
+  "source": {
+    "ZKA2": "c69754f6c18adfdb1695e6571e29881b1d8d99163f62143d78868fc38b02de44",
+    "ZKO": "371e76499cccedae76a07f0b26d8a2dd669c9fbe89d4f6ab6a01482a9fa89f18",
+    "ZKQ": "101ef845c4834fe85c13f6046144bdb45f2c6426084879896a2864e35089e23a",
+    "ZKX": "fb8755b8c32a7c2a9de5c0b16e82a94bb620a1a8a1cf81a4cf19f2a75039b846"
+  },
+  "designs": [
+    {
+      "id": "ko",
+      "kind": "screen",
+      "phase": 0,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZKA24",
+        "ZKO4",
+        "ZKQ4",
+        "ZKX4",
+        "ZKA26",
+        "ZKO6",
+        "ZKQ6",
+        "ZKX6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZKA24",
+          "ZKO4"
+        ],
+        [
+          "ZKA24",
+          "ZKQ4"
+        ],
+        [
+          "ZKO4",
+          "ZKX4"
+        ],
+        [
+          "ZKQ4",
+          "ZKX4"
+        ],
+        [
+          "ZKA24",
+          "ZKX4"
+        ],
+        [
+          "ZKA26",
+          "ZKO6"
+        ],
+        [
+          "ZKA26",
+          "ZKQ6"
+        ],
+        [
+          "ZKO6",
+          "ZKX6"
+        ],
+        [
+          "ZKQ6",
+          "ZKX6"
+        ],
+        [
+          "ZKA26",
+          "ZKX6"
+        ]
+      ],
+      "factors": [
+        [
+          "ZKA24",
+          "ZKO4",
+          "ZKQ4",
+          "ZKX4"
+        ],
+        [
+          "ZKA26",
+          "ZKO6",
+          "ZKQ6",
+          "ZKX6"
+        ]
+      ],
+      "note": "K2 conditional on ZKA2, keep the A and B profile of K1 fixed. O-only, Q-only, both. K2 uses same 3-stage resident schedule.",
+      "rows": [
+        {
+          "tag": "kor0",
+          "order": [
+            "ZKA24",
+            "ZKO4",
+            "ZKQ4",
+            "ZKX4",
+            "ZKA26",
+            "ZKO6",
+            "ZKQ6",
+            "ZKX6"
+          ]
+        },
+        {
+          "tag": "kor1",
+          "order": [
+            "ZKX6",
+            "ZKQ6",
+            "ZKO6",
+            "ZKA26",
+            "ZKX4",
+            "ZKQ4",
+            "ZKO4",
+            "ZKA24"
+          ]
+        }
+      ]
+    }
+  ]
+}

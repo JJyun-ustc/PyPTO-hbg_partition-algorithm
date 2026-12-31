@@ -1,0 +1,59 @@
+{
+  "tag": "mgBp3",
+  "rerun": "mgB2p3",
+  "failure": "No space left on device",
+  "started": [
+    "ZMX26",
+    "ZMD26",
+    "ZMV26",
+    "ZMG26",
+    "ZMX16",
+    "ZMD16"
+  ],
+  "passed": [
+    "ZMX26",
+    "ZMD26",
+    "ZMV26",
+    "ZMG26",
+    "ZMX16"
+  ],
+  "export": "e877929bb6e12b36069f4f994470368b68279c6a2cf1b7939a3fcfb0302ab3dc",
+  "records": [
+    {
+      "arm": "ZMX26",
+      "bytes": 8996095,
+      "complete_json": true,
+      "sha256": "fd5b228f492ffd9a794e5e13da6d40a175371a50ae3ad797cac19ffbb35cb5f1"
+    },
+    {
+      "arm": "ZMD26",
+      "bytes": 8927849,
+      "complete_json": true,
+      "sha256": "7e26b08c75b555480a203378bca31ecd326f1c9350752435bdbf1834d8a8dcd8"
+    },
+    {
+      "arm": "ZMV26",
+      "bytes": 8920361,
+      "complete_json": true,
+      "sha256": "e4fb3787ad3287932f56b7dea0a853cfed9c8ed015198543878236bc8d2509a6"
+    },
+    {
+      "arm": "ZMG26",
+      "bytes": 8895086,
+      "complete_json": true,
+      "sha256": "d8144449f25d659a69189dda0078e63a8646411037c6182bc2d979893cc87846"
+    },
+    {
+      "arm": "ZMX16",
+      "bytes": 9054593,
+      "complete_json": true,
+      "sha256": "2e46d80acc77c51f3e3fbaf08107bc3841fbc1867f76ac855dc7012b0a0f39a3"
+    },
+    {
+      "arm": "ZMD16",
+      "bytes": 3919872,
+      "complete_json": false,
+      "sha256": "4c6c69d857e14ddb6e63b76a372d5f0bb9a9025eccb4ea2c6e506027cd390f76"
+    }
+  ]
+}

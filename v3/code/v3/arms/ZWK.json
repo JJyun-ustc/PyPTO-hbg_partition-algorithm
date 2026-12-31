@@ -1,0 +1,118 @@
+{
+  "flags": {
+    "CACHE": 1,
+    "CHOICE": 0,
+    "CUT": 5,
+    "DIAG": 0,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 2,
+    "PREP": 0,
+    "ROUTE": 1,
+    "SPLIT": 1,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 1,
+    "TUNE": 0,
+    "YIELD": 0
+  },
+  "intent": "K1 conditioned on the W2 cross-shell cut",
+  "label": "ZWK",
+  "overlays": {
+    "examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp": {
+      "revision": "ZU0",
+      "sha256": "a2ac60aba5887ec0852ef790fc6f3e6c71b5678e695bb60d3a5d63fd167f712e"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/down_proj.cpp": {
+      "revision": "ZKA2",
+      "sha256": "b9f5a14fcb24f9c0e35867b4443c750a425ed494a91723bbdab5820ed5225275"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/gate_proj_4.cpp": {
+      "revision": "ZKA2",
+      "sha256": "af556dd75f2f0f6e383af1fed95ee753e9a0d9cc2411368c54a897f4b6c1516f"
+    },
+    "examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/kernels/aic/up_proj_4.cpp": {
+      "revision": "ZKA2",
+      "sha256": "6941699072000f787728ff5e8607c020c2baafaccf21900e9964f37222939b80"
+    },
+    "src/a2a3/platform/onboard/host/aicpu_affinity_select.cpp": {
+      "revision": "ZFX",
+      "sha256": "ac92d2312271eba37bd70a5eda20601e12218483e29543967013041f0f4b6526"
+    },
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZFX",
+      "sha256": "b6550a0a922f70fbad3215bda258dc37823e00130c2b2fc3b2327f85d39daa46"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZU0",
+      "sha256": "94853d4c32204cb5035d2bad91894925e94e3540f47e946dde2b50eda5da6b52"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZU0",
+      "sha256": "54ac2f6d94de7a66446628056fb45dd5fd4afd432d03a23390515c5132b119f4"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZFX",
+      "sha256": "cfb0eb6165797937cbfad7aaa4ed28ad396e41418b3c53eff39382105e156155"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZP0",
+      "sha256": "2b55b8bf913b74bfbf4b2fe4ba396374f072b5d4fb0b63024f7bb1fd6fd5b681"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZU0",
+      "sha256": "5003cfe2498c65499c3ed51927a808aa91d963312a3c0087ec8565a218f73685"
+    },
+    "src/common/host_build_graph/device/graph_execution.cpp": {
+      "revision": "ZU0",
+      "sha256": "1c21a7ee5b5e00d501d215021cfaa000abfa4f1629c4c77f97f6164862c26051"
+    },
+    "src/common/host_build_graph/graph_execution.h": {
+      "revision": "ZU0",
+      "sha256": "8e67ee91ab0c9cb886dd9413881f190c56b7c1c4422cb6f8872b6bff109d8451"
+    },
+    "src/common/host_build_graph/host/graph_recording.cpp": {
+      "revision": "ZU0",
+      "sha256": "ac6843df2031898088bc8e62798eef3d85eb74b387d29f47ebfc2ba3f7c505fc"
+    },
+    "src/common/host_build_graph/host/graph_submit.cpp": {
+      "revision": "ZU0",
+      "sha256": "8b045c839e36ea05965f75626351f64891a184509511772982ae58133c2ffb34"
+    },
+    "src/common/host_build_graph/types.h": {
+      "revision": "ZB",
+      "sha256": "7aff11f262ea6056866dcca6e7b8e966b9fc3692ecdd30f7707abe19aac5649e"
+    },
+    "src/common/host_build_graph/v3_archive.h": {
+      "revision": "ZB",
+      "sha256": "c055c7b499f9b8647b885017cc413ebcf9af02cf260abe5968ce36fedd3d9f98"
+    },
+    "src/common/host_build_graph/v3_args.h": {
+      "revision": "ZU0",
+      "sha256": "3a58a6fc9c777de5c57831f857adffa34542bc052ae0992d30f7538243f4c246"
+    },
+    "src/common/host_build_graph/v3_control.h": {
+      "revision": "ZP0",
+      "sha256": "29dfa5ec1c296e5bc758a7568cd5d87f16563d5113efde3b7aca54fe77ee3365"
+    },
+    "src/common/host_build_graph/v3_layout.h": {
+      "revision": "ZU0",
+      "sha256": "0fadcfaaa9f9c22def621033682d56e5cccc5eeec18b747b9e321f068d4baacf"
+    },
+    "src/common/host_build_graph/v3_protocol.h": {
+      "revision": "ZFX",
+      "sha256": "7cb2b5d26f986c75951849c886a55b40c2e1f3442e3edf2bfbfe01a139e1043d"
+    },
+    "src/common/host_build_graph/v3_schema.h": {
+      "revision": "ZFX",
+      "sha256": "c9ac3e4489bd0bfc32352dd17705e8c5566287ef54c5a2bdf470c059a649cc99"
+    },
+    "src/common/host_build_graph/v3_shape.h": {
+      "revision": "ZU0",
+      "sha256": "443901529b04f9d514ba89bd1370098de8c26a08d258399c66ce8a27778f6d1f"
+    }
+  },
+  "parent": "ZW2",
+  "source_hash": "81666cb4dad4548ab024be0a92808f08deb187f0008940b944366d3fa0c84d63"
+}

@@ -1,0 +1,48 @@
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=65 q=63 a=331 words=150 local=408 ext_bytes=7992 state=6336 slice=78
+[V2-body] phase=3 mode=65 q=51 a=305 words=111 local=333 ext_bytes=6720 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3521 return=3521 pending=2733 blocked=0 reserved=1690 relocated=1831 assist=120 miss=22
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3270 return=3270 pending=2783 blocked=0 reserved=1609 relocated=1661 assist=38 miss=4
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3465 return=3465 pending=2750 blocked=0 reserved=1588 relocated=1877 assist=96 miss=32
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3269 return=3269 pending=2778 blocked=0 reserved=1378 relocated=1891 assist=120 miss=40
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2745 return=2745 pending=2130 blocked=0 reserved=1474 relocated=1271 assist=137 miss=35
+[V2-check] ext=40 probes=40 groups=2508 blocks=16245 slices=3117 copied=516444 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=5961 expected=5961 post_ticks=22806 attempts=9979 requested=16458 lost=213 claim_ticks=14594
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=158 layers=30 drained=1 issued=16270 pulses=13217
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=65 q=63 a=331 words=150 local=408 ext_bytes=7992 state=6336 slice=78
+[V2-body] phase=3 mode=65 q=51 a=305 words=111 local=333 ext_bytes=6720 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3511 return=3511 pending=2725 blocked=0 reserved=1645 relocated=1866 assist=116 miss=23
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3275 return=3275 pending=2785 blocked=0 reserved=1604 relocated=1671 assist=28 miss=2
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3482 return=3482 pending=2747 blocked=0 reserved=1596 relocated=1886 assist=99 miss=55
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3264 return=3264 pending=2741 blocked=0 reserved=1404 relocated=1860 assist=116 miss=22
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2738 return=2738 pending=2115 blocked=0 reserved=1357 relocated=1381 assist=134 miss=43
+[V2-check] ext=40 probes=40 groups=2508 blocks=16245 slices=3117 copied=516444 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=5961 expected=5961 post_ticks=23289 attempts=10081 requested=16463 lost=218 claim_ticks=14650
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=136 layers=24 drained=1 issued=16270 pulses=13217
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=65 q=63 a=331 words=150 local=408 ext_bytes=7992 state=6336 slice=78
+[V2-body] phase=3 mode=65 q=51 a=305 words=111 local=333 ext_bytes=6720 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3515 return=3515 pending=2721 blocked=0 reserved=1638 relocated=1877 assist=119 miss=22
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3282 return=3282 pending=2799 blocked=0 reserved=1659 relocated=1623 assist=27 miss=4
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3462 return=3462 pending=2739 blocked=0 reserved=1671 relocated=1791 assist=92 miss=47
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3257 return=3257 pending=2740 blocked=0 reserved=1395 relocated=1862 assist=111 miss=26
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2754 return=2754 pending=2143 blocked=0 reserved=1399 relocated=1355 assist=123 miss=56
+[V2-check] ext=40 probes=40 groups=2508 blocks=16245 slices=3117 copied=516444 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=5961 expected=5961 post_ticks=23145 attempts=10000 requested=16476 lost=231 claim_ticks=14676
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=190 layers=30 drained=1 issued=16270 pulses=13217

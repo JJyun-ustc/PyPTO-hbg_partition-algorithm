@@ -1,0 +1,386 @@
+[
+  {
+    "id": "T01",
+    "title": "Static Scheduling of Synchronous Data Flow Programs for Digital Signal Processing",
+    "sha256": "5ac939f3238c43b6ccb14e79e410d13cac5e1be6f2aec473f8fc9c33b406a3f6",
+    "url": "https://ptolemy.berkeley.edu/publications/papers/87/staticscheduling/staticscheduling.pdf"
+  },
+  {
+    "id": "T02",
+    "title": "Throughput-Buffering Trade-Off Exploration for Cyclo-Static and Synchronous Dataflow Graphs",
+    "sha256": "17114a317f560eba4da1c831eb28f08deac952aa91b5232474b5e5a3dc1f37d7",
+    "url": "https://sstuijk.estue.nl/publications/tc_csdf_buffersizing.pdf"
+  },
+  {
+    "id": "T03",
+    "title": "The Token Flow Model",
+    "sha256": "14955760ffd2e15eb1ba301dcbfe8700551e43df6f111089a9ecd12c7521a2e2",
+    "url": "https://ptolemy.berkeley.edu/publications/papers/92/tokenFlow/tokenFlowAus.pdf"
+  },
+  {
+    "id": "T04",
+    "title": "Dataflow Process Networks",
+    "sha256": "89c2487e4ccebf8640025b9fd2efc56a48fab0954250dd47736e22187f757a22",
+    "url": "https://ptolemy.berkeley.edu/publications/papers/95/processNets/proceedings.pdf"
+  },
+  {
+    "id": "T05",
+    "title": "Algorithms on marked directed graphs",
+    "sha256": "47d0a3e9658bc098aca5a3afb832684ccfa33460e72bd1e005b6d02c846ac673",
+    "url": "https://www.cs.ou.edu/~thulasi/misc/Marked_directed_graphs.pdf"
+  },
+  {
+    "id": "T06",
+    "title": "Throughput Analysis of Synchronous Data Flow Graphs",
+    "sha256": "a3167b7dd3fdf88cded312aec3d9b91f9c778a88ea39a7cbce0ebd1e71c8178a",
+    "url": "https://sstuijk.estue.nl/tools/sdf3/publications/acsd06_throughput.pdf"
+  },
+  {
+    "id": "T07",
+    "title": "Exploring Trade-Offs in Buffer Requirements and Throughput Constraints for Synchronous Dataflow Graphs",
+    "sha256": "70b5adad5b85c063169ade82dfeaecd6db683b0a3cbfac7a1768d31d7a0b8b3b",
+    "url": "https://tbasten.estue.nl/papers/final_dac06.pdf"
+  },
+  {
+    "id": "T08",
+    "title": "Worst-case Performance Analysis of Synchronous Dataflow Scenarios",
+    "sha256": "470fcd3bec982c594acc106d67bc7b6ae4ebed3005856c20662731b9e0c39cb5",
+    "url": "https://sstuijk.estue.nl/publications/codes10.pdf"
+  },
+  {
+    "id": "T09",
+    "title": "Scenario-Aware Dataflow: Modeling, Analysis and Implementation of Dynamic Applications",
+    "sha256": "60544e5b093b106808a758da98a65c9f1a5f48e0ff200ef5eed1c93b8845a321",
+    "url": "https://sstuijk.estue.nl/publications/samos11.pdf"
+  },
+  {
+    "id": "T10",
+    "title": "Parametric Throughput Analysis of Synchronous Data Flow Graphs",
+    "sha256": "35e9f638748abcf5161f881676973a06e8290a47d90b2a96eeb5586cb7ebca7a",
+    "url": "https://sstuijk.estue.nl/publications/date08_parametric.pdf"
+  },
+  {
+    "id": "T11",
+    "title": "Theory of Latency-Insensitive Design",
+    "sha256": "7ad30b2eedc6b042232e5abac1c2029b581eb18f2fbde84ca50f75ffad6c7fce",
+    "url": "https://webcluster.cs.columbia.edu/~luca/research/lipTransactions.pdf"
+  },
+  {
+    "id": "T12",
+    "title": "Buffer Placement and Sizing for High-Performance Dataflow Circuits",
+    "sha256": "63743541202e3f323e6cd93ac3d1c1f401a9f99b8a5ec38fa4faec60d9cba170",
+    "url": "https://www.epfl.ch/labs/lap/wp-content/uploads/2020/03/JosipovicFeb20_BufferPlacementAndSizingForHigh-PerformanceDataflowCircuits_FPGA20.pdf"
+  },
+  {
+    "id": "T13",
+    "title": "A Practical Automatic Polyhedral Parallelizer and Locality Optimizer",
+    "sha256": "c7a4a86822d00ce029be6be23d08af4efa4bef5d5f080810d2ecb40f8737d7b7",
+    "url": "https://www.csa.iisc.ac.in/~udayb/publications/uday-pldi08.pdf"
+  },
+  {
+    "id": "T14",
+    "title": "Max-Plus Algebraic Throughput Analysis of Synchronous Dataflow Graphs",
+    "sha256": "d18b3803df65b9a93dd0e0ff577469d991a22cc33ecd7082d0906c0195e1e7eb",
+    "url": "https://ris.utwente.nl/ws/portalfiles/portal/5444242/Groote12max.pdf"
+  },
+  {
+    "id": "T15",
+    "title": "Efficient Computation of the Max-Plus Semantics of Synchronous Dataflow Graphs",
+    "sha256": "f2e7e3074033daf946ef9d3cc28c6b415ba2aad8bdf0fab274a483816b06cef7",
+    "url": "https://pure.tue.nl/ws/portalfiles/portal/314215799/TCAD-compositional-df-semantics-final.pdf"
+  },
+  {
+    "id": "T16",
+    "title": "Schedule Synthesis for Synchronous Dataflow Models with Lower and Upper Timing Bounds",
+    "sha256": "e1eea32179913ad910a8f62dea0f9cbdbdb33117172f8671c5ca9a6bfe89df5f",
+    "url": "https://tbasten.estue.nl/papers/schedule_synthesis_HSDF_with_%20bounds_final.pdf"
+  },
+  {
+    "id": "T17",
+    "title": "The Price of Robustness",
+    "sha256": "23cf2c77e7cfb899151cdde0e0adbfa79db72e5f50b8989088b75ad5821a3ecc",
+    "url": "https://www.mit.edu/~dbertsim/papers/Robust%20Optimization/The%20price%20of%20Robustness.pdf"
+  },
+  {
+    "id": "T18",
+    "title": "A Comparison of Synchronous and Cyclo-Static Dataflow",
+    "sha256": "7e03f2556425d87070323553d5d0787992463c5ad915bd4875f836704394c84c",
+    "url": "https://ptolemy.eecs.berkeley.edu/publications/papers/95/csdfVSsdf/csdfVSsdf.pdf"
+  },
+  {
+    "id": "A01",
+    "title": "Iterative Modulo Scheduling: An Algorithm for Software Pipelining Loops",
+    "sha256": "0e4e117195d63ec6069582d62d793a05e47aecadd5eee9fe1c2733f4404d0d22",
+    "url": "https://web.eecs.umich.edu/~mahlke/courses/583f12/reading/rau_micro94.pdf"
+  },
+  {
+    "id": "A02",
+    "title": "Swing Modulo Scheduling: A Lifetime-Sensitive Approach",
+    "sha256": "597380d282e34dcd10190f406617f88075d2af48d2274e848729c468c99e59ed",
+    "url": "https://upcommons.upc.edu/bitstreams/a90677c0-9f85-4a0b-8573-a170b09f0555/download"
+  },
+  {
+    "id": "A03",
+    "title": "SDC-Based Modulo Scheduling for Pipeline Synthesis",
+    "sha256": "4655bc9e088d09f26d9c409bd2d0073cd6479124fde87d21a876a79a26448227",
+    "url": "https://www.csl.cornell.edu/~zhiruz/pdfs/sdcmod-iccad2013.pdf"
+  },
+  {
+    "id": "A04",
+    "title": "Exact and Practical Modulo Scheduling for High-level Synthesis",
+    "sha256": "b457e3a4334b121c464b00c838e86452546f1145e500917ab5ed02c8dcdb39bb",
+    "url": "https://www.esa.informatik.tu-darmstadt.de/assets/publications/materials/2019/2019_TRETS_JO.pdf"
+  },
+  {
+    "id": "A05",
+    "title": "Dynamic C-Slow Pipelining for HLS",
+    "sha256": "0ced33f570755ef1d5ceef5380413489b9f7b71388d0d36ebd9a5cb0b2c858a1",
+    "url": "https://jianyicheng.github.io/assets/pdf/ChengFCCM22.pdf"
+  },
+  {
+    "id": "A06",
+    "title": "Compiler Discovered Dynamic Scheduling of Irregular Code in High-Level Synthesis",
+    "sha256": "2b379020af816a647bab4073c6eb0a646d754fa5a6a57240f40b1430f3e51058",
+    "url": "https://eprints.gla.ac.uk/303044/2/303044.pdf"
+  },
+  {
+    "id": "A07",
+    "title": "Decoupled Software Pipelining with the Synchronization Array",
+    "sha256": "0be18a0967e0c0eb4f23f0718b480ce5d873750157e9d8612bfbe18753d3a8e7",
+    "url": "https://liberty.princeton.edu/Publications/pact04_dswp.pdf"
+  },
+  {
+    "id": "A08",
+    "title": "A NUMA-Aware Provably-Efficient Task-Parallel Platform Based on the Work-First Principle",
+    "sha256": "c446a4bed0e074d1707a6d1908bd781dfd02a87dbb8c675bdead845c256fff50",
+    "url": "https://www.cse.wustl.edu/~angelee/home_page/papers/locality.pdf"
+  },
+  {
+    "id": "A09",
+    "title": "Symbolic Partitioning and Scheduling of Parameterized Task Graphs",
+    "sha256": "0e0b896cf393bbe457ed3d02461674fa56fc9638a3dc4464db3400bed9731b87",
+    "url": "https://www.labri.fr/perso/ejeannot/publications/icpads98.pdf"
+  },
+  {
+    "id": "A10",
+    "title": "Scheduling Synchronous Elastic Designs",
+    "sha256": "d475bebbcb796564c55528e26ee086a7628b9f165c3ab736f5ada9a9b282c449",
+    "url": "https://webdiis.unizar.es/~julvez/pub/09acsd.pdf"
+  },
+  {
+    "id": "A11",
+    "title": "Dynamically Scheduled High-level Synthesis",
+    "sha256": "cefb2de98be37cd83086e316fd0b99d4ea654cc571d81a92dcce82fe4bb97ac5",
+    "url": "https://www.epfl.ch/labs/lap/wp-content/uploads/2018/11/JosipovicFeb18_DynamicallyScheduledHighLevelSynthesis_FPGA18.pdf"
+  },
+  {
+    "id": "A12",
+    "title": "DASS: Combining Dynamic & Static Scheduling in High-Level Synthesis",
+    "sha256": "1041994e3e616702475213314918f4d0f982edb53830033d1b2a58957a2487a5",
+    "url": "https://jianyicheng.github.io/assets/pdf/ChengTCAD21.pdf"
+  },
+  {
+    "id": "A13",
+    "title": "Suppressing Spurious Dynamism of Dataflow Circuits via Latency and Occupancy Balancing",
+    "sha256": "6b36af3074b0f9b8cbe1139cfc938c7ecd640abdda0240ff92331a26898a9e62",
+    "url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/5ae51bd7-243d-417c-a131-839cbc64257c/content"
+  },
+  {
+    "id": "A14",
+    "title": "Dynamic Loop Fusion in High-Level Synthesis",
+    "sha256": "964153bc0cdbb1fd1c0cc73881e1f4436c185d630b05c526e017ee44c2753b7a",
+    "url": "https://robertszafa.github.io/files/fpga25_szafarczyk.pdf"
+  },
+  {
+    "id": "A15",
+    "title": "Latency Insensitivity Testing for Dataflow HLS Designs",
+    "sha256": "a3eba96a77470874efe48270fe26c456673d98e957063490fe1a4dd39c2ae9a2",
+    "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/486717247/ChengEtalFPGA2025LatencyInsensitivityTesting.pdf"
+  },
+  {
+    "id": "A16",
+    "title": "SAT-Based Exact Modulo Scheduling Mapping for Resource-Constrained CGRAs",
+    "sha256": "8aa6f5b52ac23404b36dea53f912f9d43e371704eeea5555847a4160424cdde6",
+    "url": "https://arxiv.org/pdf/2402.12834"
+  },
+  {
+    "id": "A17",
+    "title": "Pipeline Parallelism with Controllable Memory",
+    "sha256": "3fc352249e38087446eaab7e67b9415a122da4dc975e2e3da0c3e2a4f86d479c",
+    "url": "https://papers.neurips.cc/paper_files/paper/2024/file/527dad0b9159805289906d5740a0bdd3-Paper-Conference.pdf"
+  },
+  {
+    "id": "A18",
+    "title": "Fast Concurrent Queues for x86 Processors",
+    "sha256": "81bd1d42ca77f6342a62e7843481b12aaed90bb31bef530fd0ed980e88cb60e1",
+    "url": "https://www.cs.tau.ac.il/~mad/publications/ppopp2013-x86queues.pdf"
+  },
+  {
+    "id": "A19",
+    "title": "Resource Sharing in Dataflow Circuits",
+    "sha256": "8a8d72c438990467b47be93bc1a93a29d5dd62cb20b54dab47aa85282679d4c2",
+    "url": "https://www.epfl.ch/labs/lap/wp-content/uploads/2024/02/JosipovicDec23-Resource-Sharing-in-Dataflow-Circuits-TRETS.pdf"
+  },
+  {
+    "id": "A20",
+    "title": "DORADD: Deterministic Parallel Execution in the Era of Microsecond-Scale Computing",
+    "sha256": "b180db2c09e1d2039c35b3b4980c0078c378e81f76e8720efed38220cf9150f1",
+    "url": "https://scofieldliu.com/doradd.pdf"
+  },
+  {
+    "id": "A21",
+    "title": "MARLIN: Mixed-Precision Auto-Regressive Parallel Inference on Large Language Models",
+    "sha256": "40bfd03b9d9d2c50a4bcdf73d83e4b1ffe5c14cc59444e0480ee07cbfa112121",
+    "url": "https://research-explorer.ista.ac.at/download/19877/19883/2025_PPoPP_Frantar.pdf"
+  },
+  {
+    "id": "A22",
+    "title": "Flushing-Enabled Loop Pipelining for High-Level Synthesis",
+    "sha256": "fb1c534e61ac5c9cad46616ff8cd5bd78428e58829a5c293cfa27eea1858c3a6",
+    "url": "https://www.csl.cornell.edu/~zhiruz/pdfs/pipeflush-dac2014.pdf"
+  },
+  {
+    "id": "A23",
+    "title": "Dynamic Inter-Block Scheduling for HLS",
+    "sha256": "84558aefeaae9186629b7ce74e8fa0064aa1b2153fc64e458e444c0ba63a7153",
+    "url": "https://johnwickerson.github.io/papers/jianyi_FPL22.pdf"
+  },
+  {
+    "id": "A24",
+    "title": "Polyhedral-Based Dynamic Loop Pipelining for High-Level Synthesis",
+    "sha256": "368569d8bdcbfef51a3beda9e73210049cab12e4bbc611ad474fc5feb1c78579",
+    "url": "https://johnwickerson.github.io/papers/looppipelining_TCAD17.pdf"
+  },
+  {
+    "id": "E01",
+    "title": "DAGuE: A generic distributed DAG engine for High Performance Computing",
+    "sha256": "cb0ef72189ccd5b3d75c887ebc2f1b8da80ac4806dba50a14283df25d46ede16",
+    "url": "https://icl.utk.edu/files/publications/2010/icl-utk-417-2010.pdf"
+  },
+  {
+    "id": "E02",
+    "title": "Rammer: Enabling Holistic Deep Learning Compiler Optimizations with rTasks",
+    "sha256": "ab4b133abdca197bd12a81b1836c1739db88b2c725948fda12c8c1fbdf424770",
+    "url": "https://www.usenix.org/system/files/osdi20-ma.pdf"
+  },
+  {
+    "id": "E03",
+    "title": "Event Tensor: A Unified Abstraction for Compiling Dynamic Megakernel",
+    "sha256": "7c9226d04e34d770d763f592cd21b083cddb8756f62fd99f7267168bd98a93cd",
+    "url": "https://arxiv.org/pdf/2604.13327"
+  },
+  {
+    "id": "E04",
+    "title": "MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs",
+    "sha256": "313d387c40b3ff4d46a027624b3101485dc7cd012164d59ae64bac8b59206ec9",
+    "url": "https://www.cl.cam.ac.uk/~ey204/teaching/ACS/R244_2026_2027/2026_papers/MPK_2026.pdf"
+  },
+  {
+    "id": "E05",
+    "title": "MLIR: Scaling Compiler Infrastructure for Domain Specific Computation",
+    "sha256": "e20cc20a3a2b30289a69eec8749f0a0d130a1dda6415fa8d9df0277a599fc629",
+    "url": "https://rcs.uwaterloo.ca/~ali/cs842-s23/papers/mlir.pdf"
+  },
+  {
+    "id": "E06",
+    "title": "The MLIR Transform Dialect: Your Compiler Is More Powerful Than You Think",
+    "sha256": "1414d0a1f3dab720f919a698ae28c5e223cb34cb516edb9ab5bf802847b895aa",
+    "url": "https://steuwer.info/files/publications/2025/CGO-2025-2.pdf"
+  },
+  {
+    "id": "E07",
+    "title": "Halide: A Language and Compiler for Optimizing Parallelism, Locality, and Recomputation in Image Processing Pipelines",
+    "sha256": "67d5c13e144ae3bd0fdc1fb5a20e5a254d8fcb65bb900e9c0c3cbc3420cc2db6",
+    "url": "https://people.csail.mit.edu/jrk/halide-pldi13.pdf"
+  },
+  {
+    "id": "E08",
+    "title": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning",
+    "sha256": "0ddc28deb2d66ce460d019588ea326ce59bb08290dad09bc2f6ca372b64333c6",
+    "url": "https://www.usenix.org/system/files/osdi18-chen.pdf"
+  },
+  {
+    "id": "E09",
+    "title": "Relax: Composable Abstractions for End-to-End Dynamic Machine Learning",
+    "sha256": "0893dec9ec7f94fb946de037aa7e8610ac81d9518bdced1c03535d9b48518eb7",
+    "url": "https://yuchenjin.github.io/papers/asplos25-relax.pdf"
+  },
+  {
+    "id": "E10",
+    "title": "Taskflow: A Lightweight Parallel and Heterogeneous Task Graph Computing System",
+    "sha256": "6aaf3287e7ae88c597167de8ea24af8aa8b34103f303c0185c01ec5dde67104f",
+    "url": "https://tsung-wei-huang.github.io/papers/tpds21-taskflow.pdf"
+  },
+  {
+    "id": "E11",
+    "title": "Welder: Scheduling Deep Learning Memory Access via Tile-graph",
+    "sha256": "7105a13f0a737aa189dec8a13b13b78aa7ef6adedf1217fc43f46863a2462b27",
+    "url": "https://www.usenix.org/system/files/osdi23-shi.pdf"
+  },
+  {
+    "id": "E12",
+    "title": "PipeThreader: Software-Defined Pipelining for Efficient DNN Execution",
+    "sha256": "2b96bb7bc4f69552fabb5307c485fd4ca4c066c9984c6855b64b2fe39e9b24ef",
+    "url": "https://www.usenix.org/system/files/osdi25-cheng.pdf"
+  },
+  {
+    "id": "E13",
+    "title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+    "sha256": "37beb3967fcae981febb3e93d7ae40c59d4b0c6debf12a1529ed803922eeada4",
+    "url": "https://proceedings.mlsys.org/paper_files/paper/2025/file/dbf02b21d77409a2db30e56866a8ab3a-Paper-Conference.pdf"
+  },
+  {
+    "id": "E14",
+    "title": "Ripple: Asynchronous Programming for Spatial Dataflow Architectures",
+    "sha256": "c358b7a90604754c3e3acad0fbc3abfc1001cfd38962cd87ea9111fc9cc97c4d",
+    "url": "https://souradipghosh.com/files/2025.pldi.ripple.pdf"
+  },
+  {
+    "id": "E15",
+    "title": "Streaming Tensor Programs: A Streaming Abstraction for Dynamic Parallelism",
+    "sha256": "f14d0a95630b7f0602b150c3d3f28c4227e43556745ca3339387807c2377899b",
+    "url": "https://weiya711.github.io/publications/asplos2026step.pdf"
+  },
+  {
+    "id": "E16",
+    "title": "Let It Flow: A Formally Verified Compilation Framework for Asynchronous Dataflow",
+    "sha256": "85597a673294b21fcbb5237d17087e73152646310576aeb03c9a76d5e8ff4e6b",
+    "url": "https://arxiv.org/pdf/2608.05451"
+  },
+  {
+    "id": "E17",
+    "title": "Syncopate: Efficient Multi-GPU AI Kernels via Automatic Chunk-Centric Compute-Communication Overlap",
+    "sha256": "5d7a0634ada876a8761b7851555543ef0d6e7796f45251bd9a12cc1ef925845e",
+    "url": "https://www.usenix.org/system/files/osdi26-qiang.pdf"
+  },
+  {
+    "id": "E18",
+    "title": "Chimera: Communication Fusion for Hybrid Parallelism in Large Language Models",
+    "sha256": "ad2d8d28bcff5c65141f337aacd32892cad5ffff129845691815f233ea28a9b0",
+    "url": "https://jyhuang91.github.io/papers/isca2025-chimera.pdf"
+  },
+  {
+    "id": "E19",
+    "title": "From C/C++ Code to High-Performance Dataflow Circuits",
+    "sha256": "4025dc181ad56dfa8c6923e380f5697eec7513f157776cc08c1c59d98c4c36e1",
+    "url": "https://www.epfl.ch/labs/lap/wp-content/uploads/2022/06/JosipovicJul22_FromCCCodeToHighPerformanceDataflowCircuits_IEEETCAD.pdf"
+  },
+  {
+    "id": "E20",
+    "title": "TileFlow: A Framework for Modeling Fusion Dataflow via Tree-based Analysis",
+    "sha256": "d617e6ceee82122294fc71481b64b0fc2e5923054543bd40afcfa8df873dc083",
+    "url": "https://sizezheng.github.io/files/micro23-101.pdf"
+  },
+  {
+    "id": "E21",
+    "title": "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision",
+    "sha256": "73e785a3dc6e378d8940dbc2f682f06e1fa9b0ed26295aeb0a6e7ce6bb2f8291",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/7ede97c3e082c6df10a8d6103a2eebd2-Paper-Conference.pdf"
+  },
+  {
+    "id": "E22",
+    "title": "Slapo: A Schedule Language for Progressive Optimization of Large Deep Learning Model Training",
+    "sha256": "999cc913d4daafd951d927440caa6c51b3b0c3a716b4f379ce3fd3fb9923a4dd",
+    "url": "https://www.csl.cornell.edu/~zhiruz/pdfs/slapo-asplos2024.pdf"
+  }
+]

@@ -1,0 +1,373 @@
+{
+  "sha256": "22b809408f491f920cbfe145eda77a21237d1af45e2cb2d275ffc2bbff917128",
+  "files": {
+    "v3buildC/C.artifact": [
+      65,
+      "5016beb7c5d1bb1460e4c0e7e9cc493411fc0aa40a998fbe19576f9d060fb063"
+    ],
+    "v3buildC/C.sha": [
+      414,
+      "ba010b54b1324cfa810e4617f8470c64a34e219bb9addd14dcef9d94475611a8"
+    ],
+    "v3buildC/sources.sha256": [
+      95970,
+      "630237c4216d2b1baeeba5fefc0d2818f1edc1571df2bbfa6f7b786b9bae08c0"
+    ],
+    "v3buildC/build.log": [
+      30,
+      "0c9118d68c6d5ec86c8b8ddee2497aedf58c9a0c66572eb367556859b4aee41e"
+    ],
+    "v3buildF/F.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "v3buildF/F.sha": [
+      414,
+      "0e1cde786901a2ae2e4528b34024050965bf936222ebab88a00197761de37502"
+    ],
+    "v3buildF/sources.sha256": [
+      92833,
+      "4378198623e3745e0a1a6b9b8f916841333d8a53aade01852e63c8fc24830497"
+    ],
+    "v3buildF/build.log": [
+      30,
+      "a45397b7fffceed5bca181233625fe9eab763099dc3797f28a59a333a5a464fb"
+    ],
+    "v3buildD/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "v3buildD/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "v3buildD/sources.sha256": [
+      96536,
+      "c74e4c7225e57848fc1d1b1d81e7b025d6a79e61a390ce1b2e0e5e647043f677"
+    ],
+    "v3buildD/build.log": [
+      30,
+      "a2e9493f2d97ae66acdae8b6a5b197cab5031f41eabdf13ed9ea20593695c266"
+    ],
+    "v3gm/run.log": [
+      279,
+      "31486f7e4f1b23a7cce05383b73f99965b828dd12c791f7816beee92b179b318"
+    ],
+    "v3gm/1_C4/C.artifact": [
+      65,
+      "5016beb7c5d1bb1460e4c0e7e9cc493411fc0aa40a998fbe19576f9d060fb063"
+    ],
+    "v3gm/1_C4/C.sha": [
+      414,
+      "ba010b54b1324cfa810e4617f8470c64a34e219bb9addd14dcef9d94475611a8"
+    ],
+    "v3gm/1_C4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/1_C4/stdout.log": [
+      1241,
+      "f9427c5c9540b817f315556d41dfab2ccd385901ed30f17b65fdcd5113e02192"
+    ],
+    "v3gm/1_C4/events.log": [
+      3221,
+      "fd079938ce1eb13b78b9c324d7a75bfced0b8ebcfbdfb6dec607c846c6f6321d"
+    ],
+    "v3gm/1_C4/full.log": [
+      5312,
+      "1bd9a38fcf1d7c60510e147cf35e3ad90aabcdf912f7a08a187d304f3453b810"
+    ],
+    "ascend/v3gm/1/debug/device-log/boot0.log": [
+      70,
+      "ae1dc4c7c9948143f1f2824a662a2aea74af6ce2aca51854c0f77390b5eeab5e"
+    ],
+    "v3gm/2_F4/F.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "v3gm/2_F4/F.sha": [
+      414,
+      "0e1cde786901a2ae2e4528b34024050965bf936222ebab88a00197761de37502"
+    ],
+    "v3gm/2_F4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/2_F4/stdout.log": [
+      1309,
+      "4bf0aaea0f6010ec8caf0e6ab3442810acc4f5694db1b5adc5cc054054ff1c1d"
+    ],
+    "v3gm/2_F4/events.log": [
+      98,
+      "acfcec87962dd9fbd7b2643f5d2e6e36166a5b3ae821f5dacf9e0b077a5438ce"
+    ],
+    "v3gm/2_F4/full.log": [
+      3920,
+      "6f1fd363edffb8d9a20195cd22e87f8bf2b56c679b28d13b556e2bb537d5cdba"
+    ],
+    "ascend/v3gm/2/debug/device-log/boot0.log": [
+      70,
+      "387fedfbe2947b0c2cc1f2ab72e6188e001b04e4eb89b1be221469a923dc4138"
+    ],
+    "v3gm/3_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "v3gm/3_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "v3gm/3_D4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/3_D4/stdout.log": [
+      1310,
+      "4bf8740eabf247660ff65de2ef99649b3a473dbacaff211af93481773e6d0751"
+    ],
+    "v3gm/3_D4/events.log": [
+      4390,
+      "3c8a1625e0b1ba8742786e555e6d62cf1117e50cc4658080241bbcd6844463d6"
+    ],
+    "v3gm/3_D4/full.log": [
+      5842,
+      "ccbac9af720eb3815344b8a9f32845398f3b53ecf443210f720d9c01c32a4a44"
+    ],
+    "ascend/v3gm/3/debug/device-log/boot0.log": [
+      70,
+      "ae1dc4c7c9948143f1f2824a662a2aea74af6ce2aca51854c0f77390b5eeab5e"
+    ],
+    "v3gm/4_C6/C.artifact": [
+      65,
+      "5016beb7c5d1bb1460e4c0e7e9cc493411fc0aa40a998fbe19576f9d060fb063"
+    ],
+    "v3gm/4_C6/C.sha": [
+      414,
+      "ba010b54b1324cfa810e4617f8470c64a34e219bb9addd14dcef9d94475611a8"
+    ],
+    "v3gm/4_C6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/4_C6/stdout.log": [
+      1306,
+      "6cca50b6498c728718fa4c9bb55023e568cb4b5e1c7c0c28c40ed8cae6336a18"
+    ],
+    "v3gm/4_C6/events.log": [
+      3928,
+      "74c2dd1ef609a34be3d3735bacfb1444b4e6de8abe84455e3febdae302075313"
+    ],
+    "v3gm/4_C6/full.log": [
+      5378,
+      "977f1be287e2a59b4269ff4c479c7f1d3f8472177cd48a82f2f9a35d2f971163"
+    ],
+    "ascend/v3gm/4/debug/device-log/boot0.log": [
+      70,
+      "ae1dc4c7c9948143f1f2824a662a2aea74af6ce2aca51854c0f77390b5eeab5e"
+    ],
+    "v3gm/5_F6/F.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "v3gm/5_F6/F.sha": [
+      414,
+      "0e1cde786901a2ae2e4528b34024050965bf936222ebab88a00197761de37502"
+    ],
+    "v3gm/5_F6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/5_F6/stdout.log": [
+      1311,
+      "ac74f31ce4d0dca0a096b904196cbbf42478c2a0cb9550999e2b343ae3bb3f64"
+    ],
+    "v3gm/5_F6/events.log": [
+      98,
+      "93313cf973994380ba50e933556d5fd1951b7fb5382739e5f3e9874a472db4cc"
+    ],
+    "v3gm/5_F6/full.log": [
+      3924,
+      "fbaa316fb1c06a075be922fc3a098221d7c97873d4ccbfbe34613dde2f54be0d"
+    ],
+    "ascend/v3gm/5/debug/device-log/boot0.log": [
+      70,
+      "387fedfbe2947b0c2cc1f2ab72e6188e001b04e4eb89b1be221469a923dc4138"
+    ],
+    "v3gm/6_D6/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "v3gm/6_D6/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "v3gm/6_D6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "v3gm/6_D6/stdout.log": [
+      1309,
+      "4e223589a545b83e188267f17b5d907a74d115ecc575c2060c73ff10ffb66571"
+    ],
+    "v3gm/6_D6/events.log": [
+      5213,
+      "f6440ad6fc6b000e96f4c9b1f635926996809fad557a21ca095b15aea7430054"
+    ],
+    "v3gm/6_D6/full.log": [
+      5843,
+      "fb9fd21eb1c656561e3ce7f2af2474b86edb0f78393c6916987e54834782ef86"
+    ],
+    "ascend/v3gm/6/debug/device-log/boot0.log": [
+      70,
+      "ae1dc4c7c9948143f1f2824a662a2aea74af6ce2aca51854c0f77390b5eeab5e"
+    ],
+    "v3gs/run.log": [
+      279,
+      "9e4f7dc292adce6f51fbe348da9625dccf635df360934fde704ecc3aec2afe3e"
+    ],
+    "v3gs/1_C4/C.artifact": [
+      65,
+      "5016beb7c5d1bb1460e4c0e7e9cc493411fc0aa40a998fbe19576f9d060fb063"
+    ],
+    "v3gs/1_C4/C.sha": [
+      414,
+      "ba010b54b1324cfa810e4617f8470c64a34e219bb9addd14dcef9d94475611a8"
+    ],
+    "v3gs/1_C4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/1_C4/stdout.log": [
+      739,
+      "2cbe2cd3b197e49d94bf02102b2eb36ef66c4398b369f8bb2bfa95178ce21c23"
+    ],
+    "v3gs/1_C4/events.log": [
+      1611,
+      "464c17aebc2d666c91079f5e5e4d2f8a7815cf53d56676e1e9a7603e41569859"
+    ],
+    "v3gs/1_C4/full.log": [
+      4103,
+      "c809732924205fe6f00cd49278cb8fcb88dd1005c9ad675d7541d5265839a9f7"
+    ],
+    "v3gs/2_F4/F.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "v3gs/2_F4/F.sha": [
+      414,
+      "0e1cde786901a2ae2e4528b34024050965bf936222ebab88a00197761de37502"
+    ],
+    "v3gs/2_F4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/2_F4/stdout.log": [
+      803,
+      "9f14a8ed9c1260a97131c84256155592e2757ab0d6c984b7f4cbdd300491e88e"
+    ],
+    "v3gs/2_F4/events.log": [
+      49,
+      "e62cb9ad20762abd6210de7f473f6c52523a10e7f51c0cb31e83006f45d9b93b"
+    ],
+    "v3gs/2_F4/full.log": [
+      2818,
+      "1f96b7a6429676e5db76d85f5beb3d455c6fceff75ef7c36961ae9c642003ece"
+    ],
+    "v3gs/3_D4/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "v3gs/3_D4/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "v3gs/3_D4/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/3_D4/stdout.log": [
+      804,
+      "33b5ef0165afad6d645245f24173c983509f44a228f4d211c2db6e80cd69b947"
+    ],
+    "v3gs/3_D4/events.log": [
+      2194,
+      "b81f3001661c1b913fdd9ad1de5ec7531ea18d95b19928117e7bedd7f07bdc9b"
+    ],
+    "v3gs/3_D4/full.log": [
+      4628,
+      "d76a0cef5b4ab35a9338c7229fce86b89dac29baf755ffdf8d784025858ba82a"
+    ],
+    "v3gs/4_C6/C.artifact": [
+      65,
+      "5016beb7c5d1bb1460e4c0e7e9cc493411fc0aa40a998fbe19576f9d060fb063"
+    ],
+    "v3gs/4_C6/C.sha": [
+      414,
+      "ba010b54b1324cfa810e4617f8470c64a34e219bb9addd14dcef9d94475611a8"
+    ],
+    "v3gs/4_C6/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/4_C6/stdout.log": [
+      805,
+      "1e16c1c8fdabaf643c3eaaccfbf180bba8ebea3eef695213b4f05f5e2e93613d"
+    ],
+    "v3gs/4_C6/events.log": [
+      1961,
+      "1191975011b85b3c697f88992ae33a9702b0186ceea4bba5fa0d5ca3e163546e"
+    ],
+    "v3gs/4_C6/full.log": [
+      4168,
+      "322cdf7eab706287286c8efaa0ad44a53570c3210d7245a36d7048f62476f35a"
+    ],
+    "v3gs/5_F6/F.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "v3gs/5_F6/F.sha": [
+      414,
+      "0e1cde786901a2ae2e4528b34024050965bf936222ebab88a00197761de37502"
+    ],
+    "v3gs/5_F6/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/5_F6/stdout.log": [
+      804,
+      "a34e5cd6d3ae0822a8ad56fa6ca77696b039ecff2311cc5d6bde9b96d734115a"
+    ],
+    "v3gs/5_F6/events.log": [
+      49,
+      "ec5d6446af17d7b976f28e5c3a18f2e535750a23ecbe432e1880dd14f511765c"
+    ],
+    "v3gs/5_F6/full.log": [
+      2816,
+      "31b09d94744252587b1c4e46d49df28550caa5e6655e47e56ea6396decbe0caf"
+    ],
+    "v3gs/6_D6/D2.artifact": [
+      65,
+      "965abe49b49add5fedbe854498889a0af9a6f757b077dc1779614db636ab2b5d"
+    ],
+    "v3gs/6_D6/D2.sha": [
+      414,
+      "6a1439118f6ad8f6a25afb1110ef15a399b539d24f92226369ae78febaf5ca81"
+    ],
+    "v3gs/6_D6/fixture_2027_2049.pt.sha256": [
+      87,
+      "78d538b2f84d2be420216e991b64105132177d2cf560326222b67191bbfc78eb"
+    ],
+    "v3gs/6_D6/stdout.log": [
+      806,
+      "c74fc5897613914fc95786ff2e4992a7b719a936da71eb3942b7a884123305a6"
+    ],
+    "v3gs/6_D6/events.log": [
+      2605,
+      "0c0e63abc03c2129a063c15ebf4487d6c0c071d3340adf5fd7e7046df744652b"
+    ],
+    "v3gs/6_D6/full.log": [
+      4630,
+      "b1d4488e104859ba50740940365a97d9d516ec4127e100af250210411442406c"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "flags": {
+    "CACHE": 0,
+    "CHOICE": 0,
+    "CUT": 0,
+    "DIAG": 2,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 0,
+    "PREP": 0,
+    "ROUTE": 0,
+    "SPLIT": 0,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 0,
+    "TUNE": 0,
+    "YIELD": 0
+  },
+  "intent": "Independent CPU counter companion to F. Not admissible for ranking.",
+  "label": "ZQF",
+  "overlays": {
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZQF",
+      "sha256": "78e2a5781f7a52c574e0d76bb8fa5dbb817b01b993fc0798ecfebbb09b22bec4"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZQF",
+      "sha256": "2c7a5140883a735754fb491bb630cb90f09b0478523c7b4ccfe3b70d66c11d5e"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZQF",
+      "sha256": "39c9e288cf19322b7d7e2fefcbfec9b0b90fa81cd4b46aede25bd7594ed5709f"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZQF",
+      "sha256": "7c80c799863c25bef9b636cf483a9ba6901dc33b9cddf600c88f2944a5ff0d6f"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZQF",
+      "sha256": "e7f104fb8cd74341f29442417648d4a6c696e141d19fd33b2db45d8de2aedd93"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZQF",
+      "sha256": "6c9d85db3ebc45005af96d13274dacce25b7a1c852c4abeacfe5b74119d26a24"
+    },
+    "src/common/host_build_graph/v3_observe.h": {
+      "revision": "ZQP0",
+      "sha256": "2aa59774e5e00ea9431b27e853053e7c40e6a0eb2b345cf0a476473d438ec255"
+    }
+  },
+  "parent": "F",
+  "source_hash": "13c1719f8de94c06c869a98cc77793c69422b1a1e0eba04d6dd3a9b6332ffebe"
+}

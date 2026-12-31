@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HBG 6T V3 · 构建与实验索引</title>
+<style>
+:root{--ink:#15344a;--sub:#4f6a7a;--edge:#d1dfe8;--teal:#006d64;--warm:#a13714;--soft:#edf7f5}
+*{box-sizing:border-box}
+body{font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f4f7f9;margin:0}
+main{max-width:1250px;margin:auto;padding:26px 3vw 52px}
+h1{font-size:clamp(25px,3vw,34px);margin:4px 0}h2{font-size:26px;margin:0}h3{font-size:17px;margin:18px 0 8px}
+header,.head,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.kicker{letter-spacing:.1em;color:var(--teal);font-size:13px;font-weight:700}
+p{margin:5px 0}label,small,p{color:var(--sub)} small,label{font-size:14px}
+a{color:#005a84;text-underline-offset:3px}button,summary{cursor:pointer}
+:focus-visible{outline:3px solid #408bc8;outline-offset:3px}
+nav,article{background:white;border:1px solid var(--edge);border-radius:12px;padding:18px;min-width:0}
+section{display:grid;grid-template-columns:minmax(240px,26%) 1fr;align-items:start;gap:18px;margin-top:16px}
+input,select{margin:3px 0 10px;background:#f9fcfe;border:1px solid #94adbe;border-radius:6px;color:var(--ink);padding:8px 10px;width:100%;font-size:15px}
+button{font:inherit;color:var(--teal);background:var(--soft);border:0;border-radius:5px}
+#list{overflow:auto;max-height:59vh;margin-top:6px}
+#list button{display:flex;justify-content:space-between;gap:4px;padding:8px;width:100%;background:none;color:var(--ink)}
+#list button[aria-pressed=true],#list button:hover{background:var(--soft);color:var(--teal)}
+#list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--teal)}
+#anc{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--soft);color:var(--teal);padding:3px 7px;display:inline-block;border-radius:5px;font-size:14px;font-weight:600}
+.chip.off{background:#f0f4f7;color:var(--sub);font-weight:400}
+.flags{display:flex;gap:6px;flex-wrap:wrap}
+.box{overflow:auto}table{border-collapse:collapse;text-align:right;width:100%;font-size:14px}
+td,th{padding:7px 10px;white-space:nowrap;border-bottom:1px solid #e3ebef}
+td:first-child,th:first-child{padding-left:0;text-align:left}th{color:var(--sub);font-weight:600}
+tr:hover{background:#f7fafa}
+.warn{color:var(--warm)}.ok{color:var(--teal)}
+#files div{border-top:1px solid var(--edge);padding:6px 0;overflow-wrap:anywhere}
+code{font-size:13px;overflow-wrap:anywhere}details{margin-top:13px}summary{font-weight:600;padding:4px 0}
+@media(min-width:830px){nav{position:sticky;top:12px}}
+@media(max-width:829px){main{padding:12px}section{grid-template-columns:1fr}#list{max-height:155px}article,nav{padding:14px}}
+</style>
+<main>
+<header><div><div class="kicker">910C　 /　 HBG 6T V3</div><h1>从构建追到同卡配对</h1>
+<p>按标签、开关、文件或实验组查找。选择对照可查看逐行结果与累计差。</p></div>
+<a href="paired.html">打开配对与冷热曲线 →</a></header>
+<noscript>本页需启用本地 JavaScript。也可直接阅读 configuration_catalog.csv 和 configuration_files.csv。</noscript>
+<section><nav>
+<label>查找构建<input id="query" placeholder="例如 PREP=5 或 ZFD2" type="search" autocomplete="off"></label>
+<label>用途<select id="category"><option value="">所有构建</option><option value="timed">参与计时</option><option value="qualified">仅做资格或定位</option><option value="diagnostic">附加诊断</option></select></label>
+<div class="line"><small id="count" aria-live="polite"></small><button id="clear">清空筛选</button></div>
+<div id="list"></div></nav>
+<article id="detail"></article></section>
+</main>
+<script id="book" type="application/json">#BOOK#</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('book').textContent);
+const labels={timed:'参与计时',qualified:'资格或定位',diagnostic:'附加诊断'};
+const stage={formal:'正式',robust:'跨输入',ablate:'消融',context:'条件',screen:'快筛',supplement:'补充'};
+const src={changed:'已改或新增',inherited:'继承',direct:'直接覆盖'};
+const entries=data.items, lookup=new Map(entries.map(q=>[q.meta.build,q])), here=$('detail');
+function el(tag,text,cl){const a=document.createElement(tag);if(text!=null)a.textContent=text;if(cl)a.className=cl;return a}
+function push(p,t,v,c){const n=el(t,v,c);p.append(n);return n}
+function link(text,path){const a=el('a',text);a.href=path;return a}
+function row(parent,tag,items){const r=push(parent,'tr');for(const v of items){const c=push(r,tag);c.append(v)}return r}
+function table(title,head){push(here,'h3',title);const box=push(here,'div',null,'box'),t=push(box,'table');row(push(t,'thead'),'th',head);return push(t,'tbody')}
+function clearSearch(){$('query').value='';$('category').value=''}
+function jump(key){if(!lookup.has(key))return;clearSearch();active=key;filter();here.scrollIntoView({block:'nearest'})}
+function info(q){
+ here.replaceChildren();
+ if(!q){push(here,'p','没有匹配的构建。可减少搜索词或清空筛选。');return}
+ const r=q.meta, name=r.build;
+ const hd=push(here,'div',null,'head');push(hd,'h2',name+'　'+labels[r.category]);
+ hd.append(link('查看构建清单 ↗','../code/v3/arms/'+name+'.json'));
+ push(here,'p',r.intent);
+ const chain=push(here,'div');chain.id='anc';chain.append('从 F 派生');
+ for(const v of r.ancestry.split(' ').filter(Boolean)){chain.append(' → ');const b=push(chain,'button',v);b.onclick=()=>jump(v)}
+ chain.append(' → '+name);
+ push(here,'h3','实际构建开关');
+ const flags=push(here,'div',null,'flags');for(const [k,v] of Object.entries(q.flags))push(flags,'span',k+'='+v,'chip'+(v?'':' off'));
+ push(here,'p','构建任务 '+r.image+'　·　Host 单测 '+r.host+'　·　核体相对基准的变更编号 '+(r.changed_kernel_ids||'无'));
+ const g=table('五输入应用核验',['标签','资格组','Torch 最大比','固定 C4 最大比','重复最大比']);
+ for(const [a,b,...values] of q.guards)row(g,'td',[a,b,...values.map(x=>(+x).toFixed(5))]);
+ push(here,'p','逐元素用绝对误差除以该元素的许可误差。最大比 ≤ 1 通过。中间数据的额外核验单列。');
+ if(r.terminal)push(here,'p','分片观察通过 '+r.terminal+' 次。'+(name.startsWith('ZFT')?'初版观察区有误，详见报告 §8.7。':'已更正观察区。'),name.startsWith('ZFT')?'warn':'ok');
+ if(q.pairs.length){
+  const t=table('设备热态配对 · '+r.processes+' 个计时进程',['组别','对照 → 候选','节省中位 / µs','候选胜行']);
+  for(const [group,base,candidate,d,n,w,kind] of q.pairs){
+    const path='paired.html?'+new URLSearchParams({group,base,candidate});
+    row(t,'td',[stage[kind]+' · '+group,link(base+' → '+candidate,path),el('span',(+d>0?'+':'')+(+d).toFixed(3),+d>0?'ok':+d<0?'warn':''),w+' / '+n]);
+  }
+  push(here,'p','正差表示候选用时较少。探索组用于筛选，不能代替独立正式组。');
+ }else push(here,'p','本构建未进入无探针计时配对。');
+ if(q.probes.length)push(here,'p','泳道采集任务　'+q.probes.join(' · '));
+ const ids=push(here,'details');push(ids,'summary','源文件清单与构建指纹');push(ids,'code','源码清单　'+r.source);push(ids,'br');push(ids,'code','二进制　'+r.binary);
+ const changed=q.links.filter(v=>v[2]!=='inherited');
+ const files=push(here,'details');files.id='files';push(files,'summary','源码覆盖 · 直接或变更 '+changed.length+' 份 / 共 '+q.links.length+' 份');
+ for(const [k,f,s] of [...changed,...q.links.filter(v=>v[2]==='inherited')]){
+   const line=push(files,'div');push(line,'small',src[s]+'　');line.append(link(k,'../'+f));
+ }
+}
+for(const q of entries){
+ const r=q.meta;
+ q.tokens=[r.build,r.widths,r.intent,r.batches,r.ancestry,r.host,r.image,r.source,r.binary,
+ ...Object.entries(q.flags).map(([k,v])=>k+'='+v),...q.links.map(v=>v[0])].join(' ').toLowerCase();
+}
+let active=[new URLSearchParams(location.search).get('arm'),...data.selected.slice().reverse(),'ZB',entries[0].meta.build].find(v=>lookup.has(v));
+function filter(){
+ const terms=$('query').value.trim().toLowerCase().split(/\s+/),k=$('category').value;
+ const hits=entries.filter(q=>(!k||q.meta.category===k)&&terms.every(w=>q.tokens.includes(w)));
+ if(!hits.some(q=>q.meta.build===active))active=hits.length?hits[0].meta.build:'';
+ $('count').textContent=hits.length+' / '+entries.length+' 个构建';
+ const list=$('list');list.replaceChildren();
+ for(const q of hits){
+  const r=q.meta,b=push(list,'button');b.setAttribute('aria-pressed',String(active===r.build));push(b,'strong',r.build);push(b,'small',labels[r.category]);
+  b.onclick=()=>{active=r.build;for(const c of list.children)c.setAttribute('aria-pressed',String(c===b));info(q)};
+ }
+ info(lookup.get(active));
+}
+$('query').oninput=filter;$('category').onchange=filter;$('clear').onclick=()=>{clearSearch();filter()};filter();
+const pressed=$('list').querySelector('button[aria-pressed=true]');
+if(pressed)$('list').scrollTop=pressed.offsetTop-$('list').firstElementChild.offsetTop;
+</script>
+</html>

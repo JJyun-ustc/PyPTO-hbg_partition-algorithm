@@ -1,0 +1,215 @@
+{
+  "event": "User closed Round 3 at 2026-12-31 01:18:19 UTC before ranking. No round-3 builds in evaluation.",
+  "issued": "2026-12-31 01:21:13 UTC",
+  "screen_batches": 24,
+  "freeze": {
+    "controller": [
+      "ZW24",
+      "ZW26"
+    ],
+    "stack": [
+      "ZKO4",
+      "ZFD36"
+    ],
+    "twin": "ZFD34",
+    "other": "ZKO6",
+    "helper": "ZWEM26",
+    "helper_off": "ZWE6",
+    "upstream": "O4"
+  },
+  "primary": "final",
+  "same_allocation": "direct",
+  "cross": [
+    "crosss",
+    "crossd",
+    "crossw",
+    "transfers",
+    "transferd",
+    "transferw"
+  ],
+  "primary_family": [
+    "F4",
+    "F6",
+    "ZFD34"
+  ],
+  "secondary": [
+    "79aaab3e764276fdbc6ac5428447c3957cc3bc5e75e8ec919d0387849e402e83",
+    "33172aca2fa66750552e849bfadd0553346ce74d3159719d3362627cbed79990"
+  ],
+  "batches": [
+    [
+      "final",
+      "ZFD34 ZFD36 F4 F6 C4 C6 D4 D6",
+      105,
+      "m"
+    ],
+    [
+      "direct",
+      "ZFD34 ZFD36 F4 F6 C4 C6 D4 D6 O4 ZKO4 ZW24 ZW26",
+      105,
+      "m"
+    ],
+    [
+      "crosss",
+      "ZFD34 ZFD36 F4 F6 C4 C6 D4 D6",
+      65,
+      "s"
+    ],
+    [
+      "crossd",
+      "ZFD34 ZFD36 F4 F6 C4 C6 D4 D6",
+      65,
+      "d"
+    ],
+    [
+      "crossw",
+      "ZFD34 ZFD36 F4 F6 C4 C6 D4 D6",
+      65,
+      "w"
+    ],
+    [
+      "role",
+      "ZP06 ZM16 ZT16 ZX16",
+      65,
+      "m"
+    ],
+    [
+      "static",
+      "ZU06 ZA6 ZY6 ZAY6",
+      65,
+      "m"
+    ],
+    [
+      "cut",
+      "ZU06 ZW16 ZWC6 ZW26",
+      65,
+      "m"
+    ],
+    [
+      "pipe",
+      "ZKS26 ZKA26 ZKS36 ZKA36",
+      65,
+      "m"
+    ],
+    [
+      "upstream",
+      "O4 R5 R4 F4 ZFD34 ZFD36",
+      105,
+      "m"
+    ],
+    [
+      "neutral",
+      "F4 F6 ZFX4 ZFX6 ZB4 ZB6 ZW24 ZW26",
+      105,
+      "m"
+    ],
+    [
+      "separate",
+      "F4 F6 ZFD34 ZFD36 ZKO4 ZKO6",
+      105,
+      "m"
+    ],
+    [
+      "duty",
+      "F4 F6 ZWE4 ZWE6 ZWK6 ZWEM26",
+      105,
+      "m"
+    ],
+    [
+      "start",
+      "F4 F6 ZCLA4 ZCLA6 ZWHL4 ZWHL6",
+      105,
+      "m"
+    ],
+    [
+      "lazy",
+      "ZB6 ZCL6 ZCA6 ZCLA6",
+      105,
+      "m"
+    ],
+    [
+      "reuse",
+      "ZWK6 ZWH6 ZWKL6 ZWHL6",
+      105,
+      "m"
+    ],
+    [
+      "assist",
+      "ZWK6 ZWE6 ZWM26 ZWEM26",
+      65,
+      "m"
+    ],
+    [
+      "terminal",
+      "ZKA26 ZFD16 ZFD26 ZFD36",
+      65,
+      "m"
+    ],
+    [
+      "dispatch",
+      "ZTP6 ZKA26 ZTP4 ZKA24",
+      65,
+      "m"
+    ],
+    [
+      "projection",
+      "ZKA26 ZKO6 ZKA24 ZKO4",
+      65,
+      "m"
+    ],
+    [
+      "transfers",
+      "ZW24 ZW26 ZKO4 O4 F4 ZFD36",
+      65,
+      "s"
+    ],
+    [
+      "transferd",
+      "ZW24 ZW26 ZKO4 O4 F4 ZFD36",
+      65,
+      "d"
+    ],
+    [
+      "transferw",
+      "ZW24 ZW26 ZKO4 O4 F4 ZFD36",
+      65,
+      "w"
+    ],
+    [
+      "perma",
+      "F4 F6 ZFD34 ZFD36",
+      105,
+      "m"
+    ],
+    [
+      "permb",
+      "F6 ZFD36 ZFD34 F4",
+      105,
+      "m"
+    ],
+    [
+      "permc",
+      "F6 ZFD36 F4 ZFD34",
+      105,
+      "m"
+    ],
+    [
+      "permd",
+      "F6 F4 ZFD34 ZFD36",
+      105,
+      "m"
+    ],
+    [
+      "perme",
+      "F4 ZFD36 F6 ZFD34",
+      105,
+      "m"
+    ],
+    [
+      "permf",
+      "ZFD36 ZFD34 F6 F4",
+      105,
+      "m"
+    ]
+  ]
+}

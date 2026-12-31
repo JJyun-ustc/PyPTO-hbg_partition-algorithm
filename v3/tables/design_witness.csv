@@ -1,0 +1,86 @@
+key,value,unit,evidence
+possible_cross,5241,blocks,v3prof3 F4 single GU and Down owners 0+1
+tracker_polls_proxy,50815,iterations,v3prof3 F4 max loop numbers
+holder_changes,195,changes,v3prof3 F4 preparation in scheduler order
+ED_DCR,124.2,thread_us,v3prof3 F4 productive windows
+ED_GU,494.0,thread_us,v3prof3 F4 productive windows
+ED_O,372.16,thread_us,v3prof3 F4 productive windows
+ED_Q,463.92,thread_us,v3prof3 F4 productive windows
+ed_keys,280,tasks,"v3prof3 F4 ED g,t"
+ed_batches,544,groups,"v3prof3 F4 ED g,t,owner,stamp"
+sink_groups,1605,groups,"v3prof3 D4 sink g,t,owner,stamp"
+adjacent_2_min,1.92,us,v3prof2 F4 FIN-issue
+adjacent_2_p50,36.56,us,v3prof2 F4 FIN-issue
+adjacent_2_positive,9009,pairs,v3prof2 F4 FIN-issue
+adjacent_3_min,1.14,us,v3prof3 F4 FIN-issue
+adjacent_3_p50,36.48,us,v3prof3 F4 FIN-issue
+adjacent_3_positive,9009,pairs,v3prof3 F4 FIN-issue
+gap_above_0,273.46208333333334,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.5,86.09578125,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.55,68.26781249999998,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.6,51.498802083333345,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.65,37.02135416666666,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.7,25.707864583333343,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.75,18.258020833333333,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.8,13.496354166666663,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_1,6.753333333333334,us_per_39,warmb0-3 F4 adjacent GU/Down
+L2_F4_MIX_early,2880,slots,v3prof2 F4 latest mandatory FIN observation minus MIX stamp
+L2_F4_MIX_min,7.62,us,v3prof2 F4 latest mandatory FIN observation minus MIX stamp
+L2_F6_MIX_early,2880,slots,v3prof2 F6 latest mandatory FIN observation minus MIX stamp
+L2_F6_MIX_min,6.66,us,v3prof2 F6 latest mandatory FIN observation minus MIX stamp
+L2_D4_MIX_early,0,slots,v3prof2 D4 latest mandatory FIN observation minus MIX stamp
+L2_D4_MIX_min,-47.78,us,v3prof2 D4 latest mandatory FIN observation minus MIX stamp
+L2_D6_MIX_early,0,slots,v3prof2 D6 latest mandatory FIN observation minus MIX stamp
+L2_D6_MIX_min,-55.98,us,v3prof2 D6 latest mandatory FIN observation minus MIX stamp
+L3_F4_MIX_early,2880,slots,v3prof3 F4 latest mandatory FIN observation minus MIX stamp
+L3_F4_MIX_min,6.14,us,v3prof3 F4 latest mandatory FIN observation minus MIX stamp
+L3_F4_early_dispatch_windows,478,windows,v3prof3 F4 time joined early_dispatch
+L3_F4_early_dispatch_batches,544,batches,v3prof3 F4 time joined early_dispatch
+L3_F4_early_dispatch_mask_word_proxy,544,words,v3prof3 F4 time joined early_dispatch
+L3_F4_early_dispatch_slots,2984,slots,v3prof3 F4 time joined early_dispatch
+L3_F4_early_dispatch_work,1454.28,thread_us,v3prof3 F4 time joined early_dispatch
+L3_F4_drain_publish_windows,120,windows,v3prof3 F4 time joined drain_publish
+L3_F4_drain_publish_batches,120,batches,v3prof3 F4 time joined drain_publish
+L3_F4_drain_publish_mask_word_proxy,240,words,v3prof3 F4 time joined drain_publish
+L3_F4_drain_publish_slots,2880,slots,v3prof3 F4 time joined drain_publish
+L3_F4_drain_publish_work,162.34,thread_us,v3prof3 F4 time joined drain_publish
+L3_F4_ticket_writes_proxy,11728,stores,ordinary ED and MIX gate witnesses
+L3_F6_MIX_early,2880,slots,v3prof3 F6 latest mandatory FIN observation minus MIX stamp
+L3_F6_MIX_min,6.94,us,v3prof3 F6 latest mandatory FIN observation minus MIX stamp
+L3_F6_early_dispatch_windows,683,windows,v3prof3 F6 time joined early_dispatch
+L3_F6_early_dispatch_batches,714,batches,v3prof3 F6 time joined early_dispatch
+L3_F6_early_dispatch_mask_word_proxy,714,words,v3prof3 F6 time joined early_dispatch
+L3_F6_early_dispatch_slots,2750,slots,v3prof3 F6 time joined early_dispatch
+L3_F6_early_dispatch_work,2738.22,thread_us,v3prof3 F6 time joined early_dispatch
+L3_F6_drain_publish_windows,200,windows,v3prof3 F6 time joined drain_publish
+L3_F6_drain_publish_batches,200,batches,v3prof3 F6 time joined drain_publish
+L3_F6_drain_publish_mask_word_proxy,360,words,v3prof3 F6 time joined drain_publish
+L3_F6_drain_publish_slots,2880,slots,v3prof3 F6 time joined drain_publish
+L3_F6_drain_publish_work,420.56,thread_us,v3prof3 F6 time joined drain_publish
+L3_F6_ticket_writes_proxy,11260,stores,ordinary ED and MIX gate witnesses
+L3_D4_MIX_early,0,slots,v3prof3 D4 latest mandatory FIN observation minus MIX stamp
+L3_D4_MIX_min,-43.3,us,v3prof3 D4 latest mandatory FIN observation minus MIX stamp
+L3_D4_early_dispatch_windows,0,windows,v3prof3 D4 time joined early_dispatch
+L3_D4_early_dispatch_batches,0,batches,v3prof3 D4 time joined early_dispatch
+L3_D4_early_dispatch_mask_word_proxy,0,words,v3prof3 D4 time joined early_dispatch
+L3_D4_early_dispatch_slots,0,slots,v3prof3 D4 time joined early_dispatch
+L3_D4_early_dispatch_work,0.0,thread_us,v3prof3 D4 time joined early_dispatch
+L3_D4_drain_publish_windows,120,windows,v3prof3 D4 time joined drain_publish
+L3_D4_drain_publish_batches,120,batches,v3prof3 D4 time joined drain_publish
+L3_D4_drain_publish_mask_word_proxy,240,words,v3prof3 D4 time joined drain_publish
+L3_D4_drain_publish_slots,2880,slots,v3prof3 D4 time joined drain_publish
+L3_D4_drain_publish_work,43.84,thread_us,v3prof3 D4 time joined drain_publish
+L3_D4_ticket_writes_proxy,0,stores,ordinary ED and MIX gate witnesses
+L3_D6_MIX_early,0,slots,v3prof3 D6 latest mandatory FIN observation minus MIX stamp
+L3_D6_MIX_min,-72.38,us,v3prof3 D6 latest mandatory FIN observation minus MIX stamp
+L3_D6_early_dispatch_windows,0,windows,v3prof3 D6 time joined early_dispatch
+L3_D6_early_dispatch_batches,0,batches,v3prof3 D6 time joined early_dispatch
+L3_D6_early_dispatch_mask_word_proxy,0,words,v3prof3 D6 time joined early_dispatch
+L3_D6_early_dispatch_slots,0,slots,v3prof3 D6 time joined early_dispatch
+L3_D6_early_dispatch_work,0.0,thread_us,v3prof3 D6 time joined early_dispatch
+L3_D6_drain_publish_windows,200,windows,v3prof3 D6 time joined drain_publish
+L3_D6_drain_publish_batches,200,batches,v3prof3 D6 time joined drain_publish
+L3_D6_drain_publish_mask_word_proxy,360,words,v3prof3 D6 time joined drain_publish
+L3_D6_drain_publish_slots,2880,slots,v3prof3 D6 time joined drain_publish
+L3_D6_drain_publish_work,100.46,thread_us,v3prof3 D6 time joined drain_publish
+L3_D6_ticket_writes_proxy,0,stores,ordinary ED and MIX gate witnesses

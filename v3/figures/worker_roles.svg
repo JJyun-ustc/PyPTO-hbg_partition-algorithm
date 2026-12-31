@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1176" height="789" viewBox="0 0 1176 789">
+<style>text{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1176" height="789" fill="#fff"/>
+<text x="36.0" y="43.0" font-size="27" font-weight="700" fill="#102d45" text-anchor="start">六个回调中，哪些线程承担了稳态工作？</text>
+<text x="36.0" y="76.0" font-size="16" font-weight="400" fill="#3b556d" text-anchor="start">每行取自初筛或前两轮的一条 L3 诊断轨迹。横向按允许池相对位置对齐，L1 / L2 复核映射。</text>
+<rect x="36.0" y="98.0" width="15.0" height="15.0" rx="2" fill="#d4e9fd"/>
+<text x="59.0" y="112.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="start">S  调度端点数</text>
+<rect x="234.0" y="98.0" width="15.0" height="15.0" rx="2" fill="#ece4ff"/>
+<text x="257.0" y="112.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="start">P  依赖解析</text>
+<rect x="417.0" y="98.0" width="15.0" height="15.0" rx="2" fill="#cff2e5"/>
+<text x="440.0" y="112.0" font-size="16" font-weight="600" fill="#005a45" text-anchor="start">M  已准备任务数</text>
+<rect x="653.0" y="98.0" width="15.0" height="15.0" rx="2" fill="#faead0"/>
+<text x="676.0" y="112.0" font-size="16" font-weight="600" fill="#864112" text-anchor="start">无专职  参与启停</text>
+<rect x="916.0" y="98.0" width="15.0" height="15.0" rx="2" fill="#eff2f4"/>
+<text x="939.0" y="112.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="start">未选入  回调退出</text>
+<text x="36.0" y="156.0" font-size="16" font-weight="600" fill="#41566a" text-anchor="start">版本</text>
+<text x="191.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 0</text>
+<text x="317.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 1</text>
+<text x="443.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 2</text>
+<text x="569.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 3</text>
+<text x="695.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 4</text>
+<text x="821.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="middle">位置 5</text>
+<text x="966.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="end">S 准备量</text>
+<text x="1128.0" y="156.0" font-size="15" font-weight="600" fill="#41566a" text-anchor="end">M 准备量</text>
+<line x1="34" y1="170" x2="1142" y2="170" stroke="#b9c6cf" stroke-width="1.2" />
+<text x="36.0" y="203.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">F4</text>
+<rect x="131.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="191.0" y="203.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="257.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="317.0" y="203.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="383.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="203.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="203.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="203.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="180.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="203.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="203.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">11,080</text>
+<text x="1128.0" y="203.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="247.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">F6</text>
+<rect x="131.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="191.0" y="247.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 15</text>
+<rect x="257.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="317.0" y="247.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 15</text>
+<rect x="383.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="247.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 15</text>
+<rect x="509.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="247.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 15</text>
+<rect x="635.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="247.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 12</text>
+<rect x="761.0" y="224.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="247.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="247.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">11,080</text>
+<text x="1128.0" y="247.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="291.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZW26</text>
+<rect x="131.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="191.0" y="291.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="257.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="317.0" y="291.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="383.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="291.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="291.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="291.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="268.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="291.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="291.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">12,348</text>
+<text x="1128.0" y="291.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="335.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZWK6</text>
+<rect x="131.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="191.0" y="335.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="257.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="317.0" y="335.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="383.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="335.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="335.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="335.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="312.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="335.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="335.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">12,348</text>
+<text x="1128.0" y="335.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="379.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZKO6</text>
+<rect x="131.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="191.0" y="379.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="257.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="317.0" y="379.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="383.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="379.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="379.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="379.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="356.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="379.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="379.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">11,080</text>
+<text x="1128.0" y="379.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="423.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZFD34</text>
+<rect x="131.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="191.0" y="423.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="257.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="317.0" y="423.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="383.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="423.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="423.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="423.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="400.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="423.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="423.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">11,080</text>
+<text x="1128.0" y="423.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="467.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZFD36</text>
+<rect x="131.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="191.0" y="467.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="257.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="317.0" y="467.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="383.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="467.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="467.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="467.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="444.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="467.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="467.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">11,080</text>
+<text x="1128.0" y="467.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="511.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZWE4</text>
+<rect x="131.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="191.0" y="511.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="257.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#eff2f4"/>
+<text x="317.0" y="511.0" font-size="16" font-weight="600" fill="#5c6f80" text-anchor="middle">未选入</text>
+<rect x="383.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="511.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="511.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="511.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="488.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="511.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="511.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">12,348</text>
+<text x="1128.0" y="511.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="555.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZWE6</text>
+<rect x="131.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="191.0" y="555.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="257.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#faead0"/>
+<text x="317.0" y="555.0" font-size="16" font-weight="600" fill="#864112" text-anchor="middle">无专职</text>
+<rect x="383.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="555.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="555.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="555.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="532.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="555.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="555.0" font-size="17" font-weight="600" fill="#13457d" text-anchor="end">12,348</text>
+<text x="1128.0" y="555.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="36.0" y="599.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZWEM26</text>
+<rect x="131.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#cff2e5"/>
+<text x="191.0" y="599.0" font-size="16" font-weight="600" fill="#005a45" text-anchor="middle">M · 6,168</text>
+<rect x="257.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#cff2e5"/>
+<text x="317.0" y="599.0" font-size="16" font-weight="600" fill="#005a45" text-anchor="middle">M · 6,180</text>
+<rect x="383.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="599.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="599.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="599.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="576.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="599.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="599.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="1128.0" y="599.0" font-size="17" font-weight="600" fill="#005a45" text-anchor="end">12,348</text>
+<text x="36.0" y="643.0" font-size="16" font-weight="600" fill="#122e47" text-anchor="start">ZWM26</text>
+<rect x="131.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#cff2e5"/>
+<text x="191.0" y="643.0" font-size="16" font-weight="600" fill="#005a45" text-anchor="middle">M · 6,168</text>
+<rect x="257.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#cff2e5"/>
+<text x="317.0" y="643.0" font-size="16" font-weight="600" fill="#005a45" text-anchor="middle">M · 6,180</text>
+<rect x="383.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="443.0" y="643.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="509.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="569.0" y="643.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="635.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#d4e9fd"/>
+<text x="695.0" y="643.0" font-size="16" font-weight="600" fill="#13457d" text-anchor="middle">S · 24</text>
+<rect x="761.0" y="620.0" width="120.0" height="34.0" rx="2" fill="#ece4ff"/>
+<text x="821.0" y="643.0" font-size="16" font-weight="600" fill="#4c3785" text-anchor="middle">P</text>
+<text x="966.0" y="643.0" font-size="17" font-weight="600" fill="#9caab5" text-anchor="end">0</text>
+<text x="1128.0" y="643.0" font-size="17" font-weight="600" fill="#005a45" text-anchor="end">12,348</text>
+<line x1="34" y1="677" x2="1142" y2="677" stroke="#b9c6cf" stroke-width="1.2" />
+<text x="36.0" y="711.0" font-size="16" font-weight="400" fill="#1d3449" text-anchor="start">位置编号仅表示本次允许池中的相对顺序。调度端点合计 72 个，右栏按图内准备的任务条目计数。</text>
+<text x="36.0" y="740.0" font-size="16" font-weight="400" fill="#1d3449" text-anchor="start">“无专职”表示没有分配独立的调度、解析或准备循环。回调启动和退出仍有成本。</text>
+<text x="36.0" y="769.0" font-size="15" font-weight="400" fill="#506479" text-anchor="start">L3 计数只核验分工。速度、胜次和累计运行时间请看无探针同卡对照。</text>
+</svg>

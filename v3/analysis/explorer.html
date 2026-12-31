@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>HBG 6T V3 · 逐行配对</title>
+<style>
+:root{--ink:#16334a;--sub:#4d687a;--border:#cfdee6;--teal:#006d64;--red:#aa4217;--blue:#285c94}
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#f4f7f9;margin:0}
+main{max-width:1150px;margin:auto;padding:30px 4vw 52px}
+h1{font-size:clamp(27px,4vw,37px);line-height:1.26;margin:8px 0}h2{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+label,small,p{color:var(--sub)} p{margin:4px 0} small,label,footer{font-size:14px}
+strong{color:var(--ink)}
+.kicker{letter-spacing:.12em;color:var(--teal);font-size:13px;font-weight:700}
+section{background:white;border:1px solid var(--border);border-radius:12px;margin-top:16px;padding:18px 22px}
+.choices{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:16px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0 16px}
+nav button{background:#f2f7fa;color:#234b65;cursor:pointer;border:1px solid #c3d5df;border-radius:5px;padding:6px 10px;font:inherit;font-size:14px}
+nav button[aria-pressed="true"]{background:#104b54;color:white;border-color:#104b54}
+nav button:hover{border-color:var(--teal)}
+#view{max-width:390px;margin:0 0 6px}
+.plothead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plothead label{min-width:min(300px,100%);font-size:14px}
+select{margin-top:5px;background:#fbfcfe;border:1px solid #91adbf;border-radius:6px;color:var(--ink);padding:9px 12px;width:100%;font-size:16px}
+:focus-visible{outline:3px solid #438cd2;outline-offset:3px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--border);margin-top:19px;padding-top:15px}
+.cards b{display:block;font-size:clamp(21px,2.5vw,30px)}
+.green{color:var(--teal)}.red{color:var(--red)}
+.slider{display:flex;align-items:center;gap:14px; flex-wrap:wrap}input{accent-color:var(--teal);cursor:pointer;flex:1;min-width:160px}
+output{min-width:6em;text-align:right;font-weight:650}
+svg{width:100%;height:auto;display:block;margin:15px 0 3px;overflow:visible}
+svg text{font:14px system-ui,"Microsoft YaHei",sans-serif;fill:var(--sub)}
+.band{font-weight:600;background:#f1f7f7;padding:8px 12px;border-radius:5px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:8px 0 12px}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+th,td{padding:8px 13px;font-size:14px;border-bottom:1px solid #e5edf1}th{color:var(--sub);font-weight:600}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+tr:last-child td{border:0}tbody tr:hover{background:#f6fafb}
+footer{margin-top:16px;color:var(--sub)}
+@media(max-width:700px){main{padding:18px 12px}.choices{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}section{padding:15px}.choices{gap:8px}.plot{overflow:auto}svg{min-width:630px}}
+@media print{body{background:white}section{break-inside:avoid}.choices select{border:0}main{padding:0}.slider input{display:none}}
+</style>
+<main>
+<header><div><div class="kicker">910C　 /　 HBG 6T V3</div>
+<h1>版本对照与冷热累计</h1><p>Qwen3-14B · 40 层 · B16 单步解码</p></div>
+<div><strong>正差表示候选用时更少</strong><br><small>每条细线代表一次同卡分配，粗线取逐点中位</small></div></header>
+<noscript>本页需启用本地 JavaScript。全部数值也见报告和 CSV 表。</noscript>
+<section>
+<nav aria-label="常看对照" id="jump"></nav>
+<div class="choices">
+<label>实验组<select id="set"></select></label>
+<label>对照 → 候选<select id="pair"></select></label>
+<label>逐行指标<select id="metric"><option value="device">热态设备</option><option value="wall">热态完整调用</option><option value="bind1">首次绑定</option><option value="wall1">首次完整调用</option><option value="device_p95">热态设备 P95</option><option value="wall_p95">热态完整 P95</option><option value="total">完整调用累计</option></select></label>
+</div>
+<div class="cards" aria-live="polite">
+<div><small id="lab0"></small><b id="a"></b></div>
+<div><small id="lab1"></small><b id="b"></b></div>
+<div><small>行内节省中位 / µs</small><b id="effect"></b></div>
+<div><small>候选胜行 / 配对行</small><b id="wins"></b></div>
+</div><p id="quality"></p>
+</section>
+<section>
+<div class="plothead"><h2>连续调用的累计差</h2>
+<label>累计口径 <select id="view" aria-label="累计口径"></select></label></div>
+<p id="basis"></p>
+<div class="plot"><svg id="plot" role="img" aria-label="各行及行中位累计节省随调用次数变化" viewBox="0 0 950 290"></svg></div>
+<div class="slider"><label for="n">调用次数</label><input type="range" min="1" id="n" step="1"><output for="n" id="at"></output></div>
+<div class="band" id="now" aria-live="polite"></div>
+<small>持续领先从最后一次平局或落后之后算起，只在各自的观测长度内成立。屏幕上的逐点中位可由不同的行决定。</small>
+</section>
+<section>
+<h2>各行原始顺序</h2>
+<p id="context"></p><div class="table"><table><thead><tr><th>分配标签</th><th>进程位置</th><th>对照 / ms</th><th>候选 / ms</th><th>节省 / µs</th><th id="prefix">累计差</th><th>持续领先起点</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<footer><a href="configurations.html">各版本的开关、资格与源码</a>　热态统计取第 6 次到最后一次。两臂的中位数之差可能不同于行内节省中位数。区间为整行重采样的敏感性范围，行数才是样本量。只展示同一实验组里实际同时出现的配对，不混用不同阶段或带探针的调用。构建与正确性证据见 03 报告。</footer>
+</main>
+<script id="facts" type="application/json">#SERIES#</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const study=JSON.parse($('facts').textContent);
+const names={formal:'正式主比较',robust:'跨输入复验',ablate:'开关消融',screen:'探索快筛',supplement:'补充对照',context:'条件对照'};
+const med=v=>{const q=[...v].sort((a,b)=>a-b);return (q[(q.length-1)>>1]+q[q.length>>1])/2};
+const f=(x,k=3)=>(Math.abs(x)<.5*10**(-k)?0:x).toFixed(k);
+const sign=(x,k=3)=>((x>=.5*10**(-k)?'+':'')+f(x,k));
+const color=x=>x>0?'green':x<0?'red':'';
+const options=(id,list)=>{$(id).replaceChildren(...list.map((s,i)=>new Option(s,String(i))))};
+const shortcuts=[
+ ['主组 · F4','final','F4','ZFD36'],['主组 · F6','final','F6','ZFD36'],['同构 4T → 6T','final','ZFD34','ZFD36'],
+ ['官方原生','direct','O4','ZFD36'],['独立 4T 强项','direct','ZKO4','ZFD36'],['跨壳与 F4','direct','F4','ZW26'],
+ ['跨壳 4T → 6T','direct','ZW24','ZW26'],['双准备者 · 短测','i2d','ZWE6','ZWEM26'],
+ ['输入 s','crosss','F4','ZFD36'],['短上下文全栈','transfers','ZKO4','ZFD36'],['全栈复验','separate','ZKO4','ZKO6']
+];
+const bases=[
+ ['完整调用之和','只累加每条完整调用，包含首次绑定及前五次。'],
+ ['含调用间隔','从首条调用进入到当前调用返回，计入两次调用之间的驱动和等待。'],
+ ['含 callable 加载','完整调用之和加一次已预编译 callable 的缓存读取。'],
+ ['再含样本映射及上传','完整调用之和加一次缓存读取、样本映射、物化和上传。未含进程初始化和输出验证。']
+];
+let g,p,rows,curves,center;
+function prepare(){
+ g=study[+$('set').value];
+ const prev=+$('view').value;
+ options('view',bases.slice(0,g.extra?bases.length:1).map(a=>a[0]));
+ if(g.extra&&prev>=0&&prev<bases.length)$('view').value=String(prev);
+ $('view').disabled=!g.extra;
+ options('pair',g.pairs.map(([a,b])=>a+' → '+b));
+ const found=g.pairs.findIndex(([a,b])=>a==='F4'&&b===g.target);
+ if(found>=0)$('pair').value=String(found);
+ $('n').max=String(g.n);$('n').value=String(g.n);
+ compare();
+}
+function compare(){
+ p=g.pairs[+$('pair').value];
+ const [a,b]=p;
+ rows=g.rows.filter(r=>r[a]&&r[b]);
+ const c=+$('view').value;
+ $('basis').textContent=bases[c][1]+' 差值单位为 ms，口径独立于上方指标。'+(g.extra?'':'此快筛组只记录了完整调用累计。');
+ const ts=o=>c===1?o.span:o.t;
+ const fee=o=>c<2?0:c===2?o.cost[0]:o.cost.reduce((x,y)=>x+y,0);
+ curves=rows.map(r=>ts(r[a]).map((v,k)=>(v-ts(r[b])[k]+fee(r[a])-fee(r[b]))/1e6));
+ for(const bttn of $('jump').children)bttn.setAttribute('aria-pressed',String(bttn.dataset.target===[g.id,a,b].join('/')));
+ center=curves[0].map((v,k)=>med(curves.map(q=>q[k])));
+ $('lab0').textContent=a+' 中位 / ms';$('lab1').textContent=b+' 中位 / ms';
+ $('context').textContent='输入 '+g.shape+' · 每个进程 '+g.n+' 次 · 顺序为对照位置 → 候选位置';
+ metrics();
+}
+function metrics(){
+ const [a,b,stats]=p,k=$('metric').value,s=stats[k];
+ $('a').textContent=f(med(rows.map(r=>r[a][k]))/1e3,4);
+ $('b').textContent=f(med(rows.map(r=>r[b][k]))/1e3,4);
+ $('effect').className=color(s.d);$('effect').textContent=sign(s.d,3);
+ $('wins').textContent=s.w+' / '+rows.length;
+ $('quality').textContent='行差中位占比 '+sign(s.pct,3)+'%　·　95% 区间 ['+f(s.lo)+', '+f(s.hi)+'] µs　·　双侧符号检验 p = '+f(s.p,6)+(s.h==null?'':'　·　Holm 校正 '+f(s.h,6));
+ move();
+}
+function sustained(v){let i=v.length;while(i>0&&v[i-1]>0)i--;return i===v.length?'未达到':String(i+1)}
+function move(){
+ const j=+$('n').value-1,k=$('metric').value,[a,b]=p;
+ $('at').textContent=(j+1)+' / '+g.n;
+ $('prefix').textContent='前 '+(j+1)+' 次差 / ms';
+ $('rows').innerHTML=rows.map((r,i)=>{
+   const c=r[a][k],d=r[b][k],v=curves[i][j];
+   return '<tr><td>'+r.tag+'</td><td>'+r[a].s+' → '+r[b].s+'</td><td>'+f(c/1e3,4)+'</td><td>'+f(d/1e3,4)+'</td><td class="'+color(c-d)+'">'+sign(c-d)+'</td><td class="'+color(v)+'">'+sign(v)+'</td><td>'+sustained(curves[i])+'</td></tr>';
+ }).join('');
+ $('now').innerHTML='<span class="'+color(center[j])+'">累计差中位 '+sign(center[j])+' ms</span><span>候选胜 '+curves.filter(q=>q[j]>0).length+' / '+rows.length+' 行</span><span>中位曲线持续领先起点　'+sustained(center)+'</span>';
+ draw(j);
+}
+function draw(j){
+ const lo=Math.min(0,...curves.flat()),hi=Math.max(0,...curves.flat());
+ const spread=Math.max(.001,hi-lo), min=lo-spread*.09,max=hi+spread*.09;
+ const x=i=>80+840*i/(g.n-1),y=v=>17+224*(max-v)/(max-min);
+ let z='';
+ function line(x1,y1,x2,y2,c){z+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'"/>'}
+ for(let t=0;t<=4;t++){
+  const v=lo+(hi-lo)*t/4;
+  if(t&&hi===lo)break;
+  line(80,y(v),920,y(v),'#dce7ed');
+  z+='<text x="69" y="'+(y(v)+5)+'" text-anchor="end">'+f(v,spread<1?3:2)+'</text>';
+ }
+ for(let t=0;t<=8;t++){
+  const i=Math.round(t*(g.n-1)/8);
+  line(x(i),244,x(i),250,'#8198ab');
+  z+='<text x="'+x(i)+'" y="271" text-anchor="middle">'+(i+1)+'</text>';
+ }
+ line(80,y(0),920,y(0),'#577184');
+ function path(v,c,thick){z+='<polyline fill="none" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+thick+'" points="'+v.map((u,i)=>x(i)+','+y(u)).join(' ')+'"/>'}
+ curves.forEach(q=>path(q,'#99b2c9',1.4));path(center,'#006d64',3.6);
+ line(x(j),8,x(j),244,'#48667d');z+='<circle cx="'+x(j)+'" cy="'+y(center[j])+'" r="5" fill="#0f344a" stroke="white" stroke-width="2"/>';
+ $('plot').innerHTML=z;
+}
+options('set',study.map(g=>names[g.kind]+' · '+g.id+' · '+g.shape));
+for(const [label,id,left,right] of shortcuts){
+ const pos=study.findIndex(q=>q.id===id);
+ if(pos<0)continue;
+ const pi=study[pos].pairs.findIndex(([a,b])=>a===left&&b===right);
+ if(pi<0)throw Error(id);
+ const btn=document.createElement('button');
+ btn.type='button';btn.textContent=label;btn.dataset.target=[id,left,right].join('/');
+ btn.onclick=()=>{$('set').value=String(pos);prepare();$('pair').value=String(pi);compare()};
+ $('jump').append(btn);
+}
+$('view').onchange=compare;
+$('set').onchange=prepare;$('pair').onchange=compare;$('n').oninput=move;$('metric').onchange=metrics;
+$('plot').onclick=e=>{const box=$('plot').getBoundingClientRect();const i=Math.round(((e.clientX-box.left)*950/box.width-80)*(g.n-1)/840);$('n').value=String(1+Math.max(0,Math.min(g.n-1,i)));move()};
+const params=new URLSearchParams(location.search);
+const row=study.findIndex(q=>q.id===params.get('group'));
+if(row!==-1)$('set').value=String(row);
+prepare();
+const selected=row===-1?-1:g.pairs.findIndex(([x,y])=>x===params.get('base')&&y===params.get('candidate'));
+if(selected!==-1){$('pair').value=String(selected);compare()}
+</script>
+</html>

@@ -1,0 +1,176 @@
+{
+  "round": 1,
+  "columns": [
+    "label",
+    "purpose",
+    "parent",
+    "flags"
+  ],
+  "design": [
+    "id",
+    "arms",
+    "pairs",
+    "note",
+    "factors_if_any"
+  ],
+  "variants": [
+    [
+      "ZDC",
+      "Drain 72 atomic tickets before any full gate MMIO",
+      "ZKA2",
+      {
+        "PASS": 1
+      }
+    ],
+    [
+      "ZDP",
+      "Single-instance board with mask publication instead of per-MIX ticket",
+      "ZKA2",
+      {
+        "PASS": 2
+      }
+    ],
+    [
+      "ZI",
+      "Decode-only TND closed-form index",
+      "ZKA2",
+      {
+        "TUNE": 1
+      }
+    ],
+    [
+      "ZR",
+      "All 48 RoPE lanes with exact modulo partition",
+      "ZKA2",
+      {
+        "TUNE": 2
+      }
+    ],
+    [
+      "ZIR",
+      "Joint direct TND index and 48-way RoPE",
+      "ZKA2",
+      {
+        "TUNE": 3
+      }
+    ],
+    [
+      "ZCL",
+      "Keep fixed capacity with on-demand C++ lifetime",
+      "ZB",
+      {
+        "PASS": 4
+      }
+    ],
+    [
+      "ZCA",
+      "Compiled normalized graph seed with exact restore checks",
+      "ZB",
+      {
+        "PASS": 8
+      }
+    ],
+    [
+      "ZCLA",
+      "Normalized seed and lazy lifetimes",
+      "ZB",
+      {
+        "PASS": 12
+      }
+    ],
+    [
+      "ZBK",
+      "K1 resident A on unmodified B",
+      "ZB",
+      {
+        "PIPE": 2
+      }
+    ],
+    [
+      "ZWK",
+      "K1 conditioned on the W2 cross-shell cut",
+      "ZW2",
+      {
+        "PIPE": 2
+      }
+    ],
+    [
+      "ZWL",
+      "Retain W2 and K1 but require every exit before any next projection",
+      "ZW2",
+      {
+        "PIPE": 2,
+        "PASS": 16
+      }
+    ],
+    [
+      "ZPK",
+      "M/T switch-off image with K1",
+      "ZP0",
+      {
+        "PIPE": 2
+      }
+    ],
+    [
+      "ZSK",
+      "Same ordered slices with K1 on S",
+      "ZP0",
+      {
+        "PIPE": 2,
+        "PREP": 2
+      }
+    ],
+    [
+      "ZMK",
+      "Same ordered slices with K1 on dedicated M",
+      "ZM1",
+      {
+        "PIPE": 2
+      }
+    ]
+  ],
+  "groups": [
+    [
+      "i1g",
+      "ZKA24 ZDC4 ZDP4 ZKA26 ZDC6 ZDP6",
+      "ZKA24 ZDC4,ZKA24 ZDP4,ZDC4 ZDP4,ZKA26 ZDC6,ZKA26 ZDP6,ZDC6 ZDP6,ZDC4 ZDC6,ZDP4 ZDP6",
+      "MIX. Gather existing tickets before MMIO or single-generation token board."
+    ],
+    [
+      "i1h",
+      "ZKA24 ZI4 ZR4 ZIR4 ZKA26 ZI6 ZR6 ZIR6",
+      "ZKA24 ZI4,ZKA24 ZR4,ZKA24 ZIR4,ZI4 ZIR4,ZR4 ZIR4,ZKA26 ZI6,ZKA26 ZR6,ZKA26 ZIR6,ZI6 ZIR6,ZR6 ZIR6,ZI4 ZI6,ZR4 ZR6,ZIR4 ZIR6",
+      "One query per batch direct index and 48 logical RoPE lanes.",
+      [
+        "ZKA24 ZI4 ZR4 ZIR4",
+        "ZKA26 ZI6 ZR6 ZIR6"
+      ]
+    ],
+    [
+      "i1c",
+      "F4 ZTP4 ZB4 ZCL4 ZCA4 ZCLA4 F6 ZTP6 ZB6 ZCL6 ZCA6 ZCLA6",
+      "ZB4 ZCL4,ZB4 ZCA4,ZB4 ZCLA4,ZCL4 ZCLA4,ZCA4 ZCLA4,ZB6 ZCL6,ZB6 ZCA6,ZB6 ZCLA6,ZCL6 ZCLA6,ZCA6 ZCLA6,F4 ZCLA4,F6 ZCLA6,ZTP4 ZCLA4,ZTP6 ZCLA6,ZCLA4 ZCLA6",
+      "Cold 2x2. Full capacity first-use lifetime, normalized prelinked graph. F and ZTP are external anchors.",
+      [
+        "ZB4 ZCL4 ZCA4 ZCLA4",
+        "ZB6 ZCL6 ZCA6 ZCLA6"
+      ]
+    ],
+    [
+      "i1w",
+      "ZB4 ZBK4 ZW24 ZWK4 ZB6 ZBK6 ZW26 ZWK6 ZWL6",
+      "ZB4 ZBK4,ZB4 ZW24,ZB4 ZWK4,ZBK4 ZWK4,ZW24 ZWK4,ZB6 ZBK6,ZB6 ZWK6,ZBK6 ZWK6,ZW26 ZWK6,ZWK6 ZWL6,ZBK6 ZWL6,ZW24 ZW26,ZWK4 ZWK6",
+      "K1 and cross-shell execution on B. ZWL is all-band prerequisite at fixed W2, K1 and certificate.",
+      [
+        "ZB4 ZBK4 ZW24 ZWK4",
+        "ZB6 ZBK6 ZW26 ZWK6"
+      ]
+    ],
+    [
+      "i1m",
+      "ZKA24 ZBK4 ZPK4 ZSK4 ZKA26 ZBK6 ZPK6 ZSK6 ZMK6",
+      "ZKA24 ZBK4,ZKA26 ZBK6,ZBK4 ZPK4,ZBK6 ZPK6,ZPK4 ZSK4,ZPK6 ZSK6,ZPK6 ZMK6,ZSK6 ZMK6,ZSK4 ZMK6,ZBK6 ZMK6,ZBK4 ZMK6,ZKA26 ZMK6,ZKA24 ZMK6,ZSK4 ZSK6",
+      "Same-order S vs dedicated materialization at fixed K1. Compare to unconditional K1 and account for base switch."
+    ]
+  ]
+}

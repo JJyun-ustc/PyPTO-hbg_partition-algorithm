@@ -1,0 +1,459 @@
+{
+  "utc": "2026-12-31 01:18:19 UTC",
+  "after": "exstorbxdat",
+  "before": "thawBest",
+  "labels": [
+    "ZFO",
+    "ZFG",
+    "ZV16",
+    "ZV40",
+    "ZVG16",
+    "ZVG40",
+    "ZVO16",
+    "ZVO40",
+    "ZFL",
+    "ZFLA",
+    "ZFLD",
+    "ZFE",
+    "ZFED",
+    "ZJ0",
+    "ZJS",
+    "ZJQ",
+    "ZJO",
+    "ZJU",
+    "ZJM",
+    "ZJA",
+    "ZJ1",
+    "ZJC",
+    "ZJB",
+    "ZR0",
+    "ZRS",
+    "ZRB",
+    "ZRSB",
+    "ZRR1",
+    "ZRR2",
+    "ZRP",
+    "ZRRP",
+    "ZRD",
+    "ZRD2",
+    "ZRDR",
+    "ZRR2SB",
+    "ZRD2SB",
+    "ZRDRSB",
+    "ZWF",
+    "ZWEF",
+    "ZWFO",
+    "ZWEFO",
+    "ZWP1",
+    "ZWP2",
+    "ZWX",
+    "ZWBQ",
+    "ZWXB",
+    "ZWPX",
+    "ZWPB",
+    "ZWPXB",
+    "ZVJA",
+    "ZVJB",
+    "ZVJM",
+    "ZVJU",
+    "ZVJS",
+    "ZVJE",
+    "ZJLD",
+    "ZVJD",
+    "ZJPF",
+    "ZJPM",
+    "ZJPA",
+    "ZJPD",
+    "ZVPF",
+    "ZVPM",
+    "ZVPA",
+    "ZVPD"
+  ],
+  "records": [
+    {
+      "position": 1087,
+      "tag": "buildZFO",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFO buildZFO"
+    },
+    {
+      "position": 1088,
+      "tag": "buildZFG",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFG buildZFG"
+    },
+    {
+      "position": 1089,
+      "tag": "buildZV16",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZV16 buildZV16"
+    },
+    {
+      "position": 1090,
+      "tag": "buildZV40",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZV40 buildZV40"
+    },
+    {
+      "position": 1091,
+      "tag": "testR3K",
+      "npu": false,
+      "status": "completed (exit=1)",
+      "command": "bash code/v3/host17.sh testR3K ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1092,
+      "tag": "testR3Ka",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/host17.sh testR3Ka ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1093,
+      "tag": "proofR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/pipe_guard.sh proofR3K ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1094,
+      "tag": "imgR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/images.sh imgR3K ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1095,
+      "tag": "shareR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "python3 -B code/v3/share.py shareR3K ZP0 ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1096,
+      "tag": "foldR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/space.sh foldR3K fold ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1097,
+      "tag": "guR3Km",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Km V3 guard 2 m ZFO4 ZFG4 ZV164 ZV404 ZFO6 ZFG6 ZV166 ZV406 $TASK_DEVICE"
+    },
+    {
+      "position": 1098,
+      "tag": "buildZVG16",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZVG16 buildZVG16"
+    },
+    {
+      "position": 1099,
+      "tag": "buildZVG40",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZVG40 buildZVG40"
+    },
+    {
+      "position": 1100,
+      "tag": "guR3Ks",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Ks V3 guard 2 s ZFO4 ZFG4 ZV164 ZV404 ZFO6 ZFG6 ZV166 ZV406 $TASK_DEVICE"
+    },
+    {
+      "position": 1101,
+      "tag": "buildZVO16",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZVO16 buildZVO16"
+    },
+    {
+      "position": 1102,
+      "tag": "buildZVO40",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZVO40 buildZVO40"
+    },
+    {
+      "position": 1103,
+      "tag": "guR3Kd",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Kd V3 guard 2 d ZFO4 ZFG4 ZV164 ZV404 ZFO6 ZFG6 ZV166 ZV406 $TASK_DEVICE"
+    },
+    {
+      "position": 1104,
+      "tag": "testR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/host17.sh testR3G ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1105,
+      "tag": "proofR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/pipe_guard.sh proofR3G ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1106,
+      "tag": "imgR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/images.sh imgR3G ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1107,
+      "tag": "shareR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "python3 -B code/v3/share.py shareR3G ZP0 ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1108,
+      "tag": "foldR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/space.sh foldR3G fold ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1109,
+      "tag": "guR3Kw",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Kw V3 guard 2 w ZFO4 ZFG4 ZV164 ZV404 ZFO6 ZFG6 ZV166 ZV406 $TASK_DEVICE"
+    },
+    {
+      "position": 1110,
+      "tag": "guR3Ke",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Ke V3 guard 3 e ZFO4 ZFG4 ZV164 ZV404 ZFO6 ZFG6 ZV166 ZV406 $TASK_DEVICE"
+    },
+    {
+      "position": 1111,
+      "tag": "exr3kqualdat",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/bench/export.py r3kqualdat data buildZFO buildZFG buildZV16 buildZV40 testR3Ka proofR3K imgR3K shareR3K foldR3K guR3Km guR3Ks guR3Kd guR3Kw guR3Ke"
+    },
+    {
+      "position": 1112,
+      "tag": "exr3kqualsam",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/bench/relay.py samples r3kqualsam guR3Km guR3Ks guR3Kd guR3Kw guR3Ke"
+    },
+    {
+      "position": 1113,
+      "tag": "guR3Gm",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Gm V3 guard 2 m ZVG164 ZVG404 ZVO164 ZVO404 ZVG166 ZVG406 ZVO166 ZVO406 $TASK_DEVICE"
+    },
+    {
+      "position": 1114,
+      "tag": "saveR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/save_space.sh saveR3K refs guR3Km guR3Ks guR3Kd guR3Kw guR3Ke"
+    },
+    {
+      "position": 1115,
+      "tag": "parkR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/space.sh parkR3K park ZFO ZFG ZV16 ZV40"
+    },
+    {
+      "position": 1116,
+      "tag": "freezeR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/v3/freeze_gates.py freezeR3K close r3kqualsam_ZFO_ZFG_ZV16_ZV40"
+    },
+    {
+      "position": 1117,
+      "tag": "blobR3K",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "python3 -B code/v3/dormant.py blobR3K store"
+    },
+    {
+      "position": 1118,
+      "tag": "guR3Gs",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Gs V3 guard 2 s ZVG164 ZVG404 ZVO164 ZVO404 ZVG166 ZVG406 ZVO166 ZVO406 $TASK_DEVICE"
+    },
+    {
+      "position": 1119,
+      "tag": "buildZFL",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFL buildZFL"
+    },
+    {
+      "position": 1120,
+      "tag": "guR3Gd",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Gd V3 guard 2 d ZVG164 ZVG404 ZVO164 ZVO404 ZVG166 ZVG406 ZVO166 ZVO406 $TASK_DEVICE"
+    },
+    {
+      "position": 1121,
+      "tag": "buildZFLA",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFLA buildZFLA"
+    },
+    {
+      "position": 1122,
+      "tag": "buildZFLD",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFLD buildZFLD"
+    },
+    {
+      "position": 1123,
+      "tag": "guR3Gw",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Gw V3 guard 2 w ZVG164 ZVG404 ZVO164 ZVO404 ZVG166 ZVG406 ZVO166 ZVO406 $TASK_DEVICE"
+    },
+    {
+      "position": 1124,
+      "tag": "buildZFE",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFE buildZFE"
+    },
+    {
+      "position": 1125,
+      "tag": "buildZFED",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/build_fit.sh ZFED buildZFED"
+    },
+    {
+      "position": 1126,
+      "tag": "guR3Ge",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Ge V3 guard 3 e ZVG164 ZVG404 ZVO164 ZVO404 ZVG166 ZVG406 ZVO166 ZVO406 $TASK_DEVICE"
+    },
+    {
+      "position": 1127,
+      "tag": "testR3H",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/host17.sh testR3H ZFL ZFLA ZFLD ZFE ZFED"
+    },
+    {
+      "position": 1128,
+      "tag": "proofR3H",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/pipe_guard.sh proofR3H ZFL ZFLA ZFLD ZFE ZFED"
+    },
+    {
+      "position": 1129,
+      "tag": "imgR3H",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/images.sh imgR3H ZFL ZFLA ZFLD ZFE ZFED"
+    },
+    {
+      "position": 1130,
+      "tag": "shareR3H",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "python3 -B code/v3/share.py shareR3H ZP0 ZFL ZFLA ZFLD ZFE ZFED"
+    },
+    {
+      "position": 1131,
+      "tag": "foldR3H",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/space.sh foldR3H fold ZFL ZFLA ZFLD ZFE ZFED"
+    },
+    {
+      "position": 1132,
+      "tag": "exr3gqualdat",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/bench/export.py r3gqualdat data saveR3K parkR3K freezeR3K blobR3K buildZVG16 buildZVG40 buildZVO16 buildZVO40 testR3G proofR3G imgR3G shareR3G foldR3G guR3Gm guR3Gs guR3Gd guR3Gw guR3Ge"
+    },
+    {
+      "position": 1133,
+      "tag": "exr3gqualsam",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/bench/relay.py samples r3gqualsam guR3Gm guR3Gs guR3Gd guR3Gw guR3Ge"
+    },
+    {
+      "position": 1134,
+      "tag": "guR3Hm",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Hm V3 guard 2 m ZFL4 ZFLA4 ZFLD4 ZFE4 ZFED4 ZFL6 ZFLA6 ZFLD6 ZFE6 ZFED6 $TASK_DEVICE"
+    },
+    {
+      "position": 1135,
+      "tag": "saveR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/save_space.sh saveR3G refs guR3Gm guR3Gs guR3Gd guR3Gw guR3Ge"
+    },
+    {
+      "position": 1136,
+      "tag": "parkR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "bash code/v3/space.sh parkR3G park ZVG16 ZVG40 ZVO16 ZVO40"
+    },
+    {
+      "position": 1137,
+      "tag": "freezeR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "code/work/C/.venv/bin/python -B code/v3/freeze_gates.py freezeR3G close r3gqualsam_ZVG16_ZVG40_ZVO16_ZVO40"
+    },
+    {
+      "position": 1138,
+      "tag": "blobR3G",
+      "npu": false,
+      "status": "completed (exit=0)",
+      "command": "python3 -B code/v3/dormant.py blobR3G store"
+    },
+    {
+      "position": 1139,
+      "tag": "guR3Hs",
+      "npu": true,
+      "status": "completed (exit=0)",
+      "command": "bash code/bench/compete.sh guR3Hs V3 guard 2 s ZFL4 ZFLA4 ZFLD4 ZFE4 ZFED4 ZFL6 ZFLA6 ZFLD6 ZFE6 ZFED6 $TASK_DEVICE"
+    },
+    {
+      "position": 1140,
+      "tag": "buildZJ0",
+      "npu": false,
+      "status": "completed (exit=1)",
+      "command": "bash code/v3/build_fit.sh ZJ0 buildZJ0"
+    },
+    {
+      "position": 1141,
+      "tag": "guR3Hd",
+      "npu": true,
+      "status": "completed (exit=130)",
+      "command": "bash code/bench/compete.sh guR3Hd V3 guard 2 d ZFL4 ZFLA4 ZFLD4 ZFE4 ZFED4 ZFL6 ZFLA6 ZFLD6 ZFE6 ZFED6 $TASK_DEVICE"
+    }
+  ]
+}

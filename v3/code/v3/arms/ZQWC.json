@@ -1,0 +1,110 @@
+{
+  "flags": {
+    "CACHE": 1,
+    "CHOICE": 0,
+    "CUT": 4,
+    "DIAG": 2,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 0,
+    "PREP": 0,
+    "ROUTE": 1,
+    "SPLIT": 1,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 1,
+    "TUNE": 0,
+    "YIELD": 0
+  },
+  "intent": "Independent CPU counter companion to ZWC. Not admissible for ranking.",
+  "label": "ZQWC",
+  "overlays": {
+    "examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp": {
+      "revision": "ZU0",
+      "sha256": "a2ac60aba5887ec0852ef790fc6f3e6c71b5678e695bb60d3a5d63fd167f712e"
+    },
+    "src/a2a3/platform/onboard/host/aicpu_affinity_select.cpp": {
+      "revision": "ZFX",
+      "sha256": "ac92d2312271eba37bd70a5eda20601e12218483e29543967013041f0f4b6526"
+    },
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZQTP",
+      "sha256": "15c81446d630914fcbc51595f9aff5305b47d655009096a8497fa0c4d6c4ab8d"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZQW1",
+      "sha256": "644bc3f09a70957339ed247e86aaf8e88d5492447b22cf3cc309fb00e049b785"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZQW1",
+      "sha256": "b4b75199fb29c2c6f59c99e40e6414d9392f7aa8e42f49bcbee6e26cd276956c"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZQTP",
+      "sha256": "c5fab14d1eb746500446c3c9c75a251c4d026ae4027d79ff3ee3bf8c8d0c87e8"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZQP0",
+      "sha256": "14d2cf4ebe28db36e6876155c22620d3b39a12ff5c84eabdc6142c10a304deab"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZQW1",
+      "sha256": "da54a56e02be447f97954389515379fdfd3477e9f6c7ce1822435d5233a77f1d"
+    },
+    "src/common/host_build_graph/device/graph_execution.cpp": {
+      "revision": "ZU0",
+      "sha256": "1c21a7ee5b5e00d501d215021cfaa000abfa4f1629c4c77f97f6164862c26051"
+    },
+    "src/common/host_build_graph/graph_execution.h": {
+      "revision": "ZU0",
+      "sha256": "8e67ee91ab0c9cb886dd9413881f190c56b7c1c4422cb6f8872b6bff109d8451"
+    },
+    "src/common/host_build_graph/host/graph_recording.cpp": {
+      "revision": "ZU0",
+      "sha256": "ac6843df2031898088bc8e62798eef3d85eb74b387d29f47ebfc2ba3f7c505fc"
+    },
+    "src/common/host_build_graph/host/graph_submit.cpp": {
+      "revision": "ZU0",
+      "sha256": "8b045c839e36ea05965f75626351f64891a184509511772982ae58133c2ffb34"
+    },
+    "src/common/host_build_graph/types.h": {
+      "revision": "ZB",
+      "sha256": "7aff11f262ea6056866dcca6e7b8e966b9fc3692ecdd30f7707abe19aac5649e"
+    },
+    "src/common/host_build_graph/v3_archive.h": {
+      "revision": "ZB",
+      "sha256": "c055c7b499f9b8647b885017cc413ebcf9af02cf260abe5968ce36fedd3d9f98"
+    },
+    "src/common/host_build_graph/v3_args.h": {
+      "revision": "ZU0",
+      "sha256": "3a58a6fc9c777de5c57831f857adffa34542bc052ae0992d30f7538243f4c246"
+    },
+    "src/common/host_build_graph/v3_control.h": {
+      "revision": "ZP0",
+      "sha256": "29dfa5ec1c296e5bc758a7568cd5d87f16563d5113efde3b7aca54fe77ee3365"
+    },
+    "src/common/host_build_graph/v3_layout.h": {
+      "revision": "ZU0",
+      "sha256": "0fadcfaaa9f9c22def621033682d56e5cccc5eeec18b747b9e321f068d4baacf"
+    },
+    "src/common/host_build_graph/v3_observe.h": {
+      "revision": "ZQFF",
+      "sha256": "b42657dba2c4d926eb2fc961993387e1e7880b6193a837aae2c439c90fb83a81"
+    },
+    "src/common/host_build_graph/v3_protocol.h": {
+      "revision": "ZFX",
+      "sha256": "7cb2b5d26f986c75951849c886a55b40c2e1f3442e3edf2bfbfe01a139e1043d"
+    },
+    "src/common/host_build_graph/v3_schema.h": {
+      "revision": "ZFX",
+      "sha256": "c9ac3e4489bd0bfc32352dd17705e8c5566287ef54c5a2bdf470c059a649cc99"
+    },
+    "src/common/host_build_graph/v3_shape.h": {
+      "revision": "ZU0",
+      "sha256": "443901529b04f9d514ba89bd1370098de8c26a08d258399c66ce8a27778f6d1f"
+    }
+  },
+  "parent": "ZWC",
+  "source_hash": "86b9f656ced62f8286f375c0067ac251b349023a1856d9e99d55131f6066c013"
+}

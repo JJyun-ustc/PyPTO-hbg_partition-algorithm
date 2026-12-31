@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1256" height="790" viewBox="0 0 1256 790">
+<style>text{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="1256" height="790" fill="#fff"/>
+<text x="32.0" y="42.0" font-size="25" font-weight="700" fill="#142e48" text-anchor="start">同卡逐行对照     /     主输入 m</text>
+<text x="33.0" y="77.0" font-size="16" font-weight="400" fill="#4a6478" text-anchor="start">对照设备时间减 ZFD36 的时间，单位 µs。每格是一次独立分配内的配对差，正值表示 6T 方案更快。</text>
+<line x1="32" y1="98" x2="1221" y2="98" stroke="#142e48" stroke-width="1.2" />
+<text x="34.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="start">对照臂</text>
+<text x="1174.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">胜次</text>
+<text x="1033.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">配对中位</text>
+<text x="210.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 1</text>
+<text x="310.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 2</text>
+<text x="410.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 3</text>
+<text x="510.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 4</text>
+<text x="610.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 5</text>
+<text x="710.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 6</text>
+<text x="810.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 7</text>
+<text x="910.0" y="130.0" font-size="15" font-weight="600" fill="#4a6478" text-anchor="middle">行 8</text>
+<rect x="26.0" y="151.0" width="1196.0" height="54.0" rx="2" fill="#eef3f7"/>
+<text x="35.0" y="185.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">ZFD34</text>
+<rect x="164.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="183.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+17.5</text>
+<rect x="264.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#fbeadf"/>
+<text x="310.0" y="183.0" font-size="16" font-weight="620" fill="#b24821" text-anchor="middle">-36.3</text>
+<rect x="364.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="183.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+28.7</text>
+<rect x="464.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#fbeadf"/>
+<text x="510.0" y="183.0" font-size="16" font-weight="620" fill="#b24821" text-anchor="middle">-23.8</text>
+<rect x="564.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="183.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+86.5</text>
+<rect x="664.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#fbeadf"/>
+<text x="710.0" y="183.0" font-size="16" font-weight="620" fill="#b24821" text-anchor="middle">-8.8</text>
+<rect x="764.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="183.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+66.1</text>
+<rect x="864.0" y="157.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="183.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+62.0</text>
+<text x="1033.0" y="185.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+23.10</text>
+<text x="1174.0" y="185.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">5 / 8</text>
+<text x="35.0" y="253.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">F4</text>
+<rect x="164.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1203.5</text>
+<rect x="264.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1160.4</text>
+<rect x="364.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1187.4</text>
+<rect x="464.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1334.1</text>
+<rect x="564.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1106.8</text>
+<rect x="664.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+973.5</text>
+<rect x="764.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1131.3</text>
+<rect x="864.0" y="225.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="251.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1183.9</text>
+<text x="1033.0" y="253.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+1172.13</text>
+<text x="1174.0" y="253.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<text x="35.0" y="321.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">F6</text>
+<rect x="164.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1694.9</text>
+<rect x="264.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1818.2</text>
+<rect x="364.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1684.8</text>
+<rect x="464.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1558.4</text>
+<rect x="564.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1594.0</text>
+<rect x="664.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1642.6</text>
+<rect x="764.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1515.6</text>
+<rect x="864.0" y="293.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="319.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1746.9</text>
+<text x="1033.0" y="321.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+1663.70</text>
+<text x="1174.0" y="321.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<text x="35.0" y="389.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">C4</text>
+<rect x="164.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1431.3</text>
+<rect x="264.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1430.3</text>
+<rect x="364.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1444.3</text>
+<rect x="464.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1436.7</text>
+<rect x="564.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1513.3</text>
+<rect x="664.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1551.2</text>
+<rect x="764.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1430.6</text>
+<rect x="864.0" y="361.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="387.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1356.5</text>
+<text x="1033.0" y="389.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+1433.98</text>
+<text x="1174.0" y="389.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<text x="35.0" y="457.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">C6</text>
+<rect x="164.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2251.1</text>
+<rect x="264.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2100.2</text>
+<rect x="364.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2166.1</text>
+<rect x="464.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2107.9</text>
+<rect x="564.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2193.7</text>
+<rect x="664.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2070.0</text>
+<rect x="764.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1961.4</text>
+<rect x="864.0" y="429.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="455.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2261.1</text>
+<text x="1033.0" y="457.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+2136.98</text>
+<text x="1174.0" y="457.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<text x="35.0" y="525.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">D4</text>
+<rect x="164.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1341.3</text>
+<rect x="264.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1459.9</text>
+<rect x="364.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1451.7</text>
+<rect x="464.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1323.0</text>
+<rect x="564.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1505.8</text>
+<rect x="664.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1324.6</text>
+<rect x="764.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1435.1</text>
+<rect x="864.0" y="497.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="523.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1483.2</text>
+<text x="1033.0" y="525.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+1443.36</text>
+<text x="1174.0" y="525.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<text x="35.0" y="593.0" font-size="18" font-weight="650" fill="#142e48" text-anchor="start">D6</text>
+<rect x="164.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="210.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1892.1</text>
+<rect x="264.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="310.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1838.1</text>
+<rect x="364.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="410.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1841.7</text>
+<rect x="464.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="510.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1890.8</text>
+<rect x="564.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="610.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1990.1</text>
+<rect x="664.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="710.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1867.3</text>
+<rect x="764.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="810.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+1905.9</text>
+<rect x="864.0" y="565.0" width="92.0" height="42.0" rx="2" fill="#e0f3ef"/>
+<text x="910.0" y="591.0" font-size="16" font-weight="620" fill="#007b73" text-anchor="middle">+2035.6</text>
+<text x="1033.0" y="593.0" font-size="19" font-weight="700" fill="#007b73" text-anchor="middle">+1891.42</text>
+<text x="1174.0" y="593.0" font-size="18" font-weight="620" fill="#142e48" text-anchor="middle">8 / 8</text>
+<line x1="32" y1="658" x2="1221" y2="658" stroke="#142e48" stroke-width="1.2" />
+<text x="33.0" y="692.0" font-size="17" font-weight="650" fill="#142e48" text-anchor="start">三项预先指定的设备比较</text>
+<text x="34.0" y="727.0" font-size="16" font-weight="650" fill="#142e48" text-anchor="start">F4</text>
+<text x="153.0" y="727.0" font-size="16" font-weight="400" fill="#4a6478" text-anchor="start">Holm p = 0.02344</text>
+<text x="424.0" y="727.0" font-size="16" font-weight="650" fill="#142e48" text-anchor="start">F6</text>
+<text x="543.0" y="727.0" font-size="16" font-weight="400" fill="#4a6478" text-anchor="start">Holm p = 0.02344</text>
+<text x="814.0" y="727.0" font-size="16" font-weight="650" fill="#142e48" text-anchor="start">ZFD34</text>
+<text x="933.0" y="727.0" font-size="16" font-weight="400" fill="#4a6478" text-anchor="start">Holm p = 0.72656</text>
+<text x="33.0" y="764.0" font-size="15" font-weight="400" fill="#4a6478" text-anchor="start">各臂取第 6–105 次的设备中位时间。逐行先作差，行间再取中位。颜色表示方向，不表示显著性。</text>
+</svg>

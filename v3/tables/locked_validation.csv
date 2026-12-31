@@ -1,0 +1,30 @@
+lock,batch,shape,arms,planned_rows,planned_workers,n,planned_calls,treatments
+pinFormal,final,m,8,8,64,105,6720,ZFD34 ZFD36 F4 F6 C4 C6 D4 D6
+pinFormal,direct,m,12,12,144,105,15120,ZFD34 ZFD36 F4 F6 C4 C6 D4 D6 O4 ZKO4 ZW24 ZW26
+pinValidation,crosss,s,8,8,64,65,4160,ZFD34 ZFD36 F4 F6 C4 C6 D4 D6
+pinValidation,crossd,d,8,8,64,65,4160,ZFD34 ZFD36 F4 F6 C4 C6 D4 D6
+pinValidation,crossw,w,8,8,64,65,4160,ZFD34 ZFD36 F4 F6 C4 C6 D4 D6
+pinValidation,role,m,4,4,16,65,1040,ZP06 ZM16 ZT16 ZX16
+pinValidation,static,m,4,4,16,65,1040,ZU06 ZA6 ZY6 ZAY6
+pinValidation,cut,m,4,4,16,65,1040,ZU06 ZW16 ZWC6 ZW26
+pinValidation,pipe,m,4,4,16,65,1040,ZKS26 ZKA26 ZKS36 ZKA36
+pinValidation,upstream,m,6,6,36,105,3780,O4 R5 R4 F4 ZFD34 ZFD36
+pinValidation,neutral,m,8,8,64,105,6720,F4 F6 ZFX4 ZFX6 ZB4 ZB6 ZW24 ZW26
+pinValidation,separate,m,6,6,36,105,3780,F4 F6 ZFD34 ZFD36 ZKO4 ZKO6
+pinValidation,duty,m,6,6,36,105,3780,F4 F6 ZWE4 ZWE6 ZWK6 ZWEM26
+pinValidation,start,m,6,6,36,105,3780,F4 F6 ZCLA4 ZCLA6 ZWHL4 ZWHL6
+pinValidation,lazy,m,4,4,16,105,1680,ZB6 ZCL6 ZCA6 ZCLA6
+pinValidation,reuse,m,4,4,16,105,1680,ZWK6 ZWH6 ZWKL6 ZWHL6
+pinValidation,assist,m,4,4,16,65,1040,ZWK6 ZWE6 ZWM26 ZWEM26
+pinValidation,terminal,m,4,4,16,65,1040,ZKA26 ZFD16 ZFD26 ZFD36
+pinValidation,dispatch,m,4,4,16,65,1040,ZTP6 ZKA26 ZTP4 ZKA24
+pinValidation,projection,m,4,4,16,65,1040,ZKA26 ZKO6 ZKA24 ZKO4
+pinValidation,transfers,s,6,6,36,65,2340,ZW24 ZW26 ZKO4 O4 F4 ZFD36
+pinValidation,transferd,d,6,6,36,65,2340,ZW24 ZW26 ZKO4 O4 F4 ZFD36
+pinValidation,transferw,w,6,6,36,65,2340,ZW24 ZW26 ZKO4 O4 F4 ZFD36
+pinValidation,perma,m,4,4,16,105,1680,F4 F6 ZFD34 ZFD36
+pinValidation,permb,m,4,4,16,105,1680,F6 ZFD36 ZFD34 F4
+pinValidation,permc,m,4,4,16,105,1680,F6 ZFD36 F4 ZFD34
+pinValidation,permd,m,4,4,16,105,1680,F6 F4 ZFD34 ZFD36
+pinValidation,perme,m,4,4,16,105,1680,F4 ZFD36 F6 ZFD34
+pinValidation,permf,m,4,4,16,105,1680,ZFD36 ZFD34 F6 F4

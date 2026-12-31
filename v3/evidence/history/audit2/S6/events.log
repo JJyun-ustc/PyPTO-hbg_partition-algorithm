@@ -1,0 +1,48 @@
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=83 q=308 a=589 words=339 local=408 ext_bytes=14472 state=6336 slice=78
+[V2-body] phase=3 mode=83 q=288 a=542 words=308 local=333 ext_bytes=13184 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3470 return=3470 pending=2617 blocked=0 reserved=1638 relocated=1832 assist=0 miss=0
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3309 return=3309 pending=2791 blocked=0 reserved=1688 relocated=1621 assist=0 miss=0
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3468 return=3468 pending=2670 blocked=0 reserved=1690 relocated=1778 assist=1 miss=0
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3228 return=3228 pending=2645 blocked=0 reserved=1451 relocated=1777 assist=0 miss=0
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2795 return=2795 pending=2195 blocked=0 reserved=1411 relocated=1384 assist=1 miss=0
+[V2-check] ext=40 probes=40 groups=12300 blocks=16245 slices=3117 copied=607884 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=13529 expected=13529 post_ticks=81485 attempts=10806 requested=16245 lost=0 claim_ticks=17357
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=134 layers=32 drained=1 issued=16270 pulses=23516
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=83 q=308 a=589 words=339 local=408 ext_bytes=14472 state=6336 slice=78
+[V2-body] phase=3 mode=83 q=288 a=542 words=308 local=333 ext_bytes=13184 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3470 return=3470 pending=2604 blocked=0 reserved=1616 relocated=1854 assist=0 miss=0
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3308 return=3308 pending=2783 blocked=0 reserved=1601 relocated=1707 assist=0 miss=0
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3467 return=3467 pending=2641 blocked=0 reserved=1654 relocated=1813 assist=0 miss=0
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3229 return=3229 pending=2628 blocked=0 reserved=1404 relocated=1825 assist=0 miss=1
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2796 return=2796 pending=2195 blocked=0 reserved=1447 relocated=1349 assist=2 miss=0
+[V2-check] ext=40 probes=40 groups=12300 blocks=16245 slices=3117 copied=607884 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=13529 expected=13529 post_ticks=81508 attempts=10816 requested=16245 lost=0 claim_ticks=18523
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=130 layers=32 drained=1 issued=16270 pulses=23516
+[V2-body] phase=1 mode=0 q=0 a=0 words=0 local=25 ext_bytes=0 state=6336 slice=2
+[V2-body] phase=2 mode=83 q=308 a=589 words=339 local=408 ext_bytes=14472 state=6336 slice=78
+[V2-body] phase=3 mode=83 q=288 a=542 words=308 local=333 ext_bytes=13184 state=6336 slice=73
+[V2-cohort] id=0 launch=40 retry=0
+[Elastic-S] id=0 accept=3470 return=3470 pending=2593 blocked=0 reserved=1627 relocated=1843 assist=0 miss=0
+[V2-cohort] id=1 launch=40 retry=0
+[Elastic-S] id=1 accept=3309 return=3309 pending=2804 blocked=0 reserved=1658 relocated=1651 assist=0 miss=0
+[V2-cohort] id=2 launch=40 retry=0
+[Elastic-S] id=2 accept=3467 return=3467 pending=2664 blocked=0 reserved=1712 relocated=1755 assist=0 miss=0
+[V2-cohort] id=3 launch=40 retry=0
+[Elastic-S] id=3 accept=3229 return=3229 pending=2642 blocked=0 reserved=1472 relocated=1757 assist=0 miss=0
+[V2-cohort] id=4 launch=40 retry=0
+[Elastic-S] id=4 accept=2795 return=2795 pending=2193 blocked=0 reserved=1522 relocated=1273 assist=1 miss=0
+[V2-check] ext=40 probes=40 groups=12300 blocks=16245 slices=3117 copied=607884 late=0 affected=0 samples=0 dt=0 hz=50000000
+[V2-ops] writes=13529 expected=13529 post_ticks=83762 attempts=10566 requested=16245 lost=0 claim_ticks=19103
+[Elastic-run] threads=6 graphs=41 resident=41 reuse=33 steady=39 direct=12307 dynamic=41 control=0 signals=23516 next=2730 before_join=148 layers=34 drained=1 issued=16270 pulses=23516

@@ -1,0 +1,118 @@
+arm,variable,x,cost_us,gross_us,net_us,source
+BF4,extraCold25,0,0.0,0,0.0,baseline_bind_mean cold
+BF4,extraCold105,0,0.0,0,0.0,baseline_bind_mean cold
+BF4,extraCold25,100,4.166666666666667,0,-4.166666666666667,baseline_bind_mean cold
+BF4,extraCold105,100,0.9615384615384616,0,-0.9615384615384616,baseline_bind_mean cold
+BF4,extraCold25,250,10.416666666666666,0,-10.416666666666666,baseline_bind_mean cold
+BF4,extraCold105,250,2.4038461538461537,0,-2.4038461538461537,baseline_bind_mean cold
+BF4,extraCold25,1680.87,70.03625,0,-70.03625,baseline_bind_mean cold
+BF4,extraCold105,1680.87,16.162211538461538,0,-16.162211538461538,baseline_bind_mean cold
+BF4,bindWithoutOrch,0,1280.412,1000,-280.41200000000003,baseline_bind_mean cold
+BF6,extraCold25,0,0.0,0,0.0,baseline_bind_mean cold
+BF6,extraCold105,0,0.0,0,0.0,baseline_bind_mean cold
+BF6,extraCold25,100,4.166666666666667,0,-4.166666666666667,baseline_bind_mean cold
+BF6,extraCold105,100,0.9615384615384616,0,-0.9615384615384616,baseline_bind_mean cold
+BF6,extraCold25,250,10.416666666666666,0,-10.416666666666666,baseline_bind_mean cold
+BF6,extraCold105,250,2.4038461538461537,0,-2.4038461538461537,baseline_bind_mean cold
+BF6,extraCold25,1680.87,70.03625,0,-70.03625,baseline_bind_mean cold
+BF6,extraCold105,1680.87,16.162211538461538,0,-16.162211538461538,baseline_bind_mean cold
+BF6,bindWithoutOrch,0,2153.0409999999997,1000,-1153.0409999999997,baseline_bind_mean cold
+TF,empty_ns_delay_0.1,0.01,3.5,8,4.5,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TF,empty_ns_delay_0.1,0.1,35.0,8,-27.0,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TF,empty_ns_delay_0.1,1,350.0,8,-342.0,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TF,empty_ns_delay_0.25,0.01,1.4,8,6.6,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TF,empty_ns_delay_0.25,0.1,14.0,8,-6.0,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TF,empty_ns_delay_0.25,1,140.0,8,-132.0,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TF,empty_ns_delay_0.5,0.01,0.7,8,7.3,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TF,empty_ns_delay_0.5,0.1,7.0,8,1.0,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TF,empty_ns_delay_0.5,1,70.0,8,-62.0,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TF,empty_ns_delay_1,0.01,0.35,8,7.65,"stress only, interval us=1, per-read limit ns=0.228571"
+TF,empty_ns_delay_1,0.1,3.5,8,4.5,"stress only, interval us=1, per-read limit ns=0.228571"
+TF,empty_ns_delay_1,1,35.0,8,-27.0,"stress only, interval us=1, per-read limit ns=0.228571"
+TF,empty_ns_delay_2,0.01,0.175,8,7.825,"stress only, interval us=2, per-read limit ns=0.457143"
+TF,empty_ns_delay_2,0.1,1.75,8,6.25,"stress only, interval us=2, per-read limit ns=0.457143"
+TF,empty_ns_delay_2,1,17.5,8,-9.5,"stress only, interval us=2, per-read limit ns=0.457143"
+TU,empty_ns_delay_0.1,0.01,3.5,8,4.5,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TU,empty_ns_delay_0.1,0.1,35.0,8,-27.0,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TU,empty_ns_delay_0.1,1,350.0,8,-342.0,"stress only, interval us=0.1, per-read limit ns=0.022857"
+TU,empty_ns_delay_0.25,0.01,1.4,8,6.6,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TU,empty_ns_delay_0.25,0.1,14.0,8,-6.0,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TU,empty_ns_delay_0.25,1,140.0,8,-132.0,"stress only, interval us=0.25, per-read limit ns=0.057143"
+TU,empty_ns_delay_0.5,0.01,0.7,8,7.3,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TU,empty_ns_delay_0.5,0.1,7.0,8,1.0,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TU,empty_ns_delay_0.5,1,70.0,8,-62.0,"stress only, interval us=0.5, per-read limit ns=0.114286"
+TU,empty_ns_delay_1,0.01,0.35,8,7.65,"stress only, interval us=1, per-read limit ns=0.228571"
+TU,empty_ns_delay_1,0.1,3.5,8,4.5,"stress only, interval us=1, per-read limit ns=0.228571"
+TU,empty_ns_delay_1,1,35.0,8,-27.0,"stress only, interval us=1, per-read limit ns=0.228571"
+TU,empty_ns_delay_2,0.01,0.175,8,7.825,"stress only, interval us=2, per-read limit ns=0.457143"
+TU,empty_ns_delay_2,0.1,1.75,8,6.25,"stress only, interval us=2, per-read limit ns=0.457143"
+TU,empty_ns_delay_2,1,17.5,8,-9.5,"stress only, interval us=2, per-read limit ns=0.457143"
+Y,failures_0,0.3333333333333333,66.08,67.24,1.1599999999999966,private share sensitivity
+Y,failures_0,0.5,77.12,67.24,-9.88000000000001,private share sensitivity
+Y,failures_0,1,110.24,67.24,-43.0,private share sensitivity
+Y,failures_1,0.3333333333333333,88.16,67.24,-20.92,private share sensitivity
+Y,failures_1,0.5,110.24,67.24,-43.0,private share sensitivity
+Y,failures_1,1,176.48,67.24,-109.24,private share sensitivity
+Y,failures_2,0.3333333333333333,110.24,67.24,-43.0,private share sensitivity
+Y,failures_2,0.5,143.36,67.24,-76.12000000000002,private share sensitivity
+Y,failures_2,1,242.72,67.24,-175.48000000000002,private share sensitivity
+W2,batch_708_ns_25,0.3333333333333333,35.34,117,81.66,design_witness+design
+W1+W2,batch_708_ns_25,0.3333333333333333,280.13249999999994,312,31.867500000000064,flow_summary+design
+W2,batch_708_ns_25,0.5,43.010000000000005,117,73.99,design_witness+design
+W1+W2,batch_708_ns_25,0.5,287.80249999999995,312,24.197500000000048,flow_summary+design
+W2,batch_708_ns_25,1,66.02000000000001,117,50.97999999999999,design_witness+design
+W1+W2,batch_708_ns_25,1,310.8125,312,1.1875,flow_summary+design
+W2,batch_708_ns_50,0.3333333333333333,47.14,117,69.86,design_witness+design
+W1+W2,batch_708_ns_50,0.3333333333333333,291.93249999999995,312,20.067500000000052,flow_summary+design
+W2,batch_708_ns_50,0.5,60.71,117,56.29,design_witness+design
+W1+W2,batch_708_ns_50,0.5,305.50249999999994,312,6.497500000000059,flow_summary+design
+W2,batch_708_ns_50,1,101.42,117,15.579999999999998,design_witness+design
+W1+W2,batch_708_ns_50,1,346.2125,312,-34.21249999999998,flow_summary+design
+W2,batch_708_ns_100,0.3333333333333333,70.74000000000001,117,46.25999999999999,design_witness+design
+W1+W2,batch_708_ns_100,0.3333333333333333,315.53249999999997,312,-3.5324999999999704,flow_summary+design
+W2,batch_708_ns_100,0.5,96.11,117,20.89,design_witness+design
+W1+W2,batch_708_ns_100,0.5,340.9025,312,-28.902499999999975,flow_summary+design
+W2,batch_708_ns_100,1,172.22,117,-55.22,design_witness+design
+W1+W2,batch_708_ns_100,1,417.01249999999993,312,-105.01249999999993,flow_summary+design
+W2,batch_1605_ns_25,0.3333333333333333,42.815,117,74.185,design_witness+design
+W1+W2,batch_1605_ns_25,0.3333333333333333,287.60749999999996,312,24.39250000000004,flow_summary+design
+W2,batch_1605_ns_25,0.5,54.2225,117,62.7775,design_witness+design
+W1+W2,batch_1605_ns_25,0.5,299.015,312,12.985000000000014,flow_summary+design
+W2,batch_1605_ns_25,1,88.445,117,28.555000000000007,design_witness+design
+W1+W2,batch_1605_ns_25,1,333.23749999999995,312,-21.237499999999955,flow_summary+design
+W2,batch_1605_ns_50,0.3333333333333333,62.09,117,54.91,design_witness+design
+W1+W2,batch_1605_ns_50,0.3333333333333333,306.88249999999994,312,5.117500000000064,flow_summary+design
+W2,batch_1605_ns_50,0.5,83.13499999999999,117,33.86500000000001,design_witness+design
+W1+W2,batch_1605_ns_50,0.5,327.92749999999995,312,-15.927499999999952,flow_summary+design
+W2,batch_1605_ns_50,1,146.26999999999998,117,-29.269999999999982,design_witness+design
+W1+W2,batch_1605_ns_50,1,391.06249999999994,312,-79.06249999999994,flow_summary+design
+W2,batch_1605_ns_100,0.3333333333333333,100.64,117,16.36,design_witness+design
+W1+W2,batch_1605_ns_100,0.3333333333333333,345.43249999999995,312,-33.43249999999995,flow_summary+design
+W2,batch_1605_ns_100,0.5,140.95999999999998,117,-23.95999999999998,design_witness+design
+W1+W2,batch_1605_ns_100,0.5,385.75249999999994,312,-73.75249999999994,flow_summary+design
+W2,batch_1605_ns_100,1,261.91999999999996,117,-144.91999999999996,design_witness+design
+W1+W2,batch_1605_ns_100,1,506.7124999999999,312,-194.71249999999992,flow_summary+design
+W2,batch_2920_ns_25,0.3333333333333333,53.773333333333326,117,63.226666666666674,design_witness+design
+W1+W2,batch_2920_ns_25,0.3333333333333333,298.5658333333333,312,13.434166666666727,flow_summary+design
+W2,batch_2920_ns_25,0.5,70.66,117,46.34,design_witness+design
+W1+W2,batch_2920_ns_25,0.5,315.4525,312,-3.4524999999999864,flow_summary+design
+W2,batch_2920_ns_25,1,121.32,117,-4.319999999999993,design_witness+design
+W1+W2,batch_2920_ns_25,1,366.11249999999995,312,-54.112499999999955,flow_summary+design
+W2,batch_2920_ns_50,0.3333333333333333,84.00666666666666,117,32.99333333333334,design_witness+design
+W1+W2,batch_2920_ns_50,0.3333333333333333,328.7991666666666,312,-16.799166666666622,flow_summary+design
+W2,batch_2920_ns_50,0.5,116.01,117,0.9899999999999949,design_witness+design
+W1+W2,batch_2920_ns_50,0.5,360.80249999999995,312,-48.80249999999995,flow_summary+design
+W2,batch_2920_ns_50,1,212.02,117,-95.02000000000001,design_witness+design
+W1+W2,batch_2920_ns_50,1,456.8125,312,-144.8125,flow_summary+design
+W2,batch_2920_ns_100,0.3333333333333333,144.47333333333333,117,-27.47333333333333,design_witness+design
+W1+W2,batch_2920_ns_100,0.3333333333333333,389.26583333333326,312,-77.26583333333326,flow_summary+design
+W2,batch_2920_ns_100,0.5,206.71,117,-89.71000000000001,design_witness+design
+W1+W2,batch_2920_ns_100,0.5,451.50249999999994,312,-139.50249999999994,flow_summary+design
+W2,batch_2920_ns_100,1,393.42,117,-276.42,design_witness+design
+W1+W2,batch_2920_ns_100,1,638.2125,312,-326.2125,flow_summary+design
+K1,A per saved request ns,0,212.5,0.0,-212.5,16 to 1 loads
+K1,A per saved request ns,20,212.5,127.5,-85.0,16 to 1 loads
+K1,A per saved request ns,33.333333,212.5,212.49999787500005,-2.1249999520023266e-06,16 to 1 loads
+K1,A per saved request ns,50,212.5,318.75,106.25,16 to 1 loads
+K1,A per saved request ns,79,212.5,503.625,291.125,16 to 1 loads
+K1,A per saved request ns,100,212.5,637.5,425.0,16 to 1 loads

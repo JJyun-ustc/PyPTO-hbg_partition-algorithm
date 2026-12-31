@@ -1,0 +1,2 @@
+series,arms,images,widths,workers,calls,arrays,comparisons,elements,torch,C4,abs_max,repeat_ratio,repeat_above
+guR3K,ZFG4 ZFG6 ZFO4 ZFO6 ZV164 ZV166 ZV404 ZV406,4,8,40,88,264,528,122552320,0.1375752365,0.1426599172,0.0625,0.125,0

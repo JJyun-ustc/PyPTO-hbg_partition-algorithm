@@ -1,0 +1,7 @@
+batch,allocation,arms,slot_count,each_position,adjacent,each_ordered_pair,iterations
+final,8,8,64,1,56,1,105
+direct,12,12,144,1,132,1,105
+crosss,8,8,64,1,56,1,65
+upstream,6,6,36,1,30,1,105
+separate,6,6,36,1,30,1,105
+transfers,6,6,36,1,30,1,65

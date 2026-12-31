@@ -1,0 +1,22 @@
+build,path,file_sha256,line,statement
+O,src/a2a3/platform/include/common/platform_config.h,2508ce2d6f5f04eb019f990ae2ab5ab30af46202267f2a50d4a42b439edc372c,52,constexpr int PLATFORM_MAX_AICPU_THREADS = 4;
+O,src/a2a3/platform/include/common/platform_config.h,2508ce2d6f5f04eb019f990ae2ab5ab30af46202267f2a50d4a42b439edc372c,60,constexpr int PLATFORM_DEFAULT_AICPU_THREAD_NUM = 4;  // 1 orch + 3 sched
+O,src/a2a3/platform/onboard/host/device_runner.cpp,e4705bee7443e765edaa623ece533abd1435f3cca510526f0fa5ebd6b9ed0036,477,int resolved_aicpu = resolve_aicpu_thread_num(
+O,src/a2a3/platform/onboard/host/device_runner.cpp,e4705bee7443e765edaa623ece533abd1435f3cca510526f0fa5ebd6b9ed0036,478,"runtime.get_aicpu_thread_num(), static_cast<int>(user_cpus.size()), PLATFORM_DEFAULT_AICPU_THREAD_NUM"
+O,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,8c72710bf31441c1fd8e3ce8595eb2ec250987dff8a0f23bd199212818cde15a,861,active_sched_threads_ = aicpu_thread_num_ - 1;
+O,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,8c72710bf31441c1fd8e3ce8595eb2ec250987dff8a0f23bd199212818cde15a,860,p_thread_idx_ = aicpu_thread_num_ - 1;
+O,src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp,64fa4215d1c236075f806bcac40ced1acb679ca593517a4f997c90004b539f5d,387,int32_t completed = (thread_idx == sched_ctx_.p_thread_idx()) ?
+R,src/a2a3/platform/include/common/platform_config.h,cb70b30a8aafd374019c3b5c25ab8b5bdcb980b5aaed3d62b5e0d947056975b0,52,constexpr int PLATFORM_MAX_AICPU_THREADS = 5;
+R,src/a2a3/platform/include/common/platform_config.h,cb70b30a8aafd374019c3b5c25ab8b5bdcb980b5aaed3d62b5e0d947056975b0,60,constexpr int PLATFORM_DEFAULT_AICPU_THREAD_NUM = 4;  // 1 orch + 3 sched
+R,src/a2a3/platform/onboard/host/device_runner.cpp,eb0403fdda74951c9d7751bf7bbbd5fcf090dad9660c6cdf8e14ee316352a89b,458,"const bool has_graphs = run_has_graphs(runtime, 0);"
+R,src/a2a3/platform/onboard/host/device_runner.cpp,eb0403fdda74951c9d7751bf7bbbd5fcf090dad9660c6cdf8e14ee316352a89b,460,"has_graphs ? graph_active_thread_count(config.aicpu_thread_num, static_cast<int>(user_cpus.size())) :"
+R,src/a2a3/platform/include/host/graph_thread_plan.h,a534ff757935bc09700cdf30c031f65843fe1195c9942eadccc9097cca10b0ba,18,const int count = requested == 0 ? 5 : requested;
+R,src/a2a3/platform/include/host/graph_thread_plan.h,a534ff757935bc09700cdf30c031f65843fe1195c9942eadccc9097cca10b0ba,19,return count >= 3 && count <= PLATFORM_MAX_AICPU_THREADS && count <= usable ? count : -1;
+R,src/a2a3/platform/include/host/graph_thread_plan.h,a534ff757935bc09700cdf30c031f65843fe1195c9942eadccc9097cca10b0ba,24,return runtime.get_graph_section_bytes() != 0;
+R,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,30c0e15275d0a19ad0d45049e3cd1e835fd661424df3f68c6880b4f33b2cb481,967,m_thread_idx_ = runtime->get_graph_section_bytes() != 0 ? aicpu_thread_num - 1 : -1;
+R,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,30c0e15275d0a19ad0d45049e3cd1e835fd661424df3f68c6880b4f33b2cb481,881,const int32_t auxiliary_threads = m_thread_idx_ >= 0 ? 2 : 1;
+R,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,30c0e15275d0a19ad0d45049e3cd1e835fd661424df3f68c6880b4f33b2cb481,883,active_sched_threads_ = aicpu_thread_num_ - auxiliary_threads;
+R,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp,30c0e15275d0a19ad0d45049e3cd1e835fd661424df3f68c6880b4f33b2cb481,884,p_thread_idx_ = active_sched_threads_;
+R,src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp,cd8c4f8360d10a17dc6c1a1c17bce49152a03ea9a6d3b44a179ccb2eb022f63e,391,if (thread_idx == sched_ctx_.m_thread_idx()) {
+R,src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp,cd8c4f8360d10a17dc6c1a1c17bce49152a03ea9a6d3b44a179ccb2eb022f63e,392,"completed = sched_ctx_.run_materialization_thread(runtime, thread_idx);"
+R,src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp,cd8c4f8360d10a17dc6c1a1c17bce49152a03ea9a6d3b44a179ccb2eb022f63e,393,} else if (thread_idx == sched_ctx_.p_thread_idx()) {

@@ -1,0 +1,78 @@
+{
+  "flags": {
+    "CACHE": 0,
+    "CHOICE": 0,
+    "CUT": 0,
+    "DIAG": 2,
+    "ISOLATE": 0,
+    "LEGACY": 0,
+    "PASS": 0,
+    "PIPE": 0,
+    "PREP": 0,
+    "ROUTE": 0,
+    "SPLIT": 0,
+    "STATIC": 0,
+    "TAIL": 0,
+    "TOPO": 0,
+    "TUNE": 0,
+    "YIELD": 0
+  },
+  "intent": "Independent CPU counter companion to ZFX. Not admissible for ranking.",
+  "label": "ZQFX",
+  "overlays": {
+    "src/a2a3/platform/onboard/host/aicpu_affinity_select.cpp": {
+      "revision": "ZFX",
+      "sha256": "ac92d2312271eba37bd70a5eda20601e12218483e29543967013041f0f4b6526"
+    },
+    "src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp": {
+      "revision": "ZQP0",
+      "sha256": "4379e241b26d625b75d96d20d5276f8338d95aa1dfab94b3545c948e4e0b2098"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h": {
+      "revision": "ZQFX",
+      "sha256": "8fdcff3246cc63a154e39e4a7e5811b2635ece9cef2dccdd0b6c97b5b4c5b6f1"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp": {
+      "revision": "ZQFX",
+      "sha256": "1e0c58d298a40547e99dc7d915bfb01ba9ad22b2e453bf2cf6a8cae51f3cc434"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp": {
+      "revision": "ZQP0",
+      "sha256": "4b883f7a790a91fb16e99a86646e177633cc9523ffb6c80675f03fa607683abe"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h": {
+      "revision": "ZQFX",
+      "sha256": "aa5392c7109068147f968af44e2ba5ee9119ee414eb76e3adf049078503d9d08"
+    },
+    "src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp": {
+      "revision": "ZQFX",
+      "sha256": "05b8a199b2fea5aee46e2818aab408823a4aefebeda489277710fe758d6186a5"
+    },
+    "src/common/host_build_graph/device/graph_execution.cpp": {
+      "revision": "ZFX",
+      "sha256": "75fe66a21ab5247fdf8d9b33b1b89d2440582fc428c10360d4a53cf7f1368c40"
+    },
+    "src/common/host_build_graph/graph_execution.h": {
+      "revision": "ZFX",
+      "sha256": "451c9407683b9fd053388310dbfbbdc919ac7b2a62ca73fc16273a9a6c994832"
+    },
+    "src/common/host_build_graph/host/graph_recording.cpp": {
+      "revision": "ZFX",
+      "sha256": "b06f3b88bdebaae646ae7ce56c2e6b6a3c38ad67f8f076f408ec807850623cad"
+    },
+    "src/common/host_build_graph/v3_observe.h": {
+      "revision": "ZQP0",
+      "sha256": "2aa59774e5e00ea9431b27e853053e7c40e6a0eb2b345cf0a476473d438ec255"
+    },
+    "src/common/host_build_graph/v3_protocol.h": {
+      "revision": "ZFX",
+      "sha256": "7cb2b5d26f986c75951849c886a55b40c2e1f3442e3edf2bfbfe01a139e1043d"
+    },
+    "src/common/host_build_graph/v3_schema.h": {
+      "revision": "ZFX",
+      "sha256": "c9ac3e4489bd0bfc32352dd17705e8c5566287ef54c5a2bdf470c059a649cc99"
+    }
+  },
+  "parent": "ZFX",
+  "source_hash": "1ba4e3b8f3da6ad2dfe06e32e27f334a48e6217bcc823a6b1c48db2f0f9ec34c"
+}

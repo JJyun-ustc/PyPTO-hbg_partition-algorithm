@@ -1,0 +1,406 @@
+{
+  "job": "pinPool",
+  "stage": "explore",
+  "condition": "在读取 K1 性能前固定 K2 的选择规则。对 6T 的四个 K1，各自只对同上下文 ZTP6 考察。原判晋级或备选、全行节省中位至少 35 µs、墙钟不倒退 35 µs 以上，严格胜行过半，依次按设备节省、墙钟节省降序，等价开关再按标签排序。无人通过则用 ZTP。4T 按同样条件单列，不改变共同 K2 父臂。O 和 Q/K/V 单独开启后必测二者组合，保留两种宽度及配对的关闭臂。与所有初筛相同，正反各一次，只有待定的比较追加两行。 依次测 U00 与 W、再按已经固定的 F4 双折训练表检验 A/Y。A/Y 计时前先检查 U00 的 1/2/3 级实际槽数、分组及前后相邻间隔。§12.2 执行，不因某一臂结果取消已登记的交互。",
+  "binary": false,
+  "source": {
+    "ZA": "be9e9bdf859337f972bfe584b652b6ded8b5b35486df0349d2697cbd4a8fdb01",
+    "ZAF": "967f51aead775cc984268b7c1528d0853a29a9b2d00eb85610aadf1991fc0d47",
+    "ZAI": "ec323cf1f856999541d54e8b12f46095e445d9628017377ebd622d3c995002b2",
+    "ZAR": "ac35f19b08a0231053048d5b72facb1564120efb4c01bdfd8b561604abfb1217",
+    "ZAY": "fe790cc9e9bf3a1ca3047449540ffb35b0e7dbf45f267bc6397d11c0d793f00e",
+    "ZB": "3cd488402e11d8eec7d0c04cdb7d1c456a603d5e282a2cb224e85f052f8b123d",
+    "ZKA2": "c69754f6c18adfdb1695e6571e29881b1d8d99163f62143d78868fc38b02de44",
+    "ZKA3": "42470d8ac3821c3e2802bd8fa1e12000eb77577fd281b06035f072ccf9517888",
+    "ZKS2": "653a4696c879502cf3e747bbf2020ea85829f8e872f56dca3db8a9137f3a17cf",
+    "ZKS3": "e90f152eaf058a239a6f496c949e7c0f6a8720a7d83edad9c12a3976bad871bb",
+    "ZTP": "f4310440f14fab374580bb36707006978d2452eaa64cf214f3c340348147e006",
+    "ZU0": "e31aaffc9af6b4512838f66a79ea62a83f2488ac4247d982fc606c8d3bfe611f",
+    "ZW1": "9292fba533a5f783a36457d15b25a317d8ebe84ca278d7e6d3a404212a17540c",
+    "ZW2": "f6f8667fa1d4c50c835b6f79560e12a60d0180e4bc63617e2ff71bfe1071cfb8",
+    "ZWB": "20c26771ed617ee125d79cf742e256303539c12a197899295c58c6567425adb5",
+    "ZWC": "bd5b5bc56415f1d32cd18809ec1c94cc7c81a5fedd92d913af133c8348437aba",
+    "ZWS": "8dfcc7e5c7ec3e5640c99dd5a242f270704f687af1335fdf9e5fb4a678ce37e7",
+    "ZY": "b44a1973f217a12ff43ae2c0f0e6fd32fb66467919bdf027b0c9a4e117ee6446"
+  },
+  "designs": [
+    {
+      "id": "kg",
+      "kind": "screen",
+      "phase": 0,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZTP4",
+        "ZKS24",
+        "ZKA24",
+        "ZKS34",
+        "ZKA34",
+        "ZTP6",
+        "ZKS26",
+        "ZKA26",
+        "ZKS36",
+        "ZKA36"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZTP4",
+          "ZKS24"
+        ],
+        [
+          "ZTP4",
+          "ZKA24"
+        ],
+        [
+          "ZTP4",
+          "ZKS34"
+        ],
+        [
+          "ZTP4",
+          "ZKA34"
+        ],
+        [
+          "ZKS24",
+          "ZKA24"
+        ],
+        [
+          "ZKS34",
+          "ZKA34"
+        ],
+        [
+          "ZKS24",
+          "ZKS34"
+        ],
+        [
+          "ZKA24",
+          "ZKA34"
+        ],
+        [
+          "ZTP6",
+          "ZKS26"
+        ],
+        [
+          "ZTP6",
+          "ZKA26"
+        ],
+        [
+          "ZTP6",
+          "ZKS36"
+        ],
+        [
+          "ZTP6",
+          "ZKA36"
+        ],
+        [
+          "ZKS26",
+          "ZKA26"
+        ],
+        [
+          "ZKS36",
+          "ZKA36"
+        ],
+        [
+          "ZKS26",
+          "ZKS36"
+        ],
+        [
+          "ZKA26",
+          "ZKA36"
+        ]
+      ],
+      "factors": [
+        [
+          "ZKS26",
+          "ZKA26",
+          "ZKS36",
+          "ZKA36"
+        ],
+        [
+          "ZKS24",
+          "ZKA24",
+          "ZKS34",
+          "ZKA34"
+        ]
+      ],
+      "note": "K1, uncached ZTP parent. 2x2 A stationary vs streamed and buffering B=2 vs B=3. 4T and 6T. No instrumentation.",
+      "rows": [
+        {
+          "tag": "kgr0",
+          "order": [
+            "ZTP4",
+            "ZKS24",
+            "ZKA24",
+            "ZKS34",
+            "ZKA34",
+            "ZTP6",
+            "ZKS26",
+            "ZKA26",
+            "ZKS36",
+            "ZKA36"
+          ]
+        },
+        {
+          "tag": "kgr1",
+          "order": [
+            "ZKA36",
+            "ZKS36",
+            "ZKA26",
+            "ZKS26",
+            "ZTP6",
+            "ZKA34",
+            "ZKS34",
+            "ZKA24",
+            "ZKS24",
+            "ZTP4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wu",
+      "kind": "screen",
+      "phase": 0,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZB4",
+        "ZU04",
+        "ZB6",
+        "ZU06",
+        "ZWS6",
+        "ZWB6",
+        "ZW16",
+        "ZWC6",
+        "ZW26"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZB4",
+          "ZU04"
+        ],
+        [
+          "ZB6",
+          "ZU06"
+        ],
+        [
+          "ZU04",
+          "ZU06"
+        ],
+        [
+          "ZU06",
+          "ZWS6"
+        ],
+        [
+          "ZWS6",
+          "ZWB6"
+        ],
+        [
+          "ZWB6",
+          "ZW16"
+        ],
+        [
+          "ZW16",
+          "ZWC6"
+        ],
+        [
+          "ZWC6",
+          "ZW26"
+        ],
+        [
+          "ZW16",
+          "ZW26"
+        ],
+        [
+          "ZU06",
+          "ZW16"
+        ],
+        [
+          "ZU06",
+          "ZW26"
+        ],
+        [
+          "ZB6",
+          "ZW16"
+        ],
+        [
+          "ZB6",
+          "ZW26"
+        ]
+      ],
+      "factors": [],
+      "note": "Unmixed grain and five cross-shell partial orders. All use retained definition archive, native ready dispatch.",
+      "rows": [
+        {
+          "tag": "wur0",
+          "order": [
+            "ZB4",
+            "ZU04",
+            "ZB6",
+            "ZU06",
+            "ZWS6",
+            "ZWB6",
+            "ZW16",
+            "ZWC6",
+            "ZW26"
+          ]
+        },
+        {
+          "tag": "wur1",
+          "order": [
+            "ZW26",
+            "ZWC6",
+            "ZW16",
+            "ZWB6",
+            "ZWS6",
+            "ZU06",
+            "ZB6",
+            "ZU04",
+            "ZB4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ay",
+      "kind": "screen",
+      "phase": 0,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZU04",
+        "ZA4",
+        "ZY4",
+        "ZAY4",
+        "ZU06",
+        "ZA6",
+        "ZY6",
+        "ZAY6",
+        "ZAF6",
+        "ZAI6",
+        "ZAR6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZU04",
+          "ZA4"
+        ],
+        [
+          "ZU04",
+          "ZY4"
+        ],
+        [
+          "ZU04",
+          "ZAY4"
+        ],
+        [
+          "ZA4",
+          "ZAY4"
+        ],
+        [
+          "ZY4",
+          "ZAY4"
+        ],
+        [
+          "ZU06",
+          "ZA6"
+        ],
+        [
+          "ZU06",
+          "ZY6"
+        ],
+        [
+          "ZU06",
+          "ZAY6"
+        ],
+        [
+          "ZA6",
+          "ZAY6"
+        ],
+        [
+          "ZY6",
+          "ZAY6"
+        ],
+        [
+          "ZAF6",
+          "ZAY6"
+        ],
+        [
+          "ZAI6",
+          "ZAY6"
+        ],
+        [
+          "ZAR6",
+          "ZAY6"
+        ],
+        [
+          "ZU06",
+          "ZAF6"
+        ],
+        [
+          "ZU06",
+          "ZAI6"
+        ],
+        [
+          "ZU06",
+          "ZAR6"
+        ],
+        [
+          "ZAY4",
+          "ZAY6"
+        ]
+      ],
+      "factors": [
+        [
+          "ZU06",
+          "ZA6",
+          "ZY6",
+          "ZAY6"
+        ],
+        [
+          "ZU04",
+          "ZA4",
+          "ZY4",
+          "ZAY4"
+        ]
+      ],
+      "note": "Verified 22-row 69-task DP from pre-candidate F4. Freeze U00 topology and A phase vector. No hidden queue fallback.",
+      "rows": [
+        {
+          "tag": "ayr0",
+          "order": [
+            "ZU04",
+            "ZA4",
+            "ZY4",
+            "ZAY4",
+            "ZU06",
+            "ZA6",
+            "ZY6",
+            "ZAY6",
+            "ZAF6",
+            "ZAI6",
+            "ZAR6"
+          ]
+        },
+        {
+          "tag": "ayr1",
+          "order": [
+            "ZAR6",
+            "ZAI6",
+            "ZAF6",
+            "ZAY6",
+            "ZY6",
+            "ZA6",
+            "ZU06",
+            "ZAY4",
+            "ZY4",
+            "ZA4",
+            "ZU04"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "sha256": "9fe0022fa1bcedd8e5eb8f000120099646a965059d56a6a297c5c29390194466",
+  "files": {
+    "buildZIC0/sources.sha256": [
+      93269,
+      "e1d9b264cd742bce249666348c9d9cea41c6fd8efb3c1e632279d9df36fe6b98"
+    ],
+    "buildZIC0/ZIC0.artifact": [
+      65,
+      "03f33726d3c8f22fe51c9a2e01a2fda3627ca9b5afca1530a95743ab8bda0818"
+    ],
+    "buildZIC0/ZIC0.sha": [
+      414,
+      "940ea79bc4d18e0c3beb20867070724d817aeb16cfd326f77721d4a57aeeca8f"
+    ],
+    "buildZIC0/build.log": [
+      30,
+      "4048a20e491b06817f57a9aa177c72bd94f41ca56181536b752fc22431b9a5fc"
+    ],
+    "buildZIC1/sources.sha256": [
+      93446,
+      "d6d78df3f2f57bcd7ff84c764e49cdfd2f67070cdf3d74fafe2b143a2e8648e1"
+    ],
+    "buildZIC1/ZIC1.artifact": [
+      65,
+      "9a4be5ce3a6b998b24618d79a588d9ba216cae38b69f7a7553cb2813b5cf0efb"
+    ],
+    "buildZIC1/ZIC1.sha": [
+      414,
+      "ede152875aa32ece2c4b794cf58223caa88ad2d0f402ab9453a72ccbcfc04b6c"
+    ],
+    "buildZIC1/build.log": [
+      30,
+      "3cfbcce97610d045fe8b060b65121d547db7d1ee0a6c1ef940c3934a7cbd3d11"
+    ],
+    "buildZIC2/sources.sha256": [
+      93446,
+      "77a3acab08838573c216b9e36ed85e7b8e83fbcaa39686bb41812ef10b7271b3"
+    ],
+    "buildZIC2/ZIC2.artifact": [
+      65,
+      "af1ca01dbe9f8827a35fdc2d224c06ce4a1148367ac9855f95e9a5a4691bc8de"
+    ],
+    "buildZIC2/ZIC2.sha": [
+      414,
+      "7148fa543e17a70464f956f2667997e729ffb30a967815a6f051d9340bdca734"
+    ],
+    "buildZIC2/build.log": [
+      30,
+      "3f9ad584a077d68fdc31d3b902e1370d51d7fe69eac369bc51a46fd52666d286"
+    ],
+    "buildZIC3/sources.sha256": [
+      93446,
+      "15f03bd2faa6dd51ee6410155ed3148ee5c532ffbc63848354303d2c3cdc643e"
+    ],
+    "buildZIC3/ZIC3.artifact": [
+      65,
+      "f146e5411ba35a3db4bfd90d4e942d33d313eaba9dbe8cd5a8e318125049e9df"
+    ],
+    "buildZIC3/ZIC3.sha": [
+      414,
+      "f3405c8eea71dc50cec974dc835d8f3bcee617b034b1f9d71860f7ad12a25632"
+    ],
+    "buildZIC3/build.log": [
+      30,
+      "5e737e381daf92e25bf66c581dca9c3f5d753c6abe2bfc0908d4fc4affcbb463"
+    ],
+    "testIC/host_records.json": [
+      5494,
+      "19b04fe165f0bfa11d7d832900c45f6a838fffa4a256545c30c556dd6e1ecdac"
+    ],
+    "proofIC/schedule.jsonl": [
+      15376,
+      "17126d4048444838b1504d5d28f4a40e81406d558164fa623412133f1896d473"
+    ]
+  }
+}

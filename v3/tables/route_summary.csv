@@ -1,0 +1,4 @@
+route,total,built,tested,images,proof,guards,reads,ranked,binding,dormant,compressed
+measured,1139,139,131,139,74,1110,1723,1096,716,130,122
+replay,817,139,131,139,74,1110,1723,1096,716,130,0
+confirmatory,74,7,3,7,2,60,208,208,208,0,0

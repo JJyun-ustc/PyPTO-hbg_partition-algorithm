@@ -1,0 +1,582 @@
+{
+  "job": "pinR1",
+  "stage": "evolve",
+  "condition": "Round 1. Aligned to review/iterations/round1.json SHA256 4554119c5a4219eda81233914d9351efb807e77557dc1471facd1526ad206a6f. Fourteen frozen variants. Initial reverse rows, thresholds and automatic additions per reviewed design 12.2. The cold factorial also keeps bind and all 25 prefixes. No decision by a profile.",
+  "binary": true,
+  "source": {
+    "F": null,
+    "ZB": "3cd488402e11d8eec7d0c04cdb7d1c456a603d5e282a2cb224e85f052f8b123d",
+    "ZBK": "4065d3cb2d68be8445666bf5e5f17e4517fe826bd0c780095af42e6f28388ef1",
+    "ZCA": "10b72ec99fd862cb3e33d74bfdb2810eecd119ce9c8a357abcb4a9691904bbc6",
+    "ZCL": "f32fc865ffe8250a05827895497a61b0ff3e592b1127cf9b1d846845eabd5ead",
+    "ZCLA": "df9a27f3a1bbc852b78547c2ef429c76069feeab916a458ff21bcadca2a8da7b",
+    "ZDC": "b893a51bd928cb5763d1659301773873a9e14a662b1aae966c82acafbcd63c06",
+    "ZDP": "e7a460e26083b48c0a021e99b7b6b49280079059b12f0601c78d4228d6c4d468",
+    "ZI": "2b0adc11524b2287bbda430b8651e4dc404fa92f26810b83836075c065b9147d",
+    "ZIR": "2c4ee9a2fea91e2af88c254062a44a3e686fafdcbb5c1061fa47822915022e2d",
+    "ZKA2": "c69754f6c18adfdb1695e6571e29881b1d8d99163f62143d78868fc38b02de44",
+    "ZMK": "7e281da3a1287d7b39375b9a1b8285e4a78e77d9c6a693d8f7986a6c2cebea88",
+    "ZPK": "539b523421189703c34d37727a54e2e81fb0aef2ee3f75b61ca4dbd84bbb0e2e",
+    "ZR": "0e1dad17bd6152e7972e8a2bec3fc4a35ab33514ccfc73419986f01bb2c7811e",
+    "ZSK": "ddf9d62eae0aaebc107ae84aa22237239fd14bcefd3b29232721c285976fbd88",
+    "ZTP": "f4310440f14fab374580bb36707006978d2452eaa64cf214f3c340348147e006",
+    "ZW2": "f6f8667fa1d4c50c835b6f79560e12a60d0180e4bc63617e2ff71bfe1071cfb8",
+    "ZWK": "81666cb4dad4548ab024be0a92808f08deb187f0008940b944366d3fa0c84d63",
+    "ZWL": "9a532401d395459d39d1315f16c1299c0e6e9ccc44bebe5c178a73e84e7c77bb"
+  },
+  "designs": [
+    {
+      "id": "i1g",
+      "kind": "screen",
+      "phase": 1,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZKA24",
+        "ZDC4",
+        "ZDP4",
+        "ZKA26",
+        "ZDC6",
+        "ZDP6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZKA24",
+          "ZDC4"
+        ],
+        [
+          "ZKA24",
+          "ZDP4"
+        ],
+        [
+          "ZDC4",
+          "ZDP4"
+        ],
+        [
+          "ZKA26",
+          "ZDC6"
+        ],
+        [
+          "ZKA26",
+          "ZDP6"
+        ],
+        [
+          "ZDC6",
+          "ZDP6"
+        ],
+        [
+          "ZDC4",
+          "ZDC6"
+        ],
+        [
+          "ZDP4",
+          "ZDP6"
+        ]
+      ],
+      "factors": [],
+      "note": "MIX. Gather existing tickets before MMIO or single-generation token board.",
+      "rows": [
+        {
+          "tag": "i1gr0",
+          "order": [
+            "ZKA24",
+            "ZDC4",
+            "ZDP4",
+            "ZKA26",
+            "ZDC6",
+            "ZDP6"
+          ]
+        },
+        {
+          "tag": "i1gr1",
+          "order": [
+            "ZDP6",
+            "ZDC6",
+            "ZKA26",
+            "ZDP4",
+            "ZDC4",
+            "ZKA24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1h",
+      "kind": "screen",
+      "phase": 1,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZKA24",
+        "ZI4",
+        "ZR4",
+        "ZIR4",
+        "ZKA26",
+        "ZI6",
+        "ZR6",
+        "ZIR6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZKA24",
+          "ZI4"
+        ],
+        [
+          "ZKA24",
+          "ZR4"
+        ],
+        [
+          "ZKA24",
+          "ZIR4"
+        ],
+        [
+          "ZI4",
+          "ZIR4"
+        ],
+        [
+          "ZR4",
+          "ZIR4"
+        ],
+        [
+          "ZKA26",
+          "ZI6"
+        ],
+        [
+          "ZKA26",
+          "ZR6"
+        ],
+        [
+          "ZKA26",
+          "ZIR6"
+        ],
+        [
+          "ZI6",
+          "ZIR6"
+        ],
+        [
+          "ZR6",
+          "ZIR6"
+        ],
+        [
+          "ZI4",
+          "ZI6"
+        ],
+        [
+          "ZR4",
+          "ZR6"
+        ],
+        [
+          "ZIR4",
+          "ZIR6"
+        ]
+      ],
+      "factors": [
+        [
+          "ZKA24",
+          "ZI4",
+          "ZR4",
+          "ZIR4"
+        ],
+        [
+          "ZKA26",
+          "ZI6",
+          "ZR6",
+          "ZIR6"
+        ]
+      ],
+      "note": "One query per batch direct index and 48 logical RoPE lanes.",
+      "rows": [
+        {
+          "tag": "i1hr0",
+          "order": [
+            "ZKA24",
+            "ZI4",
+            "ZR4",
+            "ZIR4",
+            "ZKA26",
+            "ZI6",
+            "ZR6",
+            "ZIR6"
+          ]
+        },
+        {
+          "tag": "i1hr1",
+          "order": [
+            "ZIR6",
+            "ZR6",
+            "ZI6",
+            "ZKA26",
+            "ZIR4",
+            "ZR4",
+            "ZI4",
+            "ZKA24"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1c",
+      "kind": "screen",
+      "phase": 1,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "F4",
+        "ZTP4",
+        "ZB4",
+        "ZCL4",
+        "ZCA4",
+        "ZCLA4",
+        "F6",
+        "ZTP6",
+        "ZB6",
+        "ZCL6",
+        "ZCA6",
+        "ZCLA6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZB4",
+          "ZCL4"
+        ],
+        [
+          "ZB4",
+          "ZCA4"
+        ],
+        [
+          "ZB4",
+          "ZCLA4"
+        ],
+        [
+          "ZCL4",
+          "ZCLA4"
+        ],
+        [
+          "ZCA4",
+          "ZCLA4"
+        ],
+        [
+          "ZB6",
+          "ZCL6"
+        ],
+        [
+          "ZB6",
+          "ZCA6"
+        ],
+        [
+          "ZB6",
+          "ZCLA6"
+        ],
+        [
+          "ZCL6",
+          "ZCLA6"
+        ],
+        [
+          "ZCA6",
+          "ZCLA6"
+        ],
+        [
+          "F4",
+          "ZCLA4"
+        ],
+        [
+          "F6",
+          "ZCLA6"
+        ],
+        [
+          "ZTP4",
+          "ZCLA4"
+        ],
+        [
+          "ZTP6",
+          "ZCLA6"
+        ],
+        [
+          "ZCLA4",
+          "ZCLA6"
+        ]
+      ],
+      "factors": [
+        [
+          "ZB4",
+          "ZCL4",
+          "ZCA4",
+          "ZCLA4"
+        ],
+        [
+          "ZB6",
+          "ZCL6",
+          "ZCA6",
+          "ZCLA6"
+        ]
+      ],
+      "note": "Cold 2x2. Full capacity first-use lifetime, normalized prelinked graph. F and ZTP are external anchors.",
+      "rows": [
+        {
+          "tag": "i1cr0",
+          "order": [
+            "F4",
+            "ZTP4",
+            "ZB4",
+            "ZCL4",
+            "ZCA4",
+            "ZCLA4",
+            "F6",
+            "ZTP6",
+            "ZB6",
+            "ZCL6",
+            "ZCA6",
+            "ZCLA6"
+          ]
+        },
+        {
+          "tag": "i1cr1",
+          "order": [
+            "ZCLA6",
+            "ZCA6",
+            "ZCL6",
+            "ZB6",
+            "ZTP6",
+            "F6",
+            "ZCLA4",
+            "ZCA4",
+            "ZCL4",
+            "ZB4",
+            "ZTP4",
+            "F4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1w",
+      "kind": "screen",
+      "phase": 1,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZB4",
+        "ZBK4",
+        "ZW24",
+        "ZWK4",
+        "ZB6",
+        "ZBK6",
+        "ZW26",
+        "ZWK6",
+        "ZWL6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZB4",
+          "ZBK4"
+        ],
+        [
+          "ZB4",
+          "ZW24"
+        ],
+        [
+          "ZB4",
+          "ZWK4"
+        ],
+        [
+          "ZBK4",
+          "ZWK4"
+        ],
+        [
+          "ZW24",
+          "ZWK4"
+        ],
+        [
+          "ZB6",
+          "ZBK6"
+        ],
+        [
+          "ZB6",
+          "ZWK6"
+        ],
+        [
+          "ZBK6",
+          "ZWK6"
+        ],
+        [
+          "ZW26",
+          "ZWK6"
+        ],
+        [
+          "ZWK6",
+          "ZWL6"
+        ],
+        [
+          "ZBK6",
+          "ZWL6"
+        ],
+        [
+          "ZW24",
+          "ZW26"
+        ],
+        [
+          "ZWK4",
+          "ZWK6"
+        ]
+      ],
+      "factors": [
+        [
+          "ZB4",
+          "ZBK4",
+          "ZW24",
+          "ZWK4"
+        ],
+        [
+          "ZB6",
+          "ZBK6",
+          "ZW26",
+          "ZWK6"
+        ]
+      ],
+      "note": "K1 and cross-shell execution on B. ZWL is all-band prerequisite at fixed W2, K1 and certificate.",
+      "rows": [
+        {
+          "tag": "i1wr0",
+          "order": [
+            "ZB4",
+            "ZBK4",
+            "ZW24",
+            "ZWK4",
+            "ZB6",
+            "ZBK6",
+            "ZW26",
+            "ZWK6",
+            "ZWL6"
+          ]
+        },
+        {
+          "tag": "i1wr1",
+          "order": [
+            "ZWL6",
+            "ZWK6",
+            "ZW26",
+            "ZBK6",
+            "ZB6",
+            "ZWK4",
+            "ZW24",
+            "ZBK4",
+            "ZB4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i1m",
+      "kind": "screen",
+      "phase": 1,
+      "n": 25,
+      "shape": "m",
+      "arms": [
+        "ZKA24",
+        "ZBK4",
+        "ZPK4",
+        "ZSK4",
+        "ZKA26",
+        "ZBK6",
+        "ZPK6",
+        "ZSK6",
+        "ZMK6"
+      ],
+      "balance": "reverse",
+      "pairs": [
+        [
+          "ZKA24",
+          "ZBK4"
+        ],
+        [
+          "ZKA26",
+          "ZBK6"
+        ],
+        [
+          "ZBK4",
+          "ZPK4"
+        ],
+        [
+          "ZBK6",
+          "ZPK6"
+        ],
+        [
+          "ZPK4",
+          "ZSK4"
+        ],
+        [
+          "ZPK6",
+          "ZSK6"
+        ],
+        [
+          "ZPK6",
+          "ZMK6"
+        ],
+        [
+          "ZSK6",
+          "ZMK6"
+        ],
+        [
+          "ZSK4",
+          "ZMK6"
+        ],
+        [
+          "ZBK6",
+          "ZMK6"
+        ],
+        [
+          "ZBK4",
+          "ZMK6"
+        ],
+        [
+          "ZKA26",
+          "ZMK6"
+        ],
+        [
+          "ZKA24",
+          "ZMK6"
+        ],
+        [
+          "ZSK4",
+          "ZSK6"
+        ]
+      ],
+      "factors": [],
+      "note": "Same-order S vs dedicated materialization at fixed K1. Compare to unconditional K1 and account for base switch.",
+      "rows": [
+        {
+          "tag": "i1mr0",
+          "order": [
+            "ZKA24",
+            "ZBK4",
+            "ZPK4",
+            "ZSK4",
+            "ZKA26",
+            "ZBK6",
+            "ZPK6",
+            "ZSK6",
+            "ZMK6"
+          ]
+        },
+        {
+          "tag": "i1mr1",
+          "order": [
+            "ZMK6",
+            "ZSK6",
+            "ZPK6",
+            "ZBK6",
+            "ZKA26",
+            "ZSK4",
+            "ZPK4",
+            "ZBK4",
+            "ZKA24"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "sha256": "7ba387a6eb4728ae83cec205577369c95abe171f14b17b7513311a140e61102f",
+  "files": {
+    "buildZKO/sources.sha256": [
+      93153,
+      "371e76499cccedae76a07f0b26d8a2dd669c9fbe89d4f6ab6a01482a9fa89f18"
+    ],
+    "buildZKO/ZKO.artifact": [
+      65,
+      "94eee1ce9abc25946d63915e429fa107c5eeac6169c574442edb0d0ada2387ad"
+    ],
+    "buildZKO/ZKO.sha": [
+      414,
+      "91e452063fdf3ab9a741e5c9b475b94f432cccc688f5059d0716f1a947189150"
+    ],
+    "buildZKO/build.log": [
+      30,
+      "3164777a83485dc9dbbe170dd349dbbeb72a31017e1890c35b8245ea50a56ae0"
+    ],
+    "kgp2/run.log": [
+      305,
+      "34b33ec352aabfeeea9f92827c59b3878989a5bbb96f7842796e5887e03e7b8c"
+    ],
+    "kgp2/1_ZTP6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp2/1_ZTP6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp2/1_ZTP6/ZTP.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "kgp2/1_ZTP6/ZTP.sha": [
+      414,
+      "27a19d957933ecc75e5399ab431b52c7ade793f7750d3a8b7edeba0690c4996e"
+    ],
+    "kgp2/1_ZTP6/stdout.log": [
+      801,
+      "dfabaa892b846a9fff5bdc10801528ae7533283197fe164b301a218980d10eae"
+    ],
+    "kgp2/1_ZTP6/events.log": [
+      256,
+      "1e0dc65af60f04301db857eea3d88c0960878bdc1ce470a45c74788eb5b08766"
+    ],
+    "kgp2/1_ZTP6/full.log": [
+      2251,
+      "c00eb6d16607c9ed22d5e28511cbfb64e26694207e5e5ef6572419019b5fbedb"
+    ],
+    "ascend/kgp2/1/placement.txt": [
+      301,
+      "691f987ae2474cc08d764594c86bca392047d027a60962024def83b52e04e8ae"
+    ],
+    "kgp2/1_ZTP6/trace/chip_swimlane_records.xz": [
+      325184,
+      "f90d2473c71e122134b360aa04d7669a48635fc6f12f86a1f35ece6247f94793"
+    ],
+    "kgp2/2_ZKS26/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp2/2_ZKS26/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp2/2_ZKS26/ZKS2.artifact": [
+      65,
+      "eb7e22494671246effa22e7429766d367f4fc8e27b4a4f79a145fca9bb499123"
+    ],
+    "kgp2/2_ZKS26/ZKS2.sha": [
+      414,
+      "e8ecccecbbc7fa203d997d3fee322bcdc5525a40af465b73f3723477a9fd2601"
+    ],
+    "kgp2/2_ZKS26/stdout.log": [
+      798,
+      "c1564c4f6b98a8a5d6702c511ca69a147c32f07fdd4c392e0efe8974e9586391"
+    ],
+    "kgp2/2_ZKS26/events.log": [
+      256,
+      "c74a560c9401410ea5d2bb4cb3828d5ebbc622d4bf69cb01cf19daa0e689673e"
+    ],
+    "kgp2/2_ZKS26/full.log": [
+      2248,
+      "d95e239f9bba32e08beb2499a0551ee98f7e3236329667ed0e8c01feda153a32"
+    ],
+    "ascend/kgp2/2/placement.txt": [
+      301,
+      "b8ca29b44a0a3a8499845635b7a7546b7c9dad5e919b1caa7994ed0b9899e7b1"
+    ],
+    "kgp2/2_ZKS26/trace/chip_swimlane_records.xz": [
+      324976,
+      "79d457e1d561913325181542b7a1979c859ed90865eedb1feac4e9ed00e0e8a7"
+    ],
+    "kgp2/3_ZKA26/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp2/3_ZKA26/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp2/3_ZKA26/ZKA2.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "kgp2/3_ZKA26/ZKA2.sha": [
+      414,
+      "9452f7d9191e667b2d873668c73928e90463ecdd403a263682b9f6f7725f195c"
+    ],
+    "kgp2/3_ZKA26/stdout.log": [
+      802,
+      "3d97a56d233798f6a3046984f7331adef2e6ca6fc03682330564f7c51932ab79"
+    ],
+    "kgp2/3_ZKA26/events.log": [
+      256,
+      "06637a13f4ff179cca4bac667f6e472a88ba63715c4d35361cb8ada3f1e6982e"
+    ],
+    "kgp2/3_ZKA26/full.log": [
+      2252,
+      "4ff2b114b6ccff9c32c28802ef6f5d5d5312fdd2dc483c7ceb59a7f652d3e08d"
+    ],
+    "ascend/kgp2/3/placement.txt": [
+      301,
+      "47a96c42f43ffb1232736274a8dbf41de8ed9c20f71ea7c2d4d0fb1782340ef8"
+    ],
+    "kgp2/3_ZKA26/trace/chip_swimlane_records.xz": [
+      325064,
+      "d5739885a58d9353b38803c471c30dccccb75132747890dc0c779d7486261cce"
+    ],
+    "kgp2/4_ZKS36/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp2/4_ZKS36/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp2/4_ZKS36/ZKS3.artifact": [
+      65,
+      "ba73e1115e8324e948dbc0671ccfe1ae411c61844c85da263116a758dc85d358"
+    ],
+    "kgp2/4_ZKS36/ZKS3.sha": [
+      414,
+      "1ade42cf92b13ccf344bfdfa317061dd40bc83568dc3d93eb2f08497e9c6ad11"
+    ],
+    "kgp2/4_ZKS36/stdout.log": [
+      803,
+      "0399e5b04f777e4e2550bef4639275c8f2155babd592f2b57d8f82fb0d218808"
+    ],
+    "kgp2/4_ZKS36/events.log": [
+      256,
+      "d290701357018290ae62af4f1881b0328073683fe1313866469b92c06a6d57d5"
+    ],
+    "kgp2/4_ZKS36/full.log": [
+      2253,
+      "bc453b4de7cd0745e0a29c61f6c87ed530a5879d29042d1fd8ee35cba23ec713"
+    ],
+    "ascend/kgp2/4/placement.txt": [
+      301,
+      "c55af5fea94c1a4061537c1b5ac37d351c2a48845fadc5bfb3db45663531041a"
+    ],
+    "kgp2/4_ZKS36/trace/chip_swimlane_records.xz": [
+      328220,
+      "56a18cce455334b74d3dbafc3c0412f304b91d0bc50e3ce2d34dda3f5f3cfbe2"
+    ],
+    "kgp2/5_ZKA36/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp2/5_ZKA36/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp2/5_ZKA36/ZKA3.artifact": [
+      65,
+      "af649513ec4703a472ffc1c08a35bd74f7cd632ec66bea6d69b014b68e9da3e2"
+    ],
+    "kgp2/5_ZKA36/ZKA3.sha": [
+      414,
+      "910df71587c5b4104bdbb2aa90a7b0c113d073f01dfd713ed8128eeefe5a4e5a"
+    ],
+    "kgp2/5_ZKA36/stdout.log": [
+      803,
+      "17c0f3e339d1f9cf44a61ad3d697916b6ad771bab79f04260b3eeb79c7948123"
+    ],
+    "kgp2/5_ZKA36/events.log": [
+      256,
+      "52c7d69916cc7046022cd815db15f81e9bbf2a003f0440b3f579656973849f52"
+    ],
+    "kgp2/5_ZKA36/full.log": [
+      2253,
+      "229b9f6346963be8e917960fbc4b0ecfe8f4a44a7ce8ee34635ed43b674170df"
+    ],
+    "ascend/kgp2/5/placement.txt": [
+      301,
+      "ec9891240d40616a0cd56bdaca8a3e47c9773dd6408e6468445acf831d9668df"
+    ],
+    "kgp2/5_ZKA36/trace/chip_swimlane_records.xz": [
+      325632,
+      "a1092203f6441a27df1a01156b9fd20eb489659c2c3457c875b354e626cce602"
+    ],
+    "buildZKQ/sources.sha256": [
+      93153,
+      "101ef845c4834fe85c13f6046144bdb45f2c6426084879896a2864e35089e23a"
+    ],
+    "buildZKQ/ZKQ.artifact": [
+      65,
+      "5c2def722e218940c004621404c25579bfe37dbf057b36f47a80be76370d9247"
+    ],
+    "buildZKQ/ZKQ.sha": [
+      414,
+      "cd05f57e22a57a4f83a25364fa889b380d71b0b2992034f3b349c1d2610ebc19"
+    ],
+    "buildZKQ/build.log": [
+      30,
+      "84ff3fe852d2a38f2c7928b8bde6138eb87120348d91e4372cd64eb26868f462"
+    ],
+    "kgp3/run.log": [
+      305,
+      "498e1b8495daa37d1b2e175348dbb82f7967a9263578873581a0aa847496b1e7"
+    ],
+    "kgp3/1_ZTP6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp3/1_ZTP6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp3/1_ZTP6/ZTP.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "kgp3/1_ZTP6/ZTP.sha": [
+      414,
+      "27a19d957933ecc75e5399ab431b52c7ade793f7750d3a8b7edeba0690c4996e"
+    ],
+    "kgp3/1_ZTP6/stdout.log": [
+      799,
+      "8f490bc73cae21c2ed51de6ae21e9f600d7165f0f36b38b22132ab44eaa6a5bb"
+    ],
+    "kgp3/1_ZTP6/events.log": [
+      256,
+      "9df27356a7356ff3a73d5049e76af47dee45f889e7b76a2f765c88db2d8f0943"
+    ],
+    "kgp3/1_ZTP6/full.log": [
+      2249,
+      "47e167e7688b199fd65339be61e8b8cc9bbe0d9dc352f9a74371c4dfcbceb290"
+    ],
+    "ascend/kgp3/1/placement.txt": [
+      301,
+      "f58046370501cf4071e2bc54b1c5ea77377e406ad64fb55d5829ac5c8e5325c0"
+    ],
+    "kgp3/1_ZTP6/trace/chip_swimlane_records.xz": [
+      628932,
+      "627f1971bcc473a4935ca2b8f97a551cb2f142ed48ade5b51095a348e0dc8412"
+    ],
+    "kgp3/2_ZKS26/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp3/2_ZKS26/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp3/2_ZKS26/ZKS2.artifact": [
+      65,
+      "eb7e22494671246effa22e7429766d367f4fc8e27b4a4f79a145fca9bb499123"
+    ],
+    "kgp3/2_ZKS26/ZKS2.sha": [
+      414,
+      "e8ecccecbbc7fa203d997d3fee322bcdc5525a40af465b73f3723477a9fd2601"
+    ],
+    "kgp3/2_ZKS26/stdout.log": [
+      802,
+      "f70f42c7cda15eba22be76e846d6615cfaec6fcd2248472a0f30c983e6c60379"
+    ],
+    "kgp3/2_ZKS26/events.log": [
+      256,
+      "3450ee964f63fe54db2a63fa0457dee21f20180079b4063c2c76eaf2ff5cad1a"
+    ],
+    "kgp3/2_ZKS26/full.log": [
+      2252,
+      "8cf86692bbb4c32a5a1bbb278801877919f0a6b5284ac53ba927711183d8ab87"
+    ],
+    "ascend/kgp3/2/placement.txt": [
+      301,
+      "7c891d0fd8967ea97304d96b935e2c8ad089ccb7c25f60c9a48c9818c94adc11"
+    ],
+    "kgp3/2_ZKS26/trace/chip_swimlane_records.xz": [
+      635640,
+      "60351c21e7a91e309f2d5eb15692b02e46411b710e69fedd3e1558e228d7d023"
+    ],
+    "kgp3/3_ZKA26/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp3/3_ZKA26/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp3/3_ZKA26/ZKA2.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "kgp3/3_ZKA26/ZKA2.sha": [
+      414,
+      "9452f7d9191e667b2d873668c73928e90463ecdd403a263682b9f6f7725f195c"
+    ],
+    "kgp3/3_ZKA26/stdout.log": [
+      803,
+      "dec7eeac0dae804744887d1c9f854878eaefe2e4605f473890457f1acda8c2a4"
+    ],
+    "kgp3/3_ZKA26/events.log": [
+      256,
+      "3bfa785b41819cc03641176fec00e3da8d1fbbf3a009c6ba94983cfb73c16aa9"
+    ],
+    "kgp3/3_ZKA26/full.log": [
+      2253,
+      "67ed5576977194639c5cd7a928582feed4e172f0aa87608195e12af926816172"
+    ],
+    "ascend/kgp3/3/placement.txt": [
+      301,
+      "0b4ca77e4583ef9ff952f17ea24bc0a3b96645e2d40d7e6b2add602d72b79bbc"
+    ],
+    "kgp3/3_ZKA26/trace/chip_swimlane_records.xz": [
+      634468,
+      "d3af036bc7292ba7b3a7a56a4f2748221dad08399a498dcc8ec06e85feeb164d"
+    ],
+    "kgp3/4_ZKS36/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp3/4_ZKS36/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp3/4_ZKS36/ZKS3.artifact": [
+      65,
+      "ba73e1115e8324e948dbc0671ccfe1ae411c61844c85da263116a758dc85d358"
+    ],
+    "kgp3/4_ZKS36/ZKS3.sha": [
+      414,
+      "1ade42cf92b13ccf344bfdfa317061dd40bc83568dc3d93eb2f08497e9c6ad11"
+    ],
+    "kgp3/4_ZKS36/stdout.log": [
+      798,
+      "bf0dbfd5934ed69f7c39a520942a76a9a39bb8b2154da8ae44e96fb886402763"
+    ],
+    "kgp3/4_ZKS36/events.log": [
+      256,
+      "824984847713b23771ded0f85c0f1a1c24830e9dfa14d05651ea33467c015bf5"
+    ],
+    "kgp3/4_ZKS36/full.log": [
+      2248,
+      "21741f2eb192360978b3763afb2385c94d727c47c4c82ae5126269850a41bcd3"
+    ],
+    "ascend/kgp3/4/placement.txt": [
+      301,
+      "aa2c3e93eca55e68d581ba80f06b36fe85401d65b01727bd35d86cb5028b92b5"
+    ],
+    "kgp3/4_ZKS36/trace/chip_swimlane_records.xz": [
+      641060,
+      "41b19101fefc9768d3e30edbd0494139b4223ebf1ba594d7b52ff6f5a56de3f3"
+    ],
+    "kgp3/5_ZKA36/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kgp3/5_ZKA36/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kgp3/5_ZKA36/ZKA3.artifact": [
+      65,
+      "af649513ec4703a472ffc1c08a35bd74f7cd632ec66bea6d69b014b68e9da3e2"
+    ],
+    "kgp3/5_ZKA36/ZKA3.sha": [
+      414,
+      "910df71587c5b4104bdbb2aa90a7b0c113d073f01dfd713ed8128eeefe5a4e5a"
+    ],
+    "kgp3/5_ZKA36/stdout.log": [
+      802,
+      "7ba694d47341bd6ac63f355b95b5aa41e8a3426737205d9b63edefe41db4d447"
+    ],
+    "kgp3/5_ZKA36/events.log": [
+      256,
+      "d290701357018290ae62af4f1881b0328073683fe1313866469b92c06a6d57d5"
+    ],
+    "kgp3/5_ZKA36/full.log": [
+      2252,
+      "551434f882d7a2269817305f809f5b9f05c1f0a14cd29286aaf802d19253c6b0"
+    ],
+    "ascend/kgp3/5/placement.txt": [
+      301,
+      "4f0fe23431c31fc971f21610c4fa2334272987c132662acf186b09c1b4b1cef9"
+    ],
+    "kgp3/5_ZKA36/trace/chip_swimlane_records.xz": [
+      634280,
+      "35b02f319259c6d7d30627a77bc9d8708a7b17599efdebbe0f52012cbb192528"
+    ],
+    "buildZKX/sources.sha256": [
+      93153,
+      "fb8755b8c32a7c2a9de5c0b16e82a94bb620a1a8a1cf81a4cf19f2a75039b846"
+    ],
+    "buildZKX/ZKX.artifact": [
+      65,
+      "73c59da2a922f155e41be7d0aad9cb46ab9cce2bba6defa5f8bff676bcc13114"
+    ],
+    "buildZKX/ZKX.sha": [
+      414,
+      "97ba4f80f8565f1b93dbdd542f2ab40dfb062c213e613e19cd9ee150704ff6e6"
+    ],
+    "buildZKX/build.log": [
+      30,
+      "c774a5a52867766f5176d7072369fbe09bfbd96831cd589048c23e7f962439ae"
+    ],
+    "testK2/host_records.json": [
+      3147,
+      "6d49ee2374cc9473db30927e7975de18fc6529301360b1fe2c4b0be42c0c99a2"
+    ],
+    "kwp1/run.log": [
+      265,
+      "b4471f9a11a964730127bf5769d5583b7ac50299fa4c946420e954562c9ac6c2"
+    ],
+    "kwp1/1_ZTP4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kwp1/1_ZTP4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kwp1/1_ZTP4/ZTP.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "kwp1/1_ZTP4/ZTP.sha": [
+      414,
+      "27a19d957933ecc75e5399ab431b52c7ade793f7750d3a8b7edeba0690c4996e"
+    ],
+    "kwp1/1_ZTP4/stdout.log": [
+      800,
+      "c3a359c0b9fc1bbbf4d9a79a082394094aaef6e7798ec4fe259aaf0a1252fa0d"
+    ],
+    "kwp1/1_ZTP4/events.log": [
+      256,
+      "cd402388dece50c1d7322d6f2160f45ae08ac7b9898ff2d45cd569213ceaeb5e"
+    ],
+    "kwp1/1_ZTP4/full.log": [
+      2250,
+      "8c50c56a42a12be6559e7b2e3e5cfd313195cbd49e913eebc7fc9c52cc74be0e"
+    ],
+    "ascend/kwp1/1/placement.txt": [
+      263,
+      "745c242be89e8cdad241b4a8252c3c46448aa6e31d4a85d1bafab988b059f869"
+    ],
+    "kwp1/1_ZTP4/trace/chip_swimlane_records.xz": [
+      213584,
+      "13a382383e3978928ae228b0e22f122ca3da73d08dab973b52fde9abbf134d60"
+    ],
+    "kwp1/2_ZKA24/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kwp1/2_ZKA24/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kwp1/2_ZKA24/ZKA2.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "kwp1/2_ZKA24/ZKA2.sha": [
+      414,
+      "9452f7d9191e667b2d873668c73928e90463ecdd403a263682b9f6f7725f195c"
+    ],
+    "kwp1/2_ZKA24/stdout.log": [
+      803,
+      "4bb253dfa3cc9cd86312a78370ee3e3438f947765dbcd1b14bc22a53ef52bd5e"
+    ],
+    "kwp1/2_ZKA24/events.log": [
+      256,
+      "ab84e2eb03759a78057752463c711254254c381da22d83760430dbd4841600a2"
+    ],
+    "kwp1/2_ZKA24/full.log": [
+      2253,
+      "83adc66687f780694c1f9212a0b491e34277a54fce29905d3fb983505020d4aa"
+    ],
+    "ascend/kwp1/2/placement.txt": [
+      263,
+      "9317f6dec9807afe196914f4f420ef16c7ee05d1aa786b569245d2abf10c76db"
+    ],
+    "kwp1/2_ZKA24/trace/chip_swimlane_records.xz": [
+      217516,
+      "bd2e7419f84e50a08679d8dfe0a347ffec6ea54eb76a28160c24d6ad1bf8b0a6"
+    ],
+    "kwp1/3_ZKA26/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kwp1/3_ZKA26/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kwp1/3_ZKA26/ZKA2.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "kwp1/3_ZKA26/ZKA2.sha": [
+      414,
+      "9452f7d9191e667b2d873668c73928e90463ecdd403a263682b9f6f7725f195c"
+    ],
+    "kwp1/3_ZKA26/stdout.log": [
+      801,
+      "66804037c4c3edcdd90c6887f8b0d30284c4198d6b9b306e97b0ff115e589040"
+    ],
+    "kwp1/3_ZKA26/events.log": [
+      256,
+      "bae222add50d4d110b76b1028d1d848874ce822e3e2b53ad6764105647844267"
+    ],
+    "kwp1/3_ZKA26/full.log": [
+      2251,
+      "1ff18ff51cf2afc524aec70e8a9c3e2fe345014635c3e33cd4b24f1aa20f6dc1"
+    ],
+    "ascend/kwp1/3/placement.txt": [
+      301,
+      "f2a28ef902bc8f6de6b037ed66ff9c3ea698cf8f79266a558f0c8baa38a06ce1"
+    ],
+    "kwp1/3_ZKA26/trace/chip_swimlane_records.xz": [
+      214920,
+      "5734d54dd02ae8df3e625ab6870a167a49fb939353e89b973c80fb44a4b9c0ef"
+    ],
+    "kwp1/4_ZTP6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "kwp1/4_ZTP6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "kwp1/4_ZTP6/ZTP.artifact": [
+      65,
+      "12e33bb5653db39fb45a585f8e542d2ed10096ffa88aaed7fa9cbabb55aa6845"
+    ],
+    "kwp1/4_ZTP6/ZTP.sha": [
+      414,
+      "27a19d957933ecc75e5399ab431b52c7ade793f7750d3a8b7edeba0690c4996e"
+    ],
+    "kwp1/4_ZTP6/stdout.log": [
+      801,
+      "c2a6d32ffb21f5a95e32714b6ab50d8c2934e96d5172579011e58259b03146a4"
+    ],
+    "kwp1/4_ZTP6/events.log": [
+      256,
+      "9915ec18bf0bd0cdcedf635a79794591954753d7d6043aefb0685b71ad04bfff"
+    ],
+    "kwp1/4_ZTP6/full.log": [
+      2251,
+      "2caa648f89cd75f8d5d99339559bbd9f1160c0b512f85c5c45f4355b16d1a4db"
+    ],
+    "ascend/kwp1/4/placement.txt": [
+      301,
+      "2f476ef408266e5743bd1759bf550a43608518d703450f0e18efa24dbc783fa7"
+    ],
+    "kwp1/4_ZTP6/trace/chip_swimlane_records.xz": [
+      213440,
+      "0b03d6ed8c615fcbe7fdb4b4f0f1c11a58222c37385664dcd33225372422afee"
+    ]
+  }
+}

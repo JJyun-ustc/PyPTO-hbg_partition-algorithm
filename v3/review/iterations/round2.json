@@ -1,0 +1,334 @@
+{
+  "round": 2,
+  "columns": [
+    "label",
+    "purpose",
+    "parent",
+    "flags"
+  ],
+  "design": [
+    "id",
+    "arms",
+    "pairs",
+    "note",
+    "factors_if_any"
+  ],
+  "variants": [
+    [
+      "ZKM",
+      "Single-write L0A at full width, resident A and two B slots",
+      "ZKA2",
+      {
+        "PIPE": 5
+      }
+    ],
+    [
+      "ZKMO",
+      "Full-width L0A on dense layers with output projection schedule",
+      "ZKO",
+      {
+        "PIPE": 13
+      }
+    ],
+    [
+      "ZWO",
+      "W2 plus output projection schedule",
+      "ZWK",
+      {
+        "PIPE": 10
+      }
+    ],
+    [
+      "ZWM",
+      "W2 with single-write L0A on 255 blocks per layer",
+      "ZWK",
+      {
+        "PIPE": 5
+      }
+    ],
+    [
+      "ZWMO",
+      "W2 with both output projection and wide left write",
+      "ZWK",
+      {
+        "PIPE": 13
+      }
+    ],
+    [
+      "ZFD2",
+      "Split eight terminal heads in two over full stack boundaries",
+      "ZKA2",
+      {
+        "TUNE": 4
+      }
+    ],
+    [
+      "ZFD3",
+      "Split eight terminal heads in three over full stack boundaries",
+      "ZKA2",
+      {
+        "TUNE": 8
+      }
+    ],
+    [
+      "ZKL",
+      "Delayed lifetime on K1 with no archived path",
+      "ZKA2",
+      {
+        "PASS": 4
+      }
+    ],
+    [
+      "ZWH",
+      "W2 K1 with replay of host graph recording",
+      "ZWK",
+      {
+        "CACHE": 0
+      }
+    ],
+    [
+      "ZWHL",
+      "W2 K1 with host replay, delayed lifetime",
+      "ZWK",
+      {
+        "CACHE": 0,
+        "PASS": 4
+      }
+    ],
+    [
+      "ZWKL",
+      "W2 K1 with lazy entry lifetime",
+      "ZWK",
+      {
+        "PASS": 4
+      }
+    ],
+    [
+      "ZQE",
+      "One immutable self-checking descriptor prefix with native graph",
+      "ZKA2",
+      {
+        "PASS": 32
+      }
+    ],
+    [
+      "ZWE",
+      "Three immutable self-checking descriptor prefixes with W2",
+      "ZWK",
+      {
+        "PASS": 32
+      }
+    ],
+    [
+      "ZWM1",
+      "One ordered preparer on W2",
+      "ZWK",
+      {
+        "PREP": 3
+      }
+    ],
+    [
+      "ZWM2",
+      "Two ordered preparers on W2 striped by graph",
+      "ZWK",
+      {
+        "PREP": 5
+      }
+    ],
+    [
+      "ZWS2",
+      "Ordered 12/32 slices on ordinary schedulers W2",
+      "ZWK",
+      {
+        "PREP": 2
+      }
+    ],
+    [
+      "ZWDM",
+      "Deferred topology materialization on one ordered W2 preparer",
+      "ZWK",
+      {
+        "PREP": 3,
+        "PASS": 64
+      }
+    ],
+    [
+      "ZWD2",
+      "Deferred topology materialization on two W2 preparers",
+      "ZWK",
+      {
+        "PREP": 5,
+        "PASS": 64
+      }
+    ],
+    [
+      "ZWED",
+      "Deferred certified binding on one W2 preparer",
+      "ZWK",
+      {
+        "PREP": 3,
+        "PASS": 96
+      }
+    ],
+    [
+      "ZWED2",
+      "Deferred certified binding on both W2 preparers",
+      "ZWK",
+      {
+        "PREP": 5,
+        "PASS": 96
+      }
+    ],
+    [
+      "ZWEM1",
+      "One ordered preparer plus certified upfront W2 startup",
+      "ZWK",
+      {
+        "PREP": 3,
+        "PASS": 32
+      }
+    ],
+    [
+      "ZWEM2",
+      "Two striped preparers plus certified upfront W2 startup",
+      "ZWK",
+      {
+        "PREP": 5,
+        "PASS": 32
+      }
+    ],
+    [
+      "ZFD1",
+      "Five complete heads plus a terminal group of eight uncut heads with the partitioned entry and barrier",
+      "ZKA2",
+      {
+        "TUNE": 12
+      }
+    ],
+    [
+      "ZWS1",
+      "One graph until finished in scheduler order with original four-record slices",
+      "ZWK",
+      {
+        "PREP": 1
+      }
+    ],
+    [
+      "ZWDS",
+      "Defer the W2 walk to the in-order scheduler preparing each graph",
+      "ZWK",
+      {
+        "PREP": 2,
+        "PASS": 64
+      }
+    ],
+    [
+      "ZWES2",
+      "Ordered slices on S with prechecked descriptor prefixes",
+      "ZWK",
+      {
+        "PREP": 2,
+        "PASS": 32
+      }
+    ],
+    [
+      "ZWEDS",
+      "Defer the W2 certified walk to the in-order scheduler preparing each graph",
+      "ZWK",
+      {
+        "PREP": 2,
+        "PASS": 96
+      }
+    ]
+  ],
+  "groups": [
+    [
+      "i2k",
+      "ZKA24 ZKO4 ZKM4 ZKMO4 ZKA26 ZKO6 ZKM6 ZKMO6",
+      "ZKA24 ZKO4,ZKA24 ZKM4,ZKA24 ZKMO4,ZKO4 ZKMO4,ZKM4 ZKMO4,ZKA26 ZKO6,ZKA26 ZKM6,ZKA26 ZKMO6,ZKO6 ZKMO6,ZKM6 ZKMO6,ZKO4 ZKO6,ZKM4 ZKM6,ZKMO4 ZKMO6",
+      "Native graph. Whole-left K3 crossed with the K2 output schedule.",
+      [
+        "ZKA24 ZKM4 ZKO4 ZKMO4",
+        "ZKA26 ZKM6 ZKO6 ZKMO6"
+      ]
+    ],
+    [
+      "i2j",
+      "ZWK4 ZWO4 ZWM4 ZWMO4 ZWK6 ZWO6 ZWM6 ZWMO6",
+      "ZWK4 ZWO4,ZWK4 ZWM4,ZWK4 ZWMO4,ZWO4 ZWMO4,ZWM4 ZWMO4,ZWK6 ZWO6,ZWK6 ZWM6,ZWK6 ZWMO6,ZWO6 ZWMO6,ZWM6 ZWMO6,ZWO4 ZWO6,ZWM4 ZWM6,ZWMO4 ZWMO6",
+      "W2 graph. Whole-left K3 crossed with the K2 output schedule.",
+      [
+        "ZWK4 ZWM4 ZWO4 ZWMO4",
+        "ZWK6 ZWM6 ZWO6 ZWMO6"
+      ]
+    ],
+    [
+      "i2f",
+      "ZKA24 ZFD14 ZFD24 ZFD34 ZKA26 ZFD16 ZFD26 ZFD36",
+      "ZKA24 ZFD14,ZKA24 ZFD24,ZKA24 ZFD34,ZFD14 ZFD24,ZFD14 ZFD34,ZFD24 ZFD34,ZKA26 ZFD16,ZKA26 ZFD26,ZKA26 ZFD36,ZFD16 ZFD26,ZFD16 ZFD36,ZFD26 ZFD36,ZFD14 ZFD16,ZFD24 ZFD26,ZFD34 ZFD36",
+      "Preserve 32 RoPE lanes. Uncut partitioned entry and two split counts against K1 at the same thread width."
+    ],
+    [
+      "i2c",
+      "ZKA24 ZKL4 ZWK4 ZWH4 ZWHL4 ZWKL4 ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6",
+      "ZKA24 ZKL4,ZKA24 ZWK4,ZWK4 ZWH4,ZWK4 ZWKL4,ZWK4 ZWHL4,ZWH4 ZWHL4,ZWKL4 ZWHL4,ZKL4 ZWHL4,ZKA26 ZKL6,ZKA26 ZWK6,ZWK6 ZWH6,ZWK6 ZWKL6,ZWK6 ZWHL6,ZWH6 ZWHL6,ZWKL6 ZWHL6,ZKL6 ZWHL6,ZKL4 ZKL6,ZWH4 ZWH6,ZWHL4 ZWHL6,ZWKL4 ZWKL6",
+      "Hot test of lazy host entries and first-use graph capture. W2 with archive on/off plus native without an archive.",
+      [
+        "ZWK4 ZWH4 ZWKL4 ZWHL4",
+        "ZWK6 ZWH6 ZWKL6 ZWHL6"
+      ]
+    ],
+    [
+      "i2e",
+      "ZKA24 ZQE4 ZWK4 ZWE4 ZKA26 ZQE6 ZWK6 ZWE6",
+      "ZKA24 ZQE4,ZWK4 ZWE4,ZQE4 ZWE4,ZKA26 ZQE6,ZWK6 ZWE6,ZQE6 ZWE6,ZQE4 ZQE6,ZWE4 ZWE6",
+      "On-device topology validation by bounded byte equality. One definition on native, three on W2."
+    ],
+    [
+      "i2m",
+      "ZWK4 ZWS14 ZWS24 ZWDS4 ZWK6 ZWS16 ZWS26 ZWDS6 ZWM16 ZWM26 ZWDM6 ZWD26",
+      "ZWK4 ZWS14,ZWK4 ZWS24,ZWK4 ZWDS4,ZWS14 ZWS24,ZWS24 ZWDS4,ZWK6 ZWS16,ZWK6 ZWS26,ZWK6 ZWDS6,ZWK6 ZWM16,ZWK6 ZWM26,ZWK6 ZWDM6,ZWK6 ZWD26,ZWS16 ZWS26,ZWS26 ZWDS6,ZWS26 ZWM16,ZWS26 ZWM26,ZWM16 ZWM26,ZWM16 ZWDM6,ZWM26 ZWD26,ZWDS6 ZWDM6,ZWDS6 ZWD26,ZWDM6 ZWD26,ZWS14 ZWS16,ZWS24 ZWS26,ZWDS4 ZWDS6,ZWS24 ZWM16,ZWS24 ZWM26,ZWDS4 ZWDM6,ZWDS4 ZWD26,ZWK4 ZWDM6,ZWK4 ZWD26",
+      "W2. FIFO order, quantum, ordered single graph ownership and placement of validation on S, M or striped M+M.",
+      [
+        "ZWS26 ZWM16 ZWDS6 ZWDM6",
+        "ZWS26 ZWM26 ZWDS6 ZWD26",
+        "ZWM16 ZWM26 ZWDM6 ZWD26"
+      ]
+    ],
+    [
+      "i2d",
+      "ZWE4 ZWES24 ZWEDS4 ZWE6 ZWES26 ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26",
+      "ZWE4 ZWES24,ZWE4 ZWEDS4,ZWES24 ZWEDS4,ZWE6 ZWES26,ZWE6 ZWEDS6,ZWE6 ZWEM16,ZWE6 ZWEM26,ZWE6 ZWED6,ZWE6 ZWED26,ZWES26 ZWEDS6,ZWES26 ZWEM16,ZWES26 ZWEM26,ZWEM16 ZWEM26,ZWEM16 ZWED6,ZWEM26 ZWED26,ZWEDS6 ZWED6,ZWEDS6 ZWED26,ZWED6 ZWED26,ZWES24 ZWES26,ZWEDS4 ZWEDS6,ZWES24 ZWEM16,ZWES24 ZWEM26,ZWEDS4 ZWED6,ZWEDS4 ZWED26,ZWE4 ZWED6,ZWE4 ZWED26",
+      "W2. Placement of validation on S, M or M+M while certifying exact definition labels.",
+      [
+        "ZWES26 ZWEM16 ZWEDS6 ZWED6",
+        "ZWES26 ZWEM26 ZWEDS6 ZWED26",
+        "ZWEM16 ZWEM26 ZWED6 ZWED26"
+      ]
+    ],
+    [
+      "i2x",
+      "ZWM16 ZWEM16 ZWDM6 ZWED6 ZWM26 ZWEM26 ZWD26 ZWED26",
+      "ZWM16 ZWEM16,ZWM16 ZWDM6,ZWM16 ZWM26,ZWEM16 ZWED6,ZWEM16 ZWEM26,ZWDM6 ZWED6,ZWDM6 ZWD26,ZWED6 ZWED26,ZWM26 ZWEM26,ZWM26 ZWD26,ZWEM26 ZWED26,ZWD26 ZWED26",
+      "Six-thread matched factorial. Guarded template validation, placement and number of preparers on W2.",
+      [
+        "ZWM16 ZWEM16 ZWDM6 ZWED6",
+        "ZWM26 ZWEM26 ZWD26 ZWED26",
+        "ZWM16 ZWEM16 ZWM26 ZWEM26",
+        "ZWDM6 ZWED6 ZWD26 ZWED26"
+      ]
+    ],
+    [
+      "i2z",
+      "ZKA26 ZKO6 ZKM6 ZKMO6 ZWK6 ZWO6 ZWM6 ZWMO6",
+      "ZKA26 ZWK6,ZKA26 ZKO6,ZKA26 ZKM6,ZKA26 ZKMO6,ZWK6 ZWO6,ZWK6 ZWM6,ZWK6 ZWMO6,ZKO6 ZWO6,ZKO6 ZKMO6,ZKM6 ZWM6,ZKM6 ZKMO6,ZWO6 ZWMO6,ZWM6 ZWMO6,ZKMO6 ZWMO6",
+      "Six-thread matched factorial. Joint deployment of W2 and archive, output schedule and left-tile schedule.",
+      [
+        "ZKA26 ZKO6 ZWK6 ZWO6",
+        "ZKA26 ZKM6 ZWK6 ZWM6",
+        "ZKO6 ZKMO6 ZWO6 ZWMO6",
+        "ZKM6 ZKMO6 ZWM6 ZWMO6"
+      ]
+    ]
+  ]
+}

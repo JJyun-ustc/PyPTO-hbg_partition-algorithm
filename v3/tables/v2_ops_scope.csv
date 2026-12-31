@@ -1,0 +1,25 @@
+field,origin,scope
+arm,key,metadata
+inv,key,metadata
+team,key,metadata
+direct,Elastic-run,whole invocation
+dynamic,Elastic-run,whole invocation
+issued,Elastic-run,whole invocation
+cohort,V2-cohort,sync start only
+retry,V2-cohort,sync start only
+copy_bytes,V2-check,whole invocation
+slice_count,V2-check,whole invocation
+reused,Elastic-run,whole invocation
+steady_words,V2-body,one steady or epilogue graph
+end_words,V2-body,one steady or epilogue graph
+all_assist_blocks,Elastic-S,all dispatch paths incl. non-release prologue
+all_retries,Elastic-S,all dispatch paths incl. non-release prologue
+writes,V2-ops,release bitmap only
+attempts,V2-ops,release bitmap only
+requested,V2-ops,release bitmap only
+lost,V2-ops,release bitmap only
+lost_pct,V2-ops,release bitmap only
+post_all_us,V2-ops,release bitmap only
+claim_all_us,V2-ops,release bitmap only
+avg_attempt_ns,V2-ops,release bitmap only
+avg_post_ns,V2-ops,release bitmap only

@@ -1,0 +1,26 @@
+key,value,unit,evidence
+possible_cross,5241,blocks,v3prof3 F4 single GU and Down owners 0+1
+tracker_polls_proxy,50815,iterations,v3prof3 F4 max loop numbers
+holder_changes,195,changes,v3prof3 F4 preparation in scheduler order
+ED_DCR,124.2,thread_us,v3prof3 F4 productive windows
+ED_GU,494.0,thread_us,v3prof3 F4 productive windows
+ED_O,372.16,thread_us,v3prof3 F4 productive windows
+ED_Q,463.92,thread_us,v3prof3 F4 productive windows
+ed_keys,280,tasks,"v3prof3 F4 ED g,t"
+ed_batches,544,groups,"v3prof3 F4 ED g,t,owner,stamp"
+sink_groups,1605,groups,"v3prof3 D4 sink g,t,owner,stamp"
+adjacent_2_min,1.92,us,v3prof2 F4 FIN-issue
+adjacent_2_p50,36.56,us,v3prof2 F4 FIN-issue
+adjacent_2_positive,9009,pairs,v3prof2 F4 FIN-issue
+adjacent_3_min,1.14,us,v3prof3 F4 FIN-issue
+adjacent_3_p50,36.48,us,v3prof3 F4 FIN-issue
+adjacent_3_positive,9009,pairs,v3prof3 F4 FIN-issue
+gap_above_0,273.46208333333334,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.5,86.09578125,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.55,68.26781249999998,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.6,51.498802083333345,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.65,37.02135416666666,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.7,25.707864583333343,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.75,18.258020833333333,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_0.8,13.496354166666663,us_per_39,warmb0-3 F4 adjacent GU/Down
+gap_above_1,6.753333333333334,us_per_39,warmb0-3 F4 adjacent GU/Down

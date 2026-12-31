@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HBG V3 · 910C 研究记录</title>
+<style>
+:root{--ink:#142f46;--fg:#213c50;--teal:#006d64;--rule:#dce6eb;--mid:#556e80;--h:66px;--side:282px}*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--h) + 22px);color-scheme:light}
+body{margin:0;background:white;font:16px/1.9 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);text-rendering:optimizeLegibility}
+a{color:#075f96;text-underline-offset:3px;text-decoration-thickness:.06em;overflow-wrap:anywhere}
+a:hover{color:#00645b}button,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:0}
+:focus-visible{outline:3px solid #e59918;outline-offset:2px}::selection{background:#d3efe8;color:#053f3c}
+header{background:#102f46;position:sticky;top:0;z-index:8;color:#fff}
+.top{height:var(--h);max-width:1660px;margin:auto;padding:0 3%;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:12px;min-width:max-content;letter-spacing:.2px;font-size:19px}
+.brand span{font-size:13px;letter-spacing:.12em;color:#adc7d5;font-weight:500}
+nav{display:flex;align-self:stretch;flex:1;gap:22px}
+nav a,.else a{white-space:nowrap;display:flex;align-items:center;color:#dfecf5;border-bottom:4px solid transparent;padding:4px 0 0;text-decoration:none;font-size:15px}
+nav a:hover,.else a:hover{color:#a6ede0}nav [aria-current]{color:white;font-weight:700;border-color:#75dbca}
+.else{display:flex;gap:16px}.else a{font-size:14px;color:#b6e8df}
+.wrap{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:clamp(30px,4vw,78px);padding:0 3%;max-width:1660px;margin:auto}
+aside{align-self:start;position:sticky;top:var(--h);display:flex;flex-direction:column;height:calc(100vh - var(--h));border-right:1px solid var(--rule);padding:26px 14px 0 0;background:white}
+.search{display:flex;align-items:center;padding:0 5px 0 12px;border:1px solid #b4c5d2;border-radius:5px;margin-right:5px}
+.search:focus-within{box-shadow:0 0 0 3px #b5e6da;border-color:#10796f}
+#query{border:0;outline:none;padding:7px 0;width:100%;font-size:14px}
+kbd{border:1px solid #d5e0e6;border-radius:4px;color:#62798a;font-size:14px;padding:0 6px}
+#count{color:var(--mid);font-size:13px;line-height:1.6;padding:12px 4px 4px}
+#list{flex:1;overflow:auto;margin:8px 0 0;padding:0 8px 30px 0;scrollbar-width:thin;scrollbar-color:#bfced7 transparent}
+#list a{font-size:14px;display:block;line-height:1.5;padding:6px 8px;border-left:3px solid transparent;text-decoration:none;color:#355266;border-radius:0 5px 5px 0;overflow-wrap:anywhere}
+#list a.title{font-weight:650;color:var(--ink);margin-top:6px}
+#list a.sub{padding-left:19px;color:#536c7c;font-size:13.5px}#list a:hover{background:#eff5f8}
+#list a[aria-current]{background:#e3f4ef;border-color:var(--teal);color:#00564b}
+#list small{display:block;font-size:12px;color:var(--teal);margin-bottom:2px}
+#list .sample{font-size:12px;font-weight:400;color:#546c7c;display:block;margin-top:3px}
+.quick{display:flex;flex-wrap:wrap;gap:5px 12px;margin:5px 0 0 5px}.quick a{font-size:13px;text-decoration:none;color:var(--teal)}
+.quick a:hover{text-decoration:underline}
+main{min-width:0;padding:32px 0 90px;max-width:1170px}
+article{overflow-wrap:break-word}
+.js article[hidden]{display:none}
+.file{display:flex;justify-content:space-between;gap:18px;line-height:1.6;color:var(--teal);font-weight:600;font-size:14px}
+.file a{color:#526d80;font-weight:400;text-decoration:none}
+h1,h2,h3,h4,h5{color:var(--ink);line-height:1.48;scroll-margin-top:6px}
+h1{font-size:clamp(27px,2.3vw,38px);margin:18px 0 24px;letter-spacing:-.02em}
+h2{font-size:26px;margin:60px 0 19px;border-top:1px solid #bdccd5;padding-top:25px}
+h3{font-size:21px;margin:41px 0 16px}h4{font-size:18px;margin:31px 0 14px}
+h4[id^=lit-]{color:var(--teal);border-top:1px solid var(--rule);padding-top:23px}
+h4[id^=lit-] a{text-decoration:none}h4[id^=lit-] a:hover{text-decoration:underline}
+p{margin:14px 0}ul,ol{padding-left:1.6em}li{margin:.32em 0}strong{color:#11344b}
+blockquote{margin:20px 0;border-left:4px solid #559b96;background:#edf7f5;padding:3px 20px}
+code{background:#edf3f7;padding:.09em .28em;border-radius:4px;font:90%/1.68 "Cascadia Code",Consolas,monospace;overflow-wrap:anywhere}
+pre{background:#eff5f7;white-space:pre-wrap;padding:18px;border-radius:5px}
+.matrix,math[display=block]{max-width:100%;overflow:auto}math[display=block]{padding:13px 0;margin:18px auto}
+.matrix{margin:20px 0 24px;border-top:1px solid #cad7e0;border-bottom:1px solid #cad7e0}
+table{font-variant-numeric:tabular-nums;border-collapse:collapse;width:100%;margin:0;font-size:14px;line-height:1.6}
+td,th{padding:9px 13px;vertical-align:top;border-bottom:1px solid #dfebef;word-break:normal;min-width:5.8em}
+th{font-weight:650;text-align:left;background:#eaf2f6;color:var(--ink)}
+td[style*=right]{white-space:nowrap}tr:nth-of-type(even){background:#f6f9fa}tr:hover td{background:#e8f5f1}
+img{max-width:100%;height:auto;display:block;margin:22px auto}
+#menu,#veil{display:none}
+@media(max-width:1160px){.brand span,.else{display:none}.top{gap:26px}nav{gap:18px}:root{--side:246px}}
+@media(max-width:850px){:root{--h:98px}.top{display:grid;grid-template-columns:1fr auto;grid-template-rows:47px 51px;gap:0;padding:0 18px}
+nav{grid-column:1/-1;gap:16px;overflow:auto;scrollbar-width:none}nav a{font-size:14px}.brand span{display:inline}#menu{display:block;color:#bdede7;font-size:15px;padding:0}
+.wrap{display:block;padding:0 19px}main{padding-top:24px}
+aside{display:none;position:fixed;top:var(--h);padding:14px;left:0;z-index:6;width:min(370px,89vw);height:calc(100dvh - var(--h))}
+.open aside{display:flex}.open #veil{display:block;position:fixed;background:#0a243e50;inset:0;z-index:5}
+h2{font-size:23px;margin-top:38px}h3{font-size:19px}table{font-size:13.5px}td,th{padding:7px 10px}}
+@media(max-width:430px){nav a{font-size:13px}nav{gap:11px}.brand{font-size:17px}body{font-size:15px}.file{font-size:13px}}
+@media print{header,aside,.file,#veil{display:none}.wrap,main{display:block;padding:0;max-width:none}body{font-size:11pt;color:black}.matrix{overflow:visible}h2,h3,h4{break-after:avoid}tr,img{break-inside:avoid}a{color:inherit}}
+</style></head>
+<body>
+<header><div class="top">
+<div class="brand"><b>HBG V3</b><span>910C · B16</span></div>
+<button type="button" id="menu" aria-controls="side" aria-expanded="false">目录与检索</button>
+<nav aria-label="四份报告"><a href="#d3">实机实验</a><a href="#d2">架构与实现</a><a href="#d1">复盘与文献</a><a href="#d4">评审与答辩</a></nav>
+<div class="else"><a href="figures/paired.html">配对曲线 ↗</a><a href="figures/configurations.html">版本索引 ↗</a></div>
+</div></header>
+<div class="wrap"><aside id="side">
+<div class="search"><input id="query" type="search" placeholder="全文检索四份报告" aria-label="检索报告、论文与实验"><kbd>/</kbd></div>
+<div class="quick"><a href="#d3-11">主对照</a><a href="#d3-12">官方</a><a href="#d2-13-62">分工</a><a href="#d1-10">论文</a></div>
+<div id="count" aria-live="polite"></div><div id="list" aria-label="章节"></div>
+</aside><div id="veil"></div><main>
+<!----CONTENT---->
+</main></div>
+<script>
+'use strict';
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const books=all('article'), list=$('#list'), count=$('#count'), query=$('#query');
+const blocks=[];
+for(const book of books){
+ let current=null;
+ for(const el of book.children){
+   if(/^H[1-5]$/.test(el.tagName)){
+     current={book,el,id:el.id,title:el.textContent.trim(),name:book.dataset.name,parts:[]};
+     blocks.push(current);
+   }else if(current)current.parts.push(el.textContent.trim());
+ }
+}
+for(const b of blocks){
+ b.body=b.parts.join(' ').replace(/\s+/g,' ');b.parts=null;
+ b.search=(b.title+' '+b.body).toLowerCase();
+}
+let active,toc=[],lastLink=null,raf=0;
+function menu(open){
+ document.body.classList.toggle('open',open);
+ $('#menu').setAttribute('aria-expanded',String(open));
+}
+function draw(){
+ const words=query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const hits=words.length?blocks.filter(b=>words.every(w=>b.search.includes(w))):blocks.filter(b=>b.book===active);
+ const root=document.createDocumentFragment();
+ toc=[];lastLink=null;
+ for(const b of hits){
+   const a=document.createElement('a');a.href='#'+b.id;
+   if(words.length){
+     const name=document.createElement('small');name.textContent=b.name;a.append(name);
+   }
+   a.append(document.createTextNode(b.title));
+   a.className=(b.el.tagName==='H1'||b.el.tagName==='H2')?'title':'sub';
+   if(words.length){
+     const pos=Math.max(0,b.body.toLowerCase().indexOf(words[0])-13);
+     const line=document.createElement('span');line.className='sample';
+     line.textContent=(pos?'…':'')+b.body.slice(pos,pos+64)+(b.body.length>pos+64?'…':'');
+     a.append(line);
+   }
+   if(b.book===active)toc.push([b.el,a]);
+   root.append(a);
+ }
+ list.replaceChildren(root);
+ count.textContent=words.length?(hits.length?'匹配 '+hits.length+' 个章节':'没有匹配的章节，试试更短的关键词'):active.dataset.name+'　/　'+hits.length+' 个章节';
+ list.scrollTop=0;
+ if(!words.length)update();
+}
+function update(){
+ if(query.value.trim()||!toc.length)return;
+ let link=toc[0][1],top=$('header').offsetHeight+48;
+ for(const [h,a] of toc){if(h.getBoundingClientRect().top>top)break;link=a;}
+ if(lastLink===link)return;
+ if(lastLink)lastLink.removeAttribute('aria-current');
+ link.setAttribute('aria-current','location');
+ const r=link.getBoundingClientRect(),rect=list.getBoundingClientRect();
+ if(r.top<rect.top||r.bottom>rect.bottom)list.scrollTop+=r.top-rect.top-list.clientHeight*.35;
+ lastLink=link;
+}
+function route(){
+ const hash=location.hash.slice(1),id=hash&&document.getElementById(hash);
+ const target=(id&&id.closest('article'))?id:$('#d3');
+ active=target.closest('article');
+ for(const book of books)book.hidden=book!==active;
+ for(const a of all('nav a')){
+   if(a.hash==='#'+active.id)a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+ }
+ if(!query.value.trim())draw();
+ menu(false);document.title=active.dataset.name+' · HBG V3';
+ if(active===target)window.scrollTo(0,0);
+ else target.scrollIntoView({block:'start'});
+ update();
+}
+$('#menu').onclick=()=>{menu(!document.body.classList.contains('open'));};
+$('#veil').onclick=()=>menu(false);
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement!==query){
+   e.preventDefault();if(window.matchMedia('(max-width:850px)').matches)menu(true);
+   query.focus();query.select();
+ }else if(e.key==='Escape'){
+   if(query.value){query.value='';draw();}
+   else{menu(false);query.blur();}
+ }else if(e.key==='Enter'&&document.activeElement===query&&list.firstElementChild&&!e.isComposing){
+   e.preventDefault();query.blur();list.firstElementChild.click();
+ }
+});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ menu(false);
+ if(a.hash===location.hash){e.preventDefault();route();}
+});
+query.addEventListener('input',draw);
+window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update();});},{passive:true});
+window.addEventListener('hashchange',route);
+window.addEventListener('resize',()=>{if(window.innerWidth>850)menu(false);update();});
+route();
+</script></body></html>

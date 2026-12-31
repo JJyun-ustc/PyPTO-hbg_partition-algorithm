@@ -1,0 +1,13 @@
+tag,arm,shape,selector,observed,s_count,expected_p_idx,expected_m_idx,receipt
+ongm,O4,m,default 0,4,3,3,,142ebfff9489b2b9f656d89282d273e6bc1ef6262bf4219ad7eb025d07f81c60
+ongs,O4,s,default 0,4,3,3,,142ebfff9489b2b9f656d89282d273e6bc1ef6262bf4219ad7eb025d07f81c60
+ongd,O4,d,default 0,4,3,3,,142ebfff9489b2b9f656d89282d273e6bc1ef6262bf4219ad7eb025d07f81c60
+ongw,O4,w,default 0,4,3,3,,142ebfff9489b2b9f656d89282d273e6bc1ef6262bf4219ad7eb025d07f81c60
+ongm,R4,m,explicit 4,4,2,2,3,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongs,R4,s,explicit 4,4,2,2,3,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongd,R4,d,explicit 4,4,2,2,3,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongw,R4,w,explicit 4,4,2,2,3,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongm,R5,m,default 0,5,3,3,4,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongs,R5,s,default 0,5,3,3,4,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongd,R5,d,default 0,5,3,3,4,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574
+ongw,R5,w,default 0,5,3,3,4,3c6bc9dd70232b8c1ac0bf70705135ac90378ad7d4ad5fafcd548bfa0b278574

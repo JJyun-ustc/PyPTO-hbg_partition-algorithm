@@ -1,0 +1,301 @@
+{
+  "sha256": "59ffdc536a179fa8cabfb1cc70345df7c4469015840f6cc1f64a88f40e2fdc83",
+  "files": {
+    "lmAp3/run.log": [
+      273,
+      "f989d6a75e298862ea7700d9cecd1559ccaf04de2988f81fa102c7a2ae11c5c6"
+    ],
+    "lmAp3/1_ZLMG4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmAp3/1_ZLMG4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmAp3/1_ZLMG4/ZLMG.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmAp3/1_ZLMG4/ZLMG.sha": [
+      414,
+      "7bc4cad7c05e03368eab13563925a8a48dc03d8a64c3471dbab8bbc59c3a9eed"
+    ],
+    "lmAp3/1_ZLMG4/stdout.log": [
+      801,
+      "cc1a10be32475478ec17387ce67c3a52734484026bc12b069492f2aa9c935bd2"
+    ],
+    "lmAp3/1_ZLMG4/events.log": [
+      23517,
+      "860d0ffa3eaecfe24224cb2eaca4d525091a50508e4ed88cfadf02a96f9cc045"
+    ],
+    "lmAp3/1_ZLMG4/full.log": [
+      2251,
+      "826e07308703c4a493a96c6c03a7ec61142cbcecf38665c4d7cee90929b191e9"
+    ],
+    "ascend/lmAp3/1/placement.txt": [
+      263,
+      "174c21a77a5ba3d5a745d5cfdd46458673c75ef447f66b23e9a2cf5ee1466845"
+    ],
+    "lmAp3/1_ZLMG4/trace/chip_swimlane_records.xz": [
+      636864,
+      "b12ad53929c9da6bc0c8cba1d9e303bd034a436400bc5e13abe0f50f5ce805cf"
+    ],
+    "lmAp3/2_ZLMP4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmAp3/2_ZLMP4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmAp3/2_ZLMP4/ZLMP.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmAp3/2_ZLMP4/ZLMP.sha": [
+      414,
+      "c2931e39e9dbae2b5ff6882be479d1258f396bb0850a9de2f47a85297e772b7d"
+    ],
+    "lmAp3/2_ZLMP4/stdout.log": [
+      802,
+      "74109549e2f136984b095704eaa586241e7c8bbc545d00667502436604161a51"
+    ],
+    "lmAp3/2_ZLMP4/events.log": [
+      23517,
+      "042f890616fe16a781324d0beb05d2026b9877ba69ac1cbf0de1aa3068809d60"
+    ],
+    "lmAp3/2_ZLMP4/full.log": [
+      2252,
+      "43502b6f6c438b3449442fc86366ea032d1aec1fbc9a7ec763939df4f95fc9cd"
+    ],
+    "ascend/lmAp3/2/placement.txt": [
+      263,
+      "e896e806e169a90ff5332761f44f749e4bf6cea5271e09ca0af743b670f7af6f"
+    ],
+    "lmAp3/2_ZLMP4/trace/chip_swimlane_records.xz": [
+      637748,
+      "a78786ac2a4f757b43383d1f3996758270b164d950649f09f8021a89f373fb55"
+    ],
+    "lmAp3/3_ZLMG6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmAp3/3_ZLMG6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmAp3/3_ZLMG6/ZLMG.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmAp3/3_ZLMG6/ZLMG.sha": [
+      414,
+      "7bc4cad7c05e03368eab13563925a8a48dc03d8a64c3471dbab8bbc59c3a9eed"
+    ],
+    "lmAp3/3_ZLMG6/stdout.log": [
+      801,
+      "e6e8413cf579154f71acd36ca66e07e348f579a3cae84086ebe272981024dd2a"
+    ],
+    "lmAp3/3_ZLMG6/events.log": [
+      23519,
+      "59571e2746a82e2705f9ac57c151a061ab575ffd993b0508833a081dd61d5db2"
+    ],
+    "lmAp3/3_ZLMG6/full.log": [
+      2251,
+      "28aed38bfe66c04e5446275fd13668843227342345e5b12af33a795cad28206d"
+    ],
+    "ascend/lmAp3/3/placement.txt": [
+      301,
+      "e5eece4fbdda2b892c319b5ffdb35062f7b71ff9565f2ad280f3d68bb6f8460c"
+    ],
+    "lmAp3/3_ZLMG6/trace/chip_swimlane_records.xz": [
+      633308,
+      "7e424e3f6523e676fa3e8abd3dd6f0e758f4716ac9c4379cbafb34c258046ba7"
+    ],
+    "lmAp3/4_ZLMP6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmAp3/4_ZLMP6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmAp3/4_ZLMP6/ZLMP.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmAp3/4_ZLMP6/ZLMP.sha": [
+      414,
+      "c2931e39e9dbae2b5ff6882be479d1258f396bb0850a9de2f47a85297e772b7d"
+    ],
+    "lmAp3/4_ZLMP6/stdout.log": [
+      804,
+      "292b7b3f151466dc059c288fdec91c9bbbe971886f2b0d87626e9c2c3160ad6b"
+    ],
+    "lmAp3/4_ZLMP6/events.log": [
+      23517,
+      "0958dfb4db8ce07f66bda952d5c63d798d3e5c8dcd78cf266f3c18246f1aa320"
+    ],
+    "lmAp3/4_ZLMP6/full.log": [
+      2254,
+      "aa71cb2d4cf2fbb9940d6db1fed43451a6ad39dd3cf0a8f0e5079a39d4853ed0"
+    ],
+    "ascend/lmAp3/4/placement.txt": [
+      301,
+      "4b8549cb6bad87d50af3079e3d90f4af80a4ded1e6cbdb96c9d534a43ca7dce3"
+    ],
+    "lmAp3/4_ZLMP6/trace/chip_swimlane_records.xz": [
+      634160,
+      "941b86401424b29f4b552773b31833f4f037387681f5652ed7b8b277282bdf36"
+    ],
+    "lmBp3/run.log": [
+      273,
+      "6fb3fbdcf0df7622da52a03defe40eda63085df0dbc95ba700f4305948355beb"
+    ],
+    "lmBp3/1_ZLMP6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmBp3/1_ZLMP6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmBp3/1_ZLMP6/ZLMP.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmBp3/1_ZLMP6/ZLMP.sha": [
+      414,
+      "c2931e39e9dbae2b5ff6882be479d1258f396bb0850a9de2f47a85297e772b7d"
+    ],
+    "lmBp3/1_ZLMP6/stdout.log": [
+      802,
+      "3a2bd31ad760bcaaf556272257c2c78e275a991f20ae1837bebe032c5431bc74"
+    ],
+    "lmBp3/1_ZLMP6/events.log": [
+      23517,
+      "942b5921e4f82b13a67bf7f67829426dd0eb70c3b3b3417252969a207473faac"
+    ],
+    "lmBp3/1_ZLMP6/full.log": [
+      2252,
+      "b331ec8b643323c368244babeff830bb7109d27bbf3b638f39c1d44a06d9e265"
+    ],
+    "ascend/lmBp3/1/placement.txt": [
+      301,
+      "1e2ea8fd35093fad3c67d5f791cbf9449444f21c94dc4806db0483031f8ceb7c"
+    ],
+    "lmBp3/1_ZLMP6/trace/chip_swimlane_records.xz": [
+      634108,
+      "1c7298ac0bb0771fbd02be48a0a95968fddad40eb34be62894e7f0c254d99d8b"
+    ],
+    "lmBp3/2_ZLMG6/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmBp3/2_ZLMG6/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmBp3/2_ZLMG6/ZLMG.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmBp3/2_ZLMG6/ZLMG.sha": [
+      414,
+      "7bc4cad7c05e03368eab13563925a8a48dc03d8a64c3471dbab8bbc59c3a9eed"
+    ],
+    "lmBp3/2_ZLMG6/stdout.log": [
+      803,
+      "1528ff3b88caf6615ce5c9cc04818a98a66e3444f7f66a60a13df74dfcac5cec"
+    ],
+    "lmBp3/2_ZLMG6/events.log": [
+      23519,
+      "99569e4e955918f2c7a34a75e41dde7fe1c7ed8564a067727bbe3d940a3835bb"
+    ],
+    "lmBp3/2_ZLMG6/full.log": [
+      2253,
+      "1ebd0dace97a5380b9de2afc4ecaaed9e740413d1485d3687feeaa6617f67a4f"
+    ],
+    "ascend/lmBp3/2/placement.txt": [
+      301,
+      "3c03be9b97970bd6b2653e6ac3abf97c877fd6d2115a31624e41862eff42bdd8"
+    ],
+    "lmBp3/2_ZLMG6/trace/chip_swimlane_records.xz": [
+      635580,
+      "480b8d15187e36863ec9913b85c72e82b539cf8387a86334a7bd926568405a21"
+    ],
+    "lmBp3/3_ZLMP4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmBp3/3_ZLMP4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmBp3/3_ZLMP4/ZLMP.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmBp3/3_ZLMP4/ZLMP.sha": [
+      414,
+      "c2931e39e9dbae2b5ff6882be479d1258f396bb0850a9de2f47a85297e772b7d"
+    ],
+    "lmBp3/3_ZLMP4/stdout.log": [
+      802,
+      "d5f9d8fc0f66ca139a386d9229f432afeef34dbadf51886db87a18d3f387f923"
+    ],
+    "lmBp3/3_ZLMP4/events.log": [
+      23517,
+      "d7ece8365ac4a5c41186de572204164b7cb65bfc9426fcbe410861812cac9dd3"
+    ],
+    "lmBp3/3_ZLMP4/full.log": [
+      2252,
+      "20bbf18db2614a8c08263f1cbd74678798c97a17ecffaeb7594d650102f283a1"
+    ],
+    "ascend/lmBp3/3/placement.txt": [
+      263,
+      "56742b0bf06f34d2dba2cf868530fe1faf146717be974972623b4e13c1e231d2"
+    ],
+    "lmBp3/3_ZLMP4/trace/chip_swimlane_records.xz": [
+      634840,
+      "b90c71b5c0829fc77eabd74e3bd7ea8753358b734a2879d562b6ea40d26e7576"
+    ],
+    "lmBp3/4_ZLMG4/comparator.txt": [
+      65,
+      "53e909a275e8ab3b9f07820427176c8a9832458091d866e1e47e410d02ea83d4"
+    ],
+    "lmBp3/4_ZLMG4/fixture_1234_3500.pt.sha256": [
+      87,
+      "2cc7461c519466a8d7b960f43db5c7734ff72c4f27799b6198d4be2a11c5fe9f"
+    ],
+    "lmBp3/4_ZLMG4/ZLMG.artifact": [
+      65,
+      "49ac4474a00c68683ec8e6caa9643fadcf60ece1376f5a86189160ba9667143d"
+    ],
+    "lmBp3/4_ZLMG4/ZLMG.sha": [
+      414,
+      "7bc4cad7c05e03368eab13563925a8a48dc03d8a64c3471dbab8bbc59c3a9eed"
+    ],
+    "lmBp3/4_ZLMG4/stdout.log": [
+      802,
+      "c3e968196883a33ce409c2607c992ae24d777ab2d6ab1ff30f316013f3dae577"
+    ],
+    "lmBp3/4_ZLMG4/events.log": [
+      23519,
+      "56b45224cef4e1e310865013162de5e338f8d9a45e14542387a492b16ef75a44"
+    ],
+    "lmBp3/4_ZLMG4/full.log": [
+      2252,
+      "7a68f0ffb756a7e14f8fcafd3dbac857d75988e84fc312b8f42dd79f0521b053"
+    ],
+    "ascend/lmBp3/4/placement.txt": [
+      263,
+      "58ac50d6b1ee9f5d6d1786d2aef6619fcace8388f39756fd3956c39bda8d792c"
+    ],
+    "lmBp3/4_ZLMG4/trace/chip_swimlane_records.xz": [
+      638848,
+      "4fc0cca0bdd85a0c3f96f7ec198d59208b89804e328398dc46c7bb33c4e0930b"
+    ]
+  }
+}

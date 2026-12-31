@@ -1,0 +1,6710 @@
+{
+  "replay": [
+    {
+      "tag": "v3buildC",
+      "npu": false,
+      "command": "bash code/bench/build.sh C v3buildC",
+      "limit": 1200
+    },
+    {
+      "tag": "v3buildF",
+      "npu": false,
+      "command": "bash code/bench/build.sh F v3buildF",
+      "limit": 1200
+    },
+    {
+      "tag": "v3buildD",
+      "npu": false,
+      "command": "bash code/bench/build.sh D2 v3buildD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3inputs",
+      "npu": false,
+      "command": "bash code/bench/inputs.sh v3inputs",
+      "limit": 2400
+    },
+    {
+      "tag": "v3utD",
+      "npu": false,
+      "command": "bash code/bench/host.sh D2 v3utD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3pre",
+      "npu": false,
+      "command": "bash code/bench/preflight.sh D2 v3pre v3utD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3gm",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gm D2 gold 2 m C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gs",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gs D2 gold 1 s C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gd",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gd D2 gold 1 d C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gw",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gw D2 gold 1 w C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3valid",
+      "npu": false,
+      "command": "bash code/bench/approve.sh v3valid v3gm v3gs v3gd v3gw",
+      "limit": 1200
+    },
+    {
+      "tag": "v3cold0",
+      "npu": true,
+      "command": "bash code/bench/diagnose.sh v3cold0 D2 verify 10 m F4 C4 D4 D6 C6 F6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3cold1",
+      "npu": true,
+      "command": "bash code/bench/diagnose.sh v3cold1 D2 verify 10 m F6 C6 D6 D4 C4 F4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3prof0",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3prof0 D2 trace1 1 m F4 D4 F6 D6 C4 C6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3prof1",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3prof1 D2 trace1 1 m C6 C4 D6 F6 D4 F4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3prof2",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3prof2 D2 trace2 1 m F4 D4 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3prof3",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3prof3 D2 trace3 1 m F4 D4 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkqualm",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkqualm D2 gold 2 m B4 K4 T4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkquals",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkquals D2 gold 1 s B4 K4 T4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkquald",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkquald D2 gold 1 d B4 K4 T4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkqualw",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkqualw D2 gold 1 w B4 K4 T4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkvalid",
+      "npu": false,
+      "command": "bash code/bench/approve.sh bkvalid bkqualm bkquals bkquald bkqualw",
+      "limit": 1200
+    },
+    {
+      "tag": "bk4r0",
+      "npu": true,
+      "command": "bash code/bench/run.sh bk4r0 D2 verify 65 m B4 K4 D4 T4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bk4r1",
+      "npu": true,
+      "command": "bash code/bench/run.sh bk4r1 D2 verify 65 m K4 T4 B4 D4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bk4r2",
+      "npu": true,
+      "command": "bash code/bench/run.sh bk4r2 D2 verify 65 m T4 D4 K4 B4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bk4r3",
+      "npu": true,
+      "command": "bash code/bench/run.sh bk4r3 D2 verify 65 m D4 B4 T4 K4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkprof",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkprof D2 trace1 1 m B4 K4 T4 D4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "bkprof3",
+      "npu": true,
+      "command": "bash code/bench/run.sh bkprof3 D2 trace3 1 m B4 K4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "warmb0",
+      "npu": true,
+      "command": "bash code/bench/bridge_v1.sh warmb0 D2 bridge 29 m F4 D4 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "warmb1",
+      "npu": true,
+      "command": "bash code/bench/bridge_v1.sh warmb1 D2 bridge 29 m D4 D6 F4 F6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "warmb2",
+      "npu": true,
+      "command": "bash code/bench/bridge_v1.sh warmb2 D2 bridge 29 m D6 F6 D4 F4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "warmb3",
+      "npu": true,
+      "command": "bash code/bench/bridge_v1.sh warmb3 D2 bridge 29 m F6 F4 D6 D4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phBuildPF",
+      "npu": false,
+      "command": "bash code/bench/build_phase.sh PF phBuildPF",
+      "limit": 1400
+    },
+    {
+      "tag": "phBuildPD",
+      "npu": false,
+      "command": "bash code/bench/build_phase.sh PD phBuildPD",
+      "limit": 1400
+    },
+    {
+      "tag": "phBuildPC",
+      "npu": false,
+      "command": "bash code/bench/build_phase.sh PC phBuildPC",
+      "limit": 1400
+    },
+    {
+      "tag": "phGoldm",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phGoldm phase gold 1 m PF4 PD4 PC4 PF6 PD6 PC6 $TASK_DEVICE",
+      "limit": 1000
+    },
+    {
+      "tag": "phGolds",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phGolds phase gold 1 s PF4 PD4 PC4 PF6 PD6 PC6 $TASK_DEVICE",
+      "limit": 1000
+    },
+    {
+      "tag": "phGoldd",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phGoldd phase gold 1 d PF4 PD4 PC4 PF6 PD6 PC6 $TASK_DEVICE",
+      "limit": 1000
+    },
+    {
+      "tag": "phGoldw",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phGoldw phase gold 1 w PF4 PD4 PC4 PF6 PD6 PC6 $TASK_DEVICE",
+      "limit": 1000
+    },
+    {
+      "tag": "phWin0",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin0 phase verify 29 m PF4 PD4 PC6 PC4 PD6 PF6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phWin1",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin1 phase verify 29 m PD4 PC4 PF4 PF6 PC6 PD6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phWin2",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin2 phase verify 29 m PC4 PF6 PD4 PD6 PF4 PC6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phWin3",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin3 phase verify 29 m PF6 PD6 PC4 PC6 PD4 PF4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phWin4",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin4 phase verify 29 m PD6 PC6 PF6 PF4 PC4 PD4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "phWin5",
+      "npu": true,
+      "command": "bash code/bench/phase.sh phWin5 phase verify 29 m PC6 PF4 PD6 PD4 PF6 PC4 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "buildO",
+      "npu": false,
+      "command": "bash code/native/build.sh O buildO",
+      "limit": 1800
+    },
+    {
+      "tag": "buildR",
+      "npu": false,
+      "command": "bash code/native/build.sh R buildR",
+      "limit": 1800
+    },
+    {
+      "tag": "ongm",
+      "npu": true,
+      "command": "bash code/bench/paired.sh ongm V3 gold 1 m O4 R4 R5 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ongs",
+      "npu": true,
+      "command": "bash code/bench/paired.sh ongs V3 gold 1 s O4 R4 R5 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ongd",
+      "npu": true,
+      "command": "bash code/bench/paired.sh ongd V3 gold 1 d O4 R4 R5 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ongw",
+      "npu": true,
+      "command": "bash code/bench/paired.sh ongw V3 gold 1 w O4 R4 R5 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "snapIMG",
+      "npu": false,
+      "command": "bash code/bench/images.sh snapIMG C F D2 PC PF PD O R",
+      "limit": 900
+    },
+    {
+      "tag": "extraE",
+      "npu": false,
+      "command": "bash code/bench/stress.sh extraE",
+      "limit": 1500
+    },
+    {
+      "tag": "q0e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0e V3 guard 3 e C4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0m V3 guard 2 m C4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q1m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q1m V3 guard 2 m F4 F6 C6 D4 D6 O4 R4 R5 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q1e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q1e V3 guard 3 e F4 F6 C6 D4 D6 O4 R4 R5 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0s",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0s V3 guard 2 s C4 F4 F6 C6 D4 D6 O4 R4 R5 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0d",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0d V3 guard 2 d C4 F4 F6 C6 D4 D6 O4 R4 R5 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0w",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0w V3 guard 2 w C4 F4 F6 C6 D4 D6 O4 R4 R5 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZFX",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZFX buildZFX",
+      "limit": 1800
+    },
+    {
+      "tag": "testZFXd",
+      "npu": false,
+      "command": "bash code/v3/host.sh testZFXd ZFX",
+      "limit": 1000
+    },
+    {
+      "tag": "imgZFX",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgZFX ZFX",
+      "limit": 900
+    },
+    {
+      "tag": "afxm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh afxm V3 guard 2 m ZFX4 ZFX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "afxs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh afxs V3 guard 2 s ZFX4 ZFX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "afxd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh afxd V3 guard 2 d ZFX4 ZFX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "afxw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh afxw V3 guard 2 w ZFX4 ZFX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "afxe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh afxe V3 guard 3 e ZFX4 ZFX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "inspectZFX",
+      "npu": false,
+      "command": "bash code/v3/inspect.sh inspectZFX ZFX",
+      "limit": 900
+    },
+    {
+      "tag": "fxr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh fxr0 V3 verify 25 m F4 ZFX4 F6 ZFX6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "fxr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh fxr1 V3 verify 25 m ZFX6 F6 ZFX4 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "fxp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh fxp1 V3 trace1 1 m F4 ZFX4 F6 ZFX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "fxp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh fxp2 V3 trace2 1 m F4 ZFX4 F6 ZFX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "fxp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh fxp3 V3 trace3 1 m F4 ZFX4 F6 ZFX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZRT",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZRT buildZRT",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZTP",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZTP buildZTP",
+      "limit": 1800
+    },
+    {
+      "tag": "testRT",
+      "npu": false,
+      "command": "bash code/v3/host.sh testRT ZRT ZTP",
+      "limit": 1000
+    },
+    {
+      "tag": "imgRT",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgRT ZRT ZTP",
+      "limit": 900
+    },
+    {
+      "tag": "artm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh artm V3 guard 2 m ZRT4 ZRT6 ZTP4 ZTP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "arts",
+      "npu": true,
+      "command": "bash code/bench/compete.sh arts V3 guard 2 s ZRT4 ZRT6 ZTP4 ZTP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "artd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh artd V3 guard 2 d ZRT4 ZRT6 ZTP4 ZTP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "artw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh artw V3 guard 2 w ZRT4 ZRT6 ZTP4 ZTP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "arte",
+      "npu": true,
+      "command": "bash code/bench/compete.sh arte V3 guard 3 e ZRT4 ZRT6 ZTP4 ZTP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "rtr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtr0 V3 verify 25 m ZFX4 ZRT4 ZTP4 ZFX6 ZRT6 ZTP6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "rtr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtr1 V3 verify 25 m ZTP6 ZRT6 ZFX6 ZTP4 ZRT4 ZFX4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "rtr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtr2 V3 verify 25 m ZFX6 ZRT6 ZTP6 ZRT4 ZTP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "rtr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtr3 V3 verify 25 m ZTP4 ZRT4 ZTP6 ZRT6 ZFX6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "rtp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtp1 V3 trace1 1 m ZFX6 ZRT6 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZB",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZB buildZB",
+      "limit": 1800
+    },
+    {
+      "tag": "rtp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtp2 V3 trace2 1 m ZFX6 ZRT6 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZIS",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZIS buildZIS",
+      "limit": 1800
+    },
+    {
+      "tag": "rtp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh rtp3 V3 trace3 1 m ZFX6 ZRT6 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZLG",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZLG buildZLG",
+      "limit": 1800
+    },
+    {
+      "tag": "testB",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testB ZB ZIS ZLG",
+      "limit": 1000
+    },
+    {
+      "tag": "imgB",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgB ZB ZIS ZLG",
+      "limit": 900
+    },
+    {
+      "tag": "abbm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh abbm V3 guard 2 m ZB4 ZB6 ZIS4 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZP0",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZP0 buildZP0",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZMH",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZMH buildZMH",
+      "limit": 1800
+    },
+    {
+      "tag": "abbs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh abbs V3 guard 2 s ZB4 ZB6 ZIS4 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMS",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZMS buildZMS",
+      "limit": 1800
+    },
+    {
+      "tag": "abbd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh abbd V3 guard 2 d ZB4 ZB6 ZIS4 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZM1",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZM1 buildZM1",
+      "limit": 1800
+    },
+    {
+      "tag": "abbw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh abbw V3 guard 2 w ZB4 ZB6 ZIS4 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZM2",
+      "npu": false,
+      "command": "bash code/v3/build.sh ZM2 buildZM2",
+      "limit": 1800
+    },
+    {
+      "tag": "abbe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh abbe V3 guard 3 e ZB4 ZB6 ZIS4 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testP0",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testP0 ZP0 ZMH ZMS ZM1 ZM2",
+      "limit": 1000
+    },
+    {
+      "tag": "imgP0",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgP0 ZP0 ZMH ZMS ZM1 ZM2",
+      "limit": 900
+    },
+    {
+      "tag": "bbr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbr0 V3 verify 25 m F4 ZTP4 ZB4 ZIS4 F6 ZTP6 ZB6 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "bbr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbr1 V3 verify 25 m ZLG6 ZIS6 ZB6 ZTP6 F6 ZIS4 ZB4 ZTP4 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "fitbase",
+      "npu": false,
+      "command": "bash code/v3/fit.sh fitbase ZP0 ZMH ZMS ZM1 ZM2 ZFX ZRT ZTP ZB ZIS ZLG F C D2 O R PF PC PD",
+      "limit": 600
+    },
+    {
+      "tag": "viewtestb",
+      "npu": false,
+      "command": "bash code/v3/views2.sh viewtestb",
+      "limit": 500
+    },
+    {
+      "tag": "bbr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbr2 V3 verify 25 m ZB4 ZIS4 F4 ZTP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "bbr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbr3 V3 verify 25 m ZTP4 F4 ZIS4 ZB4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "bbp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbp1 V3 trace1 1 m ZTP4 ZB4 ZTP6 ZB6 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZTO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZTO buildZTO",
+      "limit": 1800
+    },
+    {
+      "tag": "testTO",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testTO ZTO",
+      "limit": 1000
+    },
+    {
+      "tag": "bbp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbp2 V3 trace2 1 m ZTP4 ZB4 ZTP6 ZB6 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "imgTO",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgTO ZTO",
+      "limit": 900
+    },
+    {
+      "tag": "buildZTI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZTI buildZTI",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZT1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZT1 buildZT1",
+      "limit": 1800
+    },
+    {
+      "tag": "bbp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbp3 V3 trace3 1 m ZTP4 ZB4 ZTP6 ZB6 ZIS6 ZLG6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "bbaudit",
+      "npu": true,
+      "command": "bash code/bench/compete.sh bbaudit V3 audit 3 m ZB4 ZB6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "atom",
+      "npu": true,
+      "command": "bash code/bench/compete.sh atom V3 guard 2 m ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZT2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZT2 buildZT2",
+      "limit": 1800
+    },
+    {
+      "tag": "atos",
+      "npu": true,
+      "command": "bash code/bench/compete.sh atos V3 guard 2 s ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZX1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZX1 buildZX1",
+      "limit": 1800
+    },
+    {
+      "tag": "atod",
+      "npu": true,
+      "command": "bash code/bench/compete.sh atod V3 guard 2 d ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "atow",
+      "npu": true,
+      "command": "bash code/bench/compete.sh atow V3 guard 2 w ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZX2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZX2 buildZX2",
+      "limit": 1800
+    },
+    {
+      "tag": "atoe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh atoe V3 guard 3 e ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZXI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZXI buildZXI",
+      "limit": 1800
+    },
+    {
+      "tag": "aqpm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqpm V3 guard 2 m ZP04 ZP06 ZMH4 ZMH6 ZMS4 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "space1",
+      "npu": false,
+      "command": "bash code/v3/space.sh space1 views bbp1 bbp2 bbp3 fxp1 fxp2 fxp3 rtp1 rtp2 rtp3 v3prof1 v3prof2 v3prof3 bkprof3 warmb0 warmb1 warmb2 warmb3 park PC PD PF ZLG O R fold ZIS ZFX ZRT ZTP ZB C D2 ZTO ZP0 ZMH ZMS ZM1 ZM2 ZT1 ZT2 ZTI",
+      "limit": 1200
+    },
+    {
+      "tag": "testT0",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testT0 ZTI ZT1 ZT2 ZX1 ZX2 ZXI",
+      "limit": 1000
+    },
+    {
+      "tag": "aqps",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqps V3 guard 2 s ZP04 ZP06 ZMH4 ZMH6 ZMS4 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "imgT0",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgT0 ZTI ZT1 ZT2 ZX1 ZX2 ZXI",
+      "limit": 900
+    },
+    {
+      "tag": "buildZQP0",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQP0 buildZQP0",
+      "limit": 1800
+    },
+    {
+      "tag": "aqpd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqpd V3 guard 2 d ZP04 ZP06 ZMH4 ZMH6 ZMS4 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQF",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQF buildZQF",
+      "limit": 1800
+    },
+    {
+      "tag": "aqpw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqpw V3 guard 2 w ZP04 ZP06 ZMH4 ZMH6 ZMS4 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQFX",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQFX buildZQFX",
+      "limit": 1800
+    },
+    {
+      "tag": "aqpe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqpe V3 guard 3 e ZP04 ZP06 ZMH4 ZMH6 ZMS4 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "topr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh topr0 V3 verify 25 m ZFX4 ZRT4 ZTO4 ZTP4 ZFX6 ZRT6 ZTO6 ZTP6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "topr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh topr1 V3 verify 25 m ZTP6 ZTO6 ZRT6 ZFX6 ZTP4 ZTO4 ZRT4 ZFX4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mpr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpr0 V3 verify 25 m ZB4 ZP04 ZMH4 ZMS4 ZB6 ZP06 ZMH6 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mpr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpr1 V3 verify 25 m ZM26 ZM16 ZMS6 ZMH6 ZP06 ZB6 ZMS4 ZMH4 ZP04 ZB4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "topr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh topr2 V3 verify 25 m ZTP4 ZTO6 ZTO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "topr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh topr3 V3 verify 25 m ZTO4 ZTO6 ZTP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mpr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpr2 V3 verify 25 m ZMH6 ZMS6 ZM16 ZM26 ZB4 ZP04 ZMH4 ZMS4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mpr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpr3 V3 verify 25 m ZMS4 ZMH4 ZP04 ZB4 ZM26 ZM16 ZMS6 ZMH6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "top1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh top1 V3 trace1 1 m ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "saveA",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveA refs q0e q0m q1m q1e q0s q0d q0w afxm afxs afxd afxw afxe artm arts artd artw arte abbm abbs abbd abbw abbe atom atos atod atow atoe aqpm aqps aqpd aqpw aqpe packlogs fxp1 fxp2 fxp3 rtp1 rtp2 rtp3 bbp1 bbp2 bbp3 weigh ZQP0 ZRT ZLG ZP0",
+      "limit": 1200
+    },
+    {
+      "tag": "space2",
+      "npu": false,
+      "command": "bash code/v3/space.sh space2 fold ZXI ZX1 ZX2 ZQP0 ZQF ZQFX park ZRT",
+      "limit": 1200
+    },
+    {
+      "tag": "top2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh top2 V3 trace2 1 m ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "testQ0",
+      "npu": false,
+      "command": "bash code/v3/meter.sh testQ0 ZQP0 ZQF ZQFX",
+      "limit": 1300
+    },
+    {
+      "tag": "top3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh top3 V3 trace3 1 m ZTO4 ZTO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "imgQ0",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgQ0 ZQP0 ZQF ZQFX",
+      "limit": 900
+    },
+    {
+      "tag": "buildZKS2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKS2 buildZKS2",
+      "limit": 1800
+    },
+    {
+      "tag": "mpp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpp1 V3 trace1 1 m ZB6 ZP06 ZMH6 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKA2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKA2 buildZKA2",
+      "limit": 1800
+    },
+    {
+      "tag": "mpp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpp2 V3 trace2 1 m ZB6 ZP06 ZMH6 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKS3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKS3 buildZKS3",
+      "limit": 1800
+    },
+    {
+      "tag": "mpp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mpp3 V3 trace3 1 m ZB6 ZP06 ZMH6 ZMS6 ZM16 ZM26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKA3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKA3 buildZKA3",
+      "limit": 1800
+    },
+    {
+      "tag": "testK",
+      "npu": false,
+      "command": "bash code/v3/host3.sh testK ZKS2 ZKA2 ZKS3 ZKA3",
+      "limit": 1000
+    },
+    {
+      "tag": "imgK",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgK ZKS2 ZKA2 ZKS3 ZKA3",
+      "limit": 900
+    },
+    {
+      "tag": "aqtm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqtm V3 guard 2 m ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZU0",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZU0 buildZU0",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWS buildZWS",
+      "limit": 1800
+    },
+    {
+      "tag": "aqts",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqts V3 guard 2 s ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWB",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWB buildZWB",
+      "limit": 1800
+    },
+    {
+      "tag": "aqtd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqtd V3 guard 2 d ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZW1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZW1 buildZW1",
+      "limit": 1800
+    },
+    {
+      "tag": "aqtw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqtw V3 guard 2 w ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWC",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWC buildZWC",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZW2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZW2 buildZW2",
+      "limit": 1800
+    },
+    {
+      "tag": "aqte",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqte V3 guard 3 e ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testU0",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testU0 ZU0 ZWS ZWB ZW1 ZWC ZW2",
+      "limit": 1000
+    },
+    {
+      "tag": "imgU0",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgU0 ZU0 ZWS ZWB ZW1 ZWC ZW2",
+      "limit": 900
+    },
+    {
+      "tag": "mtr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtr0 V3 verify 25 m ZP06 ZTI6 ZT16 ZT26 ZM16 ZX16 ZM26 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mtr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtr1 V3 verify 25 m ZXI6 ZX26 ZM26 ZX16 ZM16 ZT26 ZT16 ZTI6 ZP06 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "space3",
+      "npu": false,
+      "command": "bash code/v3/space.sh space3 fold ZKS2 ZKA2 ZKS3 ZKA3 ZU0 ZWS ZWB ZW1 ZWC ZW2 park ZMH",
+      "limit": 1500
+    },
+    {
+      "tag": "saveB",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveB refs aqtm aqts aqtd aqtw aqte packlogs top1 top2 top3 mpp1 mpp2 mpp3",
+      "limit": 1500
+    },
+    {
+      "tag": "parkB",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkB park ZIS ZB ZTO ZFX",
+      "limit": 1500
+    },
+    {
+      "tag": "pinPool",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinPool",
+      "limit": 500
+    },
+    {
+      "tag": "proofK",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofK ZKS2 ZKA2 ZKS3 ZKA3",
+      "limit": 900
+    },
+    {
+      "tag": "inspectZRT",
+      "npu": false,
+      "command": "bash code/v3/inspect.sh inspectZRT ZRT",
+      "limit": 800
+    },
+    {
+      "tag": "inspectZTP",
+      "npu": false,
+      "command": "bash code/v3/inspect.sh inspectZTP ZTP",
+      "limit": 800
+    },
+    {
+      "tag": "mtr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtr2 V3 verify 25 m ZM16 ZX16 ZP06 ZTI6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "mtr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtr3 V3 verify 25 m ZTI6 ZP06 ZX16 ZM16 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbMA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbMA V3 bridge 29 m F4 ZTP4 ZP06 ZMS6 ZM16 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZA",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZA buildZA",
+      "limit": 1800
+    },
+    {
+      "tag": "hbMB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbMB V3 bridge 29 m ZM16 ZMS6 ZP06 ZTP4 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZY",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZY buildZY",
+      "limit": 1800
+    },
+    {
+      "tag": "mtp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtp1 V3 trace1 1 m ZP06 ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZAY",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZAY buildZAY",
+      "limit": 1800
+    },
+    {
+      "tag": "mtp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtp2 V3 trace2 1 m ZP06 ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZAF",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZAF buildZAF",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZAI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZAI buildZAI",
+      "limit": 1800
+    },
+    {
+      "tag": "mtp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mtp3 V3 trace3 1 m ZP06 ZTI6 ZT16 ZT26 ZX16 ZX26 ZXI6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZAR",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZAR buildZAR",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZAD",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZAD buildZAD",
+      "limit": 1800
+    },
+    {
+      "tag": "akgm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh akgm V3 guard 2 m ZKS24 ZKS26 ZKA24 ZKA26 ZKS34 ZKS36 ZKA34 ZKA36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "parkM",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkM park ZMS ZM2 ZTI ZT1 ZT2 ZX1 ZX2 ZXI",
+      "limit": 1500
+    },
+    {
+      "tag": "testA",
+      "npu": false,
+      "command": "bash code/v3/host4.sh testA ZA ZY ZAY ZAF ZAI ZAR ZAD",
+      "limit": 1600
+    },
+    {
+      "tag": "akgs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh akgs V3 guard 2 s ZKS24 ZKS26 ZKA24 ZKA26 ZKS34 ZKS36 ZKA34 ZKA36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "imgA",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgA ZA ZY ZAY ZAF ZAI ZAR ZAD",
+      "limit": 900
+    },
+    {
+      "tag": "buildZHB",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZHB buildZHB",
+      "limit": 1800
+    },
+    {
+      "tag": "foldA",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldA fold ZA ZY ZAY ZAF ZAI ZAR ZAD",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZHP",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZHP buildZHP",
+      "limit": 1800
+    },
+    {
+      "tag": "akgd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh akgd V3 guard 2 d ZKS24 ZKS26 ZKA24 ZKA26 ZKS34 ZKS36 ZKA34 ZKA36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "preserveA",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh preserveA packlogs v3prof1 v3prof2 v3prof3 bkprof3 warmb0 warmb1 warmb2 warmb3 weigh ZTP ZB ZA ZTI",
+      "limit": 1500
+    },
+    {
+      "tag": "testHB",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testHB ZHB ZHP",
+      "limit": 1400
+    },
+    {
+      "tag": "imgHB",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgHB ZHB ZHP",
+      "limit": 900
+    },
+    {
+      "tag": "akgw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh akgw V3 guard 2 w ZKS24 ZKS26 ZKA24 ZKA26 ZKS34 ZKS36 ZKA34 ZKA36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "akge",
+      "npu": true,
+      "command": "bash code/bench/compete.sh akge V3 guard 3 e ZKS24 ZKS26 ZKA24 ZKA26 ZKS34 ZKS36 ZKA34 ZKA36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "geoB",
+      "npu": false,
+      "command": "bash code/v3/observe_geometry.sh geoB ZP0",
+      "limit": 1600
+    },
+    {
+      "tag": "geoC",
+      "npu": false,
+      "command": "bash code/v3/observe_geometry.sh geoC ZTP ZU0 ZW2 ZAY",
+      "limit": 1600
+    },
+    {
+      "tag": "amfm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh amfm V3 guard 2 m ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "amfs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh amfs V3 guard 2 s ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "mapB",
+      "npu": false,
+      "command": "bash code/v3/map_image.sh mapB geoB_ZP0 geoC_ZTP geoC_ZU0 geoC_ZW2 geoC_ZAY",
+      "limit": 900
+    },
+    {
+      "tag": "space4",
+      "npu": false,
+      "command": "bash code/v3/space.sh space4 fold ZHB ZHP restore ZB",
+      "limit": 1500
+    },
+    {
+      "tag": "amfd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh amfd V3 guard 2 d ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "geoD",
+      "npu": false,
+      "command": "bash code/v3/observe_geometry.sh geoD ZWS ZWB ZW1 ZWC ZM1 ZA ZY ZAF ZAI ZAR ZAD",
+      "limit": 1600
+    },
+    {
+      "tag": "amfw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh amfw V3 guard 2 w ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "mapD",
+      "npu": false,
+      "command": "bash code/v3/map_image.sh mapD geoD_ZWS geoD_ZWB geoD_ZW1 geoD_ZWC geoD_ZM1 geoD_ZA geoD_ZY geoD_ZAF geoD_ZAI geoD_ZAR geoD_ZAD",
+      "limit": 900
+    },
+    {
+      "tag": "amfe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh amfe V3 guard 3 e ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "qfp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh qfp3 V3 trace3 1 m ZQF4 ZQF6 ZQFX4 ZQFX6 ZQP06 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "kgr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgr0 V3 verify 25 m ZTP4 ZKS24 ZKA24 ZKS34 ZKA34 ZTP6 ZKS26 ZKA26 ZKS36 ZKA36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kgr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgr1 V3 verify 25 m ZKA36 ZKS36 ZKA26 ZKS26 ZTP6 ZKA34 ZKS34 ZKA24 ZKS24 ZTP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kgr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgr2 V3 verify 25 m ZKS26 ZKA26 ZKS36 ZKA36 ZKS24 ZKA24 ZKS34 ZKA34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kgr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgr3 V3 verify 25 m ZKA34 ZKS34 ZKA24 ZKS24 ZKA36 ZKS36 ZKA26 ZKS26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kgp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgp1 V3 trace1 1 m ZTP6 ZKS26 ZKA26 ZKS36 ZKA36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "saveC",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveC refs akgm akgs akgd akgw akge amfm amfs amfd amfw amfe packlogs mtp1 mtp2 mtp3 qfp3",
+      "limit": 1500
+    },
+    {
+      "tag": "parkQ",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkQ park ZQF ZQFX ZQP0",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZKO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKO buildZKO",
+      "limit": 1800
+    },
+    {
+      "tag": "kgp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgp2 V3 trace2 1 m ZTP6 ZKS26 ZKA26 ZKS36 ZKA36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKQ",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKQ buildZKQ",
+      "limit": 1800
+    },
+    {
+      "tag": "kgp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kgp3 V3 trace3 1 m ZTP6 ZKS26 ZKA26 ZKS36 ZKA36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKX",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKX buildZKX",
+      "limit": 1800
+    },
+    {
+      "tag": "testK2",
+      "npu": false,
+      "command": "bash code/v3/host3.sh testK2 ZKO ZKQ ZKX",
+      "limit": 1600
+    },
+    {
+      "tag": "kwp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kwp1 V3 trace1 1 m ZTP4 ZKA24 ZKA26 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "proofK2",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofK2 ZKO ZKQ ZKX",
+      "limit": 900
+    },
+    {
+      "tag": "imgK2",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgK2 ZKO ZKQ ZKX",
+      "limit": 900
+    },
+    {
+      "tag": "pinK2",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinK2",
+      "limit": 500
+    },
+    {
+      "tag": "kwp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kwp2 V3 trace2 1 m ZTP4 ZKA24 ZKA26 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQFF",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQFF buildZQFF",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQTP",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQTP buildZQTP",
+      "limit": 1800
+    },
+    {
+      "tag": "kwp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kwp3 V3 trace3 1 m ZTP4 ZKA24 ZKA26 ZTP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQB",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQB buildZQB",
+      "limit": 1800
+    },
+    {
+      "tag": "aqum",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqum V3 guard 2 m ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQIS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQIS buildZQIS",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQPB",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQPB buildZQPB",
+      "limit": 1800
+    },
+    {
+      "tag": "aqus",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqus V3 guard 2 s ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testQbase",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testQbase ZQTP ZQB ZQIS ZQPB ZQFF",
+      "limit": 1600
+    },
+    {
+      "tag": "imgQbase",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgQbase ZQTP ZQB ZQIS ZQPB ZQFF",
+      "limit": 900
+    },
+    {
+      "tag": "aqud",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqud V3 guard 2 d ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "parkK",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkK park ZKS2 ZKS3 ZKA3",
+      "limit": 1500
+    },
+    {
+      "tag": "aquw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aquw V3 guard 2 w ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aque",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aque V3 guard 3 e ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "adgm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adgm V3 guard 2 m ZHB4 ZHB6 ZHP4 ZHP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "saveD1",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD1 refs aqum aqus aqud aquw aque packlogs kgp1 kgp2 kgp3 kwp1 kwp2 kwp3",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZQMS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQMS buildZQMS",
+      "limit": 1800
+    },
+    {
+      "tag": "adgs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adgs V3 guard 2 s ZHB4 ZHB6 ZHP4 ZHP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQMH",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQMH buildZQMH",
+      "limit": 1800
+    },
+    {
+      "tag": "adgd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adgd V3 guard 2 d ZHB4 ZHB6 ZHP4 ZHP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQM1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQM1 buildZQM1",
+      "limit": 1800
+    },
+    {
+      "tag": "adgw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adgw V3 guard 2 w ZHB4 ZHB6 ZHP4 ZHP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQM2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQM2 buildZQM2",
+      "limit": 1800
+    },
+    {
+      "tag": "adge",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adge V3 guard 3 e ZHB4 ZHB6 ZHP4 ZHP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testQprep",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testQprep ZQMS ZQMH ZQM1 ZQM2",
+      "limit": 1600
+    },
+    {
+      "tag": "imgQprep",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgQprep ZQMS ZQMH ZQM1 ZQM2",
+      "limit": 900
+    },
+    {
+      "tag": "buildZQTI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQTI buildZQTI",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQT1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQT1 buildZQT1",
+      "limit": 1800
+    },
+    {
+      "tag": "cdA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh cdA V3 audit 6 m ZHP4 ZHB4 ZHP6 ZHB6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZQT2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQT2 buildZQT2",
+      "limit": 1800
+    },
+    {
+      "tag": "cdB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh cdB V3 audit 6 m ZHB6 ZHP6 ZHB4 ZHP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "wup1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wup1 V3 trace1 1 m ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "testQtail",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testQtail ZQTI ZQT1 ZQT2",
+      "limit": 1600
+    },
+    {
+      "tag": "imgQtail",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgQtail ZQTI ZQT1 ZQT2",
+      "limit": 900
+    },
+    {
+      "tag": "wup2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wup2 V3 trace2 1 m ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "wup3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wup3 V3 trace3 1 m ZU04 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "wur0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wur0 V3 verify 25 m ZB4 ZU04 ZB6 ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "wur1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wur1 V3 verify 25 m ZW26 ZWC6 ZW16 ZWB6 ZWS6 ZU06 ZB6 ZU04 ZB4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "wur2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wur2 V3 verify 25 m ZU06 ZWS6 ZWB6 ZW16 ZB4 ZU04 ZB6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "wur3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh wur3 V3 verify 25 m ZB6 ZU04 ZB4 ZW16 ZWB6 ZWS6 ZU06 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "aaym",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aaym V3 guard 2 m ZA4 ZA6 ZY4 ZY6 ZAY4 ZAY6 ZAF6 ZAI6 ZAR6 ZAD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQW1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQW1 buildZQW1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQWC",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQWC buildZQWC",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQW2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQW2 buildZQW2",
+      "limit": 1800
+    },
+    {
+      "tag": "aays",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aays V3 guard 2 s ZA4 ZA6 ZY4 ZY6 ZAY4 ZAY6 ZAF6 ZAI6 ZAR6 ZAD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testQcut",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testQcut ZQW1 ZQWC ZQW2",
+      "limit": 1600
+    },
+    {
+      "tag": "pageZ",
+      "npu": false,
+      "command": "bash code/v3/observe_memory.sh pageZ ZP0",
+      "limit": 900
+    },
+    {
+      "tag": "imgQcut",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgQcut ZQW1 ZQWC ZQW2",
+      "limit": 900
+    },
+    {
+      "tag": "saveD2",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD2 refs adgm adgs adgd adgw adge packlogs wup1 wup2 wup3",
+      "limit": 1500
+    },
+    {
+      "tag": "foldK2",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldK2 fold ZKO ZKQ ZKX ZQFF ZQTP ZQB ZQIS ZQPB ZQMS ZQMH ZQM1 ZQM2 ZQTI ZQT1 ZQT2 ZQW1 ZQWC ZQW2",
+      "limit": 1500
+    },
+    {
+      "tag": "aayd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aayd V3 guard 2 d ZA4 ZA6 ZY4 ZY6 ZAY4 ZAY6 ZAF6 ZAI6 ZAR6 ZAD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aayw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aayw V3 guard 2 w ZA4 ZA6 ZY4 ZY6 ZAY4 ZAY6 ZAF6 ZAI6 ZAR6 ZAD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aaye",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aaye V3 guard 3 e ZA4 ZA6 ZY4 ZY6 ZAY4 ZAY6 ZAF6 ZAI6 ZAR6 ZAD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2m V3 guard 2 m ZKO4 ZKQ4 ZKX4 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2s",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2s V3 guard 2 s ZKO4 ZKQ4 ZKX4 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2d",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2d V3 guard 2 d ZKO4 ZKQ4 ZKX4 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2w",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2w V3 guard 2 w ZKO4 ZKQ4 ZKX4 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2e V3 guard 3 e ZKO4 ZKQ4 ZKX4 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ayr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayr0 V3 verify 25 m ZU04 ZA4 ZY4 ZAY4 ZU06 ZA6 ZY6 ZAY6 ZAF6 ZAI6 ZAR6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ayr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayr1 V3 verify 25 m ZAR6 ZAI6 ZAF6 ZAY6 ZY6 ZA6 ZU06 ZAY4 ZY4 ZA4 ZU04 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ayr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayr2 V3 verify 25 m ZAY6 ZAI6 ZAY4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ayr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayr3 V3 verify 25 m ZAY4 ZAI6 ZAY6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kor0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kor0 V3 verify 25 m ZKA24 ZKO4 ZKQ4 ZKX4 ZKA26 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kor1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kor1 V3 verify 25 m ZKX6 ZKQ6 ZKO6 ZKA26 ZKX4 ZKQ4 ZKO4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kor2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kor2 V3 verify 25 m ZKX4 ZKA26 ZKQ6 ZKX6 ZKA24 ZKO4 ZKQ4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "kor3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kor3 V3 verify 25 m ZKQ4 ZKO4 ZKA24 ZKX6 ZKQ6 ZKA26 ZKX4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "ayp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayp1 V3 trace1 1 m ZU06 ZA6 ZY6 ZAY6 ZAF6 ZAI6 ZAR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "ayp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayp2 V3 trace2 1 m ZU06 ZA6 ZY6 ZAY6 ZAF6 ZAI6 ZAR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "ayp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ayp3 V3 trace3 1 m ZU06 ZA6 ZY6 ZAY6 ZAF6 ZAI6 ZAR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "kopxp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kopxp1 V3 trace1 1 m ZKA26 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "kopxp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kopxp2 V3 trace2 1 m ZKA26 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "kopxp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh kopxp3 V3 trace3 1 m ZKA26 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "adp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh adp3 V3 trace3 1 m ZAD6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "guqbasem",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqbasem V3 guard 2 m ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "residZ",
+      "npu": false,
+      "command": "bash code/v3/observe_memory.sh residZ ZP0 ZW2",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZDC",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZDC buildZDC",
+      "limit": 1800
+    },
+    {
+      "tag": "guqbases",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqbases V3 guard 2 s ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZDP",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZDP buildZDP",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZI buildZI",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZR",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZR buildZR",
+      "limit": 1800
+    },
+    {
+      "tag": "guqbased",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqbased V3 guard 2 d ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZIR",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZIR buildZIR",
+      "limit": 1800
+    },
+    {
+      "tag": "testR1H",
+      "npu": false,
+      "command": "bash code/v3/host5.sh testR1H ZDC ZDP ZI ZR ZIR",
+      "limit": 1900
+    },
+    {
+      "tag": "guqbasew",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqbasew V3 guard 2 w ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR1H",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR1H ZDC ZDP ZI ZR ZIR",
+      "limit": 1200
+    },
+    {
+      "tag": "imgR1H",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR1H ZDC ZDP ZI ZR ZIR",
+      "limit": 900
+    },
+    {
+      "tag": "guqbasee",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqbasee V3 guard 3 e ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "qbasep3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh qbasep3 V3 trace3 1 m ZQFF4 ZQFF6 ZQTP4 ZQTP6 ZQB4 ZQB6 ZQIS6 ZQPB6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "guqprepm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqprepm V3 guard 2 m ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZCL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZCL buildZCL",
+      "limit": 1800
+    },
+    {
+      "tag": "guqpreps",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqpreps V3 guard 2 s ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZCA",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZCA buildZCA",
+      "limit": 1800
+    },
+    {
+      "tag": "guqprepd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqprepd V3 guard 2 d ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZCLA",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZCLA buildZCLA",
+      "limit": 1800
+    },
+    {
+      "tag": "guqprepw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqprepw V3 guard 2 w ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guqprepe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqprepe V3 guard 3 e ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR1C2",
+      "npu": false,
+      "command": "bash code/v3/host6.sh testR1C2 ZCL ZCA ZCLA",
+      "limit": 1900
+    },
+    {
+      "tag": "imgR1C",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR1C ZCL ZCA ZCLA",
+      "limit": 900
+    },
+    {
+      "tag": "saveD3",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD3 refs aaym aays aayd aayw aaye ak2m ak2s ak2d ak2w ak2e packlogs ayp1 ayp2 ayp3 kopxp1 kopxp2 kopxp3 adp3",
+      "limit": 1500
+    },
+    {
+      "tag": "qprepp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh qprepp3 V3 trace3 1 m ZQMS6 ZQMH6 ZQM16 ZQM26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "guqtailm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqtailm V3 guard 2 m ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZBK",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZBK buildZBK",
+      "limit": 1800
+    },
+    {
+      "tag": "guqtails",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqtails V3 guard 2 s ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWK",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWK buildZWK",
+      "limit": 1800
+    },
+    {
+      "tag": "guqtaild",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqtaild V3 guard 2 d ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWL buildZWL",
+      "limit": 1800
+    },
+    {
+      "tag": "guqtailw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqtailw V3 guard 2 w ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR1W",
+      "npu": false,
+      "command": "bash code/v3/host5.sh testR1W ZBK ZWK ZWL",
+      "limit": 1900
+    },
+    {
+      "tag": "guqtaile",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqtaile V3 guard 3 e ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR1W",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR1W ZBK ZWK ZWL",
+      "limit": 1200
+    },
+    {
+      "tag": "imgR1W",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR1W ZBK ZWK ZWL",
+      "limit": 900
+    },
+    {
+      "tag": "qtailp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh qtailp3 V3 trace3 1 m ZQTI6 ZQT16 ZQT26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "guqcutm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqcutm V3 guard 2 m ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZPK",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZPK buildZPK",
+      "limit": 1800
+    },
+    {
+      "tag": "guqcuts",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqcuts V3 guard 2 s ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZSK",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZSK buildZSK",
+      "limit": 1800
+    },
+    {
+      "tag": "guqcutd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqcutd V3 guard 2 d ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMK",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMK buildZMK",
+      "limit": 1800
+    },
+    {
+      "tag": "guqcutw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqcutw V3 guard 2 w ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR1M",
+      "npu": false,
+      "command": "bash code/v3/host5.sh testR1M ZPK ZSK ZMK",
+      "limit": 1900
+    },
+    {
+      "tag": "guqcute",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guqcute V3 guard 3 e ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR1M",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR1M ZPK ZSK ZMK",
+      "limit": 1200
+    },
+    {
+      "tag": "imgR1M",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR1M ZPK ZSK ZMK",
+      "limit": 900
+    },
+    {
+      "tag": "qcutp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh qcutp3 V3 trace3 1 m ZQW16 ZQWC6 ZQW26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "hbWA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbWA V3 bridge 29 m ZU06 ZWS6 ZWB6 ZW16 ZWC6 ZW26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbWB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbWB V3 bridge 29 m ZW26 ZWC6 ZW16 ZWB6 ZWS6 ZU06 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbKA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbKA V3 bridge 29 m ZKA24 ZKO4 ZKA26 ZKO6 ZKQ6 ZKX6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbKB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbKB V3 bridge 29 m ZKX6 ZKQ6 ZKO6 ZKA26 ZKO4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbYA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbYA V3 bridge 29 m ZU06 ZA6 ZY6 ZAY6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "hbYB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh hbYB V3 bridge 29 m ZAY6 ZY6 ZA6 ZU06 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "guR1Hm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Hm V3 guard 2 m ZDC4 ZDP4 ZI4 ZR4 ZIR4 ZDC6 ZDP6 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "parkS5",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkS5 park ZQFF ZQTP ZQB ZQIS ZQPB ZQMS ZQMH ZQM1 ZQM2 ZQTI ZQT1 ZQT2 ZQW1 ZQWC ZQW2 ZAD ZAI ZAR ZAF ZKQ ZKX ZWS ZWB ZW1 ZWC ZHB ZHP",
+      "limit": 1800
+    },
+    {
+      "tag": "saveD4",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD4 refs guqbasem guqbases guqbased guqbasew guqbasee guqprepm guqpreps guqprepd guqprepw guqprepe guqtailm guqtails guqtaild guqtailw guqtaile guqcutm guqcuts guqcutd guqcutw guqcute packlogs qbasep3 qprepp3 qtailp3 qcutp3",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQKA",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQKA buildZQKA",
+      "limit": 1800
+    },
+    {
+      "tag": "guR1Hs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Hs V3 guard 2 s ZDC4 ZDP4 ZI4 ZR4 ZIR4 ZDC6 ZDP6 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZQDC",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQDC buildZQDC",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQDP",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQDP buildZQDP",
+      "limit": 1800
+    },
+    {
+      "tag": "guR1Hd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Hd V3 guard 2 d ZDC4 ZDP4 ZI4 ZR4 ZIR4 ZDC6 ZDP6 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR1Q",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testR1Q ZQKA ZQDC ZQDP",
+      "limit": 1900
+    },
+    {
+      "tag": "proofR1Q",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR1Q ZQKA ZQDC ZQDP",
+      "limit": 1200
+    },
+    {
+      "tag": "imgR1Q",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR1Q ZQKA ZQDC ZQDP",
+      "limit": 900
+    },
+    {
+      "tag": "guR1Hw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Hw V3 guard 2 w ZDC4 ZDP4 ZI4 ZR4 ZIR4 ZDC6 ZDP6 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1He",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1He V3 guard 3 e ZDC4 ZDP4 ZI4 ZR4 ZIR4 ZDC6 ZDP6 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Cm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Cm V3 guard 2 m ZCL4 ZCA4 ZCLA4 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Cs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Cs V3 guard 2 s ZCL4 ZCA4 ZCLA4 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Cd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Cd V3 guard 2 d ZCL4 ZCA4 ZCLA4 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Cw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Cw V3 guard 2 w ZCL4 ZCA4 ZCLA4 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Ce",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Ce V3 guard 3 e ZCL4 ZCA4 ZCLA4 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Wm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Wm V3 guard 2 m ZBK4 ZWK4 ZBK6 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Ws",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Ws V3 guard 2 s ZBK4 ZWK4 ZBK6 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Wd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Wd V3 guard 2 d ZBK4 ZWK4 ZBK6 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Ww",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Ww V3 guard 2 w ZBK4 ZWK4 ZBK6 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1We",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1We V3 guard 3 e ZBK4 ZWK4 ZBK6 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Mm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Mm V3 guard 2 m ZPK4 ZSK4 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Ms",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Ms V3 guard 2 s ZPK4 ZSK4 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Md",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Md V3 guard 2 d ZPK4 ZSK4 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Mw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Mw V3 guard 2 w ZPK4 ZSK4 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Me",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Me V3 guard 3 e ZPK4 ZSK4 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Qm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Qm V3 guard 2 m ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "residR1",
+      "npu": false,
+      "command": "bash code/v3/observe_memory.sh residR1 ZB ZCL ZCA ZCLA",
+      "limit": 1800
+    },
+    {
+      "tag": "geoR1",
+      "npu": false,
+      "command": "bash code/v3/observe_geometry.sh geoR1 ZCL ZCA ZCLA ZWL",
+      "limit": 1800
+    },
+    {
+      "tag": "mapR1",
+      "npu": false,
+      "command": "bash code/v3/map_image.sh mapR1 geoR1_ZWL",
+      "limit": 800
+    },
+    {
+      "tag": "foldR1",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR1 fold ZDC ZDP ZI ZR ZIR ZCL ZCA ZCLA ZBK ZWK ZWL ZPK ZSK ZMK",
+      "limit": 1500
+    },
+    {
+      "tag": "guR1Qs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Qs V3 guard 2 s ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Qd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Qd V3 guard 2 d ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Qw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Qw V3 guard 2 w ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Qe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Qe V3 guard 3 e ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "pinR1",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinR1",
+      "limit": 500
+    },
+    {
+      "tag": "i1gr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gr0 V3 verify 25 m ZKA24 ZDC4 ZDP4 ZKA26 ZDC6 ZDP6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1gr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gr1 V3 verify 25 m ZDP6 ZDC6 ZKA26 ZDP4 ZDC4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1gr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gr2 V3 verify 25 m ZDP4 ZDC6 ZDP6 ZKA24 ZDC4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1gr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gr3 V3 verify 25 m ZDC4 ZKA24 ZDP6 ZDC6 ZDP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1hr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hr0 V3 verify 25 m ZKA24 ZI4 ZR4 ZIR4 ZKA26 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1hr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hr1 V3 verify 25 m ZIR6 ZR6 ZI6 ZKA26 ZIR4 ZR4 ZI4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1hr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hr2 V3 verify 25 m ZIR6 ZIR4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1hr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hr3 V3 verify 25 m ZIR4 ZIR6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1cr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cr0 V3 verify 25 m F4 ZTP4 ZB4 ZCL4 ZCA4 ZCLA4 F6 ZTP6 ZB6 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1cr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cr1 V3 verify 25 m ZCLA6 ZCA6 ZCL6 ZB6 ZTP6 F6 ZCLA4 ZCA4 ZCL4 ZB4 ZTP4 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1cr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cr2 V3 verify 25 m ZCLA4 ZCLA6 ZTP4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1cr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cr3 V3 verify 25 m ZTP4 ZCLA6 ZCLA4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "guR1Xm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xm V3 guard 2 m ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xs V3 guard 2 s ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xd V3 guard 2 d ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xw V3 guard 2 w ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xe V3 guard 3 e ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "i1wr0b",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wr0b V3 verify 25 m ZB4 ZBK4 ZW24 ZWK4 ZB6 ZBK6 ZW26 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1wr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wr1 V3 verify 25 m ZWL6 ZWK6 ZW26 ZBK6 ZB6 ZWK4 ZW24 ZBK4 ZB4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1wr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wr2 V3 verify 25 m ZWK6 ZWL6 ZBK4 ZWK4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1wr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wr3 V3 verify 25 m ZWK4 ZBK4 ZWL6 ZWK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1mr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mr0 V3 verify 25 m ZKA24 ZBK4 ZPK4 ZSK4 ZKA26 ZBK6 ZPK6 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1mr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mr1 V3 verify 25 m ZMK6 ZSK6 ZPK6 ZBK6 ZKA26 ZSK4 ZPK4 ZBK4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1mr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mr2 V3 verify 25 m ZBK6 ZPK6 ZSK6 ZMK6 ZBK4 ZPK4 ZSK4 ZKA26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1mr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mr3 V3 verify 25 m ZKA26 ZSK4 ZPK4 ZBK4 ZMK6 ZSK6 ZPK6 ZBK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1gp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gp1 V3 trace1 1 m ZKA24 ZDC4 ZDP4 ZKA26 ZDC6 ZDP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1gp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gp2 V3 trace2 1 m ZKA24 ZDC4 ZDP4 ZKA26 ZDC6 ZDP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1gp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1gp3 V3 trace3 1 m ZKA24 ZDC4 ZDP4 ZKA26 ZDC6 ZDP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1hp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hp1 V3 trace1 1 m ZKA26 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1hp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hp2 V3 trace2 1 m ZKA26 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1hp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1hp3 V3 trace3 1 m ZKA26 ZI6 ZR6 ZIR6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1cau",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cau V3 audit 5 m ZB4 ZCL4 ZCA4 ZCLA4 ZB6 ZCL6 ZCA6 ZCLA6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i1cp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cp1 V3 trace1 1 m ZB6 ZCLA6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1cp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cp2 V3 trace2 1 m ZB6 ZCLA6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1cp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1cp3 V3 trace3 1 m ZB6 ZCLA6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1wp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wp1 V3 trace1 1 m ZB6 ZBK6 ZW26 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1wp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wp2 V3 trace2 1 m ZB6 ZBK6 ZW26 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1wp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1wp3 V3 trace3 1 m ZB6 ZBK6 ZW26 ZWK6 ZWL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1mp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mp1 V3 trace1 1 m ZBK6 ZPK6 ZSK4 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1mp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mp2 V3 trace2 1 m ZBK6 ZPK6 ZSK4 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1mp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1mp3 V3 trace3 1 m ZBK6 ZPK6 ZSK4 ZSK6 ZMK6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i1qp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i1qp3 V3 trace3 1 m ZQKA4 ZQDC4 ZQDP4 ZQKA6 ZQDC6 ZQDP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZQPH",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQPH buildZQPH",
+      "limit": 1800
+    },
+    {
+      "tag": "testPH",
+      "npu": false,
+      "command": "bash code/v3/meter2.sh testPH ZQPH",
+      "limit": 1000
+    },
+    {
+      "tag": "proofPH",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofPH ZQPH",
+      "limit": 750
+    },
+    {
+      "tag": "imgPH",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgPH ZQPH",
+      "limit": 900
+    },
+    {
+      "tag": "guPHm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guPHm V3 guard 2 m ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guPHs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guPHs V3 guard 2 s ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guPHd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guPHd V3 guard 2 d ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guPHw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guPHw V3 guard 2 w ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guPHe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guPHe V3 guard 3 e ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "phaseAp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh phaseAp3 V3 trace3 1 m ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "phaseBp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh phaseBp3 V3 trace3 1 m ZQPH6 ZQPH4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "phaseCp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh phaseCp3 V3 trace3 1 m ZQPH4 ZQPH6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "phaseDp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh phaseDp3 V3 trace3 1 m ZQPH6 ZQPH4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZLMG",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZLMG buildZLMG",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZLMP",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZLMP buildZLMP",
+      "limit": 1800
+    },
+    {
+      "tag": "testLMa",
+      "npu": false,
+      "command": "bash code/v3/host7.sh testLMa ZLMG ZLMP",
+      "limit": 1500
+    },
+    {
+      "tag": "proofLM",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofLM ZLMG ZLMP",
+      "limit": 1500
+    },
+    {
+      "tag": "imgLM",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgLM ZLMG ZLMP",
+      "limit": 900
+    },
+    {
+      "tag": "guLMm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guLMm V3 guard 2 m ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guLMs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guLMs V3 guard 2 s ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guLMd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guLMd V3 guard 2 d ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guLMw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guLMw V3 guard 2 w ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guLMe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guLMe V3 guard 3 e ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "lmAp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh lmAp3 V3 trace3 1 m ZLMG4 ZLMP4 ZLMG6 ZLMP6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "lmBp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh lmBp3 V3 trace3 1 m ZLMP6 ZLMG6 ZLMP4 ZLMG4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "saveD5",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD5 refs guR1Hm guR1Hs guR1Hd guR1Hw guR1He guR1Cm guR1Cs guR1Cd guR1Cw guR1Ce guR1Wm guR1Ws guR1Wd guR1Ww guR1We guR1Mm guR1Ms guR1Md guR1Mw guR1Me guR1Qm guR1Qs guR1Qd guR1Qw guR1Qe guR1Xm guR1Xs guR1Xd guR1Xw guR1Xe guPHm guPHs guPHd guPHw guPHe guLMm guLMs guLMd guLMw guLMe packlogs i1gp1 i1gp2 i1gp3 i1hp1 i1hp2 i1hp3 i1cp1 i1cp2 i1cp3 i1wp1 i1wp2 i1wp3 i1mp1 i1mp2 i1mp3 i1qp3 phaseAp3 phaseBp3 phaseCp3 phaseDp3 lmAp3 lmBp3",
+      "limit": 1500
+    },
+    {
+      "tag": "parkR1",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkR1 fold ZQKA ZQDC ZQDP ZQPH ZLMG ZLMP park ZDC ZDP ZI ZIR ZR ZQKA ZQDC ZQDP ZQPH ZLMG ZLMP ZCA ZCLA",
+      "limit": 1300
+    },
+    {
+      "tag": "buildZKM",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKM buildZKM",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZKMO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKMO buildZKMO",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWO buildZWO",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWM",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWM buildZWM",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWMO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWMO buildZWMO",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2K",
+      "npu": false,
+      "command": "bash code/v3/host8.sh testR2K ZKM ZKMO ZWO ZWM ZWMO",
+      "limit": 1800
+    },
+    {
+      "tag": "proofR2K",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2K ZKM ZKMO ZWO ZWM ZWMO",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2K",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2K ZKM ZKMO ZWO ZWM ZWMO",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2K",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2K fold ZKM ZKMO ZWO ZWM ZWMO",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Km",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Km V3 guard 2 m ZKM4 ZKMO4 ZWO4 ZWM4 ZWMO4 ZKM6 ZKMO6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZKL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKL buildZKL",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWH",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWH buildZWH",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ks",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ks V3 guard 2 s ZKM4 ZKMO4 ZWO4 ZWM4 ZWMO4 ZKM6 ZKMO6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWHL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWHL buildZWHL",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWKL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWKL buildZWKL",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2C",
+      "npu": false,
+      "command": "bash code/v3/host8.sh testR2C ZKL ZWH ZWHL ZWKL",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Kd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Kd V3 guard 2 d ZKM4 ZKMO4 ZWO4 ZWM4 ZWMO4 ZKM6 ZKMO6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2C",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2C ZKL ZWH ZWHL ZWKL",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2C",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2C ZKL ZWH ZWHL ZWKL",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2C",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2C fold ZKL ZWH ZWHL ZWKL",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Kw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Kw V3 guard 2 w ZKM4 ZKMO4 ZWO4 ZWM4 ZWMO4 ZKM6 ZKMO6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Ke",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ke V3 guard 3 e ZKM4 ZKMO4 ZWO4 ZWM4 ZWMO4 ZKM6 ZKMO6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Cm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Cm V3 guard 2 m ZKL4 ZWH4 ZWHL4 ZWKL4 ZKL6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZFD1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFD1 buildZFD1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZFD2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFD2 buildZFD2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Cs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Cs V3 guard 2 s ZKL4 ZWH4 ZWHL4 ZWKL4 ZKL6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZFD3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFD3 buildZFD3",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2F",
+      "npu": false,
+      "command": "bash code/v3/host9.sh testR2F ZFD1 ZFD2 ZFD3",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Cd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Cd V3 guard 2 d ZKL4 ZWH4 ZWHL4 ZWKL4 ZKL6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2F",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2F ZFD1 ZFD2 ZFD3",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2F",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2F ZFD1 ZFD2 ZFD3",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2F",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2F fold ZFD1 ZFD2 ZFD3",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Cw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Cw V3 guard 2 w ZKL4 ZWH4 ZWHL4 ZWKL4 ZKL6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Ce",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ce V3 guard 3 e ZKL4 ZWH4 ZWHL4 ZWKL4 ZKL6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Fm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fm V3 guard 2 m ZFD14 ZFD24 ZFD34 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "parkSp",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkSp park ZMK ZPK ZSK ZBK ZWL ZCL ZB ZTP",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZQE",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZQE buildZQE",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Fs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fs V3 guard 2 s ZFD14 ZFD24 ZFD34 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWE",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWE buildZWE",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2E",
+      "npu": false,
+      "command": "bash code/v3/host10.sh testR2E ZQE ZWE",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Fd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fd V3 guard 2 d ZFD14 ZFD24 ZFD34 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2E",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2E ZQE ZWE",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2E",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2E ZQE ZWE",
+      "limit": 900
+    },
+    {
+      "tag": "guR2Fw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fw V3 guard 2 w ZFD14 ZFD24 ZFD34 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "foldR2E",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2E fold ZQE ZWE",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZGLO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZGLO buildZGLO",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZGLI",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZGLI buildZGLI",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Fe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fe V3 guard 3 e ZFD14 ZFD24 ZFD34 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZGLW",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZGLW buildZGLW",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZGLS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZGLS buildZGLS",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Em",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Em V3 guard 2 m ZQE4 ZWE4 ZQE6 ZWE6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWS1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWS1 buildZWS1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Es",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Es V3 guard 2 s ZQE4 ZWE4 ZQE6 ZWE6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWS2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWS2 buildZWS2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ed",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ed V3 guard 2 d ZQE4 ZWE4 ZQE6 ZWE6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWM1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWM1 buildZWM1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ew",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ew V3 guard 2 w ZQE4 ZWE4 ZQE6 ZWE6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWM2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWM2 buildZWM2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ee",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ee V3 guard 3 e ZQE4 ZWE4 ZQE6 ZWE6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR2M",
+      "npu": false,
+      "command": "bash code/v3/host11.sh testR2M ZWS1 ZWS2 ZWM1 ZWM2",
+      "limit": 1800
+    },
+    {
+      "tag": "proofR2M",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2M ZWS1 ZWS2 ZWM1 ZWM2",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2M",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2M ZWS1 ZWS2 ZWM1 ZWM2",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2M",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2M fold ZWS1 ZWS2 ZWM1 ZWM2",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Mm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Mm V3 guard 2 m ZWS14 ZWS24 ZWS16 ZWS26 ZWM16 ZWM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWDS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWDS buildZWDS",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWDM",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWDM buildZWDM",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ms",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ms V3 guard 2 s ZWS14 ZWS24 ZWS16 ZWS26 ZWM16 ZWM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWD2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWD2 buildZWD2",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2D",
+      "npu": false,
+      "command": "bash code/v3/host11.sh testR2D ZWDS ZWDM ZWD2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Md",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Md V3 guard 2 d ZWS14 ZWS24 ZWS16 ZWS26 ZWM16 ZWM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2D",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2D ZWDS ZWDM ZWD2",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2D",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2D ZWDS ZWDM ZWD2",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2D",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2D fold ZWDS ZWDM ZWD2",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZGLD",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZGLD buildZGLD",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Mw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Mw V3 guard 2 w ZWS14 ZWS24 ZWS16 ZWS26 ZWM16 ZWM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testGL",
+      "npu": false,
+      "command": "bash code/v3/host12.sh testGL ZGLO ZGLI ZGLW ZGLS ZGLD",
+      "limit": 1800
+    },
+    {
+      "tag": "proofGL",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofGL ZGLO ZGLI ZGLW ZGLS ZGLD",
+      "limit": 900
+    },
+    {
+      "tag": "guR2Me",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Me V3 guard 3 e ZWS14 ZWS24 ZWS16 ZWS26 ZWM16 ZWM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "imgGL",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgGL ZGLO ZGLI ZGLW ZGLS ZGLD",
+      "limit": 900
+    },
+    {
+      "tag": "foldGL",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldGL fold ZGLO ZGLI ZGLW ZGLS ZGLD",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Dm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Dm V3 guard 2 m ZWDS4 ZWDS6 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWES2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWES2 buildZWES2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ds",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ds V3 guard 2 s ZWDS4 ZWDS6 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWEM1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWEM1 buildZWEM1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZWEM2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWEM2 buildZWEM2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Dd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Dd V3 guard 2 d ZWDS4 ZWDS6 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Dw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Dw V3 guard 2 w ZWDS4 ZWDS6 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR2V",
+      "npu": false,
+      "command": "bash code/v3/host11.sh testR2V ZWES2 ZWEM1 ZWEM2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2De",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2De V3 guard 3 e ZWDS4 ZWDS6 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2V",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2V ZWES2 ZWEM1 ZWEM2",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2V",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2V ZWES2 ZWEM1 ZWEM2",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2V",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2V fold ZWES2 ZWEM1 ZWEM2",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Vm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Vm V3 guard 2 m ZWES24 ZWES26 ZWEM16 ZWEM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "saveD6",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD6 refs guR2Km guR2Ks guR2Kd guR2Kw guR2Ke guR2Cm guR2Cs guR2Cd guR2Cw guR2Ce guR2Fm guR2Fs guR2Fd guR2Fw guR2Fe guR2Em guR2Es guR2Ed guR2Ew guR2Ee guR2Mm guR2Ms guR2Md guR2Mw guR2Me guR2Dm guR2Ds guR2Dd guR2Dw guR2De",
+      "limit": 1300
+    },
+    {
+      "tag": "buildZWEDS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWEDS buildZWEDS",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Vs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Vs V3 guard 2 s ZWES24 ZWES26 ZWEM16 ZWEM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWED",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWED buildZWED",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Vd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Vd V3 guard 2 d ZWES24 ZWES26 ZWEM16 ZWEM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZWED2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZWED2 buildZWED2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Vw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Vw V3 guard 2 w ZWES24 ZWES26 ZWEM16 ZWEM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testR2X",
+      "npu": false,
+      "command": "bash code/v3/host11.sh testR2X ZWEDS ZWED ZWED2",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Ve",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Ve V3 guard 3 e ZWES24 ZWES26 ZWEM16 ZWEM26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofR2X",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2X ZWEDS ZWED ZWED2",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2X",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2X ZWEDS ZWED ZWED2",
+      "limit": 900
+    },
+    {
+      "tag": "foldR2X",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldR2X fold ZWEDS ZWED ZWED2",
+      "limit": 1500
+    },
+    {
+      "tag": "guR2Xm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Xm V3 guard 2 m ZWEDS4 ZWEDS6 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMG1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMG1 buildZMG1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Xs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Xs V3 guard 2 s ZWEDS4 ZWEDS6 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMV1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMV1 buildZMV1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Xd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Xd V3 guard 2 d ZWEDS4 ZWEDS6 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMD1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMD1 buildZMD1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Xw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Xw V3 guard 2 w ZWEDS4 ZWEDS6 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMX1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMX1 buildZMX1",
+      "limit": 1800
+    },
+    {
+      "tag": "guR2Xe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Xe V3 guard 3 e ZWEDS4 ZWEDS6 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "parkRole",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkRole park ZU0 ZA ZY ZAY ZM1",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZMG2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMG2 buildZMG2",
+      "limit": 1800
+    },
+    {
+      "tag": "guGLm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guGLm V3 guard 2 m ZGLO4 ZGLI4 ZGLW4 ZGLS4 ZGLO6 ZGLI6 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMV2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMV2 buildZMV2",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZMD2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMD2 buildZMD2",
+      "limit": 1800
+    },
+    {
+      "tag": "guGLs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guGLs V3 guard 2 s ZGLO4 ZGLI4 ZGLW4 ZGLS4 ZGLO6 ZGLI6 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZMX2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZMX2 buildZMX2",
+      "limit": 1800
+    },
+    {
+      "tag": "testMG",
+      "npu": false,
+      "command": "bash code/v3/host13.sh testMG ZMG1 ZMV1 ZMD1 ZMX1 ZMG2 ZMV2 ZMD2 ZMX2",
+      "limit": 2100
+    },
+    {
+      "tag": "guGLd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guGLd V3 guard 2 d ZGLO4 ZGLI4 ZGLW4 ZGLS4 ZGLO6 ZGLI6 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guGLw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guGLw V3 guard 2 w ZGLO4 ZGLI4 ZGLW4 ZGLS4 ZGLO6 ZGLI6 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "proofMG",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofMG ZMG1 ZMV1 ZMD1 ZMX1 ZMG2 ZMV2 ZMD2 ZMX2",
+      "limit": 900
+    },
+    {
+      "tag": "imgMG",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgMG ZMG1 ZMV1 ZMD1 ZMX1 ZMG2 ZMV2 ZMD2 ZMX2",
+      "limit": 900
+    },
+    {
+      "tag": "guGLe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guGLe V3 guard 3 e ZGLO4 ZGLI4 ZGLW4 ZGLS4 ZGLO6 ZGLI6 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "foldMG",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldMG fold ZMG1 ZMV1 ZMD1 ZMX1 ZMG2 ZMV2 ZMD2 ZMX2",
+      "limit": 900
+    },
+    {
+      "tag": "glAp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glAp3 V3 trace3 1 m ZGLO4 ZGLI4 ZGLI6 ZGLO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "glBp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glBp3 V3 trace3 1 m ZGLI4 ZGLO6 ZGLO4 ZGLI6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "glCp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glCp3 V3 trace3 1 m ZGLO6 ZGLI6 ZGLI4 ZGLO4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "glDp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glDp3 V3 trace3 1 m ZGLI6 ZGLO4 ZGLO6 ZGLI4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "glEp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glEp3 V3 trace3 1 m ZGLW4 ZGLS4 ZGLW6 ZGLS6 ZGLD6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "glFp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh glFp3 V3 trace3 1 m ZGLD6 ZGLS6 ZGLW6 ZGLS4 ZGLW4 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "guMGm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guMGm V3 guard 2 m ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guMGs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guMGs V3 guard 2 s ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guMGd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guMGd V3 guard 2 d ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guMGw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guMGw V3 guard 2 w ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guMGe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guMGe V3 guard 3 e ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "mgAp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mgAp3 V3 trace3 1 m ZMG16 ZMV16 ZMD16 ZMX16 ZMG26 ZMV26 ZMD26 ZMX26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "saveD7a",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD7a refs guR2Vm guR2Vs guR2Vd guR2Vw guR2Ve guR2Xm guR2Xs guR2Xd guR2Xw guR2Xe guGLm guGLs guGLd guGLw guGLe guMGm guMGs guMGd guMGw guMGe packlogs glAp3 glBp3 glCp3 glDp3 glEp3 glFp3",
+      "limit": 1500
+    },
+    {
+      "tag": "parkObsa",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkObsa park ZGLO ZGLI ZGLW ZGLS ZGLD",
+      "limit": 1200
+    },
+    {
+      "tag": "mgB2p3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh mgB2p3 V3 trace3 1 m ZMX26 ZMD26 ZMV26 ZMG26 ZMX16 ZMD16 ZMV16 ZMG16 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "saveD7",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD7 packlogs mgAp3 mgB2p3",
+      "limit": 1500
+    },
+    {
+      "tag": "parkObs",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkObs park ZMG1 ZMV1 ZMD1 ZMX1 ZMG2 ZMV2 ZMD2 ZMX2",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZFT1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFT1 buildZFT1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZFT2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFT2 buildZFT2",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZFT3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFT3 buildZFT3",
+      "limit": 1800
+    },
+    {
+      "tag": "testFT",
+      "npu": false,
+      "command": "bash code/v3/host14.sh testFT ZFT1 ZFT2 ZFT3",
+      "limit": 1800
+    },
+    {
+      "tag": "proofFT",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofFT ZFT1 ZFT2 ZFT3",
+      "limit": 900
+    },
+    {
+      "tag": "imgFT",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgFT ZFT1 ZFT2 ZFT3",
+      "limit": 900
+    },
+    {
+      "tag": "foldFT",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldFT fold ZFT1 ZFT2 ZFT3",
+      "limit": 1500
+    },
+    {
+      "tag": "guFTm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFTm V3 guard 2 m ZFT14 ZFT24 ZFT34 ZFT16 ZFT26 ZFT36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "thawHC",
+      "npu": false,
+      "command": "bash code/v3/space.sh thawHC restore ZHB",
+      "limit": 1500
+    },
+    {
+      "tag": "buildZHCL",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZHCL buildZHCL",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZHCA",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZHCA buildZHCA",
+      "limit": 1800
+    },
+    {
+      "tag": "guFTs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFTs V3 guard 2 s ZFT14 ZFT24 ZFT34 ZFT16 ZFT26 ZFT36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZHCS",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZHCS buildZHCS",
+      "limit": 1800
+    },
+    {
+      "tag": "guFTd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFTd V3 guard 2 d ZFT14 ZFT24 ZFT34 ZFT16 ZFT26 ZFT36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "testHC",
+      "npu": false,
+      "command": "bash code/v3/host6.sh testHC ZHCL ZHCA ZHCS",
+      "limit": 1800
+    },
+    {
+      "tag": "guFTw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFTw V3 guard 2 w ZFT14 ZFT24 ZFT34 ZFT16 ZFT26 ZFT36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "imgHC",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgHC ZHCL ZHCA ZHCS",
+      "limit": 900
+    },
+    {
+      "tag": "foldHC",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldHC fold ZHCL ZHCA ZHCS",
+      "limit": 1500
+    },
+    {
+      "tag": "guFTe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFTe V3 guard 3 e ZFT14 ZFT24 ZFT34 ZFT16 ZFT26 ZFT36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "saveD8",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD8 refs guFTm guFTs guFTd guFTw guFTe",
+      "limit": 1200
+    },
+    {
+      "tag": "parkFT",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkFT park ZFT1 ZFT2 ZFT3",
+      "limit": 1600
+    },
+    {
+      "tag": "guHCm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guHCm V3 guard 2 m ZHCL4 ZHCA4 ZHCS4 ZHCL6 ZHCA6 ZHCS6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guHCs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guHCs V3 guard 2 s ZHCL4 ZHCA4 ZHCS4 ZHCL6 ZHCA6 ZHCS6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guHCd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guHCd V3 guard 2 d ZHCL4 ZHCA4 ZHCS4 ZHCL6 ZHCA6 ZHCS6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guHCw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guHCw V3 guard 2 w ZHCL4 ZHCA4 ZHCS4 ZHCL6 ZHCA6 ZHCS6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guHCe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guHCe V3 guard 3 e ZHCL4 ZHCA4 ZHCS4 ZHCL6 ZHCA6 ZHCS6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "coldA",
+      "npu": true,
+      "command": "bash code/bench/compete.sh coldA V3 audit 6 m ZHB4 ZHCL4 ZHCS4 ZHCA4 ZHCA6 ZHCS6 ZHCL6 ZHB6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "coldB",
+      "npu": true,
+      "command": "bash code/bench/compete.sh coldB V3 audit 6 m ZHCS6 ZHB6 ZHCA6 ZHCL6 ZHCL4 ZHCA4 ZHB4 ZHCS4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "coldC",
+      "npu": true,
+      "command": "bash code/bench/compete.sh coldC V3 audit 6 m ZHCA4 ZHCS4 ZHCL4 ZHB4 ZHB6 ZHCL6 ZHCS6 ZHCA6 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "coldD",
+      "npu": true,
+      "command": "bash code/bench/compete.sh coldD V3 audit 6 m ZHCL6 ZHCA6 ZHB6 ZHCS6 ZHCS4 ZHB4 ZHCA4 ZHCL4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "saveD9",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD9 refs guHCm guHCs guHCd guHCw guHCe",
+      "limit": 900
+    },
+    {
+      "tag": "parkHC",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkHC park ZHB ZHCL ZHCA ZHCS",
+      "limit": 1200
+    },
+    {
+      "tag": "buildZFW1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFW1 buildZFW1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZFW2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFW2 buildZFW2",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZFW3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFW3 buildZFW3",
+      "limit": 1800
+    },
+    {
+      "tag": "testFW",
+      "npu": false,
+      "command": "bash code/v3/host15.sh testFW ZFW1 ZFW2 ZFW3",
+      "limit": 1800
+    },
+    {
+      "tag": "proofFW",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofFW ZFW1 ZFW2 ZFW3",
+      "limit": 900
+    },
+    {
+      "tag": "imgFW",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgFW ZFW1 ZFW2 ZFW3",
+      "limit": 900
+    },
+    {
+      "tag": "foldFW",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldFW fold ZFW1 ZFW2 ZFW3",
+      "limit": 1500
+    },
+    {
+      "tag": "guFWm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFWm V3 guard 2 m ZFW14 ZFW24 ZFW34 ZFW16 ZFW26 ZFW36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guFWs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFWs V3 guard 2 s ZFW14 ZFW24 ZFW34 ZFW16 ZFW26 ZFW36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guFWd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFWd V3 guard 2 d ZFW14 ZFW24 ZFW34 ZFW16 ZFW26 ZFW36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guFWw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFWw V3 guard 2 w ZFW14 ZFW24 ZFW34 ZFW16 ZFW26 ZFW36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guFWe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guFWe V3 guard 3 e ZFW14 ZFW24 ZFW34 ZFW16 ZFW26 ZFW36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "saveD10",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD10 refs guFWm guFWs guFWd guFWw guFWe",
+      "limit": 1200
+    },
+    {
+      "tag": "parkFW",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkFW park ZFW1 ZFW2 ZFW3",
+      "limit": 1600
+    },
+    {
+      "tag": "pinR2",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinR2",
+      "limit": 500
+    },
+    {
+      "tag": "i2kr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kr0 V3 verify 25 m ZKA24 ZKO4 ZKM4 ZKMO4 ZKA26 ZKO6 ZKM6 ZKMO6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2kr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kr1 V3 verify 25 m ZKMO6 ZKM6 ZKO6 ZKA26 ZKMO4 ZKM4 ZKO4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2kr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kr2 V3 verify 25 m ZKA26 ZKO6 ZKM6 ZKMO6 ZKA24 ZKO4 ZKM4 ZKMO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2kr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kr3 V3 verify 25 m ZKMO4 ZKM4 ZKO4 ZKA24 ZKMO6 ZKM6 ZKO6 ZKA26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2jr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jr0 V3 verify 25 m ZWK4 ZWO4 ZWM4 ZWMO4 ZWK6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2jr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jr1 V3 verify 25 m ZWMO6 ZWM6 ZWO6 ZWK6 ZWMO4 ZWM4 ZWO4 ZWK4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2jr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jr2 V3 verify 25 m ZWK6 ZWO6 ZWM6 ZWMO6 ZWK4 ZWO4 ZWM4 ZWMO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2jr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jr3 V3 verify 25 m ZWMO4 ZWM4 ZWO4 ZWK4 ZWMO6 ZWM6 ZWO6 ZWK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2fr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fr0 V3 verify 25 m ZKA24 ZFD14 ZFD24 ZFD34 ZKA26 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2fr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fr1 V3 verify 25 m ZFD36 ZFD26 ZFD16 ZKA26 ZFD34 ZFD24 ZFD14 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2fr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fr2 V3 verify 25 m ZFD16 ZFD26 ZFD36 ZFD14 ZFD24 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2fr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fr3 V3 verify 25 m ZFD34 ZFD24 ZFD14 ZFD36 ZFD26 ZFD16 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2cr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cr0 V3 verify 25 m ZKA24 ZKL4 ZWK4 ZWH4 ZWHL4 ZWKL4 ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2cr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cr1 V3 verify 25 m ZWKL6 ZWHL6 ZWH6 ZWK6 ZKL6 ZKA26 ZWKL4 ZWHL4 ZWH4 ZWK4 ZKL4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2cr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cr2 V3 verify 25 m ZWKL4 ZKA26 ZWK6 ZWH6 ZWHL6 ZWKL6 ZKA24 ZKL4 ZWK4 ZWH4 ZWHL4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2cr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cr3 V3 verify 25 m ZWHL4 ZWH4 ZWK4 ZKL4 ZKA24 ZWKL6 ZWHL6 ZWH6 ZWK6 ZKA26 ZWKL4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2er0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2er0 V3 verify 25 m ZKA24 ZQE4 ZWK4 ZWE4 ZKA26 ZQE6 ZWK6 ZWE6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2er1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2er1 V3 verify 25 m ZWE6 ZWK6 ZQE6 ZKA26 ZWE4 ZWK4 ZQE4 ZKA24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2er2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2er2 V3 verify 25 m ZKA26 ZQE6 ZWE6 ZQE4 ZWE4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2er3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2er3 V3 verify 25 m ZWE4 ZQE4 ZWE6 ZQE6 ZKA26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2mr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mr0 V3 verify 25 m ZWK4 ZWS14 ZWS24 ZWDS4 ZWK6 ZWS16 ZWS26 ZWDS6 ZWM16 ZWM26 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2mr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mr1 V3 verify 25 m ZWD26 ZWDM6 ZWM26 ZWM16 ZWDS6 ZWS26 ZWS16 ZWK6 ZWDS4 ZWS24 ZWS14 ZWK4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2mr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mr2 V3 verify 25 m ZWS16 ZWS26 ZWM16 ZWM26 ZWDM6 ZWD26 ZWK4 ZWS14 ZWS24 ZWDS4 ZWK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2mr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mr3 V3 verify 25 m ZWK6 ZWDS4 ZWS24 ZWS14 ZWK4 ZWD26 ZWDM6 ZWM26 ZWM16 ZWS26 ZWS16 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2dr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dr0 V3 verify 25 m ZWE4 ZWES24 ZWEDS4 ZWE6 ZWES26 ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2dr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dr1 V3 verify 25 m ZWED26 ZWED6 ZWEM26 ZWEM16 ZWEDS6 ZWES26 ZWE6 ZWEDS4 ZWES24 ZWE4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2dr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dr2 V3 verify 25 m ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26 ZWE4 ZWES24 ZWEDS4 ZWE6 ZWES26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2dr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dr3 V3 verify 25 m ZWES26 ZWE6 ZWEDS4 ZWES24 ZWE4 ZWED26 ZWED6 ZWEM26 ZWEM16 ZWEDS6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2xr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2xr0 V3 verify 25 m ZWM16 ZWEM16 ZWDM6 ZWED6 ZWM26 ZWEM26 ZWD26 ZWED26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2xr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2xr1 V3 verify 25 m ZWED26 ZWD26 ZWEM26 ZWM26 ZWED6 ZWDM6 ZWEM16 ZWM16 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2xr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2xr2 V3 verify 25 m ZWEM26 ZWD26 ZWED26 ZWEM16 ZWDM6 ZWM26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2xr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2xr3 V3 verify 25 m ZWM26 ZWDM6 ZWEM16 ZWED26 ZWD26 ZWEM26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2zr0",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2zr0 V3 verify 25 m ZKA26 ZKO6 ZKM6 ZKMO6 ZWK6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2zr1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2zr1 V3 verify 25 m ZWMO6 ZWM6 ZWO6 ZWK6 ZKMO6 ZKM6 ZKO6 ZKA26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2zr2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2zr2 V3 verify 25 m ZWK6 ZWO6 ZWM6 ZWMO6 ZKA26 ZKO6 ZKM6 ZKMO6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2zr3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2zr3 V3 verify 25 m ZKMO6 ZKM6 ZKO6 ZKA26 ZWMO6 ZWM6 ZWO6 ZWK6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2fp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fp1 V3 trace1 1 m ZKA24 ZFD14 ZFD24 ZFD34 ZKA26 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2fp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fp2 V3 trace2 1 m ZKA24 ZFD14 ZFD24 ZFD34 ZKA26 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2fp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2fp3 V3 trace3 1 m ZKA24 ZFD14 ZFD24 ZFD34 ZKA26 ZFD16 ZFD26 ZFD36 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t1",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t1 packlogs i2fp1 i2fp2 i2fp3",
+      "limit": 950
+    },
+    {
+      "tag": "i2kp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kp1 V3 trace1 1 m ZKA24 ZKMO4 ZKA26 ZKO6 ZKM6 ZKMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2kp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kp2 V3 trace2 1 m ZKA24 ZKMO4 ZKA26 ZKO6 ZKM6 ZKMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2kp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2kp3 V3 trace3 1 m ZKA24 ZKMO4 ZKA26 ZKO6 ZKM6 ZKMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t2",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t2 packlogs i2kp1 i2kp2 i2kp3",
+      "limit": 950
+    },
+    {
+      "tag": "i2jp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jp1 V3 trace1 1 m ZWK4 ZWMO4 ZWK6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2jp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jp2 V3 trace2 1 m ZWK4 ZWMO4 ZWK6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2jp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2jp3 V3 trace3 1 m ZWK4 ZWMO4 ZWK6 ZWO6 ZWM6 ZWMO6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t3",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t3 packlogs i2jp1 i2jp2 i2jp3",
+      "limit": 950
+    },
+    {
+      "tag": "i2cau",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cau V3 audit 5 m ZKA24 ZKL4 ZWK4 ZWH4 ZWHL4 ZWKL4 ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "i2cp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cp1 V3 trace1 1 m ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2cp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cp2 V3 trace2 1 m ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2cp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2cp3 V3 trace3 1 m ZKA26 ZKL6 ZWK6 ZWH6 ZWHL6 ZWKL6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t4",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t4 packlogs i2cp1 i2cp2 i2cp3",
+      "limit": 950
+    },
+    {
+      "tag": "i2ep1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2ep1 V3 trace1 1 m ZKA24 ZQE4 ZKA26 ZQE6 ZWK6 ZWE6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2ep2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2ep2 V3 trace2 1 m ZKA24 ZQE4 ZKA26 ZQE6 ZWK6 ZWE6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2ep3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2ep3 V3 trace3 1 m ZKA24 ZQE4 ZKA26 ZQE6 ZWK6 ZWE6 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t5",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t5 packlogs i2ep1 i2ep2 i2ep3",
+      "limit": 950
+    },
+    {
+      "tag": "i2mp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mp1 V3 trace1 1 m ZWK4 ZWS24 ZWDS4 ZWK6 ZWS16 ZWS26 ZWDS6 ZWM16 ZWM26 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2mp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mp2 V3 trace2 1 m ZWK4 ZWS24 ZWDS4 ZWK6 ZWS16 ZWS26 ZWDS6 ZWM16 ZWM26 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2mp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2mp3 V3 trace3 1 m ZWK4 ZWS24 ZWDS4 ZWK6 ZWS16 ZWS26 ZWDS6 ZWM16 ZWM26 ZWDM6 ZWD26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t6",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t6 packlogs i2mp1 i2mp2 i2mp3",
+      "limit": 950
+    },
+    {
+      "tag": "i2dp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dp1 V3 trace1 1 m ZWE4 ZWEDS4 ZWE6 ZWES26 ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2dp2",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dp2 V3 trace2 1 m ZWE4 ZWEDS4 ZWE6 ZWES26 ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "i2dp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh i2dp3 V3 trace3 1 m ZWE4 ZWEDS4 ZWE6 ZWES26 ZWEDS6 ZWEM16 ZWEM26 ZWED6 ZWED26 $TASK_DEVICE",
+      "limit": 1800
+    },
+    {
+      "tag": "save2t7",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t7 packlogs i2dp1 i2dp2 i2dp3",
+      "limit": 950
+    },
+    {
+      "tag": "parkR2",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkR2 park ZKL ZWH ZWHL ZWKL ZFD1 ZWS1 ZWDS ZWDM ZWD2 ZWEDS ZWED ZWED2",
+      "limit": 1650
+    },
+    {
+      "tag": "buildZIC0",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZIC0 buildZIC0",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZIC1",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZIC1 buildZIC1",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZIC2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZIC2 buildZIC2",
+      "limit": 1800
+    },
+    {
+      "tag": "buildZIC3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZIC3 buildZIC3",
+      "limit": 1800
+    },
+    {
+      "tag": "testIC",
+      "npu": false,
+      "command": "bash code/v3/host16.sh testIC ZIC0 ZIC1 ZIC2 ZIC3",
+      "limit": 1800
+    },
+    {
+      "tag": "proofIC",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofIC ZIC0 ZIC1 ZIC2 ZIC3",
+      "limit": 900
+    },
+    {
+      "tag": "imgIC",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgIC ZIC0 ZIC1 ZIC2 ZIC3",
+      "limit": 900
+    },
+    {
+      "tag": "foldIC",
+      "npu": false,
+      "command": "bash code/v3/space.sh foldIC fold ZIC0 ZIC1 ZIC2 ZIC3",
+      "limit": 1500
+    },
+    {
+      "tag": "guICm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guICm V3 guard 2 m ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guICs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guICs V3 guard 2 s ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guICd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guICd V3 guard 2 d ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guICw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guICw V3 guard 2 w ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guICe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guICe V3 guard 3 e ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "icAp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh icAp3 V3 trace3 1 m ZIC04 ZIC14 ZIC24 ZIC34 ZIC06 ZIC16 ZIC26 ZIC36 $TASK_DEVICE",
+      "limit": 1700
+    },
+    {
+      "tag": "icBp3",
+      "npu": true,
+      "command": "bash code/bench/compete.sh icBp3 V3 trace3 1 m ZIC36 ZIC26 ZIC16 ZIC06 ZIC34 ZIC24 ZIC14 ZIC04 $TASK_DEVICE",
+      "limit": 1700
+    },
+    {
+      "tag": "saveD11",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh saveD11 refs guICm guICs guICd guICw guICe",
+      "limit": 950
+    },
+    {
+      "tag": "save2t8",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t8 packlogs icAp3 icBp3",
+      "limit": 950
+    },
+    {
+      "tag": "parkIC",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkIC park ZIC0 ZIC1 ZIC2 ZIC3",
+      "limit": 1650
+    },
+    {
+      "tag": "resAp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh resAp1 V3 trace1 1 m ZKA26 ZKM6 ZKMO6 ZKO6 ZWM6 ZWO6 ZWK6 ZWMO6 $TASK_DEVICE",
+      "limit": 1650
+    },
+    {
+      "tag": "resBp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh resBp1 V3 trace1 1 m ZWO6 ZWMO6 ZWM6 ZWK6 ZKM6 ZKO6 ZKA26 ZKMO6 $TASK_DEVICE",
+      "limit": 1650
+    },
+    {
+      "tag": "resCp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh resCp1 V3 trace1 1 m ZKO6 ZKMO6 ZKM6 ZKA26 ZWMO6 ZWK6 ZWO6 ZWM6 $TASK_DEVICE",
+      "limit": 1650
+    },
+    {
+      "tag": "resDp1",
+      "npu": true,
+      "command": "bash code/bench/compete.sh resDp1 V3 trace1 1 m ZWK6 ZWM6 ZWMO6 ZWO6 ZKMO6 ZKA26 ZKO6 ZKM6 $TASK_DEVICE",
+      "limit": 1650
+    },
+    {
+      "tag": "save2t9",
+      "npu": false,
+      "command": "bash code/v3/save_space.sh save2t9 packlogs resAp1 resBp1 resCp1 resDp1",
+      "limit": 950
+    },
+    {
+      "tag": "parkR2K",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkR2K park ZKM ZKMO ZWM ZWMO",
+      "limit": 1650
+    },
+    {
+      "tag": "parkOlder",
+      "npu": false,
+      "command": "bash code/v3/space.sh parkOlder park ZFD2 ZFD3 ZKA2 ZKO ZQE ZWE ZWEM1 ZWEM2 ZWES2 ZWK ZWM1 ZWM2 ZWO ZWS2",
+      "limit": 1900
+    },
+    {
+      "tag": "thawBest",
+      "npu": false,
+      "command": "bash code/v3/space.sh thawBest restore ZFD3 ZKO O R",
+      "limit": 1500
+    },
+    {
+      "tag": "pinFormal",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinFormal",
+      "limit": 500
+    },
+    {
+      "tag": "finalr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr0 V3 verify 105 m ZFD34 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr1 V3 verify 105 m ZFD36 F4 ZFD34 F6 D6 C4 D4 C6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr2 V3 verify 105 m F4 F6 ZFD36 C4 ZFD34 C6 D6 D4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr3 V3 verify 105 m F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr4 V3 verify 105 m C4 C6 F6 D4 F4 D6 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr5 V3 verify 105 m C6 D4 C4 D6 F6 ZFD34 F4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr6",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr6 V3 verify 105 m D4 D6 C6 ZFD34 C4 ZFD36 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr7",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr7 V3 verify 105 m D6 ZFD34 D4 ZFD36 C6 F4 C4 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr0b",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr0b V3 verify 105 m ZFD34 ZFD36 ZW26 F4 ZW24 F6 ZKO4 C4 O4 C6 D6 D4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr1 V3 verify 105 m ZFD36 F4 ZFD34 F6 ZW26 C4 ZW24 C6 ZKO4 D4 O4 D6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr2 V3 verify 105 m F4 F6 ZFD36 C4 ZFD34 C6 ZW26 D4 ZW24 D6 ZKO4 O4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr3 V3 verify 105 m F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 ZW26 O4 ZW24 ZKO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr4 V3 verify 105 m C4 C6 F6 D4 F4 D6 ZFD36 O4 ZFD34 ZKO4 ZW26 ZW24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr5 V3 verify 105 m C6 D4 C4 D6 F6 O4 F4 ZKO4 ZFD36 ZW24 ZFD34 ZW26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr6",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr6 V3 verify 105 m D4 D6 C6 O4 C4 ZKO4 F6 ZW24 F4 ZW26 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr7",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr7 V3 verify 105 m D6 O4 D4 ZKO4 C6 ZW24 C4 ZW26 F6 ZFD34 F4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr8",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr8 V3 verify 105 m O4 ZKO4 D6 ZW24 D4 ZW26 C6 ZFD34 C4 ZFD36 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr9",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr9 V3 verify 105 m ZKO4 ZW24 O4 ZW26 D6 ZFD34 D4 ZFD36 C6 F4 C4 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr10",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr10 V3 verify 105 m ZW24 ZW26 ZKO4 ZFD34 O4 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr11",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr11 V3 verify 105 m ZW26 ZFD34 ZW24 ZFD36 ZKO4 F4 O4 F6 D6 C4 D4 C6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "pinValidation",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinValidation",
+      "limit": 500
+    },
+    {
+      "tag": "upstreamr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr0 V3 verify 105 m O4 R5 ZFD36 R4 ZFD34 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "upstreamr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr1 V3 verify 105 m R5 R4 O4 F4 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "upstreamr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr2 V3 verify 105 m R4 F4 R5 ZFD34 O4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "upstreamr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr3 V3 verify 105 m F4 ZFD34 R4 ZFD36 R5 O4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "upstreamr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr4 V3 verify 105 m ZFD34 ZFD36 F4 O4 R4 R5 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "upstreamr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh upstreamr5 V3 verify 105 m ZFD36 O4 ZFD34 R5 F4 R4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater0 V3 verify 105 m F4 F6 ZKO6 ZFD34 ZKO4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater1 V3 verify 105 m F6 ZFD34 F4 ZFD36 ZKO6 ZKO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater2 V3 verify 105 m ZFD34 ZFD36 F6 ZKO4 F4 ZKO6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater3 V3 verify 105 m ZFD36 ZKO4 ZFD34 ZKO6 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater4 V3 verify 105 m ZKO4 ZKO6 ZFD36 F4 ZFD34 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "separater5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh separater5 V3 verify 105 m ZKO6 F4 ZKO4 F6 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr0 V3 verify 65 s ZFD34 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr1 V3 verify 65 s ZFD36 F4 ZFD34 F6 D6 C4 D4 C6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr2 V3 verify 65 s F4 F6 ZFD36 C4 ZFD34 C6 D6 D4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr3 V3 verify 65 s F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr4 V3 verify 65 s C4 C6 F6 D4 F4 D6 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr5 V3 verify 65 s C6 D4 C4 D6 F6 ZFD34 F4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr6",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr6 V3 verify 65 s D4 D6 C6 ZFD34 C4 ZFD36 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crosssr7",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crosssr7 V3 verify 65 s D6 ZFD34 D4 ZFD36 C6 F4 C4 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr0 V3 verify 65 s ZW24 ZW26 ZFD36 ZKO4 F4 O4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr1 V3 verify 65 s ZW26 ZKO4 ZW24 O4 ZFD36 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr2 V3 verify 65 s ZKO4 O4 ZW26 F4 ZW24 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr3 V3 verify 65 s O4 F4 ZKO4 ZFD36 ZW26 ZW24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr4 V3 verify 65 s F4 ZFD36 O4 ZW24 ZKO4 ZW26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "transfersr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh transfersr5 V3 verify 65 s ZFD36 ZW24 F4 ZW26 O4 ZKO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "crossdr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh crossdr0 V3 verify 65 d ZFD34 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "replayReport",
+      "npu": false,
+      "limit": 1800,
+      "command": "bash code/v3/score_replay.sh replayReport all"
+    }
+  ],
+  "confirmatory": [
+    {
+      "tag": "v3buildC",
+      "npu": false,
+      "command": "bash code/bench/build.sh C v3buildC",
+      "limit": 1200
+    },
+    {
+      "tag": "v3buildF",
+      "npu": false,
+      "command": "bash code/bench/build.sh F v3buildF",
+      "limit": 1200
+    },
+    {
+      "tag": "v3buildD",
+      "npu": false,
+      "command": "bash code/bench/build.sh D2 v3buildD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3inputs",
+      "npu": false,
+      "command": "bash code/bench/inputs.sh v3inputs",
+      "limit": 2400
+    },
+    {
+      "tag": "v3utD",
+      "npu": false,
+      "command": "bash code/bench/host.sh D2 v3utD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3pre",
+      "npu": false,
+      "command": "bash code/bench/preflight.sh D2 v3pre v3utD",
+      "limit": 1200
+    },
+    {
+      "tag": "v3gm",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gm D2 gold 2 m C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gs",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gs D2 gold 1 s C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gd",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gd D2 gold 1 d C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3gw",
+      "npu": true,
+      "command": "bash code/bench/run.sh v3gw D2 gold 1 w C4 F4 D4 C6 F6 D6 $TASK_DEVICE",
+      "limit": 900
+    },
+    {
+      "tag": "v3valid",
+      "npu": false,
+      "command": "bash code/bench/approve.sh v3valid v3gm v3gs v3gd v3gw",
+      "limit": 1200
+    },
+    {
+      "tag": "buildO",
+      "npu": false,
+      "command": "bash code/native/build.sh O buildO",
+      "limit": 1800
+    },
+    {
+      "tag": "snapIMG",
+      "npu": false,
+      "command": "bash code/bench/images.sh snapIMG C F D2 O",
+      "limit": 900
+    },
+    {
+      "tag": "extraE",
+      "npu": false,
+      "command": "bash code/bench/stress.sh extraE",
+      "limit": 1500
+    },
+    {
+      "tag": "q0e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0e V3 guard 3 e C4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0m V3 guard 2 m C4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q1m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q1m V3 guard 2 m F4 F6 C6 D4 D6 O4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q1e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q1e V3 guard 3 e F4 F6 C6 D4 D6 O4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0s",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0s V3 guard 2 s C4 F4 F6 C6 D4 D6 O4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0d",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0d V3 guard 2 d C4 F4 F6 C6 D4 D6 O4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "q0w",
+      "npu": true,
+      "command": "bash code/bench/compete.sh q0w V3 guard 2 w C4 F4 F6 C6 D4 D6 O4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZW2",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZW2 buildZW2",
+      "limit": 1800
+    },
+    {
+      "tag": "testU0",
+      "npu": false,
+      "command": "bash code/v3/host2.sh testU0 ZW2",
+      "limit": 1000
+    },
+    {
+      "tag": "imgU0",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgU0 ZW2",
+      "limit": 900
+    },
+    {
+      "tag": "buildZKO",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZKO buildZKO",
+      "limit": 1800
+    },
+    {
+      "tag": "testK2",
+      "npu": false,
+      "command": "bash code/v3/host3.sh testK2 ZKO",
+      "limit": 1600
+    },
+    {
+      "tag": "proofK2",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofK2 ZKO",
+      "limit": 900
+    },
+    {
+      "tag": "imgK2",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgK2 ZKO",
+      "limit": 900
+    },
+    {
+      "tag": "aqum",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqum V3 guard 2 m ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aqus",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqus V3 guard 2 s ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aqud",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aqud V3 guard 2 d ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aquw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aquw V3 guard 2 w ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "aque",
+      "npu": true,
+      "command": "bash code/bench/compete.sh aque V3 guard 3 e ZW26 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2m",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2m V3 guard 2 m ZKO4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2s",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2s V3 guard 2 s ZKO4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2d",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2d V3 guard 2 d ZKO4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2w",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2w V3 guard 2 w ZKO4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "ak2e",
+      "npu": true,
+      "command": "bash code/bench/compete.sh ak2e V3 guard 3 e ZKO4 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xm V3 guard 2 m ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xs V3 guard 2 s ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xd V3 guard 2 d ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xw V3 guard 2 w ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR1Xe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR1Xe V3 guard 3 e ZW24 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "buildZFD3",
+      "npu": false,
+      "command": "bash code/v3/build_fit.sh ZFD3 buildZFD3",
+      "limit": 1800
+    },
+    {
+      "tag": "testR2F",
+      "npu": false,
+      "command": "bash code/v3/host9.sh testR2F ZFD3",
+      "limit": 1800
+    },
+    {
+      "tag": "proofR2F",
+      "npu": false,
+      "command": "bash code/v3/pipe_guard.sh proofR2F ZFD3",
+      "limit": 900
+    },
+    {
+      "tag": "imgR2F",
+      "npu": false,
+      "command": "bash code/bench/images.sh imgR2F ZFD3",
+      "limit": 900
+    },
+    {
+      "tag": "guR2Fm",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fm V3 guard 2 m ZFD34 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Fs",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fs V3 guard 2 s ZFD34 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Fd",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fd V3 guard 2 d ZFD34 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Fw",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fw V3 guard 2 w ZFD34 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "guR2Fe",
+      "npu": true,
+      "command": "bash code/bench/compete.sh guR2Fe V3 guard 3 e ZFD34 ZFD36 $TASK_DEVICE",
+      "limit": 2100
+    },
+    {
+      "tag": "pinFormal",
+      "npu": false,
+      "command": "bash code/v3/prior.sh pinFormal",
+      "limit": 500
+    },
+    {
+      "tag": "finalr0",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr0 V3 verify 105 m ZFD34 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr1 V3 verify 105 m ZFD36 F4 ZFD34 F6 D6 C4 D4 C6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr2 V3 verify 105 m F4 F6 ZFD36 C4 ZFD34 C6 D6 D4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr3 V3 verify 105 m F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr4 V3 verify 105 m C4 C6 F6 D4 F4 D6 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr5 V3 verify 105 m C6 D4 C4 D6 F6 ZFD34 F4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr6",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr6 V3 verify 105 m D4 D6 C6 ZFD34 C4 ZFD36 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "finalr7",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh finalr7 V3 verify 105 m D6 ZFD34 D4 ZFD36 C6 F4 C4 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr0b",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr0b V3 verify 105 m ZFD34 ZFD36 ZW26 F4 ZW24 F6 ZKO4 C4 O4 C6 D6 D4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr1",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr1 V3 verify 105 m ZFD36 F4 ZFD34 F6 ZW26 C4 ZW24 C6 ZKO4 D4 O4 D6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr2",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr2 V3 verify 105 m F4 F6 ZFD36 C4 ZFD34 C6 ZW26 D4 ZW24 D6 ZKO4 O4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr3",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr3 V3 verify 105 m F6 C4 F4 C6 ZFD36 D4 ZFD34 D6 ZW26 O4 ZW24 ZKO4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr4",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr4 V3 verify 105 m C4 C6 F6 D4 F4 D6 ZFD36 O4 ZFD34 ZKO4 ZW26 ZW24 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr5",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr5 V3 verify 105 m C6 D4 C4 D6 F6 O4 F4 ZKO4 ZFD36 ZW24 ZFD34 ZW26 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr6",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr6 V3 verify 105 m D4 D6 C6 O4 C4 ZKO4 F6 ZW24 F4 ZW26 ZFD36 ZFD34 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr7",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr7 V3 verify 105 m D6 O4 D4 ZKO4 C6 ZW24 C4 ZW26 F6 ZFD34 F4 ZFD36 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr8",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr8 V3 verify 105 m O4 ZKO4 D6 ZW24 D4 ZW26 C6 ZFD34 C4 ZFD36 F6 F4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr9",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr9 V3 verify 105 m ZKO4 ZW24 O4 ZW26 D6 ZFD34 D4 ZFD36 C6 F4 C4 F6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr10",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr10 V3 verify 105 m ZW24 ZW26 ZKO4 ZFD34 O4 ZFD36 D6 F4 D4 F6 C6 C4 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "directr11",
+      "npu": true,
+      "command": "bash code/bench/confirmed.sh directr11 V3 verify 105 m ZW26 ZFD34 ZW24 ZFD36 ZKO4 F4 O4 F6 D6 C4 D4 C6 $TASK_DEVICE",
+      "limit": 1500
+    },
+    {
+      "tag": "replayReport",
+      "npu": false,
+      "limit": 1800,
+      "command": "bash code/v3/score_replay.sh replayReport formal"
+    }
+  ],
+  "omitted": [
+    {
+      "tag": "exhistory_meta",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhistory_l1",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhistory_l2",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhistory_l3",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhistory_drv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhistory_bf",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbkm",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbkp",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbkbf",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbkdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "bridge0",
+      "kind": "failure"
+    },
+    {
+      "tag": "exwarmbm",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwarmbd",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphdata",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphsamp",
+      "kind": "evidence"
+    },
+    {
+      "tag": "checkG1",
+      "kind": "failure"
+    },
+    {
+      "tag": "checkDec",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exup0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exup0sam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "prepIMG",
+      "kind": "failure"
+    },
+    {
+      "tag": "eximg0",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqualbasedat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqualbasesam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "testZFX",
+      "kind": "failure"
+    },
+    {
+      "tag": "testZFXb",
+      "kind": "failure"
+    },
+    {
+      "tag": "testZFXc",
+      "kind": "failure"
+    },
+    {
+      "tag": "exfxqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfxqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfx0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfxtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfxtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrtqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrtqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrt0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrt1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrttdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrttdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbbqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbbqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbb0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "viewtest",
+      "kind": "failure"
+    },
+    {
+      "tag": "exbb1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbbprobedat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbbprobedrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "extopqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "extopqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmpqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmpqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "extop0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmp0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "extop1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmp1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmptdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmptdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmtqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmtqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmt0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeA",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeB",
+      "kind": "evidence"
+    },
+    {
+      "tag": "relayMt",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmt1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareB",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeM",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareM",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanMt",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareA",
+      "kind": "evidence"
+    },
+    {
+      "tag": "geoA",
+      "kind": "failure"
+    },
+    {
+      "tag": "mapA",
+      "kind": "failure"
+    },
+    {
+      "tag": "openZB",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareHB",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwarmupMdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmttdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmttdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkgqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkgqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkg0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "relayB",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtracedat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtracedrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmdqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmdqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkg1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanK",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeQ",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareK2",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeK",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwuqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwuqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkgtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkgtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkwtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkwtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp3dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "excdqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "excdqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "excdadat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "excdadrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwutdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwutdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwu0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwu1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareQ2",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanU",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp4dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exayqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exayqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkoqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkoqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exay0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exay1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exko0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exko1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exaytdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exaytdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkotdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exkotdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exaztdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exaztdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqbasequaldat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqbasequalsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqbasetdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqbasetdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "testR1C",
+      "kind": "failure"
+    },
+    {
+      "tag": "exqprepqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqprepqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqpreptdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqpreptdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtailqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtailqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtailtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqtailtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqcutqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqcutqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqcuttdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exqcuttdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwarmupWdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwarmupKdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exwarmupYdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1hqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1hqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1cqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1cqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1wqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1wqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1mqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1mqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR1",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1qqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1qqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp6dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanAY",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp5dat",
+      "kind": "failure"
+    },
+    {
+      "tag": "exsp5bdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1g0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1g1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1h0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1h1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1c0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1c1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "i1wr0",
+      "kind": "failure"
+    },
+    {
+      "tag": "exr1xqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr1xqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1w0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1w1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1m0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1m1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1gtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1gtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1htdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1htdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1ctdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1ctdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1wtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1wtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1mtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1mtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1qtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi1qtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphtrdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exphtrdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "testLM",
+      "kind": "failure"
+    },
+    {
+      "tag": "exlmqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exlmqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exlmtrdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exlmtrdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanR1",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeR1",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp7dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2K",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2C",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2kqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2kqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2F",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2cqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2cqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeSp",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2E",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp8dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2fqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2fqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2M",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2equaldat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2equalsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2D",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareGL",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2mqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2mqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2V",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2dqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2dqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareR2X",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp9dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2vqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2vqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeRole",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp97dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2xqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2xqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareMG",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exglqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exglqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exgltrdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exgltrdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmgqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmgqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "mgBp3",
+      "kind": "failure"
+    },
+    {
+      "tag": "cleanR2a",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeObsa",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp9qdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanR2b",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exbadmg",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmgtrdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exmgtrdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeObs",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp10dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareFT",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareHC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exftqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exftqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeFT",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp11dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhcqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhcqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exhctdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeHC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp12dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanR2c",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareFW",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfwqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfwqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeFW",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp13dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exr2pindat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2k0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2k1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2j0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2j1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2f0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2f1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2c0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2c1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2e0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2e1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2m0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2m1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2d0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2d1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2x0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2x1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2z0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2z1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ftdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ftdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ktdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ktdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t2dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2jtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2jtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t3dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ctdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2ctdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t4dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2etdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2etdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t5dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2mtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2mtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t6dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2dtdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exi2dtdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp2t7dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanR2d",
+      "kind": "evidence"
+    },
+    {
+      "tag": "elfBefore",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeR2",
+      "kind": "evidence"
+    },
+    {
+      "tag": "census2",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp14dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shareIC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exicqualdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exicqualsam",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exictrdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exictrdrv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeIC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp15dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrt2dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exrt2drv",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeR2K",
+      "kind": "evidence"
+    },
+    {
+      "tag": "elfIC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exsp16dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "cleanIC",
+      "kind": "evidence"
+    },
+    {
+      "tag": "freezeOlder",
+      "kind": "evidence"
+    },
+    {
+      "tag": "storeFirst",
+      "kind": "evidence"
+    },
+    {
+      "tag": "storeAll",
+      "kind": "evidence"
+    },
+    {
+      "tag": "checkCold",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exstorbdat",
+      "kind": "failure"
+    },
+    {
+      "tag": "exstorbxdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "gatesBest",
+      "kind": "evidence"
+    },
+    {
+      "tag": "expBestdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfinalp0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exfinalp1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "directr0",
+      "kind": "failure"
+    },
+    {
+      "tag": "auditSpace34",
+      "kind": "evidence"
+    },
+    {
+      "tag": "tmpSpace34",
+      "kind": "evidence"
+    },
+    {
+      "tag": "shelfH34",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exdirectp0dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exdirectp1dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exdirectp2dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exdirectp3dat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "expValidatedat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exvupstreamdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exvseparatedat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exvcrosssAdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exvcrosssBdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exvtransfersdat",
+      "kind": "evidence"
+    },
+    {
+      "tag": "exearlyDdat",
+      "kind": "evidence"
+    }
+  ]
+}

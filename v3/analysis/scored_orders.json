@@ -1,0 +1,4733 @@
+[
+  {
+    "id": "fx",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "F4",
+      "ZFX4",
+      "F6",
+      "ZFX6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "F4",
+        "ZFX4"
+      ],
+      [
+        "F6",
+        "ZFX6"
+      ],
+      [
+        "ZFX4",
+        "ZFX6"
+      ]
+    ],
+    "factors": [],
+    "note": "Bfix vs incumbent widths",
+    "rows": [
+      {
+        "tag": "fxr0",
+        "order": [
+          "F4",
+          "ZFX4",
+          "F6",
+          "ZFX6"
+        ]
+      },
+      {
+        "tag": "fxr1",
+        "order": [
+          "ZFX6",
+          "F6",
+          "ZFX4",
+          "F4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rt",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZFX4",
+      "ZRT4",
+      "ZTP4",
+      "ZFX6",
+      "ZRT6",
+      "ZTP6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZFX4",
+        "ZRT4"
+      ],
+      [
+        "ZRT4",
+        "ZTP4"
+      ],
+      [
+        "ZFX6",
+        "ZRT6"
+      ],
+      [
+        "ZRT6",
+        "ZTP6"
+      ],
+      [
+        "ZFX4",
+        "ZTP4"
+      ],
+      [
+        "ZFX6",
+        "ZTP6"
+      ],
+      [
+        "ZRT4",
+        "ZRT6"
+      ],
+      [
+        "ZTP4",
+        "ZTP6"
+      ]
+    ],
+    "factors": [],
+    "note": "Interval claim followed by immutable topology reuse, per width",
+    "rows": [
+      {
+        "tag": "rtr0",
+        "order": [
+          "ZFX4",
+          "ZRT4",
+          "ZTP4",
+          "ZFX6",
+          "ZRT6",
+          "ZTP6"
+        ]
+      },
+      {
+        "tag": "rtr1",
+        "order": [
+          "ZTP6",
+          "ZRT6",
+          "ZFX6",
+          "ZTP4",
+          "ZRT4",
+          "ZFX4"
+        ]
+      },
+      {
+        "tag": "rtr2",
+        "order": [
+          "ZFX6",
+          "ZRT6",
+          "ZTP6",
+          "ZRT4",
+          "ZTP4"
+        ]
+      },
+      {
+        "tag": "rtr3",
+        "order": [
+          "ZTP4",
+          "ZRT4",
+          "ZTP6",
+          "ZRT6",
+          "ZFX6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bb",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "F4",
+      "ZTP4",
+      "ZB4",
+      "ZIS4",
+      "F6",
+      "ZTP6",
+      "ZB6",
+      "ZIS6",
+      "ZLG6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "F4",
+        "ZB4"
+      ],
+      [
+        "F6",
+        "ZB6"
+      ],
+      [
+        "F4",
+        "ZB6"
+      ],
+      [
+        "ZTP4",
+        "ZB4"
+      ],
+      [
+        "ZTP6",
+        "ZB6"
+      ],
+      [
+        "ZB4",
+        "ZB6"
+      ],
+      [
+        "ZB4",
+        "ZIS4"
+      ],
+      [
+        "ZB6",
+        "ZIS6"
+      ],
+      [
+        "ZLG6",
+        "ZB6"
+      ]
+    ],
+    "factors": [],
+    "note": "Separate the DSO archive, spacing, legacy and owner-pinned placement",
+    "rows": [
+      {
+        "tag": "bbr0",
+        "order": [
+          "F4",
+          "ZTP4",
+          "ZB4",
+          "ZIS4",
+          "F6",
+          "ZTP6",
+          "ZB6",
+          "ZIS6",
+          "ZLG6"
+        ]
+      },
+      {
+        "tag": "bbr1",
+        "order": [
+          "ZLG6",
+          "ZIS6",
+          "ZB6",
+          "ZTP6",
+          "F6",
+          "ZIS4",
+          "ZB4",
+          "ZTP4",
+          "F4"
+        ]
+      },
+      {
+        "tag": "bbr2",
+        "order": [
+          "ZB4",
+          "ZIS4",
+          "F4",
+          "ZTP4"
+        ]
+      },
+      {
+        "tag": "bbr3",
+        "order": [
+          "ZTP4",
+          "F4",
+          "ZIS4",
+          "ZB4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mp",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZB4",
+      "ZP04",
+      "ZMH4",
+      "ZMS4",
+      "ZB6",
+      "ZP06",
+      "ZMH6",
+      "ZMS6",
+      "ZM16",
+      "ZM26"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZB4",
+        "ZP04"
+      ],
+      [
+        "ZB6",
+        "ZP06"
+      ],
+      [
+        "ZP04",
+        "ZMH4"
+      ],
+      [
+        "ZMH4",
+        "ZMS4"
+      ],
+      [
+        "ZP06",
+        "ZMH6"
+      ],
+      [
+        "ZMH6",
+        "ZMS6"
+      ],
+      [
+        "ZMS6",
+        "ZM16"
+      ],
+      [
+        "ZM16",
+        "ZM26"
+      ],
+      [
+        "ZP06",
+        "ZM16"
+      ],
+      [
+        "ZP06",
+        "ZM26"
+      ],
+      [
+        "ZMS4",
+        "ZMS6"
+      ],
+      [
+        "ZMS4",
+        "ZM16"
+      ],
+      [
+        "ZMS4",
+        "ZM26"
+      ]
+    ],
+    "factors": [],
+    "note": "Materialization controls in the fixed 3S topology, held order, batch, dedication, credit",
+    "rows": [
+      {
+        "tag": "mpr0",
+        "order": [
+          "ZB4",
+          "ZP04",
+          "ZMH4",
+          "ZMS4",
+          "ZB6",
+          "ZP06",
+          "ZMH6",
+          "ZMS6",
+          "ZM16",
+          "ZM26"
+        ]
+      },
+      {
+        "tag": "mpr1",
+        "order": [
+          "ZM26",
+          "ZM16",
+          "ZMS6",
+          "ZMH6",
+          "ZP06",
+          "ZB6",
+          "ZMS4",
+          "ZMH4",
+          "ZP04",
+          "ZB4"
+        ]
+      },
+      {
+        "tag": "mpr2",
+        "order": [
+          "ZMH6",
+          "ZMS6",
+          "ZM16",
+          "ZM26",
+          "ZB4",
+          "ZP04",
+          "ZMH4",
+          "ZMS4"
+        ]
+      },
+      {
+        "tag": "mpr3",
+        "order": [
+          "ZMS4",
+          "ZMH4",
+          "ZP04",
+          "ZB4",
+          "ZM26",
+          "ZM16",
+          "ZMS6",
+          "ZMH6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mt",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZP06",
+      "ZTI6",
+      "ZT16",
+      "ZT26",
+      "ZM16",
+      "ZX16",
+      "ZM26",
+      "ZX26",
+      "ZXI6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZP06",
+        "ZTI6"
+      ],
+      [
+        "ZP06",
+        "ZT16"
+      ],
+      [
+        "ZP06",
+        "ZT26"
+      ],
+      [
+        "ZM16",
+        "ZX16"
+      ],
+      [
+        "ZT16",
+        "ZX16"
+      ],
+      [
+        "ZP06",
+        "ZX16"
+      ],
+      [
+        "ZM26",
+        "ZX26"
+      ],
+      [
+        "ZT26",
+        "ZX26"
+      ],
+      [
+        "ZP06",
+        "ZX26"
+      ],
+      [
+        "ZX16",
+        "ZXI6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZP06",
+        "ZM16",
+        "ZT16",
+        "ZX16"
+      ],
+      [
+        "ZP06",
+        "ZM26",
+        "ZT26",
+        "ZX26"
+      ]
+    ],
+    "note": "Tail, interactions and isolation. Fixed 3S and identical callable program",
+    "rows": [
+      {
+        "tag": "mtr0",
+        "order": [
+          "ZP06",
+          "ZTI6",
+          "ZT16",
+          "ZT26",
+          "ZM16",
+          "ZX16",
+          "ZM26",
+          "ZX26",
+          "ZXI6"
+        ]
+      },
+      {
+        "tag": "mtr1",
+        "order": [
+          "ZXI6",
+          "ZX26",
+          "ZM26",
+          "ZX16",
+          "ZM16",
+          "ZT26",
+          "ZT16",
+          "ZTI6",
+          "ZP06"
+        ]
+      },
+      {
+        "tag": "mtr2",
+        "order": [
+          "ZM16",
+          "ZX16",
+          "ZP06",
+          "ZTI6"
+        ]
+      },
+      {
+        "tag": "mtr3",
+        "order": [
+          "ZTI6",
+          "ZP06",
+          "ZX16",
+          "ZM16"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "top",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZFX4",
+      "ZRT4",
+      "ZTO4",
+      "ZTP4",
+      "ZFX6",
+      "ZRT6",
+      "ZTO6",
+      "ZTP6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZFX4",
+        "ZTO4"
+      ],
+      [
+        "ZTO4",
+        "ZTP4"
+      ],
+      [
+        "ZFX6",
+        "ZTO6"
+      ],
+      [
+        "ZTO6",
+        "ZTP6"
+      ],
+      [
+        "ZTO4",
+        "ZTO6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZFX4",
+        "ZRT4",
+        "ZTO4",
+        "ZTP4"
+      ],
+      [
+        "ZFX6",
+        "ZRT6",
+        "ZTO6",
+        "ZTP6"
+      ]
+    ],
+    "note": "Added after rt. Missing topology-only cell to isolate negative range claim. No re-admission of rt pairs.",
+    "rows": [
+      {
+        "tag": "topr0",
+        "order": [
+          "ZFX4",
+          "ZRT4",
+          "ZTO4",
+          "ZTP4",
+          "ZFX6",
+          "ZRT6",
+          "ZTO6",
+          "ZTP6"
+        ]
+      },
+      {
+        "tag": "topr1",
+        "order": [
+          "ZTP6",
+          "ZTO6",
+          "ZRT6",
+          "ZFX6",
+          "ZTP4",
+          "ZTO4",
+          "ZRT4",
+          "ZFX4"
+        ]
+      },
+      {
+        "tag": "topr2",
+        "order": [
+          "ZTP4",
+          "ZTO6",
+          "ZTO4"
+        ]
+      },
+      {
+        "tag": "topr3",
+        "order": [
+          "ZTO4",
+          "ZTO6",
+          "ZTP4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kg",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZTP4",
+      "ZKS24",
+      "ZKA24",
+      "ZKS34",
+      "ZKA34",
+      "ZTP6",
+      "ZKS26",
+      "ZKA26",
+      "ZKS36",
+      "ZKA36"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZTP4",
+        "ZKS24"
+      ],
+      [
+        "ZTP4",
+        "ZKA24"
+      ],
+      [
+        "ZTP4",
+        "ZKS34"
+      ],
+      [
+        "ZTP4",
+        "ZKA34"
+      ],
+      [
+        "ZKS24",
+        "ZKA24"
+      ],
+      [
+        "ZKS34",
+        "ZKA34"
+      ],
+      [
+        "ZKS24",
+        "ZKS34"
+      ],
+      [
+        "ZKA24",
+        "ZKA34"
+      ],
+      [
+        "ZTP6",
+        "ZKS26"
+      ],
+      [
+        "ZTP6",
+        "ZKA26"
+      ],
+      [
+        "ZTP6",
+        "ZKS36"
+      ],
+      [
+        "ZTP6",
+        "ZKA36"
+      ],
+      [
+        "ZKS26",
+        "ZKA26"
+      ],
+      [
+        "ZKS36",
+        "ZKA36"
+      ],
+      [
+        "ZKS26",
+        "ZKS36"
+      ],
+      [
+        "ZKA26",
+        "ZKA36"
+      ]
+    ],
+    "factors": [
+      [
+        "ZKS26",
+        "ZKA26",
+        "ZKS36",
+        "ZKA36"
+      ],
+      [
+        "ZKS24",
+        "ZKA24",
+        "ZKS34",
+        "ZKA34"
+      ]
+    ],
+    "note": "K1, uncached ZTP parent. 2x2 A stationary vs streamed and buffering B=2 vs B=3. 4T and 6T. No instrumentation.",
+    "rows": [
+      {
+        "tag": "kgr0",
+        "order": [
+          "ZTP4",
+          "ZKS24",
+          "ZKA24",
+          "ZKS34",
+          "ZKA34",
+          "ZTP6",
+          "ZKS26",
+          "ZKA26",
+          "ZKS36",
+          "ZKA36"
+        ]
+      },
+      {
+        "tag": "kgr1",
+        "order": [
+          "ZKA36",
+          "ZKS36",
+          "ZKA26",
+          "ZKS26",
+          "ZTP6",
+          "ZKA34",
+          "ZKS34",
+          "ZKA24",
+          "ZKS24",
+          "ZTP4"
+        ]
+      },
+      {
+        "tag": "kgr2",
+        "order": [
+          "ZKS26",
+          "ZKA26",
+          "ZKS36",
+          "ZKA36",
+          "ZKS24",
+          "ZKA24",
+          "ZKS34",
+          "ZKA34"
+        ]
+      },
+      {
+        "tag": "kgr3",
+        "order": [
+          "ZKA34",
+          "ZKS34",
+          "ZKA24",
+          "ZKS24",
+          "ZKA36",
+          "ZKS36",
+          "ZKA26",
+          "ZKS26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wu",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZB4",
+      "ZU04",
+      "ZB6",
+      "ZU06",
+      "ZWS6",
+      "ZWB6",
+      "ZW16",
+      "ZWC6",
+      "ZW26"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZB4",
+        "ZU04"
+      ],
+      [
+        "ZB6",
+        "ZU06"
+      ],
+      [
+        "ZU04",
+        "ZU06"
+      ],
+      [
+        "ZU06",
+        "ZWS6"
+      ],
+      [
+        "ZWS6",
+        "ZWB6"
+      ],
+      [
+        "ZWB6",
+        "ZW16"
+      ],
+      [
+        "ZW16",
+        "ZWC6"
+      ],
+      [
+        "ZWC6",
+        "ZW26"
+      ],
+      [
+        "ZW16",
+        "ZW26"
+      ],
+      [
+        "ZU06",
+        "ZW16"
+      ],
+      [
+        "ZU06",
+        "ZW26"
+      ],
+      [
+        "ZB6",
+        "ZW16"
+      ],
+      [
+        "ZB6",
+        "ZW26"
+      ]
+    ],
+    "factors": [],
+    "note": "Unmixed grain and five cross-shell partial orders. All use retained definition archive, native ready dispatch.",
+    "rows": [
+      {
+        "tag": "wur0",
+        "order": [
+          "ZB4",
+          "ZU04",
+          "ZB6",
+          "ZU06",
+          "ZWS6",
+          "ZWB6",
+          "ZW16",
+          "ZWC6",
+          "ZW26"
+        ]
+      },
+      {
+        "tag": "wur1",
+        "order": [
+          "ZW26",
+          "ZWC6",
+          "ZW16",
+          "ZWB6",
+          "ZWS6",
+          "ZU06",
+          "ZB6",
+          "ZU04",
+          "ZB4"
+        ]
+      },
+      {
+        "tag": "wur2",
+        "order": [
+          "ZU06",
+          "ZWS6",
+          "ZWB6",
+          "ZW16",
+          "ZB4",
+          "ZU04",
+          "ZB6"
+        ]
+      },
+      {
+        "tag": "wur3",
+        "order": [
+          "ZB6",
+          "ZU04",
+          "ZB4",
+          "ZW16",
+          "ZWB6",
+          "ZWS6",
+          "ZU06"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ay",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZU04",
+      "ZA4",
+      "ZY4",
+      "ZAY4",
+      "ZU06",
+      "ZA6",
+      "ZY6",
+      "ZAY6",
+      "ZAF6",
+      "ZAI6",
+      "ZAR6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZU04",
+        "ZA4"
+      ],
+      [
+        "ZU04",
+        "ZY4"
+      ],
+      [
+        "ZU04",
+        "ZAY4"
+      ],
+      [
+        "ZA4",
+        "ZAY4"
+      ],
+      [
+        "ZY4",
+        "ZAY4"
+      ],
+      [
+        "ZU06",
+        "ZA6"
+      ],
+      [
+        "ZU06",
+        "ZY6"
+      ],
+      [
+        "ZU06",
+        "ZAY6"
+      ],
+      [
+        "ZA6",
+        "ZAY6"
+      ],
+      [
+        "ZY6",
+        "ZAY6"
+      ],
+      [
+        "ZAF6",
+        "ZAY6"
+      ],
+      [
+        "ZAI6",
+        "ZAY6"
+      ],
+      [
+        "ZAR6",
+        "ZAY6"
+      ],
+      [
+        "ZU06",
+        "ZAF6"
+      ],
+      [
+        "ZU06",
+        "ZAI6"
+      ],
+      [
+        "ZU06",
+        "ZAR6"
+      ],
+      [
+        "ZAY4",
+        "ZAY6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZU06",
+        "ZA6",
+        "ZY6",
+        "ZAY6"
+      ],
+      [
+        "ZU04",
+        "ZA4",
+        "ZY4",
+        "ZAY4"
+      ]
+    ],
+    "note": "Verified 22-row 69-task DP from pre-candidate F4. Freeze U00 topology and A phase vector. No hidden queue fallback.",
+    "rows": [
+      {
+        "tag": "ayr0",
+        "order": [
+          "ZU04",
+          "ZA4",
+          "ZY4",
+          "ZAY4",
+          "ZU06",
+          "ZA6",
+          "ZY6",
+          "ZAY6",
+          "ZAF6",
+          "ZAI6",
+          "ZAR6"
+        ]
+      },
+      {
+        "tag": "ayr1",
+        "order": [
+          "ZAR6",
+          "ZAI6",
+          "ZAF6",
+          "ZAY6",
+          "ZY6",
+          "ZA6",
+          "ZU06",
+          "ZAY4",
+          "ZY4",
+          "ZA4",
+          "ZU04"
+        ]
+      },
+      {
+        "tag": "ayr2",
+        "order": [
+          "ZAY6",
+          "ZAI6",
+          "ZAY4"
+        ]
+      },
+      {
+        "tag": "ayr3",
+        "order": [
+          "ZAY4",
+          "ZAI6",
+          "ZAY6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ko",
+    "kind": "screen",
+    "phase": 0,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZKO4",
+      "ZKQ4",
+      "ZKX4",
+      "ZKA26",
+      "ZKO6",
+      "ZKQ6",
+      "ZKX6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZKO4"
+      ],
+      [
+        "ZKA24",
+        "ZKQ4"
+      ],
+      [
+        "ZKO4",
+        "ZKX4"
+      ],
+      [
+        "ZKQ4",
+        "ZKX4"
+      ],
+      [
+        "ZKA24",
+        "ZKX4"
+      ],
+      [
+        "ZKA26",
+        "ZKO6"
+      ],
+      [
+        "ZKA26",
+        "ZKQ6"
+      ],
+      [
+        "ZKO6",
+        "ZKX6"
+      ],
+      [
+        "ZKQ6",
+        "ZKX6"
+      ],
+      [
+        "ZKA26",
+        "ZKX6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZKA24",
+        "ZKO4",
+        "ZKQ4",
+        "ZKX4"
+      ],
+      [
+        "ZKA26",
+        "ZKO6",
+        "ZKQ6",
+        "ZKX6"
+      ]
+    ],
+    "note": "K2 conditional on ZKA2, keep the A and B profile of K1 fixed. O-only, Q-only, both. K2 uses same 3-stage resident schedule.",
+    "rows": [
+      {
+        "tag": "kor0",
+        "order": [
+          "ZKA24",
+          "ZKO4",
+          "ZKQ4",
+          "ZKX4",
+          "ZKA26",
+          "ZKO6",
+          "ZKQ6",
+          "ZKX6"
+        ]
+      },
+      {
+        "tag": "kor1",
+        "order": [
+          "ZKX6",
+          "ZKQ6",
+          "ZKO6",
+          "ZKA26",
+          "ZKX4",
+          "ZKQ4",
+          "ZKO4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "kor2",
+        "order": [
+          "ZKX4",
+          "ZKA26",
+          "ZKQ6",
+          "ZKX6",
+          "ZKA24",
+          "ZKO4",
+          "ZKQ4"
+        ]
+      },
+      {
+        "tag": "kor3",
+        "order": [
+          "ZKQ4",
+          "ZKO4",
+          "ZKA24",
+          "ZKX6",
+          "ZKQ6",
+          "ZKA26",
+          "ZKX4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i1g",
+    "kind": "screen",
+    "phase": 1,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZDC4",
+      "ZDP4",
+      "ZKA26",
+      "ZDC6",
+      "ZDP6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZDC4"
+      ],
+      [
+        "ZKA24",
+        "ZDP4"
+      ],
+      [
+        "ZDC4",
+        "ZDP4"
+      ],
+      [
+        "ZKA26",
+        "ZDC6"
+      ],
+      [
+        "ZKA26",
+        "ZDP6"
+      ],
+      [
+        "ZDC6",
+        "ZDP6"
+      ],
+      [
+        "ZDC4",
+        "ZDC6"
+      ],
+      [
+        "ZDP4",
+        "ZDP6"
+      ]
+    ],
+    "factors": [],
+    "note": "MIX. Gather existing tickets before MMIO or single-generation token board.",
+    "rows": [
+      {
+        "tag": "i1gr0",
+        "order": [
+          "ZKA24",
+          "ZDC4",
+          "ZDP4",
+          "ZKA26",
+          "ZDC6",
+          "ZDP6"
+        ]
+      },
+      {
+        "tag": "i1gr1",
+        "order": [
+          "ZDP6",
+          "ZDC6",
+          "ZKA26",
+          "ZDP4",
+          "ZDC4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i1gr2",
+        "order": [
+          "ZDP4",
+          "ZDC6",
+          "ZDP6",
+          "ZKA24",
+          "ZDC4"
+        ]
+      },
+      {
+        "tag": "i1gr3",
+        "order": [
+          "ZDC4",
+          "ZKA24",
+          "ZDP6",
+          "ZDC6",
+          "ZDP4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i1h",
+    "kind": "screen",
+    "phase": 1,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZI4",
+      "ZR4",
+      "ZIR4",
+      "ZKA26",
+      "ZI6",
+      "ZR6",
+      "ZIR6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZI4"
+      ],
+      [
+        "ZKA24",
+        "ZR4"
+      ],
+      [
+        "ZKA24",
+        "ZIR4"
+      ],
+      [
+        "ZI4",
+        "ZIR4"
+      ],
+      [
+        "ZR4",
+        "ZIR4"
+      ],
+      [
+        "ZKA26",
+        "ZI6"
+      ],
+      [
+        "ZKA26",
+        "ZR6"
+      ],
+      [
+        "ZKA26",
+        "ZIR6"
+      ],
+      [
+        "ZI6",
+        "ZIR6"
+      ],
+      [
+        "ZR6",
+        "ZIR6"
+      ],
+      [
+        "ZI4",
+        "ZI6"
+      ],
+      [
+        "ZR4",
+        "ZR6"
+      ],
+      [
+        "ZIR4",
+        "ZIR6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZKA24",
+        "ZI4",
+        "ZR4",
+        "ZIR4"
+      ],
+      [
+        "ZKA26",
+        "ZI6",
+        "ZR6",
+        "ZIR6"
+      ]
+    ],
+    "note": "One query per batch direct index and 48 logical RoPE lanes.",
+    "rows": [
+      {
+        "tag": "i1hr0",
+        "order": [
+          "ZKA24",
+          "ZI4",
+          "ZR4",
+          "ZIR4",
+          "ZKA26",
+          "ZI6",
+          "ZR6",
+          "ZIR6"
+        ]
+      },
+      {
+        "tag": "i1hr1",
+        "order": [
+          "ZIR6",
+          "ZR6",
+          "ZI6",
+          "ZKA26",
+          "ZIR4",
+          "ZR4",
+          "ZI4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i1hr2",
+        "order": [
+          "ZIR6",
+          "ZIR4"
+        ]
+      },
+      {
+        "tag": "i1hr3",
+        "order": [
+          "ZIR4",
+          "ZIR6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i1c",
+    "kind": "screen",
+    "phase": 1,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "F4",
+      "ZTP4",
+      "ZB4",
+      "ZCL4",
+      "ZCA4",
+      "ZCLA4",
+      "F6",
+      "ZTP6",
+      "ZB6",
+      "ZCL6",
+      "ZCA6",
+      "ZCLA6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZB4",
+        "ZCL4"
+      ],
+      [
+        "ZB4",
+        "ZCA4"
+      ],
+      [
+        "ZB4",
+        "ZCLA4"
+      ],
+      [
+        "ZCL4",
+        "ZCLA4"
+      ],
+      [
+        "ZCA4",
+        "ZCLA4"
+      ],
+      [
+        "ZB6",
+        "ZCL6"
+      ],
+      [
+        "ZB6",
+        "ZCA6"
+      ],
+      [
+        "ZB6",
+        "ZCLA6"
+      ],
+      [
+        "ZCL6",
+        "ZCLA6"
+      ],
+      [
+        "ZCA6",
+        "ZCLA6"
+      ],
+      [
+        "F4",
+        "ZCLA4"
+      ],
+      [
+        "F6",
+        "ZCLA6"
+      ],
+      [
+        "ZTP4",
+        "ZCLA4"
+      ],
+      [
+        "ZTP6",
+        "ZCLA6"
+      ],
+      [
+        "ZCLA4",
+        "ZCLA6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZB4",
+        "ZCL4",
+        "ZCA4",
+        "ZCLA4"
+      ],
+      [
+        "ZB6",
+        "ZCL6",
+        "ZCA6",
+        "ZCLA6"
+      ]
+    ],
+    "note": "Cold 2x2. Full capacity first-use lifetime, normalized prelinked graph. F and ZTP are external anchors.",
+    "rows": [
+      {
+        "tag": "i1cr0",
+        "order": [
+          "F4",
+          "ZTP4",
+          "ZB4",
+          "ZCL4",
+          "ZCA4",
+          "ZCLA4",
+          "F6",
+          "ZTP6",
+          "ZB6",
+          "ZCL6",
+          "ZCA6",
+          "ZCLA6"
+        ]
+      },
+      {
+        "tag": "i1cr1",
+        "order": [
+          "ZCLA6",
+          "ZCA6",
+          "ZCL6",
+          "ZB6",
+          "ZTP6",
+          "F6",
+          "ZCLA4",
+          "ZCA4",
+          "ZCL4",
+          "ZB4",
+          "ZTP4",
+          "F4"
+        ]
+      },
+      {
+        "tag": "i1cr2",
+        "order": [
+          "ZCLA4",
+          "ZCLA6",
+          "ZTP4"
+        ]
+      },
+      {
+        "tag": "i1cr3",
+        "order": [
+          "ZTP4",
+          "ZCLA6",
+          "ZCLA4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i1w",
+    "kind": "screen",
+    "phase": 1,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZB4",
+      "ZBK4",
+      "ZW24",
+      "ZWK4",
+      "ZB6",
+      "ZBK6",
+      "ZW26",
+      "ZWK6",
+      "ZWL6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZB4",
+        "ZBK4"
+      ],
+      [
+        "ZB4",
+        "ZW24"
+      ],
+      [
+        "ZB4",
+        "ZWK4"
+      ],
+      [
+        "ZBK4",
+        "ZWK4"
+      ],
+      [
+        "ZW24",
+        "ZWK4"
+      ],
+      [
+        "ZB6",
+        "ZBK6"
+      ],
+      [
+        "ZB6",
+        "ZWK6"
+      ],
+      [
+        "ZBK6",
+        "ZWK6"
+      ],
+      [
+        "ZW26",
+        "ZWK6"
+      ],
+      [
+        "ZWK6",
+        "ZWL6"
+      ],
+      [
+        "ZBK6",
+        "ZWL6"
+      ],
+      [
+        "ZW24",
+        "ZW26"
+      ],
+      [
+        "ZWK4",
+        "ZWK6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZB4",
+        "ZBK4",
+        "ZW24",
+        "ZWK4"
+      ],
+      [
+        "ZB6",
+        "ZBK6",
+        "ZW26",
+        "ZWK6"
+      ]
+    ],
+    "note": "K1 and cross-shell execution on B. ZWL is all-band prerequisite at fixed W2, K1 and certificate.",
+    "rows": [
+      {
+        "tag": "i1wr0b",
+        "order": [
+          "ZB4",
+          "ZBK4",
+          "ZW24",
+          "ZWK4",
+          "ZB6",
+          "ZBK6",
+          "ZW26",
+          "ZWK6",
+          "ZWL6"
+        ]
+      },
+      {
+        "tag": "i1wr1",
+        "order": [
+          "ZWL6",
+          "ZWK6",
+          "ZW26",
+          "ZBK6",
+          "ZB6",
+          "ZWK4",
+          "ZW24",
+          "ZBK4",
+          "ZB4"
+        ]
+      },
+      {
+        "tag": "i1wr2",
+        "order": [
+          "ZWK6",
+          "ZWL6",
+          "ZBK4",
+          "ZWK4"
+        ]
+      },
+      {
+        "tag": "i1wr3",
+        "order": [
+          "ZWK4",
+          "ZBK4",
+          "ZWL6",
+          "ZWK6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i1m",
+    "kind": "screen",
+    "phase": 1,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZBK4",
+      "ZPK4",
+      "ZSK4",
+      "ZKA26",
+      "ZBK6",
+      "ZPK6",
+      "ZSK6",
+      "ZMK6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZBK4"
+      ],
+      [
+        "ZKA26",
+        "ZBK6"
+      ],
+      [
+        "ZBK4",
+        "ZPK4"
+      ],
+      [
+        "ZBK6",
+        "ZPK6"
+      ],
+      [
+        "ZPK4",
+        "ZSK4"
+      ],
+      [
+        "ZPK6",
+        "ZSK6"
+      ],
+      [
+        "ZPK6",
+        "ZMK6"
+      ],
+      [
+        "ZSK6",
+        "ZMK6"
+      ],
+      [
+        "ZSK4",
+        "ZMK6"
+      ],
+      [
+        "ZBK6",
+        "ZMK6"
+      ],
+      [
+        "ZBK4",
+        "ZMK6"
+      ],
+      [
+        "ZKA26",
+        "ZMK6"
+      ],
+      [
+        "ZKA24",
+        "ZMK6"
+      ],
+      [
+        "ZSK4",
+        "ZSK6"
+      ]
+    ],
+    "factors": [],
+    "note": "Same-order S vs dedicated materialization at fixed K1. Compare to unconditional K1 and account for base switch.",
+    "rows": [
+      {
+        "tag": "i1mr0",
+        "order": [
+          "ZKA24",
+          "ZBK4",
+          "ZPK4",
+          "ZSK4",
+          "ZKA26",
+          "ZBK6",
+          "ZPK6",
+          "ZSK6",
+          "ZMK6"
+        ]
+      },
+      {
+        "tag": "i1mr1",
+        "order": [
+          "ZMK6",
+          "ZSK6",
+          "ZPK6",
+          "ZBK6",
+          "ZKA26",
+          "ZSK4",
+          "ZPK4",
+          "ZBK4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i1mr2",
+        "order": [
+          "ZBK6",
+          "ZPK6",
+          "ZSK6",
+          "ZMK6",
+          "ZBK4",
+          "ZPK4",
+          "ZSK4",
+          "ZKA26"
+        ]
+      },
+      {
+        "tag": "i1mr3",
+        "order": [
+          "ZKA26",
+          "ZSK4",
+          "ZPK4",
+          "ZBK4",
+          "ZMK6",
+          "ZSK6",
+          "ZPK6",
+          "ZBK6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2k",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZKO4",
+      "ZKM4",
+      "ZKMO4",
+      "ZKA26",
+      "ZKO6",
+      "ZKM6",
+      "ZKMO6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZKO4"
+      ],
+      [
+        "ZKA24",
+        "ZKM4"
+      ],
+      [
+        "ZKA24",
+        "ZKMO4"
+      ],
+      [
+        "ZKO4",
+        "ZKMO4"
+      ],
+      [
+        "ZKM4",
+        "ZKMO4"
+      ],
+      [
+        "ZKA26",
+        "ZKO6"
+      ],
+      [
+        "ZKA26",
+        "ZKM6"
+      ],
+      [
+        "ZKA26",
+        "ZKMO6"
+      ],
+      [
+        "ZKO6",
+        "ZKMO6"
+      ],
+      [
+        "ZKM6",
+        "ZKMO6"
+      ],
+      [
+        "ZKO4",
+        "ZKO6"
+      ],
+      [
+        "ZKM4",
+        "ZKM6"
+      ],
+      [
+        "ZKMO4",
+        "ZKMO6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZKA24",
+        "ZKM4",
+        "ZKO4",
+        "ZKMO4"
+      ],
+      [
+        "ZKA26",
+        "ZKM6",
+        "ZKO6",
+        "ZKMO6"
+      ]
+    ],
+    "note": "Native graph. Whole-left K3 crossed with the K2 output schedule.",
+    "rows": [
+      {
+        "tag": "i2kr0",
+        "order": [
+          "ZKA24",
+          "ZKO4",
+          "ZKM4",
+          "ZKMO4",
+          "ZKA26",
+          "ZKO6",
+          "ZKM6",
+          "ZKMO6"
+        ]
+      },
+      {
+        "tag": "i2kr1",
+        "order": [
+          "ZKMO6",
+          "ZKM6",
+          "ZKO6",
+          "ZKA26",
+          "ZKMO4",
+          "ZKM4",
+          "ZKO4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i2kr2",
+        "order": [
+          "ZKA26",
+          "ZKO6",
+          "ZKM6",
+          "ZKMO6",
+          "ZKA24",
+          "ZKO4",
+          "ZKM4",
+          "ZKMO4"
+        ]
+      },
+      {
+        "tag": "i2kr3",
+        "order": [
+          "ZKMO4",
+          "ZKM4",
+          "ZKO4",
+          "ZKA24",
+          "ZKMO6",
+          "ZKM6",
+          "ZKO6",
+          "ZKA26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2j",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZWK4",
+      "ZWO4",
+      "ZWM4",
+      "ZWMO4",
+      "ZWK6",
+      "ZWO6",
+      "ZWM6",
+      "ZWMO6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZWK4",
+        "ZWO4"
+      ],
+      [
+        "ZWK4",
+        "ZWM4"
+      ],
+      [
+        "ZWK4",
+        "ZWMO4"
+      ],
+      [
+        "ZWO4",
+        "ZWMO4"
+      ],
+      [
+        "ZWM4",
+        "ZWMO4"
+      ],
+      [
+        "ZWK6",
+        "ZWO6"
+      ],
+      [
+        "ZWK6",
+        "ZWM6"
+      ],
+      [
+        "ZWK6",
+        "ZWMO6"
+      ],
+      [
+        "ZWO6",
+        "ZWMO6"
+      ],
+      [
+        "ZWM6",
+        "ZWMO6"
+      ],
+      [
+        "ZWO4",
+        "ZWO6"
+      ],
+      [
+        "ZWM4",
+        "ZWM6"
+      ],
+      [
+        "ZWMO4",
+        "ZWMO6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZWK4",
+        "ZWM4",
+        "ZWO4",
+        "ZWMO4"
+      ],
+      [
+        "ZWK6",
+        "ZWM6",
+        "ZWO6",
+        "ZWMO6"
+      ]
+    ],
+    "note": "W2 graph. Whole-left K3 crossed with the K2 output schedule.",
+    "rows": [
+      {
+        "tag": "i2jr0",
+        "order": [
+          "ZWK4",
+          "ZWO4",
+          "ZWM4",
+          "ZWMO4",
+          "ZWK6",
+          "ZWO6",
+          "ZWM6",
+          "ZWMO6"
+        ]
+      },
+      {
+        "tag": "i2jr1",
+        "order": [
+          "ZWMO6",
+          "ZWM6",
+          "ZWO6",
+          "ZWK6",
+          "ZWMO4",
+          "ZWM4",
+          "ZWO4",
+          "ZWK4"
+        ]
+      },
+      {
+        "tag": "i2jr2",
+        "order": [
+          "ZWK6",
+          "ZWO6",
+          "ZWM6",
+          "ZWMO6",
+          "ZWK4",
+          "ZWO4",
+          "ZWM4",
+          "ZWMO4"
+        ]
+      },
+      {
+        "tag": "i2jr3",
+        "order": [
+          "ZWMO4",
+          "ZWM4",
+          "ZWO4",
+          "ZWK4",
+          "ZWMO6",
+          "ZWM6",
+          "ZWO6",
+          "ZWK6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2f",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZFD14",
+      "ZFD24",
+      "ZFD34",
+      "ZKA26",
+      "ZFD16",
+      "ZFD26",
+      "ZFD36"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZFD14"
+      ],
+      [
+        "ZKA24",
+        "ZFD24"
+      ],
+      [
+        "ZKA24",
+        "ZFD34"
+      ],
+      [
+        "ZFD14",
+        "ZFD24"
+      ],
+      [
+        "ZFD14",
+        "ZFD34"
+      ],
+      [
+        "ZFD24",
+        "ZFD34"
+      ],
+      [
+        "ZKA26",
+        "ZFD16"
+      ],
+      [
+        "ZKA26",
+        "ZFD26"
+      ],
+      [
+        "ZKA26",
+        "ZFD36"
+      ],
+      [
+        "ZFD16",
+        "ZFD26"
+      ],
+      [
+        "ZFD16",
+        "ZFD36"
+      ],
+      [
+        "ZFD26",
+        "ZFD36"
+      ],
+      [
+        "ZFD14",
+        "ZFD16"
+      ],
+      [
+        "ZFD24",
+        "ZFD26"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ]
+    ],
+    "factors": [],
+    "note": "Preserve 32 RoPE lanes. Uncut partitioned entry and two split counts against K1 at the same thread width.",
+    "rows": [
+      {
+        "tag": "i2fr0",
+        "order": [
+          "ZKA24",
+          "ZFD14",
+          "ZFD24",
+          "ZFD34",
+          "ZKA26",
+          "ZFD16",
+          "ZFD26",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "i2fr1",
+        "order": [
+          "ZFD36",
+          "ZFD26",
+          "ZFD16",
+          "ZKA26",
+          "ZFD34",
+          "ZFD24",
+          "ZFD14",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i2fr2",
+        "order": [
+          "ZFD16",
+          "ZFD26",
+          "ZFD36",
+          "ZFD14",
+          "ZFD24",
+          "ZFD34"
+        ]
+      },
+      {
+        "tag": "i2fr3",
+        "order": [
+          "ZFD34",
+          "ZFD24",
+          "ZFD14",
+          "ZFD36",
+          "ZFD26",
+          "ZFD16"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2c",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZKL4",
+      "ZWK4",
+      "ZWH4",
+      "ZWHL4",
+      "ZWKL4",
+      "ZKA26",
+      "ZKL6",
+      "ZWK6",
+      "ZWH6",
+      "ZWHL6",
+      "ZWKL6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZKL4"
+      ],
+      [
+        "ZKA24",
+        "ZWK4"
+      ],
+      [
+        "ZWK4",
+        "ZWH4"
+      ],
+      [
+        "ZWK4",
+        "ZWKL4"
+      ],
+      [
+        "ZWK4",
+        "ZWHL4"
+      ],
+      [
+        "ZWH4",
+        "ZWHL4"
+      ],
+      [
+        "ZWKL4",
+        "ZWHL4"
+      ],
+      [
+        "ZKL4",
+        "ZWHL4"
+      ],
+      [
+        "ZKA26",
+        "ZKL6"
+      ],
+      [
+        "ZKA26",
+        "ZWK6"
+      ],
+      [
+        "ZWK6",
+        "ZWH6"
+      ],
+      [
+        "ZWK6",
+        "ZWKL6"
+      ],
+      [
+        "ZWK6",
+        "ZWHL6"
+      ],
+      [
+        "ZWH6",
+        "ZWHL6"
+      ],
+      [
+        "ZWKL6",
+        "ZWHL6"
+      ],
+      [
+        "ZKL6",
+        "ZWHL6"
+      ],
+      [
+        "ZKL4",
+        "ZKL6"
+      ],
+      [
+        "ZWH4",
+        "ZWH6"
+      ],
+      [
+        "ZWHL4",
+        "ZWHL6"
+      ],
+      [
+        "ZWKL4",
+        "ZWKL6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZWK4",
+        "ZWH4",
+        "ZWKL4",
+        "ZWHL4"
+      ],
+      [
+        "ZWK6",
+        "ZWH6",
+        "ZWKL6",
+        "ZWHL6"
+      ]
+    ],
+    "note": "Hot test of lazy host entries and first-use graph capture. W2 with archive on/off plus native without an archive.",
+    "rows": [
+      {
+        "tag": "i2cr0",
+        "order": [
+          "ZKA24",
+          "ZKL4",
+          "ZWK4",
+          "ZWH4",
+          "ZWHL4",
+          "ZWKL4",
+          "ZKA26",
+          "ZKL6",
+          "ZWK6",
+          "ZWH6",
+          "ZWHL6",
+          "ZWKL6"
+        ]
+      },
+      {
+        "tag": "i2cr1",
+        "order": [
+          "ZWKL6",
+          "ZWHL6",
+          "ZWH6",
+          "ZWK6",
+          "ZKL6",
+          "ZKA26",
+          "ZWKL4",
+          "ZWHL4",
+          "ZWH4",
+          "ZWK4",
+          "ZKL4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i2cr2",
+        "order": [
+          "ZWKL4",
+          "ZKA26",
+          "ZWK6",
+          "ZWH6",
+          "ZWHL6",
+          "ZWKL6",
+          "ZKA24",
+          "ZKL4",
+          "ZWK4",
+          "ZWH4",
+          "ZWHL4"
+        ]
+      },
+      {
+        "tag": "i2cr3",
+        "order": [
+          "ZWHL4",
+          "ZWH4",
+          "ZWK4",
+          "ZKL4",
+          "ZKA24",
+          "ZWKL6",
+          "ZWHL6",
+          "ZWH6",
+          "ZWK6",
+          "ZKA26",
+          "ZWKL4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2e",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA24",
+      "ZQE4",
+      "ZWK4",
+      "ZWE4",
+      "ZKA26",
+      "ZQE6",
+      "ZWK6",
+      "ZWE6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA24",
+        "ZQE4"
+      ],
+      [
+        "ZWK4",
+        "ZWE4"
+      ],
+      [
+        "ZQE4",
+        "ZWE4"
+      ],
+      [
+        "ZKA26",
+        "ZQE6"
+      ],
+      [
+        "ZWK6",
+        "ZWE6"
+      ],
+      [
+        "ZQE6",
+        "ZWE6"
+      ],
+      [
+        "ZQE4",
+        "ZQE6"
+      ],
+      [
+        "ZWE4",
+        "ZWE6"
+      ]
+    ],
+    "factors": [],
+    "note": "On-device topology validation by bounded byte equality. One definition on native, three on W2.",
+    "rows": [
+      {
+        "tag": "i2er0",
+        "order": [
+          "ZKA24",
+          "ZQE4",
+          "ZWK4",
+          "ZWE4",
+          "ZKA26",
+          "ZQE6",
+          "ZWK6",
+          "ZWE6"
+        ]
+      },
+      {
+        "tag": "i2er1",
+        "order": [
+          "ZWE6",
+          "ZWK6",
+          "ZQE6",
+          "ZKA26",
+          "ZWE4",
+          "ZWK4",
+          "ZQE4",
+          "ZKA24"
+        ]
+      },
+      {
+        "tag": "i2er2",
+        "order": [
+          "ZKA26",
+          "ZQE6",
+          "ZWE6",
+          "ZQE4",
+          "ZWE4"
+        ]
+      },
+      {
+        "tag": "i2er3",
+        "order": [
+          "ZWE4",
+          "ZQE4",
+          "ZWE6",
+          "ZQE6",
+          "ZKA26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2m",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZWK4",
+      "ZWS14",
+      "ZWS24",
+      "ZWDS4",
+      "ZWK6",
+      "ZWS16",
+      "ZWS26",
+      "ZWDS6",
+      "ZWM16",
+      "ZWM26",
+      "ZWDM6",
+      "ZWD26"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZWK4",
+        "ZWS14"
+      ],
+      [
+        "ZWK4",
+        "ZWS24"
+      ],
+      [
+        "ZWK4",
+        "ZWDS4"
+      ],
+      [
+        "ZWS14",
+        "ZWS24"
+      ],
+      [
+        "ZWS24",
+        "ZWDS4"
+      ],
+      [
+        "ZWK6",
+        "ZWS16"
+      ],
+      [
+        "ZWK6",
+        "ZWS26"
+      ],
+      [
+        "ZWK6",
+        "ZWDS6"
+      ],
+      [
+        "ZWK6",
+        "ZWM16"
+      ],
+      [
+        "ZWK6",
+        "ZWM26"
+      ],
+      [
+        "ZWK6",
+        "ZWDM6"
+      ],
+      [
+        "ZWK6",
+        "ZWD26"
+      ],
+      [
+        "ZWS16",
+        "ZWS26"
+      ],
+      [
+        "ZWS26",
+        "ZWDS6"
+      ],
+      [
+        "ZWS26",
+        "ZWM16"
+      ],
+      [
+        "ZWS26",
+        "ZWM26"
+      ],
+      [
+        "ZWM16",
+        "ZWM26"
+      ],
+      [
+        "ZWM16",
+        "ZWDM6"
+      ],
+      [
+        "ZWM26",
+        "ZWD26"
+      ],
+      [
+        "ZWDS6",
+        "ZWDM6"
+      ],
+      [
+        "ZWDS6",
+        "ZWD26"
+      ],
+      [
+        "ZWDM6",
+        "ZWD26"
+      ],
+      [
+        "ZWS14",
+        "ZWS16"
+      ],
+      [
+        "ZWS24",
+        "ZWS26"
+      ],
+      [
+        "ZWDS4",
+        "ZWDS6"
+      ],
+      [
+        "ZWS24",
+        "ZWM16"
+      ],
+      [
+        "ZWS24",
+        "ZWM26"
+      ],
+      [
+        "ZWDS4",
+        "ZWDM6"
+      ],
+      [
+        "ZWDS4",
+        "ZWD26"
+      ],
+      [
+        "ZWK4",
+        "ZWDM6"
+      ],
+      [
+        "ZWK4",
+        "ZWD26"
+      ]
+    ],
+    "factors": [
+      [
+        "ZWS26",
+        "ZWM16",
+        "ZWDS6",
+        "ZWDM6"
+      ],
+      [
+        "ZWS26",
+        "ZWM26",
+        "ZWDS6",
+        "ZWD26"
+      ],
+      [
+        "ZWM16",
+        "ZWM26",
+        "ZWDM6",
+        "ZWD26"
+      ]
+    ],
+    "note": "W2. FIFO order, quantum, ordered single graph ownership and placement of validation on S, M or striped M+M.",
+    "rows": [
+      {
+        "tag": "i2mr0",
+        "order": [
+          "ZWK4",
+          "ZWS14",
+          "ZWS24",
+          "ZWDS4",
+          "ZWK6",
+          "ZWS16",
+          "ZWS26",
+          "ZWDS6",
+          "ZWM16",
+          "ZWM26",
+          "ZWDM6",
+          "ZWD26"
+        ]
+      },
+      {
+        "tag": "i2mr1",
+        "order": [
+          "ZWD26",
+          "ZWDM6",
+          "ZWM26",
+          "ZWM16",
+          "ZWDS6",
+          "ZWS26",
+          "ZWS16",
+          "ZWK6",
+          "ZWDS4",
+          "ZWS24",
+          "ZWS14",
+          "ZWK4"
+        ]
+      },
+      {
+        "tag": "i2mr2",
+        "order": [
+          "ZWS16",
+          "ZWS26",
+          "ZWM16",
+          "ZWM26",
+          "ZWDM6",
+          "ZWD26",
+          "ZWK4",
+          "ZWS14",
+          "ZWS24",
+          "ZWDS4",
+          "ZWK6"
+        ]
+      },
+      {
+        "tag": "i2mr3",
+        "order": [
+          "ZWK6",
+          "ZWDS4",
+          "ZWS24",
+          "ZWS14",
+          "ZWK4",
+          "ZWD26",
+          "ZWDM6",
+          "ZWM26",
+          "ZWM16",
+          "ZWS26",
+          "ZWS16"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2d",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZWE4",
+      "ZWES24",
+      "ZWEDS4",
+      "ZWE6",
+      "ZWES26",
+      "ZWEDS6",
+      "ZWEM16",
+      "ZWEM26",
+      "ZWED6",
+      "ZWED26"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZWE4",
+        "ZWES24"
+      ],
+      [
+        "ZWE4",
+        "ZWEDS4"
+      ],
+      [
+        "ZWES24",
+        "ZWEDS4"
+      ],
+      [
+        "ZWE6",
+        "ZWES26"
+      ],
+      [
+        "ZWE6",
+        "ZWEDS6"
+      ],
+      [
+        "ZWE6",
+        "ZWEM16"
+      ],
+      [
+        "ZWE6",
+        "ZWEM26"
+      ],
+      [
+        "ZWE6",
+        "ZWED6"
+      ],
+      [
+        "ZWE6",
+        "ZWED26"
+      ],
+      [
+        "ZWES26",
+        "ZWEDS6"
+      ],
+      [
+        "ZWES26",
+        "ZWEM16"
+      ],
+      [
+        "ZWES26",
+        "ZWEM26"
+      ],
+      [
+        "ZWEM16",
+        "ZWEM26"
+      ],
+      [
+        "ZWEM16",
+        "ZWED6"
+      ],
+      [
+        "ZWEM26",
+        "ZWED26"
+      ],
+      [
+        "ZWEDS6",
+        "ZWED6"
+      ],
+      [
+        "ZWEDS6",
+        "ZWED26"
+      ],
+      [
+        "ZWED6",
+        "ZWED26"
+      ],
+      [
+        "ZWES24",
+        "ZWES26"
+      ],
+      [
+        "ZWEDS4",
+        "ZWEDS6"
+      ],
+      [
+        "ZWES24",
+        "ZWEM16"
+      ],
+      [
+        "ZWES24",
+        "ZWEM26"
+      ],
+      [
+        "ZWEDS4",
+        "ZWED6"
+      ],
+      [
+        "ZWEDS4",
+        "ZWED26"
+      ],
+      [
+        "ZWE4",
+        "ZWED6"
+      ],
+      [
+        "ZWE4",
+        "ZWED26"
+      ]
+    ],
+    "factors": [
+      [
+        "ZWES26",
+        "ZWEM16",
+        "ZWEDS6",
+        "ZWED6"
+      ],
+      [
+        "ZWES26",
+        "ZWEM26",
+        "ZWEDS6",
+        "ZWED26"
+      ],
+      [
+        "ZWEM16",
+        "ZWEM26",
+        "ZWED6",
+        "ZWED26"
+      ]
+    ],
+    "note": "W2. Placement of validation on S, M or M+M while certifying exact definition labels.",
+    "rows": [
+      {
+        "tag": "i2dr0",
+        "order": [
+          "ZWE4",
+          "ZWES24",
+          "ZWEDS4",
+          "ZWE6",
+          "ZWES26",
+          "ZWEDS6",
+          "ZWEM16",
+          "ZWEM26",
+          "ZWED6",
+          "ZWED26"
+        ]
+      },
+      {
+        "tag": "i2dr1",
+        "order": [
+          "ZWED26",
+          "ZWED6",
+          "ZWEM26",
+          "ZWEM16",
+          "ZWEDS6",
+          "ZWES26",
+          "ZWE6",
+          "ZWEDS4",
+          "ZWES24",
+          "ZWE4"
+        ]
+      },
+      {
+        "tag": "i2dr2",
+        "order": [
+          "ZWEDS6",
+          "ZWEM16",
+          "ZWEM26",
+          "ZWED6",
+          "ZWED26",
+          "ZWE4",
+          "ZWES24",
+          "ZWEDS4",
+          "ZWE6",
+          "ZWES26"
+        ]
+      },
+      {
+        "tag": "i2dr3",
+        "order": [
+          "ZWES26",
+          "ZWE6",
+          "ZWEDS4",
+          "ZWES24",
+          "ZWE4",
+          "ZWED26",
+          "ZWED6",
+          "ZWEM26",
+          "ZWEM16",
+          "ZWEDS6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2x",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZWM16",
+      "ZWEM16",
+      "ZWDM6",
+      "ZWED6",
+      "ZWM26",
+      "ZWEM26",
+      "ZWD26",
+      "ZWED26"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZWM16",
+        "ZWEM16"
+      ],
+      [
+        "ZWM16",
+        "ZWDM6"
+      ],
+      [
+        "ZWM16",
+        "ZWM26"
+      ],
+      [
+        "ZWEM16",
+        "ZWED6"
+      ],
+      [
+        "ZWEM16",
+        "ZWEM26"
+      ],
+      [
+        "ZWDM6",
+        "ZWED6"
+      ],
+      [
+        "ZWDM6",
+        "ZWD26"
+      ],
+      [
+        "ZWED6",
+        "ZWED26"
+      ],
+      [
+        "ZWM26",
+        "ZWEM26"
+      ],
+      [
+        "ZWM26",
+        "ZWD26"
+      ],
+      [
+        "ZWEM26",
+        "ZWED26"
+      ],
+      [
+        "ZWD26",
+        "ZWED26"
+      ]
+    ],
+    "factors": [
+      [
+        "ZWM16",
+        "ZWEM16",
+        "ZWDM6",
+        "ZWED6"
+      ],
+      [
+        "ZWM26",
+        "ZWEM26",
+        "ZWD26",
+        "ZWED26"
+      ],
+      [
+        "ZWM16",
+        "ZWEM16",
+        "ZWM26",
+        "ZWEM26"
+      ],
+      [
+        "ZWDM6",
+        "ZWED6",
+        "ZWD26",
+        "ZWED26"
+      ]
+    ],
+    "note": "Six-thread matched factorial. Guarded template validation, placement and number of preparers on W2.",
+    "rows": [
+      {
+        "tag": "i2xr0",
+        "order": [
+          "ZWM16",
+          "ZWEM16",
+          "ZWDM6",
+          "ZWED6",
+          "ZWM26",
+          "ZWEM26",
+          "ZWD26",
+          "ZWED26"
+        ]
+      },
+      {
+        "tag": "i2xr1",
+        "order": [
+          "ZWED26",
+          "ZWD26",
+          "ZWEM26",
+          "ZWM26",
+          "ZWED6",
+          "ZWDM6",
+          "ZWEM16",
+          "ZWM16"
+        ]
+      },
+      {
+        "tag": "i2xr2",
+        "order": [
+          "ZWEM26",
+          "ZWD26",
+          "ZWED26",
+          "ZWEM16",
+          "ZWDM6",
+          "ZWM26"
+        ]
+      },
+      {
+        "tag": "i2xr3",
+        "order": [
+          "ZWM26",
+          "ZWDM6",
+          "ZWEM16",
+          "ZWED26",
+          "ZWD26",
+          "ZWEM26"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "i2z",
+    "kind": "screen",
+    "phase": 2,
+    "n": 25,
+    "shape": "m",
+    "arms": [
+      "ZKA26",
+      "ZKO6",
+      "ZKM6",
+      "ZKMO6",
+      "ZWK6",
+      "ZWO6",
+      "ZWM6",
+      "ZWMO6"
+    ],
+    "balance": "reverse",
+    "pairs": [
+      [
+        "ZKA26",
+        "ZWK6"
+      ],
+      [
+        "ZKA26",
+        "ZKO6"
+      ],
+      [
+        "ZKA26",
+        "ZKM6"
+      ],
+      [
+        "ZKA26",
+        "ZKMO6"
+      ],
+      [
+        "ZWK6",
+        "ZWO6"
+      ],
+      [
+        "ZWK6",
+        "ZWM6"
+      ],
+      [
+        "ZWK6",
+        "ZWMO6"
+      ],
+      [
+        "ZKO6",
+        "ZWO6"
+      ],
+      [
+        "ZKO6",
+        "ZKMO6"
+      ],
+      [
+        "ZKM6",
+        "ZWM6"
+      ],
+      [
+        "ZKM6",
+        "ZKMO6"
+      ],
+      [
+        "ZWO6",
+        "ZWMO6"
+      ],
+      [
+        "ZWM6",
+        "ZWMO6"
+      ],
+      [
+        "ZKMO6",
+        "ZWMO6"
+      ]
+    ],
+    "factors": [
+      [
+        "ZKA26",
+        "ZKO6",
+        "ZWK6",
+        "ZWO6"
+      ],
+      [
+        "ZKA26",
+        "ZKM6",
+        "ZWK6",
+        "ZWM6"
+      ],
+      [
+        "ZKO6",
+        "ZKMO6",
+        "ZWO6",
+        "ZWMO6"
+      ],
+      [
+        "ZKM6",
+        "ZKMO6",
+        "ZWM6",
+        "ZWMO6"
+      ]
+    ],
+    "note": "Six-thread matched factorial. Joint deployment of W2 and archive, output schedule and left-tile schedule.",
+    "rows": [
+      {
+        "tag": "i2zr0",
+        "order": [
+          "ZKA26",
+          "ZKO6",
+          "ZKM6",
+          "ZKMO6",
+          "ZWK6",
+          "ZWO6",
+          "ZWM6",
+          "ZWMO6"
+        ]
+      },
+      {
+        "tag": "i2zr1",
+        "order": [
+          "ZWMO6",
+          "ZWM6",
+          "ZWO6",
+          "ZWK6",
+          "ZKMO6",
+          "ZKM6",
+          "ZKO6",
+          "ZKA26"
+        ]
+      },
+      {
+        "tag": "i2zr2",
+        "order": [
+          "ZWK6",
+          "ZWO6",
+          "ZWM6",
+          "ZWMO6",
+          "ZKA26",
+          "ZKO6",
+          "ZKM6",
+          "ZKMO6"
+        ]
+      },
+      {
+        "tag": "i2zr3",
+        "order": [
+          "ZKMO6",
+          "ZKM6",
+          "ZKO6",
+          "ZKA26",
+          "ZWMO6",
+          "ZWM6",
+          "ZWO6",
+          "ZWK6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "kind": "formal",
+    "phase": 0,
+    "n": 105,
+    "shape": "m",
+    "arms": [
+      "ZFD34",
+      "ZFD36",
+      "F4",
+      "F6",
+      "C4",
+      "C6",
+      "D4",
+      "D6"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "F4",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "ZFD34"
+      ],
+      [
+        "F6",
+        "ZFD36"
+      ],
+      [
+        "F6",
+        "ZFD34"
+      ],
+      [
+        "C4",
+        "ZFD36"
+      ],
+      [
+        "C4",
+        "ZFD34"
+      ],
+      [
+        "C6",
+        "ZFD36"
+      ],
+      [
+        "C6",
+        "ZFD34"
+      ],
+      [
+        "D4",
+        "ZFD36"
+      ],
+      [
+        "D4",
+        "ZFD34"
+      ],
+      [
+        "D6",
+        "ZFD36"
+      ],
+      [
+        "D6",
+        "ZFD34"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "F6"
+      ],
+      [
+        "F4",
+        "C4"
+      ],
+      [
+        "F6",
+        "C4"
+      ],
+      [
+        "F4",
+        "C6"
+      ],
+      [
+        "F6",
+        "C6"
+      ],
+      [
+        "C4",
+        "C6"
+      ],
+      [
+        "F4",
+        "D4"
+      ],
+      [
+        "F6",
+        "D4"
+      ],
+      [
+        "C4",
+        "D4"
+      ],
+      [
+        "C6",
+        "D4"
+      ],
+      [
+        "F4",
+        "D6"
+      ],
+      [
+        "F6",
+        "D6"
+      ],
+      [
+        "C4",
+        "D6"
+      ],
+      [
+        "C6",
+        "D6"
+      ],
+      [
+        "D4",
+        "D6"
+      ]
+    ],
+    "factors": [],
+    "note": "Eight-arm balanced confirmation. Device primary Holm set vs F4, F6 and structural 4T, exact measured prefixes for all 105 calls.",
+    "rows": [
+      {
+        "tag": "finalr0",
+        "order": [
+          "ZFD34",
+          "ZFD36",
+          "D6",
+          "F4",
+          "D4",
+          "F6",
+          "C6",
+          "C4"
+        ]
+      },
+      {
+        "tag": "finalr1",
+        "order": [
+          "ZFD36",
+          "F4",
+          "ZFD34",
+          "F6",
+          "D6",
+          "C4",
+          "D4",
+          "C6"
+        ]
+      },
+      {
+        "tag": "finalr2",
+        "order": [
+          "F4",
+          "F6",
+          "ZFD36",
+          "C4",
+          "ZFD34",
+          "C6",
+          "D6",
+          "D4"
+        ]
+      },
+      {
+        "tag": "finalr3",
+        "order": [
+          "F6",
+          "C4",
+          "F4",
+          "C6",
+          "ZFD36",
+          "D4",
+          "ZFD34",
+          "D6"
+        ]
+      },
+      {
+        "tag": "finalr4",
+        "order": [
+          "C4",
+          "C6",
+          "F6",
+          "D4",
+          "F4",
+          "D6",
+          "ZFD36",
+          "ZFD34"
+        ]
+      },
+      {
+        "tag": "finalr5",
+        "order": [
+          "C6",
+          "D4",
+          "C4",
+          "D6",
+          "F6",
+          "ZFD34",
+          "F4",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "finalr6",
+        "order": [
+          "D4",
+          "D6",
+          "C6",
+          "ZFD34",
+          "C4",
+          "ZFD36",
+          "F6",
+          "F4"
+        ]
+      },
+      {
+        "tag": "finalr7",
+        "order": [
+          "D6",
+          "ZFD34",
+          "D4",
+          "ZFD36",
+          "C6",
+          "F4",
+          "C4",
+          "F6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "direct",
+    "kind": "context",
+    "phase": 0,
+    "n": 105,
+    "shape": "m",
+    "arms": [
+      "ZFD34",
+      "ZFD36",
+      "F4",
+      "F6",
+      "C4",
+      "C6",
+      "D4",
+      "D6",
+      "O4",
+      "ZKO4",
+      "ZW24",
+      "ZW26"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "F4",
+        "ZFD36"
+      ],
+      [
+        "F6",
+        "ZFD36"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ],
+      [
+        "O4",
+        "ZFD36"
+      ],
+      [
+        "ZKO4",
+        "ZFD36"
+      ],
+      [
+        "ZW24",
+        "ZW26"
+      ],
+      [
+        "O4",
+        "ZW26"
+      ],
+      [
+        "F4",
+        "ZW26"
+      ],
+      [
+        "F6",
+        "ZW26"
+      ],
+      [
+        "O4",
+        "ZKO4"
+      ],
+      [
+        "F4",
+        "ZKO4"
+      ],
+      [
+        "F6",
+        "ZKO4"
+      ],
+      [
+        "ZFD34",
+        "F4"
+      ],
+      [
+        "ZFD34",
+        "F6"
+      ],
+      [
+        "F4",
+        "F6"
+      ],
+      [
+        "ZFD34",
+        "C4"
+      ],
+      [
+        "ZFD36",
+        "C4"
+      ],
+      [
+        "F4",
+        "C4"
+      ],
+      [
+        "F6",
+        "C4"
+      ],
+      [
+        "ZFD34",
+        "C6"
+      ],
+      [
+        "ZFD36",
+        "C6"
+      ],
+      [
+        "F4",
+        "C6"
+      ],
+      [
+        "F6",
+        "C6"
+      ],
+      [
+        "C4",
+        "C6"
+      ],
+      [
+        "ZFD34",
+        "D4"
+      ],
+      [
+        "ZFD36",
+        "D4"
+      ],
+      [
+        "F4",
+        "D4"
+      ],
+      [
+        "F6",
+        "D4"
+      ],
+      [
+        "C4",
+        "D4"
+      ],
+      [
+        "C6",
+        "D4"
+      ],
+      [
+        "ZFD34",
+        "D6"
+      ],
+      [
+        "ZFD36",
+        "D6"
+      ],
+      [
+        "F4",
+        "D6"
+      ],
+      [
+        "F6",
+        "D6"
+      ],
+      [
+        "C4",
+        "D6"
+      ],
+      [
+        "C6",
+        "D6"
+      ],
+      [
+        "D4",
+        "D6"
+      ],
+      [
+        "ZFD34",
+        "O4"
+      ],
+      [
+        "F4",
+        "O4"
+      ],
+      [
+        "F6",
+        "O4"
+      ],
+      [
+        "C4",
+        "O4"
+      ],
+      [
+        "C6",
+        "O4"
+      ],
+      [
+        "D4",
+        "O4"
+      ],
+      [
+        "D6",
+        "O4"
+      ],
+      [
+        "ZFD34",
+        "ZKO4"
+      ],
+      [
+        "C4",
+        "ZKO4"
+      ],
+      [
+        "C6",
+        "ZKO4"
+      ],
+      [
+        "D4",
+        "ZKO4"
+      ],
+      [
+        "D6",
+        "ZKO4"
+      ],
+      [
+        "ZFD34",
+        "ZW24"
+      ],
+      [
+        "ZFD36",
+        "ZW24"
+      ],
+      [
+        "F4",
+        "ZW24"
+      ],
+      [
+        "F6",
+        "ZW24"
+      ],
+      [
+        "C4",
+        "ZW24"
+      ],
+      [
+        "C6",
+        "ZW24"
+      ],
+      [
+        "D4",
+        "ZW24"
+      ],
+      [
+        "D6",
+        "ZW24"
+      ],
+      [
+        "O4",
+        "ZW24"
+      ],
+      [
+        "ZKO4",
+        "ZW24"
+      ],
+      [
+        "ZFD34",
+        "ZW26"
+      ],
+      [
+        "ZFD36",
+        "ZW26"
+      ],
+      [
+        "C4",
+        "ZW26"
+      ],
+      [
+        "C6",
+        "ZW26"
+      ],
+      [
+        "D4",
+        "ZW26"
+      ],
+      [
+        "D6",
+        "ZW26"
+      ],
+      [
+        "ZKO4",
+        "ZW26"
+      ]
+    ],
+    "factors": [
+      [
+        "F4",
+        "F6",
+        "ZW24",
+        "ZW26"
+      ],
+      [
+        "F4",
+        "F6",
+        "ZFD34",
+        "ZFD36"
+      ],
+      [
+        "ZW24",
+        "ZW26",
+        "ZFD34",
+        "ZFD36"
+      ]
+    ],
+    "note": "Prelocked same-allocation comparison of O4, all six F/C/D controls, both kernel-neutral widths, the selected full-stack widths and the structural twin. Separate from the primary Holm family.",
+    "rows": [
+      {
+        "tag": "directr0b",
+        "order": [
+          "ZFD34",
+          "ZFD36",
+          "ZW26",
+          "F4",
+          "ZW24",
+          "F6",
+          "ZKO4",
+          "C4",
+          "O4",
+          "C6",
+          "D6",
+          "D4"
+        ]
+      },
+      {
+        "tag": "directr1",
+        "order": [
+          "ZFD36",
+          "F4",
+          "ZFD34",
+          "F6",
+          "ZW26",
+          "C4",
+          "ZW24",
+          "C6",
+          "ZKO4",
+          "D4",
+          "O4",
+          "D6"
+        ]
+      },
+      {
+        "tag": "directr2",
+        "order": [
+          "F4",
+          "F6",
+          "ZFD36",
+          "C4",
+          "ZFD34",
+          "C6",
+          "ZW26",
+          "D4",
+          "ZW24",
+          "D6",
+          "ZKO4",
+          "O4"
+        ]
+      },
+      {
+        "tag": "directr3",
+        "order": [
+          "F6",
+          "C4",
+          "F4",
+          "C6",
+          "ZFD36",
+          "D4",
+          "ZFD34",
+          "D6",
+          "ZW26",
+          "O4",
+          "ZW24",
+          "ZKO4"
+        ]
+      },
+      {
+        "tag": "directr4",
+        "order": [
+          "C4",
+          "C6",
+          "F6",
+          "D4",
+          "F4",
+          "D6",
+          "ZFD36",
+          "O4",
+          "ZFD34",
+          "ZKO4",
+          "ZW26",
+          "ZW24"
+        ]
+      },
+      {
+        "tag": "directr5",
+        "order": [
+          "C6",
+          "D4",
+          "C4",
+          "D6",
+          "F6",
+          "O4",
+          "F4",
+          "ZKO4",
+          "ZFD36",
+          "ZW24",
+          "ZFD34",
+          "ZW26"
+        ]
+      },
+      {
+        "tag": "directr6",
+        "order": [
+          "D4",
+          "D6",
+          "C6",
+          "O4",
+          "C4",
+          "ZKO4",
+          "F6",
+          "ZW24",
+          "F4",
+          "ZW26",
+          "ZFD36",
+          "ZFD34"
+        ]
+      },
+      {
+        "tag": "directr7",
+        "order": [
+          "D6",
+          "O4",
+          "D4",
+          "ZKO4",
+          "C6",
+          "ZW24",
+          "C4",
+          "ZW26",
+          "F6",
+          "ZFD34",
+          "F4",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "directr8",
+        "order": [
+          "O4",
+          "ZKO4",
+          "D6",
+          "ZW24",
+          "D4",
+          "ZW26",
+          "C6",
+          "ZFD34",
+          "C4",
+          "ZFD36",
+          "F6",
+          "F4"
+        ]
+      },
+      {
+        "tag": "directr9",
+        "order": [
+          "ZKO4",
+          "ZW24",
+          "O4",
+          "ZW26",
+          "D6",
+          "ZFD34",
+          "D4",
+          "ZFD36",
+          "C6",
+          "F4",
+          "C4",
+          "F6"
+        ]
+      },
+      {
+        "tag": "directr10",
+        "order": [
+          "ZW24",
+          "ZW26",
+          "ZKO4",
+          "ZFD34",
+          "O4",
+          "ZFD36",
+          "D6",
+          "F4",
+          "D4",
+          "F6",
+          "C6",
+          "C4"
+        ]
+      },
+      {
+        "tag": "directr11",
+        "order": [
+          "ZW26",
+          "ZFD34",
+          "ZW24",
+          "ZFD36",
+          "ZKO4",
+          "F4",
+          "O4",
+          "F6",
+          "D6",
+          "C4",
+          "D4",
+          "C6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crosss",
+    "kind": "robust",
+    "phase": 0,
+    "n": 65,
+    "shape": "s",
+    "arms": [
+      "ZFD34",
+      "ZFD36",
+      "F4",
+      "F6",
+      "C4",
+      "C6",
+      "D4",
+      "D6"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "F4",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "ZFD34"
+      ],
+      [
+        "F6",
+        "ZFD36"
+      ],
+      [
+        "F6",
+        "ZFD34"
+      ],
+      [
+        "C4",
+        "ZFD36"
+      ],
+      [
+        "C4",
+        "ZFD34"
+      ],
+      [
+        "C6",
+        "ZFD36"
+      ],
+      [
+        "C6",
+        "ZFD34"
+      ],
+      [
+        "D4",
+        "ZFD36"
+      ],
+      [
+        "D4",
+        "ZFD34"
+      ],
+      [
+        "D6",
+        "ZFD36"
+      ],
+      [
+        "D6",
+        "ZFD34"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "F6"
+      ],
+      [
+        "F4",
+        "C4"
+      ],
+      [
+        "F6",
+        "C4"
+      ],
+      [
+        "F4",
+        "C6"
+      ],
+      [
+        "F6",
+        "C6"
+      ],
+      [
+        "C4",
+        "C6"
+      ],
+      [
+        "F4",
+        "D4"
+      ],
+      [
+        "F6",
+        "D4"
+      ],
+      [
+        "C4",
+        "D4"
+      ],
+      [
+        "C6",
+        "D4"
+      ],
+      [
+        "F4",
+        "D6"
+      ],
+      [
+        "F6",
+        "D6"
+      ],
+      [
+        "C4",
+        "D6"
+      ],
+      [
+        "C6",
+        "D6"
+      ],
+      [
+        "D4",
+        "D6"
+      ]
+    ],
+    "factors": [],
+    "note": "Balanced input transfer on s. Same eight images and no adaptation after first confirmatory row.",
+    "rows": [
+      {
+        "tag": "crosssr0",
+        "order": [
+          "ZFD34",
+          "ZFD36",
+          "D6",
+          "F4",
+          "D4",
+          "F6",
+          "C6",
+          "C4"
+        ]
+      },
+      {
+        "tag": "crosssr1",
+        "order": [
+          "ZFD36",
+          "F4",
+          "ZFD34",
+          "F6",
+          "D6",
+          "C4",
+          "D4",
+          "C6"
+        ]
+      },
+      {
+        "tag": "crosssr2",
+        "order": [
+          "F4",
+          "F6",
+          "ZFD36",
+          "C4",
+          "ZFD34",
+          "C6",
+          "D6",
+          "D4"
+        ]
+      },
+      {
+        "tag": "crosssr3",
+        "order": [
+          "F6",
+          "C4",
+          "F4",
+          "C6",
+          "ZFD36",
+          "D4",
+          "ZFD34",
+          "D6"
+        ]
+      },
+      {
+        "tag": "crosssr4",
+        "order": [
+          "C4",
+          "C6",
+          "F6",
+          "D4",
+          "F4",
+          "D6",
+          "ZFD36",
+          "ZFD34"
+        ]
+      },
+      {
+        "tag": "crosssr5",
+        "order": [
+          "C6",
+          "D4",
+          "C4",
+          "D6",
+          "F6",
+          "ZFD34",
+          "F4",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "crosssr6",
+        "order": [
+          "D4",
+          "D6",
+          "C6",
+          "ZFD34",
+          "C4",
+          "ZFD36",
+          "F6",
+          "F4"
+        ]
+      },
+      {
+        "tag": "crosssr7",
+        "order": [
+          "D6",
+          "ZFD34",
+          "D4",
+          "ZFD36",
+          "C6",
+          "F4",
+          "C4",
+          "F6"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upstream",
+    "kind": "supplement",
+    "phase": 0,
+    "n": 105,
+    "shape": "m",
+    "arms": [
+      "O4",
+      "R5",
+      "R4",
+      "F4",
+      "ZFD34",
+      "ZFD36"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "O4",
+        "R5"
+      ],
+      [
+        "O4",
+        "R4"
+      ],
+      [
+        "R5",
+        "R4"
+      ],
+      [
+        "O4",
+        "F4"
+      ],
+      [
+        "R5",
+        "F4"
+      ],
+      [
+        "R4",
+        "F4"
+      ],
+      [
+        "O4",
+        "ZFD34"
+      ],
+      [
+        "R5",
+        "ZFD34"
+      ],
+      [
+        "R4",
+        "ZFD34"
+      ],
+      [
+        "F4",
+        "ZFD34"
+      ],
+      [
+        "O4",
+        "ZFD36"
+      ],
+      [
+        "R5",
+        "ZFD36"
+      ],
+      [
+        "R4",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "ZFD36"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ]
+    ],
+    "factors": [],
+    "note": "Upstream default HBG O4, separately pinned R5, R4, strong F4, structural pair. Keep out of the eight-arm primary test.",
+    "rows": [
+      {
+        "tag": "upstreamr0",
+        "order": [
+          "O4",
+          "R5",
+          "ZFD36",
+          "R4",
+          "ZFD34",
+          "F4"
+        ]
+      },
+      {
+        "tag": "upstreamr1",
+        "order": [
+          "R5",
+          "R4",
+          "O4",
+          "F4",
+          "ZFD36",
+          "ZFD34"
+        ]
+      },
+      {
+        "tag": "upstreamr2",
+        "order": [
+          "R4",
+          "F4",
+          "R5",
+          "ZFD34",
+          "O4",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "upstreamr3",
+        "order": [
+          "F4",
+          "ZFD34",
+          "R4",
+          "ZFD36",
+          "R5",
+          "O4"
+        ]
+      },
+      {
+        "tag": "upstreamr4",
+        "order": [
+          "ZFD34",
+          "ZFD36",
+          "F4",
+          "O4",
+          "R4",
+          "R5"
+        ]
+      },
+      {
+        "tag": "upstreamr5",
+        "order": [
+          "ZFD36",
+          "O4",
+          "ZFD34",
+          "R5",
+          "F4",
+          "R4"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "separate",
+    "kind": "context",
+    "phase": 0,
+    "n": 105,
+    "shape": "m",
+    "arms": [
+      "F4",
+      "F6",
+      "ZFD34",
+      "ZFD36",
+      "ZKO4",
+      "ZKO6"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "F4",
+        "F6"
+      ],
+      [
+        "F4",
+        "ZFD34"
+      ],
+      [
+        "F6",
+        "ZFD34"
+      ],
+      [
+        "F4",
+        "ZFD36"
+      ],
+      [
+        "F6",
+        "ZFD36"
+      ],
+      [
+        "ZFD34",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "ZKO4"
+      ],
+      [
+        "F6",
+        "ZKO4"
+      ],
+      [
+        "ZFD34",
+        "ZKO4"
+      ],
+      [
+        "ZFD36",
+        "ZKO4"
+      ],
+      [
+        "F4",
+        "ZKO6"
+      ],
+      [
+        "F6",
+        "ZKO6"
+      ],
+      [
+        "ZFD34",
+        "ZKO6"
+      ],
+      [
+        "ZFD36",
+        "ZKO6"
+      ],
+      [
+        "ZKO4",
+        "ZKO6"
+      ]
+    ],
+    "factors": [
+      [
+        "F4",
+        "F6",
+        "ZKO4",
+        "ZKO6"
+      ],
+      [
+        "ZFD34",
+        "ZFD36",
+        "ZKO4",
+        "ZKO6"
+      ]
+    ],
+    "note": "Frozen full-stack finalists, both twins. No selection from the result.",
+    "rows": [
+      {
+        "tag": "separater0",
+        "order": [
+          "F4",
+          "F6",
+          "ZKO6",
+          "ZFD34",
+          "ZKO4",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "separater1",
+        "order": [
+          "F6",
+          "ZFD34",
+          "F4",
+          "ZFD36",
+          "ZKO6",
+          "ZKO4"
+        ]
+      },
+      {
+        "tag": "separater2",
+        "order": [
+          "ZFD34",
+          "ZFD36",
+          "F6",
+          "ZKO4",
+          "F4",
+          "ZKO6"
+        ]
+      },
+      {
+        "tag": "separater3",
+        "order": [
+          "ZFD36",
+          "ZKO4",
+          "ZFD34",
+          "ZKO6",
+          "F6",
+          "F4"
+        ]
+      },
+      {
+        "tag": "separater4",
+        "order": [
+          "ZKO4",
+          "ZKO6",
+          "ZFD36",
+          "F4",
+          "ZFD34",
+          "F6"
+        ]
+      },
+      {
+        "tag": "separater5",
+        "order": [
+          "ZKO6",
+          "F4",
+          "ZKO4",
+          "F6",
+          "ZFD36",
+          "ZFD34"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "transfers",
+    "kind": "context",
+    "phase": 0,
+    "n": 65,
+    "shape": "s",
+    "arms": [
+      "ZW24",
+      "ZW26",
+      "ZKO4",
+      "O4",
+      "F4",
+      "ZFD36"
+    ],
+    "balance": "williams",
+    "pairs": [
+      [
+        "ZW24",
+        "ZW26"
+      ],
+      [
+        "ZW24",
+        "ZKO4"
+      ],
+      [
+        "ZW26",
+        "ZKO4"
+      ],
+      [
+        "ZW24",
+        "O4"
+      ],
+      [
+        "ZW26",
+        "O4"
+      ],
+      [
+        "ZKO4",
+        "O4"
+      ],
+      [
+        "ZW24",
+        "F4"
+      ],
+      [
+        "ZW26",
+        "F4"
+      ],
+      [
+        "ZKO4",
+        "F4"
+      ],
+      [
+        "O4",
+        "F4"
+      ],
+      [
+        "ZW24",
+        "ZFD36"
+      ],
+      [
+        "ZW26",
+        "ZFD36"
+      ],
+      [
+        "ZKO4",
+        "ZFD36"
+      ],
+      [
+        "O4",
+        "ZFD36"
+      ],
+      [
+        "F4",
+        "ZFD36"
+      ]
+    ],
+    "factors": [],
+    "note": "Direct transfer of the locked controller-only and full-stack contestants with upstream O4.",
+    "rows": [
+      {
+        "tag": "transfersr0",
+        "order": [
+          "ZW24",
+          "ZW26",
+          "ZFD36",
+          "ZKO4",
+          "F4",
+          "O4"
+        ]
+      },
+      {
+        "tag": "transfersr1",
+        "order": [
+          "ZW26",
+          "ZKO4",
+          "ZW24",
+          "O4",
+          "ZFD36",
+          "F4"
+        ]
+      },
+      {
+        "tag": "transfersr2",
+        "order": [
+          "ZKO4",
+          "O4",
+          "ZW26",
+          "F4",
+          "ZW24",
+          "ZFD36"
+        ]
+      },
+      {
+        "tag": "transfersr3",
+        "order": [
+          "O4",
+          "F4",
+          "ZKO4",
+          "ZFD36",
+          "ZW26",
+          "ZW24"
+        ]
+      },
+      {
+        "tag": "transfersr4",
+        "order": [
+          "F4",
+          "ZFD36",
+          "O4",
+          "ZW24",
+          "ZKO4",
+          "ZW26"
+        ]
+      },
+      {
+        "tag": "transfersr5",
+        "order": [
+          "ZFD36",
+          "ZW24",
+          "F4",
+          "ZW26",
+          "O4",
+          "ZKO4"
+        ]
+      }
+    ]
+  }
+]

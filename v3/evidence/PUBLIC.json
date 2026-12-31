@@ -1,0 +1,7 @@
+{
+  "tensors": "receipts_only",
+  "timers": "relative",
+  "queue": "ordinal",
+  "binary_receipts": "FNV by image, offsets only",
+  "device": "101 onwards are ordinal aliases for selectors reused across confirmatory runs. Zero is a placeholder elsewhere. No hardware ID."
+}
