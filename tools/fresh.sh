@@ -11,6 +11,8 @@ python3 -B tools/slices.py
 python3 -B tools/structure.py
 git diff --exit-code -- workloads simpler/examples
 bash tools/build.sh O F C D2 ZW2 U
+python3 -B tools/budgets.py
+git diff --exit-code -- audit/thread-limits.csv audit/lineage.csv
 python3 -B tools/export_patch.py
 git diff --exit-code -- audit/runtime.patch
 bash tools/prebuild_qwen.sh O F C D2 ZW2 U
@@ -51,6 +53,7 @@ python3 -B tools/pack_validation.py replay_gate --references reference --qwen pr
 python3 -B tools/admission.py replay_gate
 python3 -B tools/heap_sites.py replay_gate
 python3 -B tools/witness.py replay_gate
+python3 -B tools/gates.py replay_gate --baseline verified
 if [[ "$1" == qualify ]]; then exit 0; fi
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"

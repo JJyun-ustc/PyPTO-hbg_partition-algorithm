@@ -1,0 +1,5 @@
+请作为同一位 Gate 2 审计员对返工做严格复审，不增加新的审查者。保持此前只读与目标限制，仍只用 mcp__sshmcp__execute 的 server_id=jin_ver，限定 /data/hbg，禁止写、编译、运行项目或操作 NPU，可用 Python -B 独立读取记录，GIT_OPTIONAL_LOCKS=0。交付路径 /data/hbg/unified-v4/delivery。首审拒绝意见原样保存于 reviews/gate2/A.md。现在对最新版实际源码直接 git diff c9d1ca8 HEAD -- simpler/src tools tests 等核查，并回查 d2a7c26 与原树。未开始正式计时。请不要只读我的说明。
+1. 复核 HostStaged 生命周期、前一代回读、直接后端申请与零热堆范围，尤其原始 raw/transfer、results/transfer 数据与最新 raw/verified/heap 的栈。首审示例实际为三臂各6次，判断以原数据为准。检查是否还有可复现热路径问题。
+2. 复核强序见证从提交事实独立恢复、负例、活动和启动上限与优化拓扑准入、异步支持边界、完整计时环境和来源冻结。按实际风险明确 P0/P1 是否闭合。
+3. 请核对重编译、重建、单测、同系列载荷、最终矩阵和堆窗口、测试剂量是否正确。原矩阵保存在 raw/gate2_initial，新资格矩阵 raw/verified，历史五臂未重编二进制，沿用相同的原回执。实际探针与合约的边界请审慎区分。检查 03 和 04 是否准确限定结论。
+请直接返回中文完整复审意见，给出复核证据和仍存风险，明确“通过，可进入正式计时”或“拒绝，需返工”。

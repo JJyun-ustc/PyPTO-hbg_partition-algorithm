@@ -34,6 +34,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/admission.py verified
     python3 -B tools/heap_sites.py verified
     python3 -B tools/witness.py verified
+    python3 -B tools/gates.py verified --baseline gate2_initial
     python3 -B tools/transfer_audit.py transfer
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
