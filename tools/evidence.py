@@ -147,7 +147,12 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
             condition = (data["level"], data["threads"])
             case_conditions.append(condition)
         elif kind == "routing":
-            route = {"active": data["active"], "route_count": data["size"]}
+            counts = data["distribution"]
+            insist(suite == "local" and counts and min(counts) >= 0 and
+                   sum(x>0 for x in counts)==data["active"] and sum(counts)==data["size"],
+                   directory, "route metadata")
+            route = {"active": data["active"], "route_count": data["size"],
+                     "inactive_experts": len(counts) - data["active"]}
         elif kind == "run":
             insist(condition is not None and current is not None and data["index"] == counter[condition],
                    directory, "run ordinal", data)
@@ -160,7 +165,7 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
         elif kind == "skip_check":
             insist(data["checked"] == latest["index"] and data["active"] == route["active"] and
                    data["valid_rows"] == route["route_count"], directory, "predicate witness")
-            latest["inactive_experts"] = data["skipped"]
+            insist(latest["inactive_experts"]==data["skipped"], directory, "inactive count")
             latest["untouched"] = data["n_unchanged"]
         elif kind == "state_match":
             insist(data["matched"], directory, "changed cache", data)
@@ -187,6 +192,9 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
         insist(call["wall_ns"] > 0 and (call["verified"] or
                (phase not in ("matrix","audit","gold") and call["index"] != rounds - 1)),
                directory, "missing verification", call)
+        if suite=="local":
+            insist("inactive_experts" in call and (not call["verified"] or "untouched" in call),
+                   directory,"route or skip oracle missing",call["shape"],call["index"])
         if phase == "matrix" and suite in ("stack","local"):
             insist(call["state_checks"] == 7, directory, "missing state check", call)
     return calls, checks
@@ -284,3 +292,5 @@ def device_evidence(directory, calls):
                    r["observed_skipped"] == min(65535,r["skipped"]), directory, "activity witness",r["inv"])
         w += n
     insist(w == len(workers) == len(entries), directory, "spurious workers")
+    insist(not any(r["level"] and r["label"]=="U" and not r.get("graphs") for r in calls),
+           directory,"missing graph instances")

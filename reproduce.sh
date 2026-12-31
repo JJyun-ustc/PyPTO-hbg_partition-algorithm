@@ -18,7 +18,11 @@ git clone --quiet --local --no-hardlinks "$here" "$out/delivery"
 cd "$out/delivery"
 sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
+    python3 -B tools/rounds.py
     python3 -B tools/pack_validation.py verified --reparse
+    python3 -B tools/slices.py
+    python3 -B tools/structure.py --matrix verified
+    python3 -B tools/admission.py verified
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/estimate.py study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"

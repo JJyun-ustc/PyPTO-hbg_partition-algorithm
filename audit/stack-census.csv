@@ -1,0 +1,5 @@
+body,layers,submission_sites,kernels,phase_fences,alloc_tensors,joins,graph_nodes,lane_calls
+swa_attn_block,2,28,48,1,15,1,130,100
+csa_attn_block,21,50,70,1,17,1,1869,1554
+hca_attn_block,20,35,55,1,16,1,1460,1140
+aicpu_orchestration_entry,1,4,4,0,1,0,5,4

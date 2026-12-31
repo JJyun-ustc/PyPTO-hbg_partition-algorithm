@@ -8,7 +8,7 @@ import re
 
 from design import BLOCKS
 from evidence import ROOT, csvout, insist, rows, sha
-from run_study import disk_plan, validate_job, verify_receipt
+from run_study import disk_plan, manifests, validate_job, verify_receipt
 
 
 def stage(index, warmup):
@@ -22,7 +22,13 @@ def recover(name, blocks):
     plan = [r for r in disk_plan() if r["block"]<=blocks]
     design = root/"design.json"
     prev = sha(design)
-    seal = json.loads(design.read_text())["seal"]
+    identity = json.loads(design.read_text())
+    insist(identity["study"]==name and identity["source_sha"]==sha(ROOT/"tools/run_study.py"),
+           "incorrect study or driver")
+    if name=="study1":
+        platform=json.loads((ROOT/"audit/platform.json").read_text())
+        insist(identity["machine"]==platform["hostname_sha256"],"host differed from qualification")
+    seal = identity["seal"]
     for name, digest in seal.items():
         if not name.startswith("build/"):
             insist(sha(ROOT/name) == digest,"changed input",name)
@@ -31,6 +37,11 @@ def recover(name, blocks):
     for job in plan:
         path = root / f"{job['job']:04d}"
         record, prev = verify_receipt(path, job, prev)
+        prefix="delivery/simpler/" if job["label"]=="U" else "work/"+job["label"]+"/"
+        for suffix in manifests(job):
+            for line in rows(path/suffix):
+                digest, relative=line.split()
+                insist(identity["installed"][prefix+relative]==digest,path,"unrecorded executable",relative)
         data, results = validate_job(path, job, seal)
         insist(len(data)==record["invocations"] and len(results)==record["checks"],path,"counter mismatch")
         begin, end = (datetime.fromisoformat(record[t]) for t in ("utc_start","utc_end"))

@@ -66,6 +66,25 @@ def frozen(data):
     return files
 
 
+def installed(data):
+    """Also pin the runner, AICore executor and dispatch stubs outside the child payloads."""
+    paths=set()
+    for job in data:
+        label=job["label"]
+        home=ROOT/"simpler" if label=="U" else LAB/"work"/label
+        for suffix in manifests(job):
+            for line in rows(LAB/"logs"/suffix):
+                _, rel=line.split()
+                paths.add(home/rel)
+        paths.add(home/"build/lib/a2a3/onboard/host_build_graph/aicore_kernel.o")
+        paths.add(home/"build/lib/a2a3/dispatcher/libsimpler_aicpu_dispatcher.so")
+        paths.add(home/"build/lib/a2a3/sdma_warmup/sdma_warmup_kernel.o")
+        bindings=list((home/".venv/lib").glob("python*/site-packages/_task_interface*.so"))
+        insist(len(bindings)==1,label,"binding installation")
+        paths.add(bindings[0])
+    return {str(path.relative_to(LAB)):sha(path) for path in sorted(paths)}
+
+
 def manifests(job):
     version = job["label"]
     name = version+".qwen" if job["suite"] == "qwen" else job["suite"]
@@ -88,9 +107,14 @@ def validate_job(folder, job, seal, phase="timing"):
     for prev, current in zip(calls, calls[1:]):
         insist(prev["begin_ns"]+prev["chip_ns"] <= current["begin_ns"],folder,"overlap inside worker")
     for c in calls:
-        if c["suite"] == "local" and c["level"] and "inactive_experts" in c:
+        if c["level"]:
+            insist(c["graphs"]>0 and c["observed_owners"]>0 and c["owners"]==c["observed_owners"],
+                   folder,"unexpected downgrade")
+        if c["suite"] == "local" and c["level"]:
             insist(GUARDED and c["observed_skipped"] == c["inactive_experts"] * GUARDED,
                    folder, "unexpected predicate count")
+    insist(len([v for v in calls if v["verified"]])==len(job["shapes"].split(",")),
+           folder,"expected one complete final oracle per shape")
     return calls, checks
 
 
@@ -119,6 +143,9 @@ def package(origin, dest, extra=()):
 def verify_receipt(folder, job, prev):
     receipt = folder/"receipt.json"
     record = json.loads(receipt.read_text())
+    required=set(manifests(job))|{"initialization.log","card.log",*(p+".gz" for p in PARTS)}
+    insist(set(record["files"])==required and set(x.name for x in folder.iterdir())==required|{"receipt.json"},
+           folder,"incomplete worker evidence")
     insist(record["job"] == job and record["parent"] == prev and record["rc"]==0,folder,"broken chain")
     for name,key in record["files"].items():
         insist(sha(folder/name)==key,folder,name,"hash mismatch")
@@ -177,12 +204,18 @@ def launch(args):
         insist(sha(path)==expected,"input bytes changed",name)
         info = path.stat()
         prior[path] = (info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
-    print("verified",len(prior),"input files",flush=True)
+    binaries=installed(data)
+    print("verified",len(prior),"input files and",len(binaries),"build products",flush=True)
+    for name in binaries:
+        path=LAB/name
+        info=path.stat()
+        prior[path]=(info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
     if initial.exists():
         identity = json.loads(initial.read_text())
-        insist(identity["seal"]==seal and identity["machine"]==host, "inputs or machine changed")
+        insist(identity["seal"]==seal and identity["machine"]==host and identity["installed"]==binaries,
+               "inputs, binary list or machine changed")
     else:
-        identity = dict(seal=seal,machine=host,utc=timestamp(),study=args.name,
+        identity = dict(seal=seal,machine=host,installed=binaries,utc=timestamp(),study=args.name,
                         build=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
                         source_sha=sha(Path(__file__)))
         write(initial, identity)
@@ -205,6 +238,7 @@ def launch(args):
     for line in rows(witness):
         expected, name = line.split()
         insist(sha(LAB/name)==expected,"input changed at close",name)
+    insist(installed(data)==binaries,"changed binary at close")
     print("COMPLETE",args.name,args.blocks,prev[:12],timestamp(),flush=True)
 
 
