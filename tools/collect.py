@@ -7,12 +7,33 @@ from pathlib import Path
 import re
 
 from design import BLOCKS
-from evidence import ROOT, csvout, insist, rows, sha
+from evidence import ROOT, csvin, csvout, insist, rows, sha
 from run_study import disk_plan, manifests, validate_job, verify_receipt
 
 
 def stage(index, warmup):
     return "initial" if not index else "warmup" if index <= warmup else "steady"
+
+
+def python_identity(installed):
+    # U imports from the distributed tree. The historical private installs
+    # must correspond to the same independently recorded upstream source sets.
+    source={name:value for name,value in installed.items() if name.endswith(".py")}
+    expected={}
+    manifest=csvin(ROOT/"audit/lineage.csv")
+    for folder in ("python","simpler_setup","examples/a2a3/host_build_graph"):
+        for path in (ROOT/"simpler"/folder).rglob("*.py"):
+            if path.is_file():
+                expected["delivery/"+str(path.relative_to(ROOT))]=sha(path)
+        for row in manifest:
+            name=row["file"]
+            if name.startswith(folder+"/") and name.endswith(".py"):
+                for label in ("O","F","C","D2","ZW2"):
+                    if row[label]:
+                        expected["work/"+label+"/"+name]=row[label]
+    insist(expected and expected==source, "different package, comparison or input sources",
+           sorted(n for n in source.keys()|expected.keys() if expected.get(n)!=source.get(n))[:5])
+    return len(source)
 
 
 def recover(name, blocks):
@@ -28,15 +49,14 @@ def recover(name, blocks):
     if name=="study1":
         platform=json.loads((ROOT/"audit/platform.json").read_text())
         insist(identity["machine"]==platform["hostname_sha256"],"host differed from qualification")
-    for entry,digest in identity["installed"].items():
-        if entry.startswith("delivery/") and entry.endswith(".py"):
-            insist(sha(ROOT/entry.removeprefix("delivery/"))==digest,"modified oracle or package",entry)
+    print("matched Python source files",python_identity(identity["installed"]))
     seal = identity["seal"]
-    for name, digest in seal.items():
-        if not name.startswith("build/"):
-            insist(sha(ROOT/name) == digest,"changed input",name)
+    for entry, digest in seal.items():
+        if not entry.startswith("build/"):
+            insist(sha(ROOT/entry) == digest,"changed input",entry)
     workers, raw, checks = [], [], []
     last_end = None
+    previous_ns = 0
     for job in plan:
         path = root / f"{job['job']:04d}"
         record, prev = verify_receipt(path, job, prev)
@@ -50,7 +70,16 @@ def recover(name, blocks):
         begin, end = (datetime.fromisoformat(record[t]) for t in ("utc_start","utc_end"))
         insist((last_end is None or begin>=last_end) and end>=begin, path, "worker overlap or UTC reversal")
         last_end = end
+        t0,t1=record["monotonic_start_ns"],record["monotonic_end_ns"]
+        first=data[0]["begin_ns"]
+        last=data[-1]["begin_ns"]+data[-1]["chip_ns"]
+        chip=sum(d["chip_ns"] for d in data)
+        insist(previous_ns <= t0 <= first < last <= t1 and last-first>=chip and
+               round((t1-t0)/1e9,3)==record["elapsed_s"],path,"inconsistent monotonic clock envelope")
+        previous_ns=t1
         workers.append(dict(**job,utc_start=record["utc_start"],utc_end=record["utc_end"],
+                            monotonic_start_ns=t0,monotonic_end_ns=t1,lead_ns=first-t0,tail_ns=t1-last,
+                            span_ns=last-first,chip_ns=chip,gaps_ns=last-first-chip,
                             elapsed_s=record["elapsed_s"],attempt=record["attempt"],invocations=len(data),
                             checks=len(results),procid=data[0]["pid"],ledger_sha256=prev))
         meta = {k:job[k] for k in ("job","block","pair","reverse","order","stratum","family","arm")}

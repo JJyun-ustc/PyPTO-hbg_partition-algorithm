@@ -48,6 +48,11 @@ def derive(jobs, folder):
         t1=datetime.fromisoformat(log["utc_end"])
         signed=datetime.fromisoformat(log["signed"])
         interval=(t1-t0).total_seconds()
+        start,end=log["monotonic_start_ns"],log["monotonic_end_ns"]
+        lead,tail,chip,gaps=(int(w[k+"_ns"]) for k in ("lead","tail","chip","gaps"))
+        insist(min(lead,tail,chip,gaps)>=0 and end-start==lead+tail+chip+gaps and
+               start==int(w["monotonic_start_ns"]) and end==int(w["monotonic_end_ns"]),
+               path, "worker lead, chip and tail accounting")
         gap=(t0-last).total_seconds() if last else 0.
         insist(t0<=t1<=signed and gap>=0,path,"clock order")
         last=signed
@@ -58,6 +63,7 @@ def derive(jobs, folder):
         yield dict(job=i,block=int(w["block"]),pair=int(w["pair"]),reverse=int(w["reverse"]),
                    stratum=w["stratum"],arm=w["arm"],attempt=log["attempt"],start=log["utc_start"],
                    end=log["utc_end"],elapsed_s=float(w["elapsed_s"]),between_s=round(gap,3),
+                   lead_s=lead/1e9,tail_s=tail/1e9,gaps_s=gaps/1e9,chip_s=chip/1e9,
                    clock_delta_s=round(interval-float(w["elapsed_s"]),3),tsdopen_s=boot_time(path),
                    **npu(path))
 
@@ -79,6 +85,8 @@ def audit(data):
                        first=r["job"],second=s["job"],gap=s["job"]-r["job"],odd_gap=int((s["job"]-r["job"])%2),
                        open_first=r["tsdopen_s"],open_second=s["tsdopen_s"],
                        startup_gap_s=round(abs(r["tsdopen_s"]-s["tsdopen_s"]),6) if both else "",
+                       lead_first_s=r["lead_s"],lead_second_s=s["lead_s"],
+                       lead_diff_s=s["lead_s"]-r["lead_s"],
                        temperature_diff_c=s["idle_c"]-r["idle_c"])
 
 

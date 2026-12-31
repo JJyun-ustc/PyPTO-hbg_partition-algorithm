@@ -27,6 +27,7 @@ from qualification import validate_card
 PARTS = ["stdout.log", "stderr.log", "events.log"]
 DRIVERS = "arm.sh env.sh onboard.sh cases.py qwen.py trial.py operators.py deepseek.py ds_run.py"
 FIXED = [ROOT/"tools"/k for k in DRIVERS.split()]
+FIXED.append(ROOT/"audit/lineage.csv")
 FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json","preregistration.md")]
 FIXED += [ROOT/"workloads/local.cpp", ROOT/"tools/layered.py"]
 FIXED += [ROOT/"tools"/file for file in ("design.py","run_study.py","evidence.py","qualification.py")]
@@ -168,18 +169,24 @@ def execute(job, base, dest, prev, seal, retry):
     attempt.mkdir()
     args = ["bash","tools/onboard.sh","bash","tools/arm.sh",job["label"],job["shapes"],str(job["threads"]),
             str(job["level"]),"timing",str(job["rounds"]),str(attempt),job["suite"]]
-    start = time.monotonic()
-    record = dict(job=job,parent=prev,attempt=attempt.name,utc_start=timestamp(),argv=args)
+    start = time.monotonic_ns()
+    record = dict(job=job,parent=prev,attempt=attempt.name,utc_start=timestamp(),argv=args,
+                  monotonic_start_ns=start)
     write(attempt/"start.json",record)
     print("BEGIN",idx,job["block"],job["stratum"],job["arm"],record["utc_start"],flush=True)
     try:
         with open(attempt/"card.log","x") as fp:
             rc = subprocess.run(args,cwd=ROOT,stdout=fp,stderr=subprocess.STDOUT).returncode
-        record.update(rc=rc, utc_end=timestamp(), elapsed_s=round(time.monotonic()-start,3))
+        end = time.monotonic_ns()
+        record.update(rc=rc, utc_end=timestamp(), elapsed_s=round((end-start)/1e9,3), monotonic_end_ns=end)
         insist(rc==0,idx,rc,"driver failed")
         stage = base/(attempt.name+"-evidence")
         record["files"] = package(attempt, stage)
         calls, checks = validate_job(stage,job,seal)
+        # STRACE ts uses CLOCK_MONOTONIC in all six runtimes. Bound every
+        # chip.run even if the CANN log level suppresses TsdOpen spans.
+        insist(start <= calls[0]["begin_ns"] and calls[-1]["begin_ns"]+calls[-1]["chip_ns"] <= end,
+               idx,"invocation outside the worker clock")
         record.update(invocations=len(calls),checks=len(checks),signed=timestamp())
         write(stage/"receipt.json", record)
         stage.rename(out)
