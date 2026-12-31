@@ -1,0 +1,5 @@
+Gate1 A PRG-IR memory safety and controls
+Gate1 B system architecture, topology, memory model, archive and adaptation
+Scope read-only reviews/gate1 @ 2026-12-31T14:40:55+00:00 prior to implementation
+Thu Dec 31 14:48:39 UTC 2026
+v2 reviewed by both independent reviewers. Clarification of covered precedes code.
