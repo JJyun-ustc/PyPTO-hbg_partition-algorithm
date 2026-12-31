@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 744" width="1320" height="744" role="img" aria-labelledby="title desc">
+<title id="title">One release graph, four lowering passes</title>
+<desc id="desc">The input comes from official tasks, boundary records and actual device resources. The linked image, scheduler partitions and activity counters have one common contract.</desc>
+<rect x="0" y="0" width="1320" height="744" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="40" y="49" font-family="Helvetica,Arial,sans-serif" font-size="31" font-weight="700" fill="#102f44" text-anchor="start">One release graph, four lowering passes</text>
+<text x="1278" y="47" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="end">HBG-Unified   /   PRG-IR</text>
+<path d="M40 72 L1280 72" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="98" width="290" height="53" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="185" y="130.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="middle">Recorded tasks and graphs</text>
+<rect x="990" y="98" width="290" height="53" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1135" y="130.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="middle">Measured resource limits</text>
+<path d="M338 125 L391 125" fill="none" stroke="#235b94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M398 125 L388 119.6 L388 130.4 Z" fill="#235b94" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M982 125 L929 125" fill="none" stroke="#235b94" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M922 125 L932 130.4 L932 119.6 Z" fill="#235b94" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="406" y="91" width="508" height="68" rx="8" fill="#102f44" stroke="none" stroke-width="1"/>
+<text x="660" y="119" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">Parameterized and predicated release graph</text>
+<text x="660" y="144" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#ffffff" text-anchor="middle">Views, guards, mandatory order, resource demand</text>
+<path d="M660 159 L660 188 L186 188" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 188 L186 209" fill="none" stroke="#476071" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M186 216 L191.4 206 L180.6 206 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="222" width="292" height="119" rx="8" fill="#f2f6f8" stroke="#c7d5dc" stroke-width="1"/>
+<text x="58" y="256" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">01</text>
+<text x="96" y="256" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#102f44" text-anchor="start">Prove ordering</text>
+<text x="58" y="289" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Check identity and leases</text>
+<text x="58" y="315" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Find conflicting byte ranges</text>
+<path d="M336 281 L346.4 281" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 281 L344 276.68 L344 285.32 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="356" y="222" width="292" height="119" rx="8" fill="#f2f6f8" stroke="#c7d5dc" stroke-width="1"/>
+<text x="374" y="256" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">02</text>
+<text x="412" y="256" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#102f44" text-anchor="start">Lower predicates</text>
+<text x="374" y="289" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Preserve guard operands</text>
+<text x="374" y="315" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Retire skipped members</text>
+<path d="M652 281 L662.4 281" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M668 281 L660 276.68 L660 285.32 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="672" y="222" width="292" height="119" rx="8" fill="#f2f6f8" stroke="#c7d5dc" stroke-width="1"/>
+<text x="690" y="256" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">03</text>
+<text x="728" y="256" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#102f44" text-anchor="start">Plan release sets</text>
+<text x="690" y="289" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Fit groups to capacity</text>
+<text x="690" y="315" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Route blocks to owners</text>
+<path d="M968 281 L978.4 281" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M984 281 L976 276.68 L976 285.32 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="988" y="222" width="292" height="119" rx="8" fill="#f2f6f8" stroke="#c7d5dc" stroke-width="1"/>
+<text x="1006" y="256" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">04</text>
+<text x="1044" y="256" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#102f44" text-anchor="start">Link the image</text>
+<text x="1006" y="289" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Relocate definitions</text>
+<text x="1006" y="315" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Reserve reader workspaces</text>
+<path d="M1134 344 L1134 376 L660 376 L660 396" fill="none" stroke="#00776e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M660 403 L665.4 393 L654.6 393 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="386" font-family="Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#102f44" text-anchor="start">Execution on the audited device</text>
+<rect x="40" y="412" width="1240" height="224" rx="10" fill="#ffffff" stroke="#c7d5dc" stroke-width="1.4"/>
+<text x="70" y="450" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">24 AIC + 48 AIV</text>
+<text x="70" y="481" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">K = 3 disjoint owners</text>
+<text x="70" y="510" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">S publishes to its own cores.</text>
+<text x="70" y="538" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">P checks completion and order.</text>
+<text x="70" y="566" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">M may prepare upcoming graphs.</text>
+<text x="70" y="594" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">S can prepare when idle.</text>
+<path d="M368 439 L368 611" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="509" y="451" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#235b94" text-anchor="middle">Owner threads</text>
+<text x="795" y="451" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">Resolver</text>
+<text x="1081" y="451" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">Candidates</text>
+<rect x="396" y="471" width="226" height="51" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="509" y="502.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="middle">S   CPU 4, 5, 6</text>
+<rect x="682" y="471" width="226" height="51" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="795" y="502.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">P   CPU 7</text>
+<rect x="968" y="471" width="226" height="51" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1081" y="502.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="middle">No spare worker</text>
+<path d="M676 496 L637 496" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 496 L640 501.4 L640 490.6 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1260" y="503" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">4T</text>
+<rect x="396" y="546" width="226" height="51" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="509" y="577.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="middle">S   CPU 4, 5, 6</text>
+<rect x="682" y="546" width="226" height="51" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="795" y="577.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">P   CPU 7</text>
+<rect x="968" y="546" width="226" height="51" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1081" y="577.62" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="middle">M   CPU 2, 3</text>
+<path d="M676 571 L637 571" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630 571 L640 576.4 L640 565.6 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M914 571 L953 571" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M960 571 L950 565.6 L950 576.4 Z" fill="#b74721" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1260" y="578" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">6T</text>
+<text x="40" y="682" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="start">U-O3 keeps the same dispatch and resolution CPUs at both budgets on this host.</text>
+<text x="40" y="713" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">The resolver authorizes M from estimated exposed preparation time. A candidate may poll without claiming work.</text>
+</svg>

@@ -1,0 +1,15 @@
+category,suite,records,key_equal,facts_equal,numeric_equal,keys,facts,metrics
+checks,attention_flat,24,24,24,0,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,attention_graph,96,96,96,0,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,bgemm_flat,84,84,84,84,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,bgemm_graph,336,336,336,336,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,local,288,288,288,288,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,qwen,408,408,408,216,suite shape label level threads call index name,n preserved exact passed,maximum mean
+checks,stack,16,16,16,16,suite shape label level threads call index name,n preserved exact passed,maximum mean
+validation,attention_flat,24,24,24,12,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,attention_graph,96,96,96,55,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,bgemm_flat,84,84,84,84,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,bgemm_graph,336,336,336,336,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,local,96,96,96,96,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,qwen,136,136,136,136,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error
+validation,stack,16,16,16,16,suite shape label level threads position index,cubes vectors verified state_checks elements defs graphs nodes groups formulas edges cross strong repairs fragments owners complete issued_groups predicates skipped active route_count untouched,max_error

@@ -72,3 +72,13 @@
 * [独立构建与测试原文](raw/tests/clean-build.log)、[签名与载荷指纹](raw/tests/rebuilt-callables.csv)和[按程序比对](audit/rebuilt.csv)记录 13 份程序、1,338 项逐一相同。首次和复建的宿主动态库均保留各自的路径与调试信息，未作跨目录逐字节同一主张。
 * 合约测试在优化和 ASan/UBSan 构建均通过，另有 50 项原始图测试、5 项图像测试和 6 项调度诊断及完成测试。交付目录内的[直接构建](raw/tests/g2build2.log)、[扩展负载](raw/tests/g2cases.log)、[最终合约测试](raw/tests/g2unit2.log)与[原生套件](raw/tests/g2native1.log)另附。
 * [活动线程准入](audit/thread-limits.csv)从各原始版本的上限和真实入口 guard 生成。复审前额外固定源清单，核验实际加载路径中的 652 份 Python 源码。另记录父进程单调时钟边界。该增补不修改 Worker.run、用例、同步位置、剂量、排程或估计量。
+
+### 探针日志并发失败与数据取舍
+
+复审前第六个驻留探针进程在 4T、O1 的 PA 下完成 24 次同步调用，解析器退出 1。原记录第 1,950 行的 HEAP 栈头和后台 `proof.stream_wait` 写入同一行，接着又插入了一次 `observe_return`。[原始 stderr](raw/engineering/interleaved-stack/stderr.log.gz)、[退出和解析栈](raw/engineering/interleaved-stack/collector.log)保留。这 24 个窗口整体排除，未拆接断行或补写计数。此前五个完整 6T 进程各自可通过独立的闭合检查。
+
+[诊断器](tests/alloc_watch.cpp)在关闭窗口后把分配记录改写到独立的 `heap.log`。采样点、归属和业务计时代码不变。此后重新执行完整的 4T PA 和 4T 注意力栈探针。新旧格式按[回执的源目录](raw/verified/receipts.csv)分辨。[读取器](tools/qualification.py)强制每窗无丢样、总计等于聚合、序号与 Worker 调用一一对应。该次返工只改观察器与记录，未更换运行库。
+
+### 最终资格矩阵
+
+[完整 394 格](results/verified/gate-summary.csv)复核通过。保留五套历史臂的原始有效回执，72 次，不宣称重新执行。U 的 716 次及其强序见证、7 个分配探针进程均在修复后重新取得。93 个热窗中 HBG 系统堆、rtMalloc 和 rtFree 均未观测到调用。另有 [24 次相同设备输入复测](results/precision/summary.csv)。W1 和 W3 存在通过原容差但位模式不同的输出，兼容或 Flat 路径也有此现象。详见 [03 第 2 节](03_Official_Workloads_910B2_Evaluation.md)。正式进程另对实际生成的 W3、W4 张量与 Golden 逐项核验摘要，放在 `Worker.run` 窗口之外。
