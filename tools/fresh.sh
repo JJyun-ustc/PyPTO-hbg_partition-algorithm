@@ -12,8 +12,6 @@ git diff --exit-code -- workloads simpler/examples
 bash tools/build.sh O F C D2 ZW2 U
 bash tools/prebuild_qwen.sh O F C D2 ZW2 U
 bash tools/compile_cases.sh attention bgemm stack local routing
-bash tools/fixtures.sh
-bash tools/ds_fixture.sh
 bash tools/test.sh
 python3 -B tools/native_deps.py
 python3 -Bu tools/native_test.py
@@ -24,6 +22,8 @@ python3 -B tools/device_static.py
     python -Bu tools/kernel_identity.py
 )
 if [[ "$1" == build ]]; then exit 0; fi
+bash tools/fixtures.sh
+bash tools/ds_fixture.sh
 # Create the route once from the real prefix. All references are produced
 # in this clone. Reference generation is disjoint from performance trials.
 reference() {

@@ -109,11 +109,20 @@ def allocations(folders, output):
         data, _ = parse(path, suite, "U",level,threads,"alloc",cases[0]["rounds"],[c["shape"] for c in cases])
         results = list(origins(path))
         insist(len(data)==len(results),path,"incomplete heap evidence")
+        visited=set()
         for d, result in zip(data,results):
             insist(d["index"]==result["index"],path,"out of order")
-            stance = "first" if not d["index"] else "repeat" if d["hit"] else "relink"
+            if d["index"]:
+                stance="repeat" if d["hit"] else "relink"
+            elif d["shape"] in visited:
+                stance="revisit"
+            elif d["hit"]:
+                stance="new_payload"
+            else:
+                stance="first"
+            visited.add(d["shape"])
             row = {k:d[k] for k in ("suite","shape","threads","level","inv","index","hit","change",
                                      "defs","graphs","image","work","scratch")}
-            stats.append(dict(**row, phase=stance, **{k:v for k,v in result.items() if k!="index"}))
+            stats.append(dict(**row, phase=stance, process_first=int(d["inv"]==1), **{k:v for k,v in result.items() if k!="index"}))
     csvout(output / "allocations.csv", stats)
     return stats

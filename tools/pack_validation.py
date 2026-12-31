@@ -40,7 +40,7 @@ def collect(root, output):
     print("stationary dispatchers and resolver",assignments)
     records = allocations([root/"heap"/key for key in PROBES], output)
     insist(all(x["hbg_count"]==0 for x in records if x["phase"]!="first"),"nonzero hot heap activity")
-    for phase in ("first","repeat","relink"):
+    for phase in ("first","repeat","relink","revisit","new_payload"):
         subset = [r for r in records if r["phase"]==phase]
         print(phase,len(subset),"HBG allocations",sum(r["hbg_count"] for r in subset),
               "bytes",sum(r["hbg_bytes"] for r in subset))

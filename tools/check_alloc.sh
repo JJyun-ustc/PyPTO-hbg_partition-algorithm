@@ -21,8 +21,8 @@ for item in "$@"; do
         qwen) shape=m; rounds=4 ;;
         stack) shape=all; rounds=5 ;;
         local) shape=0,native,32; rounds=4 ;;
-        attention_graph) shape=short,many; rounds=6 ;;
-        bgemm_graph) shape=16x2x4x1,128x2x32x4,128x2x250x4; rounds=6 ;;
+        attention_graph) shape=short,many,short,many; rounds=6 ;;
+        bgemm_graph) shape=16x2x4x1,128x2x32x4,128x2x250x4,128x2x32x4,16x2x4x1; rounds=6 ;;
         *) exit 2 ;;
     esac
     test ! -e "$folder"
