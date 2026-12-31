@@ -43,12 +43,18 @@ simpler/.venv/bin/python -Bu tools/input_record.py --replay
 bash tools/qualify.sh "$LAB/qualification/reference" O F C D2 ZW2
 bash tools/qualify.sh "$LAB/qualification/primary" U
 bash tools/qualify.sh "$LAB/qualification/other" stack local attention_graph attention_flat bgemm_graph bgemm_flat
+mkdir -p "$LAB/scratch/transfer"
+bash tools/onboard.sh bash tools/host_transfers.sh "$LAB/scratch/transfer" > "$LAB/scratch/transfer/card.log" 2>&1
+python3 -B tools/transfer_audit.py replay_transfer --current transfer
 bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen attention_graph:4:1 stack:4:2
 python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
 python3 -B tools/admission.py replay_gate
 python3 -B tools/heap_sites.py replay_gate
+python3 -B tools/witness.py replay_gate
 if [[ "$1" == qualify ]]; then exit 0; fi
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"
 python3 -Bu tools/ledger.py replay
 python3 -Bu tools/estimate.py replay
+python3 -Bu tools/crosscheck.py replay --gate replay_gate
+python3 -Bu tools/secondary.py replay --gate replay_gate

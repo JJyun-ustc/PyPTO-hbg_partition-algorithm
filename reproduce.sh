@@ -20,7 +20,7 @@ sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
     # Recreate from raw logs. No pre-existing summary may satisfy a comparison.
     mkdir "$out/published"
-    for table in verified study1; do
+    for table in verified transfer study1; do
         mv "results/$table" "$out/published/$table"
     done
     python3 -B tools/rounds.py
@@ -29,9 +29,13 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/structure.py --matrix verified
     python3 -B tools/admission.py verified
     python3 -B tools/heap_sites.py verified
+    python3 -B tools/witness.py verified
+    python3 -B tools/transfer_audit.py transfer
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1
+    python3 -Bu tools/crosscheck.py study1
+    python3 -Bu tools/secondary.py study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"

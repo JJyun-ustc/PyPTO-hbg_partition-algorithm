@@ -32,7 +32,7 @@ index 93e01c06535823622243a7a6f7ecd0ab5e22d7d1..20cbaf11a8fbc70d574324b6b76d8c1b
   * Default AICore op execution timeout (microseconds).
   * Passed to aclrtSetOpExecuteTimeOutV2 so that STARS actively monitors
 diff --git a/src/a2a3/platform/onboard/host/device_runner.cpp b/src/a2a3/platform/onboard/host/device_runner.cpp
-index 420a1e79086099816116055aee7bf2de8de6564f..95fc22400b7809c3c6d89c4c14e33a119aab3a6e 100644
+index 420a1e79086099816116055aee7bf2de8de6564f..79ac7178433d09cf7c40d1341b298a21aac891c0 100644
 --- a/src/a2a3/platform/onboard/host/device_runner.cpp
 +++ b/src/a2a3/platform/onboard/host/device_runner.cpp
 @@ -53,6 +53,7 @@
@@ -102,7 +102,7 @@ index 420a1e79086099816116055aee7bf2de8de6564f..95fc22400b7809c3c6d89c4c14e33a11
          runtime.set_aicpu_allowed_cpu_count(0);
          runtime.set_aicpu_launch_count(0);
          if (ensure_aicpu_topology() != 0) {
-@@ -477,13 +516,18 @@ int DeviceRunner::prepare_execution(
+@@ -477,13 +516,24 @@ int DeviceRunner::prepare_execution(
          int resolved_aicpu = resolve_aicpu_thread_num(
              runtime.get_aicpu_thread_num(), static_cast<int>(user_cpus.size()), PLATFORM_DEFAULT_AICPU_THREAD_NUM
          );
@@ -115,6 +115,12 @@ index 420a1e79086099816116055aee7bf2de8de6564f..95fc22400b7809c3c6d89c4c14e33a11
              return PTO_RUNTIME_ERR_INTERNAL;
          }
 +        const size_t owners = scheduler_owners(runtime, 0);
++        const uint32_t clusters = runtime.get_worker_count() / PLATFORM_CORES_PER_BLOCKDIM;
++        if (!simpler::host::measured_partition(owners, max_cube_cores_, max_vector_cores_, clusters,
++                                               PLATFORM_AIC_CORES_PER_BLOCKDIM, PLATFORM_AIV_CORES_PER_BLOCKDIM)) {
++            LOG_ERROR("PRG needs measured stream capacity for every assigned cluster");
++            return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
++        }
 +        const auto rank = static_cast<size_t>(resolved_aicpu - 1);
 +        if (owners > rank) return PTO_RUNTIME_ERR_INTERNAL;
 +        const auto &policy = owners && owners < rank && !anchored_[rank][owners].allowed.empty()
@@ -123,7 +129,7 @@ index 420a1e79086099816116055aee7bf2de8de6564f..95fc22400b7809c3c6d89c4c14e33a11
          runtime.set_aicpu_thread_num(resolved_aicpu);
          launch_aicpu_num = resolved_aicpu;
          const size_t cap = runtime.aicpu_allowed_cpus_capacity();
-@@ -501,12 +545,7 @@ int DeviceRunner::prepare_execution(
+@@ -501,12 +551,7 @@ int DeviceRunner::prepare_execution(
          }
          runtime.set_aicpu_launch_count(launch_n);
  
@@ -2221,10 +2227,10 @@ index 5e1f6eef00cc41e0411c530724997d3488b15be3..3e82af89b9a483a7e3db5e38eaddec11
      size_t fanin_seen_capacity{0};
 diff --git a/src/common/host_build_graph/host/prg/archive.cpp b/src/common/host_build_graph/host/prg/archive.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..5b30c8c04f9ca54778e4b24e0dd9a0bc924ea553
+index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7dbf6ca522e
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/archive.cpp
-@@ -0,0 +1,512 @@
+@@ -0,0 +1,517 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -2242,6 +2248,7 @@ index 0000000000000000000000000000000000000000..5b30c8c04f9ca54778e4b24e0dd9a0bc
 +#include "common/unified_log.h"
 +#include "host_build_graph/host/graph_cache.h"
 +#include "host_build_graph/host/prg/recipe.h"
++#include "host_build_graph/host/prg/order_audit.h"
 +
 +namespace simpler::hbg::prg {
 +
@@ -2723,11 +2730,15 @@ index 0000000000000000000000000000000000000000..5b30c8c04f9ca54778e4b24e0dd9a0bc
 +        View view{};
 +        if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
 +            !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
-+            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) || !compiler.validate(view, audit)) {
++            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
++            (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
 +            if (compiler.error) error = compiler.error;
 +            return false;
 +        }
-+        if (audit) inventory(compiler, sm, state, bodies);
++        if (audit) {
++            LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
++            inventory(compiler, sm, state, bodies);
++        }
 +        fingerprint = signature.digest();
 +        audited = audit;
 +    }
@@ -3152,10 +3163,10 @@ index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e016632
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/compiler.h b/src/common/host_build_graph/host/prg/compiler.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..95c99b11427d3f0587024cf0bd81f4cc6837780d
+index 0000000000000000000000000000000000000000..8c20aaf7e4a11b02b04e882b568fe4bcf538ca00
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/compiler.h
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,120 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3242,6 +3253,12 @@ index 0000000000000000000000000000000000000000..95c99b11427d3f0587024cf0bd81f4cc
 +        uint32_t source;
 +        uint32_t target;
 +    };
++    struct Obligation {
++        uint32_t from;
++        uint32_t to;
++        const char *reason;
++    };
++    std::pmr::vector<Obligation> obligations;
 +    Rows inputs;
 +    std::pmr::vector<RemovedEdge> elided;
 +    std::pmr::vector<Group> groups;
@@ -3251,8 +3268,8 @@ index 0000000000000000000000000000000000000000..95c99b11427d3f0587024cf0bd81f4cc
 +    const char *error{};
 +
 +    explicit Compiler(Scratch &s) :
-+        scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), inputs(&s), elided(&s), groups(&s),
-+        routes(&s), members(&s), flat(&s) {}
++        scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), obligations(&s), inputs(&s),
++        elided(&s), groups(&s), routes(&s), members(&s), flat(&s) {}
 +
 +    bool reject(const char *reason) {
 +        error = reason;
@@ -3666,6 +3683,111 @@ index 0000000000000000000000000000000000000000..39cfd2ab1b67f8818587e14b86286522
 +};
 +
 +}  // namespace simpler::hbg::prg
+diff --git a/src/common/host_build_graph/host/prg/order_audit.h b/src/common/host_build_graph/host/prg/order_audit.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0cd1104946a3ba74cc4ff3abbcb871f48d932335
+--- /dev/null
++++ b/src/common/host_build_graph/host/prg/order_audit.h
+@@ -0,0 +1,99 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include "host_build_graph/host/prg/archive.h"
++#include "host_build_graph/host/prg/recipe.h"
++
++namespace simpler::hbg::prg {
++
++// Compute proof obligations from the submitted stream, never from the
++// compiler's chosen inputs, removed edges, grouping or local root selection.
++// Called only for a full verification bind after valid_recipe has checked
++// both CSR directions. The final image must imply all the recovered paths.
++inline bool capture_order(Compiler &c, const View &view, SharedMemoryHeader &sm, uint32_t count,
++                          const GraphHostState &state, Level level) {
++    if (view.header->shells.length != count || !state.capture) return c.reject("missing order witness");
++    size_t upload = 0;
++    uint32_t next = 0;
++    for (uint32_t i = 0; i < count; ++i) {
++        auto &slot = sm.tasks.get_slot_state_by_task_id(i);
++        const Shell &s = view.shells[i];
++        const bool graph = slot.task_kind == TaskKind::GRAPH;
++        auto &args = slot.to_payload();
++        if (s.first != next || s.graph != graph || !s.size ||
++            !view.header->nodes.contains(s.first, s.size)) return c.reject("invalid submitted shell");
++        next += s.size;
++        bool explicit_barrier = false;
++        if (graph) {
++            if (upload >= state.pending_uploads.size()) return c.reject("missing recorded upload");
++            const auto &u = state.pending_uploads[upload++];
++            const auto definition = state.definitions.find(u.graph_key);
++            const auto *effects = state.capture->find(u.graph_key);
++            if (u.outer_slot != &slot || definition == state.definitions.end() || !effects)
++                return c.reject("missing source definition");
++            const Graph *g = graph_record_definition(state, definition->second);
++            if (!g || s.size != static_cast<uint32_t>(g->task_count) + 1 ||
++                effects->rows.size() + 1 != s.size || g->boundary_tensor_count != args.tensor_count)
++                return c.reject("source definition geometry mismatch");
++            explicit_barrier = u.explicit_wait;
++            // Re-read outgoing adjacency. Lowering walks incoming rows.
++            const auto *offsets = graph_definition_array<int32_t>(*g, g->off_fanout_offsets, g->task_count + 1);
++            const auto *targets = graph_definition_array<uint16_t>(*g, g->off_fanout_indices, g->edge_count);
++            if (!offsets || (g->edge_count && !targets)) return c.reject("missing definition order");
++            for (int32_t j = 0; j < g->task_count; ++j) {
++                const uint32_t member = s.first + j;
++                for (int32_t k = offsets[j]; k < offsets[j + 1]; ++k) {
++                    c.obligations.push_back({member, s.first + targets[k], "definition path missing"});
++                }
++                // Resolve explicit PARAM dependencies through *this* instance,
++                // even when all operand bytes are disjoint.
++                const auto &bits = effects->rows[j].waits;
++                for (size_t w = 0; w < bits.size(); ++w) {
++                    for (uint64_t pending = bits[w]; pending; pending &= pending - 1) {
++                        const size_t p = w * 64 + __builtin_ctzll(pending);
++                        if (p >= static_cast<size_t>(args.tensor_count)) return c.reject("PARAM outside the boundary");
++                        const TaskId actual = args.tensor_data()[p].owner_task_id;
++                        if (!actual.is_valid()) continue;
++                        if (!actual.is_global() || actual.local_id() < 0 || uint32_t(actual.local_id()) >= i)
++                            return c.reject("PARAM owner outside submitted prefix");
++                        c.obligations.push_back({view.shells[actual.local_id()].terminal(), member,
++                                                 "instance PARAM order missing"});
++                    }
++                }
++            }
++        } else if (s.size != 1) {
++            return c.reject("outer task shape mismatch");
++        }
++        for (int32_t f = 0; f < args.fanin_count; ++f) {
++            const uint32_t predecessor = args.fanin_data()[f];
++            if (predecessor >= i) return c.reject("invalid original outer edge");
++            bool owns_parameter = false;
++            for (int32_t j = 0; j < args.tensor_count; ++j) {
++                owns_parameter |= args.tensor_data()[j].owner_task_id == TaskId::make_global(predecessor);
++            }
++            const bool data_only = graph && !explicit_barrier && !owns_parameter &&
++                                   sm.tasks.get_slot_state_by_task_id(predecessor).task_kind == TaskKind::GRAPH;
++            if (data_only && level != Level::Ownership) continue;
++            // Require order at every real node, not just the roots chosen by
++            // lowering. Transitivity allows the compiler to remove redundancy.
++            for (uint32_t j = 0; j < s.size - s.graph; ++j) {
++                c.obligations.push_back({view.shells[predecessor].terminal(), s.first + j,
++                                         "strong outer order missing"});
++            }
++        }
++    }
++    return (next == view.header->nodes.length && upload == state.pending_uploads.size()) ||
++           c.reject("missing submitted tasks");
++}
++
++}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/recipe.h b/src/common/host_build_graph/host/prg/recipe.h
 new file mode 100644
 index 0000000000000000000000000000000000000000..83005aed9c8c2052d6b60dade4b72dd0b11c8587
@@ -3780,10 +3902,10 @@ index 0000000000000000000000000000000000000000..83005aed9c8c2052d6b60dade4b72dd0
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/verify.cpp b/src/common/host_build_graph/host/prg/verify.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..e448b3e0e8f78ec0f39403a2d2f52a26ce45ced0
+index 0000000000000000000000000000000000000000..3de9f2c01c16698a3c182afe7c8a0f875ed8fb02
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/verify.cpp
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,126 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3869,6 +3991,25 @@ index 0000000000000000000000000000000000000000..e448b3e0e8f78ec0f39403a2d2f52a26
 +            to[from / 64] |= uint64_t{1} << (from % 64);
 +        }
 +    }
++    auto implies = [&](uint32_t from, uint32_t to) {
++        return from < to && to < nodes.size() &&
++               (closure[to * words + from / 64] & (uint64_t{1} << (from % 64)));
++    };
++    for (const auto &item : obligations) {
++        if (!implies(item.from, item.to)) return reject(item.reason);
++    }
++    // The final shell geometry, not the join input row, specifies who is
++    // owed completion. A missing join predecessor must fail even if no
++    // explicit edge or data conflict ever mentioned this member.
++    for (uint32_t k = 0; k < view.header->shells.length; ++k) {
++        const Shell &s = view.shells[k];
++        if (!s.graph) continue;
++        if (s.size < 2 || !view.header->nodes.contains(s.first, s.size) ||
++            !view.groups[view.nodes[s.terminal()].group].join) return reject("missing invocation join");
++        for (uint32_t j = s.first; j < s.terminal(); ++j) {
++            if (!implies(j, s.terminal())) return reject("incomplete invocation join");
++        }
++    }
 +    for (const RemovedEdge &edge : elided) {
 +        if (edge.source >= edge.target || edge.target >= nodes.size() ||
 +            !(closure[edge.target * words + edge.source / 64] & (uint64_t{1} << (edge.source % 64)))) {
@@ -3891,6 +4032,36 @@ index 0000000000000000000000000000000000000000..e448b3e0e8f78ec0f39403a2d2f52a26
 +}
 +
 +}  // namespace simpler::hbg::prg
+diff --git a/src/common/host_build_graph/host/retained_prepare_plan.h b/src/common/host_build_graph/host/retained_prepare_plan.h
+index b5ea10ca1de9f23e745f9851a8311f55534ac026..9c61ca2ce67f76878def601e5286d78a20ab17e2 100644
+--- a/src/common/host_build_graph/host/retained_prepare_plan.h
++++ b/src/common/host_build_graph/host/retained_prepare_plan.h
+@@ -42,20 +42,22 @@ struct RetainedHostPrepareState {
+     int diagnostic_outcome{static_cast<int>(simpler::dfx::host_graph::TakeOutcome::NotCaptured)};
+ 
+     Runtime::RunImagePublication publication{};
+-    std::vector<TensorLease> leases;
++    Runtime::LeaseLedger leases;
+ 
+     void park(Runtime &runtime) {
+         graph_section_source = runtime.get_graph_section_source();
+         graph_section_base = runtime.get_graph_section_base();
+         graph_section_bytes = runtime.get_graph_section_bytes();
+         publication = runtime.take_pending_publication();
+-        leases = std::move(runtime.tensor_leases());
++        leases = runtime.tensor_leases();
++        runtime.tensor_leases().clear();
+     }
+     void resume(Runtime &runtime) {
+         runtime.publish_graph_section(graph_section_source, graph_section_base, graph_section_bytes);
+         runtime.restore_pending_publication(std::move(publication));
+         publication = {};
+-        runtime.tensor_leases() = std::move(leases);
++        runtime.tensor_leases() = leases;
++        leases.clear();
+     }
+ };
+ 
 diff --git a/src/common/host_build_graph/prg/README.md b/src/common/host_build_graph/prg/README.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..6e539ad657c9007970b6f9b26b6b41cc4114388c
@@ -4311,7 +4482,7 @@ index 0000000000000000000000000000000000000000..f380c9a791ffde691e9b22ae54dddfa5
 +
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/runtime.h b/src/common/host_build_graph/runtime.h
-index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a61603056d714 100644
+index c6189abeb39ac38f49102e1d2439af9377634710..4edafcb78d09d5932e30c1c546d4d60f9733b9aa 100644
 --- a/src/common/host_build_graph/runtime.h
 +++ b/src/common/host_build_graph/runtime.h
 @@ -28,6 +28,7 @@
@@ -4322,7 +4493,16 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
  #include <memory>
  #include <stdbool.h>
  #include <stdint.h>
-@@ -359,7 +360,10 @@ struct alignas(64) DeviceRuntimeLaunchDesc {
+@@ -47,6 +48,8 @@
+ #include "aicore_teardown.h"
+ #include "common/launch_entry_args.h"     // LaunchEntryArgsPlan
+ #include "host_build_graph/entry_args.h"  // EntryArgsStorage
++#include "arg_direction.h"
++#include "host_build_graph/host/bounded.h"
+ #include "utils/tensor_lease.h"
+ #include "host/scope_stats_capacity.h"
+ 
+@@ -359,7 +362,10 @@ struct alignas(64) DeviceRuntimeLaunchDesc {
      uint32_t chip_swimlane_level;
      uint32_t pmu_event_type;   // PmuEventType; zero while PMU is disabled.
      uint32_t dump_args_level;  // DumpArgsLevel; zero while argument dumping is disabled.
@@ -4334,7 +4514,18 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
  
      // Size of the shipped shared-memory image, argument pools included. Set by the
      // host before the image is copied; the AICPU cannot recompute it because the pool
-@@ -478,6 +482,8 @@ private:
+@@ -458,6 +464,10 @@ static_assert(
+  */
+ class Runtime {
+ public:
++    // A ChipTensor can yield at most one transfer lease. The chip ABI
++    // bounds the entire array, independently of the graph and payload.
++    using LeaseLedger = simpler::hbg::BoundedList<TensorLease, CHIP_MAX_TENSOR_ARGS>;
++
+     // The device-copied half. First member, so the copy starts at offset 0.
+     DeviceRuntimeLaunchDesc dev;
+ 
+@@ -478,6 +488,8 @@ private:
          // `CallableArtifacts` owns them for the callable's lifetime, so neither
          // the SO bytes nor the symbol names have a home in here.
          int32_t active_callable_id_;
@@ -4343,7 +4534,20 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
  
          // Host view of the active callable's registration-owned object-address
          // table, borrowed for as long as that callable stays registered, plus
-@@ -502,7 +508,8 @@ private:
+@@ -490,10 +502,8 @@ private:
+         // Host-side tensor ledger for the run's H2D and D2H transfers.
+         // Populated by runtime_maker.cpp from orch_args at bind time, iterated
+         // by copy_back_run_outputs_impl and released by
+-        // release_run_bindings_impl. No fixed cap — grows with the chip-level
+-        // entry-tensor count, and its std::vector control block holds host heap
+-        // addresses, which is a second reason this struct cannot travel.
+-        std::vector<TensorLease> tensor_leases_;
++        // release_run_bindings_impl. Member lifetimes coincide with the run.
++        LeaseLedger tensor_leases_;
+ 
+         // The launch shape's AIC/AIV rule, one entry per active worker, sized to
+         // this run's worker count. This is host state with host readers only —
+@@ -502,7 +512,8 @@ private:
          // reported, and `dev.workers[i].core_type` cannot serve them: it is
          // outside the per-run uploaded prefix and the device overwrites it with
          // each core's own report.
@@ -4353,7 +4557,7 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
  
          // Sources for one synchronous publication. Definition and execution-image
          // staging belong to the exclusive slot; scheduler staging is owned here.
-@@ -601,6 +608,9 @@ public:
+@@ -601,6 +612,9 @@ public:
  
      // Large image bytes remain in their leased backing. Prerequisite values
      // already belong to staged launch metadata; retain no duplicate sources.
@@ -4363,7 +4567,7 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
      void retain_prepared_publication(RunImagePublication publication) {
          publication.prerequisites.clear();
          host_.prepared_publication_ = std::make_shared<const RunImagePublication>(std::move(publication));
-@@ -697,6 +707,8 @@ public:
+@@ -697,6 +711,8 @@ public:
      // resolve that callable again.
      void set_active_callable_id(int32_t callable_id);
      int32_t get_active_callable_id() const;
@@ -4372,7 +4576,18 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
  
      /**
       * The active callable's CoreCallable object address for `func_id`, read
-@@ -751,8 +763,10 @@ public:
+@@ -739,8 +755,8 @@ public:
+     // Host-side tensor ledger for the run's H2D and D2H transfers. Populated by
+     // runtime_maker.cpp from orch_args at bind time, iterated by
+     // copy_back_run_outputs_impl and released by release_run_bindings_impl.
+-    std::vector<TensorLease> &tensor_leases() { return host_.tensor_leases_; }
+-    const std::vector<TensorLease> &tensor_leases() const { return host_.tensor_leases_; }
++    LeaseLedger &tensor_leases() { return host_.tensor_leases_; }
++    const LeaseLedger &tensor_leases() const { return host_.tensor_leases_; }
+ 
+     /**
+      * Record this launch shape's AIC/AIV rule: the first `aic_count` of
+@@ -751,8 +767,10 @@ public:
       * belongs to the core's own report.
       */
      void set_core_type_rule(int worker_count, int aic_count) {
@@ -4385,7 +4600,7 @@ index c6189abeb39ac38f49102e1d2439af9377634710..b5665f2f5f884c191ae8d5f83e2a6160
               ++i) {
              host_.core_type_rule_[i] = CoreType::AIC;
          }
-@@ -760,11 +774,11 @@ public:
+@@ -760,11 +778,11 @@ public:
  
      /** This launch shape's rule for worker `i`; AIV for an index it never covered. */
      CoreType core_type_rule(int i) const {
@@ -4714,10 +4929,10 @@ index a3419102c65773c9618ae661a6a29cd75f402f78..32ad164ea0d593f7f0e810c50d4db9ff
  };
 diff --git a/src/common/platform/include/host/scheduler_affinity.h b/src/common/platform/include/host/scheduler_affinity.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..752ae310cb5d667129c6fcc56a52ca101e1da743
+index 0000000000000000000000000000000000000000..1779d62c61fa625de0308239ba1260b37a1fde0a
 --- /dev/null
 +++ b/src/common/platform/include/host/scheduler_affinity.h
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,54 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -4737,6 +4952,14 @@ index 0000000000000000000000000000000000000000..752ae310cb5d667129c6fcc56a52ca10
 +#include <vector>
 +
 +namespace simpler::host {
++
++// A compatibility launch may use its platform ceiling when ACL cannot
++// report limits. Exclusive owners require positive stream measurements.
++constexpr bool measured_partition(size_t owners, uint32_t cubes, uint32_t vectors, uint32_t clusters,
++                                  uint32_t cube_width, uint32_t vector_width) {
++    return !owners || (clusters && cube_width && vector_width && owners <= clusters &&
++                       clusters <= cubes / cube_width && clusters <= vectors / vector_width);
++}
 +
 +// The host picks an allowed set first. If it contains the compact set for
 +// the persistent roles, keep that order for the schedulers and the final
@@ -4786,7 +5009,7 @@ index cabae9802ae3692229465f55b3d0d6b3775122b7..b6b1196a1dc4f028978d949114e1a613
 +                       simpler::host::RunAllocator<std::pair<uint64_t const, RunRecord>>> observation_runs_;
  };
 diff --git a/src/common/platform/onboard/host/c_api_shared.cpp b/src/common/platform/onboard/host/c_api_shared.cpp
-index 01a72cfc8b0a7fdb0e156079487e742a03223d58..baa0e234d8f876051ff7ffa61a4e616798ee7d68 100644
+index 01a72cfc8b0a7fdb0e156079487e742a03223d58..122469b8d56def613a3300d7fc9c47d749d43990 100644
 --- a/src/common/platform/onboard/host/c_api_shared.cpp
 +++ b/src/common/platform/onboard/host/c_api_shared.cpp
 @@ -53,6 +53,8 @@
@@ -4847,8 +5070,18 @@ index 01a72cfc8b0a7fdb0e156079487e742a03223d58..baa0e234d8f876051ff7ffa61a4e6167
          );
          if (written > 0 && static_cast<size_t>(written) < sizeof(dev_attrs)) {
              STRACE_DEV_SPAN_AT_A(
+@@ -2473,7 +2471,8 @@ static int retire_completed_native_run(OnboardNativeRunContext *state) {
+                                          }
+                                      );
+     if (!state->runner->retire_run_workspace(
+-            state->descriptor.pipeline_slot, state->descriptor.run_epoch, pending_outputs, &state->retired_host_staging
++            state->descriptor.pipeline_slot, state->descriptor.run_epoch, pending_outputs, &state->retired_host_staging,
++            state->active_execution->prepared->prepared_resources.get()
+         ))
+         return SIMPLER_NATIVE_RUN_POLL_ERROR;
+     // No host-output reader remains for a device-only/input-only call. Its
 diff --git a/src/common/platform/onboard/host/device_runner_base.cpp b/src/common/platform/onboard/host/device_runner_base.cpp
-index 63fdfa3ca8d8f4e14604d59cc2de2798157e224c..1481e906595de88fe29ddb1f1f8a255491e33bb1 100644
+index 63fdfa3ca8d8f4e14604d59cc2de2798157e224c..7a3f1ed4dd3ce8846f2be0f4cffb3309c95ee5a5 100644
 --- a/src/common/platform/onboard/host/device_runner_base.cpp
 +++ b/src/common/platform/onboard/host/device_runner_base.cpp
 @@ -902,8 +902,8 @@ public:
@@ -4879,7 +5112,18 @@ index 63fdfa3ca8d8f4e14604d59cc2de2798157e224c..1481e906595de88fe29ddb1f1f8a2554
          run_image_stagings_[slot], scheduler_state_storage_[slot], std::move(bank), std::move(leases)
      );
      if (callable_id >= 0) {
-@@ -5156,6 +5156,7 @@ void DeviceRunnerBase::read_device_wall_ns(uint32_t pipeline_slot) {
+@@ -4090,7 +4090,9 @@ int DeviceRunnerBase::retain_prepared_run_resources(
+         resources->callable_ = callable->second.use;
+     }
+     auto temporary = temporary_storage_[slot];
+-    if (temporary->base != nullptr && workspace_.owns(temporary->base)) {
++    // A successor with no transfers may share an older read-only generation.
++    // Its backing lease must remain immutable while a reader can inspect it.
++    if (temporary->base != nullptr && !temporary->backing && workspace_.owns(temporary->base)) {
+         temporary->backing = workspace_.retain_backing(temporary->base);
+         if (!temporary->backing) return PTO_RUNTIME_ERR_INVALID_STATE;
+     }
+@@ -5156,6 +5158,7 @@ void DeviceRunnerBase::read_device_wall_ns(uint32_t pipeline_slot) {
      uint64_t start_cycles[NUM_AICPU_PHASES];
      uint64_t span_cycles[NUM_AICPU_PHASES];
      reduce_aicpu_phase_windows(buf.phases, kThreads, start_cycles, span_cycles);
@@ -4887,8 +5131,31 @@ index 63fdfa3ca8d8f4e14604d59cc2de2798157e224c..1481e906595de88fe29ddb1f1f8a2554
      const auto &aicore_work = buf.header.aicore_work;
      if (aicore_work.start_cycle != 0 && aicore_work.end_cycle > aicore_work.start_cycle) {
          out.aicore_start_cycle = aicore_work.start_cycle;
+@@ -6156,13 +6159,19 @@ void DeviceRunnerBase::release_native_run_reservation(const void *owner) {
+ }
+ 
+ bool DeviceRunnerBase::retire_run_workspace(
+-    uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging
++    uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging,
++    const PreparedRunResources *reader
+ ) {
+     if (!workspace_.retire_execution(slot, run_epoch)) return false;
+     if (retired_unmanaged_staging != nullptr) *retired_unmanaged_staging = nullptr;
+     if (retain_host_outputs && temporary_storage_[slot]->base != nullptr) {
+-        // Detach the slot alias while the original preparation keeps its IO
+-        // allocation. Final observation must never free a successor's staging.
++        // A published preparation owns this exact generation until after D2H.
++        // Keep the cache alias. Every nonempty writer goes through
++        // acquire_retained_temp, which detaches under prepared_storage_mutex_
++        // if that reader (or any other observer) is still alive. In the serial
++        // case the reader already left, so its current backing can be reused.
++        if (reader && reader->temporary_ == temporary_storage_[slot]) return true;
++        // Preserve the eager path for preparations without this witness.
+         if (detach_retained_temporary(slot) != 0) return false;
+     }
+     return true;
 diff --git a/src/common/platform/onboard/host/device_runner_base.h b/src/common/platform/onboard/host/device_runner_base.h
-index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2e6139371 100644
+index f82d58a84514cf35ce7c62a68adb3009a9e2632d..c9bdbbc0e19ab9a7a5cace346de4c89f5611b09a 100644
 --- a/src/common/platform/onboard/host/device_runner_base.h
 +++ b/src/common/platform/onboard/host/device_runner_base.h
 @@ -56,6 +56,8 @@
@@ -4900,7 +5167,20 @@ index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2
  #include "arg_direction.h"
  #include "call_config.h"
  #include "callable.h"
-@@ -1102,6 +1104,7 @@ public:
+@@ -286,8 +288,10 @@ public:
+     void release_native_run_reservation(const void *owner);
+     void release_native_run_observation(const void *owner);
+     bool owns_native_run_observation(const void *owner) const;
+-    bool
+-    retire_run_workspace(uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging);
++    bool retire_run_workspace(
++        uint32_t slot, uint64_t run_epoch, bool retain_host_outputs, void **retired_unmanaged_staging,
++        const PreparedRunResources *reader = nullptr
++    );
+     bool native_runs_outstanding() const;
+     struct RunStreams;
+     // Only fresh callable additions may ignore already-retired observer debt.
+@@ -1102,6 +1106,7 @@ public:
      struct DeviceRunTiming {
          uint64_t wall_ns{0};
          uint64_t aicore_wall_ns{0};
@@ -4908,7 +5188,7 @@ index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2
          uint64_t aicore_start_cycle{0};
          uint64_t aicore_end_cycle{0};
          uint64_t phase_ns[NUM_AICPU_PHASES]{};
-@@ -1592,7 +1595,7 @@ public:
+@@ -1592,7 +1597,7 @@ public:
          bool ready() const { return aicpu != nullptr && aicore != nullptr; }
      };
  
@@ -4917,7 +5197,7 @@ index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2
          PreparedExecution(
              const NativeRunIdentity &identity_in, Runtime &runtime_in, const CallConfig &config_in,
              uint32_t pipeline_slot_in
-@@ -1703,7 +1706,7 @@ public:
+@@ -1703,7 +1708,7 @@ public:
      // Reads host-owned run/registration state before device recovery or cleanup.
      void log_run_failure(const PreparedExecution &prepared, int rc) const;
  
@@ -4926,7 +5206,7 @@ index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2
          explicit ActiveExecution(std::unique_ptr<PreparedExecution> prepared_in, LaunchProgress progress_in) noexcept :
              prepared(std::move(prepared_in)),
              progress(progress_in) {}
-@@ -2985,7 +2988,8 @@ protected:
+@@ -2985,7 +2990,8 @@ protected:
              return first ^ (cpu << 1) ^ (core << 2) ^ static_cast<size_t>(value.kind);
          }
      };
@@ -4936,7 +5216,7 @@ index f82d58a84514cf35ce7c62a68adb3009a9e2632d..ee308645b14ffeae247cf2291e3b24a2
      std::optional<uint64_t> terminal_close_generation_;
      struct NativeRunClaim {
          const void *owner{nullptr};
-@@ -3409,7 +3413,8 @@ protected:
+@@ -3409,7 +3415,8 @@ protected:
          bool initialized{false};
      };
      // Owned by the live call, independently of its reusable execution slot.
@@ -5123,6 +5403,34 @@ index 0000000000000000000000000000000000000000..aa1f1ef500c89871a262647f62d6f8ac
 +};
 +
 +}  // namespace simpler::host
+diff --git a/src/common/utils/tensor_lease_copy_in.h b/src/common/utils/tensor_lease_copy_in.h
+index 71356590918e08c72d5205251a06e458fef16af6..f3329b5ebeb26c61c53b1335ec05e82f9134cafd 100644
+--- a/src/common/utils/tensor_lease_copy_in.h
++++ b/src/common/utils/tensor_lease_copy_in.h
+@@ -35,7 +35,8 @@
+  * further ones — a partially staged input set must not be launched. The ledger
+  * and the buffers behind it are left standing for the caller to release.
+  */
+-inline int copy_in_tensor_leases(const std::vector<TensorLease> &leases, const HostApi *api) {
++template <class Ledger>
++inline int copy_in_tensor_leases(const Ledger &leases, const HostApi *api) {
+     for (const TensorLease &lease : leases) {
+         if (!lease.needs_copy_in || lease.size == 0) {
+             continue;
+diff --git a/src/common/utils/tensor_lease_release.h b/src/common/utils/tensor_lease_release.h
+index 634e4dbd11367fc3c84d0ccf79f4cc7bd4b37dca..a38483230c9386565076f72211278be5b59a9304 100644
+--- a/src/common/utils/tensor_lease_release.h
++++ b/src/common/utils/tensor_lease_release.h
+@@ -31,7 +31,8 @@ struct TensorLeaseReleaseCounts {
+  * the host API. Reports counts rather than logging them — the runtimes that
+  * call it do not share one logging backend.
+  */
+-inline TensorLeaseReleaseCounts release_tensor_leases(std::vector<TensorLease> &leases, const HostApi *api) {
++template <class Ledger>
++inline TensorLeaseReleaseCounts release_tensor_leases(Ledger &leases, const HostApi *api) {
+     TensorLeaseReleaseCounts counts;
+     for (TensorLease &lease : leases) {
+         if (lease.dev_ptr == nullptr) {
 diff --git a/src/common/worker/native_run_context.h b/src/common/worker/native_run_context.h
 index b7d1ade68aabaeebd5e9ec49595f70ddf6fe7ae5..b6d0061d88b8c3a99bc9dc6e2743cc77e1ed1540 100644
 --- a/src/common/worker/native_run_context.h

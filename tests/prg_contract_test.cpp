@@ -414,6 +414,21 @@ void measured_admission() {
     assert(!measured_partition(4, 3, 6, 3, 1, 2));
     assert(measured_partition(3, 20, 40, 20, 1, 2));
     assert(measured_partition(3, 24, 48, 24, 1, 2));
+    // A same-start MIX submission from the unmodified official decode
+    // orchestrator cannot be split into waves on a narrower partition.
+    for (uint32_t cubes : {20u, 24u}) {
+        Scratch arena;
+        Compiler c(arena);
+        assert(c.configure({cubes, cubes * 2, 6}, 128, Level::Release));
+        assert(c.shell(1, true));
+        c.operations[0].resource = Resource::Mixed;
+        c.operations[0].blocks = 24;
+        c.operations[0].sync = true;
+        assert(c.liveness());
+        const bool fits = c.operations[0].blocks <= cubes;
+        assert(c.lower() == fits);
+        if (!fits) assert(c.error && std::strcmp(c.error, "infeasible synchronous launch") == 0);
+    }
 }
 
 void adaptive() {
