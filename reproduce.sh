@@ -21,7 +21,7 @@ sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
     # Recreate from raw logs. No pre-existing summary may satisfy a comparison.
     mkdir "$out/published"
-    for table in gate2_initial verified transfer study1; do
+    for table in gate2_initial verified transfer precision study1; do
         mv "results/$table" "$out/published/$table"
     done
     python3 -B tools/rounds.py
@@ -40,6 +40,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/diagrams.py verified
     python3 -B tools/phase_axes.py verified
     python3 -B tools/transfer_audit.py transfer
+    python3 -B tools/precision.py precision
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1

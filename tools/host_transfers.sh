@@ -13,7 +13,7 @@ mkdir -p "$ASCEND_PROCESS_LOG_PATH"
 sha256sum --quiet -c "$LAB/logs/U.runtime.sha256" "$LAB/logs/attention_graph.sha256"
 cp "$LAB/logs/U.runtime.sha256" "$LAB/logs/attention_graph.sha256" "$where/"
 date -u
-env "PYTHONPATH=$PACK/tools:${PYTHONPATH:-}" HBG_HEAP_DIAGNOSTIC=1 "LD_PRELOAD=$LAB/build/alloc_watch.so${LD_PRELOAD:+:$LD_PRELOAD}" \
+env "PYTHONPATH=$PACK/tools:${PYTHONPATH:-}" HBG_HEAP_DIAGNOSTIC=1 "HBG_ALLOCATION_TRACE=$where/heap.log" "LD_PRELOAD=$LAB/build/alloc_watch.so${LD_PRELOAD:+:$LD_PRELOAD}" \
     python -Bu "$probe" > "$where/stdout.log" 2> "$where/stderr.log"
 find "$where/ascend" -type f -name '*.log' -exec grep -hE '\[(PRG-|ERROR|FATAL)|Config: threads=|Core discovery|OCCUPY' {} + > "$where/events.log" || true
 [[ $(grep -c '"event": "check"' "$where/stdout.log") == 144 ]]

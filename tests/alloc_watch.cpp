@@ -15,6 +15,7 @@
 #include <cerrno>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <dlfcn.h>
 #include <execinfo.h>
@@ -160,25 +161,31 @@ extern "C" void watch_end(int index) {
     enabled.store(false, std::memory_order_release);
     acquire();
     release();
+    // Serialize after closing the window. A background proof return can
+    // concurrently print to stderr, even after the synchronous run returns.
+    const auto *path = std::getenv("HBG_ALLOCATION_TRACE");
+    auto *out = path ? std::fopen(path, "a") : stderr;
+    if (!out) _exit(114);
     uint64_t total = 0;
     for (const auto &slot : records) {
         if (!slot.calls) continue;
         total += slot.calls;
-        std::fprintf(stderr, "\nHEAP %d %lu %lu", index, slot.calls, slot.bytes);
+        std::fprintf(out, "\nHEAP %d %lu %lu", index, slot.calls, slot.bytes);
         for (int i = 1; i < slot.count; ++i) {
             Dl_info d{};
             auto pc = reinterpret_cast<uintptr_t>(slot.frames[i]) - 1;
             if (!dladdr(reinterpret_cast<void *>(pc), &d) || !d.dli_fname) {
-                std::fprintf(stderr, " unresolved@%lx", pc);
+                std::fprintf(out, " unresolved@%lx", pc);
                 continue;
             }
             const auto *slash = std::strrchr(d.dli_fname, '/');
-            std::fprintf(stderr, " %s@%lx", slash ? slash + 1 : d.dli_fname,
+            std::fprintf(out, " %s@%lx", slash ? slash + 1 : d.dli_fname,
                          pc - reinterpret_cast<uintptr_t>(d.dli_fbase));
         }
-        std::fprintf(stderr, "\n");
+        std::fprintf(out, "\n");
     }
-    std::fprintf(stderr, "HEAP_TOTAL %d %lu %lu\n", index, total, lost);
-    std::fprintf(stderr, "HEAP_DEVICE %d %lu %lu %lu\n", index, device_requests.load(),
+    std::fprintf(out, "HEAP_TOTAL %d %lu %lu\n", index, total, lost);
+    std::fprintf(out, "HEAP_DEVICE %d %lu %lu %lu\n", index, device_requests.load(),
                  device_bytes.load(), device_releases.load());
+    if (path && (std::ferror(out) || std::fclose(out))) _exit(115);
 }

@@ -26,6 +26,9 @@ python3 -B tools/device_static.py
     source simpler/.venv/bin/activate
     python -Bu tools/kernel_identity.py
 )
+bash tools/operator_bytes.sh "$LAB/tmp/operator-check"
+cmp raw/operators/graph.csv "$LAB/tmp/operator-check/graph.csv"
+cmp raw/operators/flat.csv "$LAB/tmp/operator-check/flat.csv"
 if [[ "$1" == build ]]; then exit 0; fi
 bash tools/fixtures.sh
 bash tools/ds_fixture.sh
@@ -48,8 +51,11 @@ bash tools/qualify.sh "$LAB/qualification/other" stack local attention_graph att
 mkdir -p "$LAB/scratch/transfer"
 bash tools/onboard.sh bash tools/host_transfers.sh "$LAB/scratch/transfer" > "$LAB/scratch/transfer/card.log" 2>&1
 python3 -B tools/transfer_audit.py replay_transfer --current transfer
+mkdir -p "$LAB/scratch/precision"
+bash tools/onboard.sh bash tools/repeatability.sh "$LAB/scratch/precision" > "$LAB/scratch/precision/card.log" 2>&1
 bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen attention_graph:4:1 stack:4:2
 python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
+python3 -B tools/precision.py replay_precision --from-run precision --gate replay_gate --inputs replay_inputs
 python3 -B tools/admission.py replay_gate
 python3 -B tools/heap_sites.py replay_gate
 python3 -B tools/witness.py replay_gate

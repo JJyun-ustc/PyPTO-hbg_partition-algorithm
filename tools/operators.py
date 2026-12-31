@@ -40,6 +40,11 @@ def materialize(case, suite, shape):
 def exercise(worker, handle, case, spec, key, shape, threads, mode, rounds):
     suite, form = key.split("_")
     test, golden, params = materialize(case, suite, shape)
+    if mode == "timing":
+        # Check exactly what this process generated, outside every measured call.
+        from operator_bytes import identity
+        inputs, oracle = identity(test, golden, suite)
+        event("materials", suite=suite, shape=shape, inputs=inputs, golden=oracle)
     signature = spec["orchestration"]["signature"]
     assert (case.RTOL, case.ATOL) == (1e-3, 1e-3)
     event("case", workload=suite, shape=shape, form=form, params=params, threads=threads, rounds=rounds,

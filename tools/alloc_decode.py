@@ -42,7 +42,8 @@ def decode(path, manifest, detail):
     counters = []
     pcs = collections.defaultdict(set)
     records = []
-    for ln in (path / "stderr.log").read_text().splitlines():
+    ledger = path/"heap.log" if (path/"heap.log").exists() else path/"stderr.log"
+    for ln in ledger.read_text().splitlines():
         if ln.startswith("HEAP "):
             _, index, count, total, *trace = ln.split()
             frames = []

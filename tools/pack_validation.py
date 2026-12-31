@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from evidence import ROOT, LAB, SHAPES, csvin, csvout, insist, sha, rows
-from qualification import allocations, matrix
+from qualification import allocations, matrix, probe_files
 from run_study import manifests, package, write
 
 HISTORY = ["O","F","C","D2","ZW2"]
@@ -52,7 +52,7 @@ def retain(root, folders, destinations):
         for key in dirs:
             source = LAB/"qualification"/destinations.get(key,kind)/key
             out = root/kind/key
-            files = package(source,out,["sites.txt"] if kind=="heap" else [])
+            files = package(source,out,probe_files(source) if kind=="heap" else [])
             confirm(out, key.split("-")[0])
             receipt.extend(dict(suite=key,kind=kind,source=str(source.relative_to(LAB)),
                                 file=name,sha256=hexid) for name,hexid in files.items())
@@ -66,6 +66,7 @@ if __name__ == "__main__":
     parser.add_argument("--qwen")
     parser.add_argument("--others")
     parser.add_argument("--heap")
+    parser.add_argument("--heap-4t",help="Separate complete 4T probes after a failed stack trace")
     parser.add_argument("--reparse",action="store_true")
     args = parser.parse_args()
     assert args.tag.isidentifier()
@@ -77,7 +78,8 @@ if __name__ == "__main__":
         options.update({k:args.others for k in WRAPPED})
         options.update(U=args.qwen)
         receipts = retain(root,{"matrix":HISTORY+["U"]+WRAPPED},options)
-        receipts.extend(retain(root,{"heap":PROBES},{k:args.heap for k in PROBES}))
+        locations={k:(args.heap_4t if args.heap_4t and "-4-" in k else args.heap) for k in PROBES}
+        receipts.extend(retain(root,{"heap":PROBES},locations))
         csvout(root/"receipts.csv",receipts)
     receipts = csvin(root/"receipts.csv")
     for record in receipts:

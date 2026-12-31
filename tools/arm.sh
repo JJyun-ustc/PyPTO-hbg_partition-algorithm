@@ -56,7 +56,7 @@ if [[ $mode == profile ]]; then
     instrument=(msprof "--output=$report/prof" --task-time=off --ai-core=off
                 --sys-hardware-mem=on --sys-hardware-mem-freq=100 --ascendcl=off)
 elif [[ $mode == alloc ]]; then
-    instrument=(env "HBG_HEAP_DIAGNOSTIC=1" "LD_PRELOAD=$LAB/build/alloc_watch.so${LD_PRELOAD:+:$LD_PRELOAD}")
+    instrument=(env "HBG_HEAP_DIAGNOSTIC=1" "HBG_ALLOCATION_TRACE=$report/heap.log" "LD_PRELOAD=$LAB/build/alloc_watch.so${LD_PRELOAD:+:$LD_PRELOAD}")
 fi
 "${instrument[@]}" python -Bu "$PACK/tools/$runner.py" "$label" "$shape" "$threads" "$mode" "$rounds" "${extra[@]}" >"$report/stdout.log" 2>"$report/stderr.log" || rc=$?
 find "$report/ascend" -type f -name '*.log' -exec grep -hE '\[(PRG-|Elastic-|V2-|V3-|HDS-|HBG-|ERROR|FATAL)|Config: threads=|Core discovery|OCCUPY' {} + > "$report/events.log" || true

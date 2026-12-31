@@ -28,6 +28,7 @@ PARTS = ["stdout.log", "stderr.log", "events.log"]
 DRIVERS = "arm.sh env.sh onboard.sh cases.py qwen.py trial.py operators.py deepseek.py ds_run.py"
 FIXED = [ROOT/"tools"/k for k in DRIVERS.split()]
 FIXED.append(ROOT/"audit/lineage.csv")
+FIXED.extend([ROOT/"tools/operator_bytes.py",ROOT/"raw/operators/graph.csv",ROOT/"raw/operators/flat.csv"])
 FIXED += [ROOT/"study"/n for n in ("plan.csv","suite.json","preregistration.md")]
 FIXED += [ROOT/"workloads/local.cpp", ROOT/"tools/layered.py"]
 FIXED += [ROOT/"tools"/file for file in ("design.py","run_study.py","evidence.py","qualification.py")]
@@ -98,8 +99,25 @@ def manifests(job):
     return version+".runtime.sha256", name+".sha256"
 
 
+def confirmed_inputs(folder,job):
+    if job["family"] not in ("attention","bgemm"):
+        return
+    expected=csvin(ROOT/"raw/operators/graph.csv")
+    insist(expected==csvin(ROOT/"raw/operators/flat.csv"),"independent CPU generations disagree")
+    table={(r["suite"],r["shape"]):(r["inputs"],r["golden"]) for r in expected}
+    events=(json.loads(s[7:]) for s in rows(folder/"stdout.log") if s.startswith("RESULT "))
+    entries=[report for report in events if report["event"]=="materials"]
+    insist([r["shape"] for r in entries]==job["shapes"].split(","),folder,"material census")
+    for x in entries:
+        key=x["suite"],x["shape"]
+        insist(x["suite"]==job["family"] and (x["inputs"],x["golden"])==table[key],
+               folder,key,"input or oracle bytes differ")
+
+
 def validate_job(folder, job, seal, phase="timing"):
     validate_card(folder)
+    if phase=="timing":
+        confirmed_inputs(folder,job)
     for suffix in manifests(job):
         insist(sha(folder/suffix) == seal["build/"+suffix], folder, "changed binary list", suffix)
     success = "SUCCESS {} {} {} {} {} {} {}".format(job["suite"],job["shapes"],job["label"],job["threads"],

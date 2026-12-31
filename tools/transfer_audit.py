@@ -6,14 +6,14 @@ import re
 import shutil
 
 from evidence import ROOT, LAB, rows, csvin, csvout, sha, host, insist
-from qualification import origins, validate_card
+from qualification import origins, validate_card, allocation_file, probe_files
 from run_study import package
 
 ORIGINAL = {"before":"hostBefore","intermediate":"hostAfter1","final":"hostAfter3"}
 
 
 def device(path):
-    for line in rows(path/"stderr.log"):
+    for line in rows(allocation_file(path)):
         if line.startswith("HEAP_DEVICE "):
             _,idx,count,amount,releases=line.split()
             yield dict(index=int(idx),rtMalloc=int(count),rtMalloc_bytes=int(amount),rtFree=int(releases))
@@ -24,7 +24,7 @@ def preserve(base, sources):
     for key,directory in sources.items():
         source=LAB/"scratch"/directory
         output=base/key
-        copied=package(source,output,["sites.txt"])
+        copied=package(source,output,probe_files(source))
         if key=="final":
             for k in ("U.runtime.sha256","attention_graph.sha256"):
                 insist(copied[k]==sha(LAB/"logs"/k),key,k,"different binary")

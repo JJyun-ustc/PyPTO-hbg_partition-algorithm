@@ -67,10 +67,21 @@ def validate_card(path):
            path, "missing idle / success witness")
 
 
+def allocation_file(path):
+    # Before the split writer, allocator and framework spans shared stderr.
+    if (path/"heap.log").exists() or (path/"heap.log.gz").exists():
+        return path/"heap.log"
+    return path/"stderr.log"
+
+
+def probe_files(path):
+    return ["sites.txt","heap.log"] if (path/"heap.log").is_file() else ["sites.txt"]
+
+
 def origins(path):
     allocation = collections.Counter()
     volume = collections.Counter()
-    for line in rows(path / "stderr.log"):
+    for line in rows(allocation_file(path)):
         if line.startswith("HEAP "):
             _, index, count, size, *trace = line.split()
             stack = (frame.rsplit("@",1)[0] for frame in trace)

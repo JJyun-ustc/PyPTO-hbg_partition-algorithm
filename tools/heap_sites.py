@@ -1,6 +1,7 @@
 """Expose every attribution bucket, including unresolved allocation stack heads."""
 import argparse
 from collections import Counter
+from qualification import allocation_file
 from evidence import ROOT, csvin, csvout, rows, insist
 
 
@@ -8,7 +9,7 @@ def extract(folder, data):
     inv = 0
     modules = Counter()
     volume = Counter()
-    for text in rows(folder/"stderr.log"):
+    for text in rows(allocation_file(folder)):
         if text.startswith("HEAP "):
             _,index,count,size,*frames = text.split()
             prefix = ("alloc_watch","libc.so","libgcc_s","libstdc++")
