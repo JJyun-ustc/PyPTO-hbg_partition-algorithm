@@ -39,6 +39,7 @@ def groups(path):
                       "prg","closure_builds","exact_reuses"):
             out[field]=total(ss,field)
         out.update(strong_paths=total(fresh,"strong_paths"),joins=total(fresh,"joins"),
+                   join_members=total(fresh,"join_members"),direct_join_csr=total(fresh,"direct_join_csr"),
                    deferred=total(prg,"deferred"))
         for field in ("defs","graphs","nodes","groups","formulas","distinct_kernel_ids","before_join"):
             out["O3_6T_"+field+"_min"],out["O3_6T_"+field+"_max"]=extrema(data,field)
@@ -103,7 +104,7 @@ def main(name,baseline):
         print("unchanged oracle and structural records",total(diff,"facts_equal"),
               "records with identical error statistics",total(diff,"numeric_equal"))
     print("all families",[(f,total(rows,f)) for f in ("cells","calls","checks","elements","preserved",
-          "state_hashes","untouched_predicated","prg","closure_builds","exact_reuses","strong_paths","joins","deferred")])
+          "state_hashes","untouched_predicated","prg","closure_builds","exact_reuses","strong_paths","joins","join_members","direct_join_csr","deferred")])
     print("all non-initial",probes[-1])
 
 

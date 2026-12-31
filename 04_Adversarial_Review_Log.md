@@ -64,3 +64,11 @@
 ### P2　证据与计时防护
 
 [入口](tools/trial.py)显式检查 `__debug__` 和锁描述符。[计时进程](tools/arm.sh)拒绝预载、观察器或 Python 优化变量。[运行器](tools/run_study.py)冻结实际安装目录的运行产物、原版 Python 包、比较器与辅助代码。单独说明 Qwen 的 24 块同启限制、不发生的设备异步分支和[分配观测范围](audit/allocation-boundaries.md)。无后端动态拦截之处按静态可达性陈述。
+
+### 返工后的独立重建
+
+`626aff3` 包含上述运行时与门禁修复。另在 `8e5336a` 从无硬链接的私有克隆重新生成所有源码差异、构建六棵树和全部 callable。[运行时补丁](audit/runtime.patch)从原版 O 应用到单独的源码副本，整树对照一致，共 60 个源文件、261,208 字节。原始基座相对最终生产代码的统计为新增 3,763 行、删除 222 行。此次重建的补丁、来源摘要、官方文件清单、提取跨度、提交参数顺序、栈展开表和全部子 callable 清单与交付树逐字节相同。
+
+* [独立构建与测试原文](raw/tests/clean-build.log)、[签名与载荷指纹](raw/tests/rebuilt-callables.csv)和[按程序比对](audit/rebuilt.csv)记录 13 份程序、1,338 项逐一相同。首次和复建的宿主动态库均保留各自的路径与调试信息，未作跨目录逐字节同一主张。
+* 合约测试在优化和 ASan/UBSan 构建均通过，另有 50 项原始图测试、5 项图像测试和 6 项调度诊断及完成测试。交付目录内的[直接构建](raw/tests/g2build2.log)、[扩展负载](raw/tests/g2cases.log)、[最终合约测试](raw/tests/g2unit2.log)与[原生套件](raw/tests/g2native1.log)另附。
+* [活动线程准入](audit/thread-limits.csv)从各原始版本的上限和真实入口 guard 生成。复审前额外固定源清单，核验实际加载路径中的 652 份 Python 源码。另记录父进程单调时钟边界。该增补不修改 Worker.run、用例、同步位置、剂量、排程或估计量。

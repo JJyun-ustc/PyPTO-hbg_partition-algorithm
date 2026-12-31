@@ -25,11 +25,18 @@ def ordering(path, validation):
                     insist(proof is None,key,"new proof attached to exact reuse")
                     continue
                 insist(proof and proof["joins"]==link["graphs"] and proof["strong_paths"]>=0,key,"proof missing")
-                # Every subtask must precede its own completion; every shell
-                # also contains a terminal, which must not count as a subtask.
-                join_members=link["nodes"]-link["graphs"] if suite in ("attention_graph","bgemm_graph") else ""
+                # Retired is the full shell prefix at success. Every invocation
+                # has one terminal, and each ordinary outer task is a singleton.
+                # Subtract both sorts of terminals to count the actual members.
+                retired=int(r["retired"])
+                join_members=link["nodes"]-retired
+                insist(link["nodes"]==int(r["complete"]) and retired>=proof["joins"] and
+                       join_members>=int(r["join_csr"]) and
+                       (int(r["level"])!=1 or join_members==int(r["join_csr"])),
+                       key,"join population or direct edges inconsistent")
                 yield dict(suite=suite,shape=r["shape"],threads=r["threads"],level=r["level"],inv=r["inv"],
                            strong_paths=proof["strong_paths"],joins=proof["joins"],join_members=join_members,
+                           retired_shells=retired,direct_join_csr=r["join_csr"],
                            direct_strong_before_reduction=link["strong"],removed=r["redundant"],
                            device_completions=r["complete"],deferred=r["deferred"])
                 proof=None

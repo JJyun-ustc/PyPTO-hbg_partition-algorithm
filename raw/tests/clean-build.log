@@ -1,5 +1,5 @@
-Thu Dec 31 17:06:06 UTC 2026
-Private reproduction in /data/hbg/unified-v4/delivery/../replays/buildcheck-OKUmggL2
+Thu Dec 31 17:55:51 UTC 2026
+Private reproduction in /data/hbg/unified-v4/delivery/../replays/buildcheck-InAwAZur
 inventory {'O': 724, 'F': 730, 'C': 758, 'D2': 763, 'ZW2': 738}
 O F changed 35 example delta []
 F C changed 50 example delta ['examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp']
@@ -14,12 +14,13 @@ bgemm_graph 2 matched submit, dependency and predicate declarations
 stack 144 matched submit, dependency and predicate declarations
 local 130 matched submit, dependency and predicate declarations
 routing 113 matched submit, dependency and predicate declarations
-Building O in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O
-Thu Dec 31 17:06:10 UTC 2026
+verified 49 argument and submission records
+Building O in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/O
+Thu Dec 31 17:55:55 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/O/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/O
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -28,19 +29,19 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34329297 sha256=1f8c7d00613a7cd3184839d4f9a623ed2340a382a4dc6fe4604c305243dbda69
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-s90th44r/wheels/56/21/48/4848cdc9e07b3a425c75728f2df227fa8d52d7096d6128b68b
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34328833 sha256=cf68d4d8513e7d87a7465593750ac4ddcd179cda2bf1a836a04c12aeb554d697
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-wd08hyas/wheels/88/e5/eb/32db84f726f8a79303ad944ddec40802a586b443f792ae6c86
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/O/simpler_setup/__init__.py
-Thu Dec 31 17:08:00 UTC 2026
-Building F in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F
-Thu Dec 31 17:08:00 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/O/simpler_setup/__init__.py
+Thu Dec 31 17:57:50 UTC 2026
+Building F in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/F
+Thu Dec 31 17:57:50 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/F/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/F
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -49,19 +50,19 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34674021 sha256=86393013578dc190e5e1884e670e88e0feaffdf57ea0b3a114dc7a62423a7892
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-d3521ei3/wheels/e2/bc/4a/b78ca9de3a5d08adba76e70b2ccda84128707cf0dca4f68a55
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34673946 sha256=84ca92c4a9fdf5ce9c9394c77614ea69d33ebbdb56afc470a0ea76a0bbdb5002
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-p7ryscpq/wheels/ef/46/80/ef556de678e19061b1c2d87e2fac3eaf9b990d1621c8db408f
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/F/simpler_setup/__init__.py
-Thu Dec 31 17:09:52 UTC 2026
-Building C in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C
-Thu Dec 31 17:09:52 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/F/simpler_setup/__init__.py
+Thu Dec 31 17:59:46 UTC 2026
+Building C in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/C
+Thu Dec 31 17:59:46 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/C/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/C
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -70,19 +71,19 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36208059 sha256=941df2c3791bf63698cb243a089c5ce86a7397f975e6f30f935b4a6124518997
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-2sm668ik/wheels/80/db/d3/c4c89832ef0ccac9f7f7b2bce53f42643f5010643114dd358c
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36208023 sha256=0ff59bab53a741ac6f65b3b8a1b1d84d7ea9c3a9e5b66507e038f939d7ef5356
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-2h1f_lrd/wheels/47/9a/1b/f7554253dfe5780cce99dbfbe47dfe58366e6c6cba626b34bf
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/C/simpler_setup/__init__.py
-Thu Dec 31 17:11:46 UTC 2026
-Building D2 in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2
-Thu Dec 31 17:11:46 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/C/simpler_setup/__init__.py
+Thu Dec 31 18:01:43 UTC 2026
+Building D2 in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/D2
+Thu Dec 31 18:01:43 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/D2/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/D2
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -91,19 +92,19 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36601700 sha256=f109fd76845aca7c4685c30b0ca1d310e2e079465392978d6c72ecc53d9d340a
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-5wjbyzur/wheels/c2/42/00/b6fe83c2e3784917889f81c40a02baddc4aba0e5b4176115c0
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36601735 sha256=5bf4f9213fec05e3ce4ef1c2404b1f991b361ec80f56e9f7c7ab81fdbcc0e6e6
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-uznppig4/wheels/a8/fa/f6/2043a1c2993d96f1334238aeee7212f0a3f6e71da50ea92f7a
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/D2/simpler_setup/__init__.py
-Thu Dec 31 17:13:38 UTC 2026
-Building ZW2 in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2
-Thu Dec 31 17:13:38 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/D2/simpler_setup/__init__.py
+Thu Dec 31 18:03:35 UTC 2026
+Building ZW2 in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/ZW2
+Thu Dec 31 18:03:35 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/ZW2/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/ZW2
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -112,19 +113,19 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34657104 sha256=46f7e4bc65b7912858ffab96f7441e1fc9246a60d4c57da157b06bc5f526fa4e
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-wcmf_0t6/wheels/d3/4e/c2/dd3be5d4e1a1656befa346d9e458c7b04c7380a3241c62f5bd
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=34656974 sha256=bd7642f52f40923b74f00431c2f6b0ca27f8e5560e278cf9ad39819c8d55f173
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-xb26kos7/wheels/4b/3b/33/22ef929f7c88a8e64fa51eba57f0e4249c765d66ba93a89a59
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/work/ZW2/simpler_setup/__init__.py
-Thu Dec 31 17:15:29 UTC 2026
-Building U in /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler
-Thu Dec 31 17:15:29 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/work/ZW2/simpler_setup/__init__.py
+Thu Dec 31 18:05:33 UTC 2026
+Building U in /data/hbg/unified-v4/replays/buildcheck-InAwAZur/delivery/simpler
+Thu Dec 31 18:05:33 UTC 2026
 warning: source repository is shallow, ignoring --local
 warning: --local is ignored
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler/.venv/bin/python
-Obtaining file:///data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/delivery/simpler/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/replays/buildcheck-InAwAZur/delivery/simpler
   Checking if build backend supports build_editable: started
   Checking if build backend supports build_editable: finished with status 'done'
   Preparing editable metadata (pyproject.toml): started
@@ -133,13 +134,14 @@ Building wheels for collected packages: simpler
   Building editable for simpler (pyproject.toml): started
   Building editable for simpler (pyproject.toml): still running...
   Building editable for simpler (pyproject.toml): finished with status 'done'
-  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=35559978 sha256=a0a15a1beb7772f7850e80ee798cc9c1dfee02c42792e99918d0679547f3f985
-  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-OKUmggL2/tmp/pip-ephem-wheel-cache-f3awz36p/wheels/39/78/38/3f53a4ab662875db15ef0c303557bb54bf8d182170a5916a51
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=35556295 sha256=165e9f22f152dbbc25e4faa9457a0fbe185a958deb3a5a5772a3237574687049
+  Stored in directory: /data/hbg/unified-v4/replays/buildcheck-InAwAZur/tmp/pip-ephem-wheel-cache-7ps019qr/wheels/0e/fd/82/6063e7b6427145a92c278ef4a453ba2a9865efa93a07ca6df7
 Successfully built simpler
 Installing collected packages: simpler
 Successfully installed simpler-0.1.0
-/data/hbg/unified-v4/replays/buildcheck-OKUmggL2/delivery/simpler/simpler_setup/__init__.py
-Thu Dec 31 17:17:19 UTC 2026
+/data/hbg/unified-v4/replays/buildcheck-InAwAZur/delivery/simpler/simpler_setup/__init__.py
+Thu Dec 31 18:07:27 UTC 2026
+verified patch from pristine O to U 60 files 261208 bytes
 Compiling Qwen O
 [qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
 [qwen] compile-only: done
@@ -163,27 +165,28 @@ CPU artifact verified 169253e030
 Compiling Qwen U
 [qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
 [qwen] compile-only: done
-CPU artifact verified b8708a9369
+CPU artifact verified 48f29752cf
 Compiling attention_flat 4
 Compiled attention_flat 6fda6b86f3
 Compiling attention_graph 4
-Compiled attention_graph a20202c7ed
+Compiled attention_graph cf882fb368
 Compiling bgemm_flat 2
 Compiled bgemm_flat c36bd809b2
 Compiling bgemm_graph 2
-Compiled bgemm_graph 0c57327844
+Compiled bgemm_graph 296e4a33a4
 Compiling stack 368
-Compiled stack 61880be1b8
+Compiled stack 7e5338ca29
 Compiling local 368
-Compiled local 5268a025a0
+Compiled local 07265ebe0d
 Compiling routing 368
-Compiled routing 7ea1db423b
+Compiled routing 97cd4b768d
 optimized
-PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive strong_order measured_admission
 Verified libasan-12.3.1-99.oe2403sp2.aarch64.rpm libasan.so.8
 Verified libubsan-12.3.1-99.oe2403sp2.aarch64.rpm libubsan.so.1
 sanitized
-PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive strong_order measured_admission
+curl: (28) Connection timed out after 35002 milliseconds
 verified gtest-1.14.0-2.oe2403sp2.aarch64.rpm
 verified gtest-devel-1.14.0-2.oe2403sp2.aarch64.rpm
 verified hbg_graph_image_test_support.h 24bb7641a951
@@ -227,7 +230,7 @@ Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gt
 [       OK ] GraphConfigRegistryTest.ConcurrentCollisionsReuseOneKeyPerIdentity (0 ms)
 [ RUN      ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace
 [       OK ] GraphConfigRegistryTest.ClearingStartsANewBindNamespace (0 ms)
-[----------] 9 tests from GraphConfigRegistryTest (0 ms total)
+[----------] 9 tests from GraphConfigRegistryTest (1 ms total)
 
 [----------] 11 tests from GraphScalarProvenance
 [ RUN      ] GraphScalarProvenance.ABoundaryParameterIsItsOwnOrigin
@@ -300,10 +303,10 @@ Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gt
 
 [----------] 2 tests from GraphExecutionPhase
 [ RUN      ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges
-[       OK ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges (56 ms)
+[       OK ] GraphExecutionPhase.ExternalReadySurvivesConcurrentPhaseChanges (89 ms)
 [ RUN      ] GraphExecutionPhase.ReadinessIsIndependentOfPhase
 [       OK ] GraphExecutionPhase.ReadinessIsIndependentOfPhase (0 ms)
-[----------] 2 tests from GraphExecutionPhase (56 ms total)
+[----------] 2 tests from GraphExecutionPhase (89 ms total)
 
 [----------] 1 test from GraphExecutionErrors
 [ RUN      ] GraphExecutionErrors.ReadyQueueOverflowHasTriageText
@@ -325,7 +328,7 @@ Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gt
 [----------] 3 tests from GraphImageSection (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 50 tests from 11 test suites ran. (57 ms total)
+[==========] 50 tests from 11 test suites ran. (91 ms total)
 [  PASSED  ] 50 tests.
 Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gtest_main.cc
 [==========] Running 5 tests from 1 test suite.
@@ -359,7 +362,7 @@ Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gt
 [       OK ] StallDumpLevelTest.ShutdownIdentifiesBothPublishedDispatchBanksAndThePhysicalCore (0 ms)
 [ RUN      ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads
 [       OK ] StallDumpLevelTest.PeriodicReportsDoNotDumpDispatchPayloads (0 ms)
-[----------] 4 tests from StallDumpLevelTest (0 ms total)
+[----------] 4 tests from StallDumpLevelTest (1 ms total)
 
 [----------] 2 tests from SchedulerCompletionTest
 [ RUN      ] SchedulerCompletionTest.FinalEmptyGraphCompletes
@@ -371,11 +374,11 @@ Running main() from /home/lkp/rpmbuild/BUILD/googletest-1.14.0/googletest/src/gt
 [----------] 2 tests from SchedulerCompletionTest (0 ms total)
 
 [----------] Global test environment tear-down
-[==========] 6 tests from 2 test suites ran. (0 ms total)
+[==========] 6 tests from 2 test suites ran. (1 ms total)
 [  PASSED  ] 6 tests.
 16 entry functions 25 sites 19 reachable by a direct path including errors
 qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
 deepseek 368 full payload matching reference [368, 368, 368]
 attention 4 full payload matching reference [4, 4]
 bgemm 2 full payload matching reference [2, 2]
-Thu Dec 31 17:29:11 UTC 2026
+Thu Dec 31 18:19:50 UTC 2026
