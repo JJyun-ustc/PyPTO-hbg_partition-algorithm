@@ -233,6 +233,39 @@ int main(int argc, char **argv) {
         assert(ok && (archive->hit == (pass % 2 == 1)));
         const auto &p = *reinterpret_cast<const Program *>(archive->image.data());
         const auto link_ms = ms(start);
+        if (level == Level::Image) {
+            assert(!p.nodes.length && !p.routes.length && !p.workspace && !p.owners && !p.patches.length);
+        }
+        if (audit && !archive->hit) {
+            uint64_t pure = 0, inout = 0, inputs = 0, masked = 0, possible = 0;
+            for (const auto &u : state->pending_uploads) {
+                const auto *eff = archive->capture.find(u.graph_key);
+                const auto *g = graph_record_definition(*state, state->definitions.find(u.graph_key)->second);
+                const auto *tasks = graph_definition_array<SubTaskDefinition>(*g,g->off_sub_tasks,g->task_count);
+                const auto *tensors = graph_definition_array<simpler::hbg::TensorData>(*g,g->off_tensors,g->tensor_arg_count);
+                auto &outer = u.outer_slot->to_payload();
+                for (int i = 0; i < g->task_count; ++i) {
+                    const auto &task = tasks[i];
+                    if (task.active_mask.is_empty()) continue;
+                    for (int j = 0; j < task.tensor_count; ++j) {
+                        const auto &t = tensors[task.tensor_offset + j];
+                        if (t.owner_task_id.space() != TaskId::Space::PARAM) continue;
+                        const auto &param = outer.tensor_data()[t.owner_task_id.local_id()];
+                        if (param.buffer.addr < HEAP_VIRTUAL_BASE) continue;
+                        const auto tag = eff->rows[i].tags[j];
+                        pure += tag == TensorArgType::OUTPUT || tag == TensorArgType::OUTPUT_EXISTING;
+                        inout += tag == TensorArgType::INOUT;
+                        inputs += tag == TensorArgType::INPUT;
+                        masked += task.predicate_slot != 0;
+                        ++possible;
+                    }
+                }
+            }
+            std::cout << "internal_OPERANDS total=" << possible << " output=" << pure << " inout=" << inout
+                      << " input=" << inputs << " guarded=" << masked << " renamed=" << p.renamed
+                      << " bytes=" << p.renamed_bytes << " backing=" << p.backing << " patches=" << p.patches.length
+                      << " escaped=" << p.escapes << std::endl;
+        }
         assert(p.bytes == archive->image.size() && p.definitions.length &&
                p.definitions.length <= p.bytes && p.definitions.offset <= p.bytes - p.definitions.length);
         const auto *frames = reinterpret_cast<const std::byte *>(archive->image.data()) + p.definitions.offset;
@@ -253,7 +286,7 @@ int main(int argc, char **argv) {
                     p.cross_edges, p.bytes, p.repeated_internal, p.internal_live_in, p.independent, p.definitions.length, archive->capture.revision);
         std::fflush(stdout);
         if (argc == 6 && pass == 2) {
-            emit_topology(argv[5], *state, p, *static_cast<SharedMemoryHeader *>(sm));
+            if (level != Level::Image) emit_topology(argv[5], *state, p, *static_cast<SharedMemoryHeader *>(sm));
         }
         storage->swap_storage(*orch);
         orch->graph_host_state = nullptr;

@@ -94,6 +94,49 @@ TEST(LinkedImage, TwoDefinitionsAlternatingBindingsAndPredicateReads) {
     check(x, first, reinterpret_cast<uintptr_t>(a.data()), 101, false);
 }
 
+TEST(LinkedImage, MaterializedDescriptorPatchIsVisibleToPayload) {
+    std::array<uint64_t, 32> a{};
+    const auto image = make_test_definition(1, reinterpret_cast<uintptr_t>(a.data()));
+    TestDefinitionObject frame(image);
+    OuterHeap heap(image);
+    auto *base = heap.initialize_execution(frame, reinterpret_cast<uintptr_t>(a.data()), 19);
+    ASSERT_NE(base, nullptr);
+    auto &outer = *base->outer_slot;
+    outer.to_descriptor().task_id = TaskId::make_global(1);
+    outer.graph_context = nullptr;
+    auto *body = graph_execution_localize(outer, frame.view(), true);
+    ASSERT_NE(body, nullptr);
+    ASSERT_EQ(graph_execution_materialize_slice(outer, *body, frame.view(), 2), GraphMaterializeResult::MATERIALIZED);
+    auto &operand = body->task_at(0).payload.tensor_data()[0];
+    const auto source = operand.buffer.addr;
+    const auto offset = operand.start_offset;
+    const auto extent = static_cast<uint32_t>(operand.buffer.size);
+    Program p{};
+    p.instances.length = 2;
+    p.patches.length = 1;
+    p.backing = extent;
+    p.alignment = alignof(uint64_t);
+    Instance instances[2]{};
+    instances[1].patch_count = 1;
+    Rebase patch{1, 0, 0, extent, source};
+    View v{};
+    v.header = &p;
+    v.instances = instances;
+    v.patches = &patch;
+    std::vector<uint8_t> backing(extent + p.alignment);
+    ASSERT_TRUE(v.relocate(0,body->task_tensor_pool,body->consumed_tensor_args,backing.data()));
+    EXPECT_EQ(operand.buffer.addr,source);
+    patch.offset++;
+    EXPECT_FALSE(v.relocate(1,body->task_tensor_pool,body->consumed_tensor_args,backing.data()));
+    patch.offset--;
+    ASSERT_TRUE(v.relocate(1,body->task_tensor_pool,body->consumed_tensor_args,backing.data()));
+    EXPECT_EQ(operand.buffer.addr,reinterpret_cast<uintptr_t>(backing.data()));
+    EXPECT_EQ(operand.buffer.size,extent);
+    EXPECT_EQ(operand.start_offset,offset);
+    EXPECT_EQ(body->boundary_tensors[0].buffer.addr,source);
+    graph_execution_mark_completed(*body);
+}
+
 TEST(LinkedImage, RejectsTensorAddressBeyondFramedObject) {
     std::array<uint64_t, 32> a{};
     const auto image = make_test_definition(1, reinterpret_cast<uintptr_t>(a.data()));

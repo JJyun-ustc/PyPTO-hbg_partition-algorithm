@@ -498,6 +498,29 @@ void modulo_test() {
                        mock[4].buffer.addr == mock[0].buffer.addr && mock[5].buffer.addr == 4096);
                 if (kind == Proof::Kill) {
                     assert(p.cross_edges < baseline);
+                    std::printf("modulo_D2 baseline=%u renamed=%u bytes=%llu backing=%u patches=%u\n",
+                                baseline, p.cross_edges, static_cast<unsigned long long>(p.renamed_bytes),
+                                p.backing, p.patches.length);
+                    Compiler proof(arena);
+                    assert(proof.configure({20, 40, 4}, 128, Level::Release));
+                    for (unsigned sid = 0; sid < 3; ++sid) {
+                        assert(proof.shell(3, true));
+                        const uint32_t first = proof.shells.back().first;
+                        for (unsigned n = 0; n < 3; ++n) proof.operations[first + n] = local.operations[n];
+                        for (auto a : local.accesses) {
+                            a.node += first;
+                            proof.accesses.push_back(a);
+                        }
+                        proof.obligations.push_back({first, first + 1, "kill must precede accumulation"});
+                        proof.obligations.push_back({first + 1, first + 2, "read must follow accumulation"});
+                    }
+                    assert(replay_relocation(proof, v));
+                    assert(recover_templates(proof, v));
+                    Bytes expanded;
+                    View recovered{};
+                    assert(proof.serialize(expanded));
+                    assert(recovered.attach(reinterpret_cast<const Program *>(expanded.data()), expanded.size()));
+                    assert(proof.validate(recovered, true));
                     for (auto dest : out.destinations) assert(dest.shell == 2);
                     assert(p.cross_edges > 0);  // the first colour is reused
                 } else assert(p.internal_live_in == 1 && p.repeated_internal == 2);

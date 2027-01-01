@@ -78,7 +78,7 @@ def integration(binary,folder,suite,shape,levels):
     cache=SOURCE/"build/cache/kernels"/key/"callable.bin"
     for level in levels:
         print("HOST-LINK",suite,shape,level,flush=True)
-        args=[binary,cache,folder/"orchestration.so",str(4 if level<3 else 6),str(level)]
+        args=[binary,cache,folder/"orchestration.so",str(4 if level<4 else 6),str(level)]
         if opts.tables:
             assert opts.tables.resolve().is_relative_to(LAB)
             opts.tables.mkdir(exist_ok=True,parents=True)
@@ -91,7 +91,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--only",nargs="+")
     p.add_argument("--tables",type=Path)
-    p.add_argument("--levels",type=int,nargs="+",default=[1,2,3])
+    p.add_argument("--levels",type=int,nargs="+",default=[1,2,3,4])
     p.add_argument("--skip-build",action="store_true")
     p.add_argument("--build-only",action="store_true")
     opts=p.parse_args()
