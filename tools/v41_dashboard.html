@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HBG-Unified v4.1 · 配对实验浏览器</title>
+<style>@@CSS@@</style></head><body>
+<header><div><div class="eyebrow">ASCEND 910B2　 /　HBG-UNIFIED　 /　STUDY V4.1</div>
+<h1>五级消融与连续请求吞吐</h1>
+<p>209 组配置 · 正反两块 · 每格 1 次冷调用、3 次预热、25 次稳态。可在同一配置下切换固件、绑定、端到端窗口，或直接下钻到每次调用。全部数据已嵌入，可离线使用。</p>
+</div></header>
+<main><section class="controls">
+<label>负载与形状<select id="scene"></select></label>
+<label>观察窗口<select id="metric"><option value="wall">端到端 wall</option><option value="device">固件 device</option><option value="bind">绑定 bind</option></select></label>
+<label>配对块<select id="block"><option value="both">两块合并</option><option value="1">B1 正序</option><option value="2">B2 逆序</option></select></label>
+<label>显示单位<select id="unit"><option value="step">毫秒 / 请求</option><option value="call">毫秒 / 启动</option></select></label>
+<button id="save">导出当前原始数据</button></section>
+<div class="stats" id="stats" aria-live="polite"></div>
+<div class="grid">
+<div class="card"><h2 id="title"></h2><p class="note">条形从零开始，越短越快。选择任一行查看下方逐次计时。Flat 是同档的独立对照。</p>
+<div class="legend"><span><i class="dot"></i>4T</span><span><i class="dot six"></i>6T</span></div><div class="rows" id="bars"></div></div>
+<div class="card"><h2>相邻级别的耗时降幅</h2><p class="note">正值代表节省。空白表示没有该对照。小于 0.5% 的绝对差值仅作描述性等效标记。</p><div id="deltas" class="tab"></div><div id="struct"></div></div>
+</div>
+<section><div class="panelhead"><h2 id="traceTitle">逐次计时</h2><label>样本范围<select id="scope"><option value="steady">仅稳态</option><option value="full">含冷态与预热</option></select></label></div>
+<div id="trace" class="tab"></div><div id="detail" class="tab"></div>
+<p class="note">横轴为块内调用编号，0 是冷调用，1–3 为预热，4–28 为稳态。点提示提供原始窗口。上方单位选择只影响图形，表格保留整次调用的毫秒数。</p></section>
+<section><h2>跨负载观察 6T</h2><p class="note">统一比较 U-O4 的 4T 与 6T。B1 与 B2 两列单列块内降幅，↔ 表示正反块方向相反。选择负载可跳回上方图表。</p><div class="tab" id="all"></div></section>
+<footer>固件计数器与 Worker.run 墙钟分别采集。runner 与固件之间的差值包含多种开销，不能直接命名为驱动排队。8 步批次是独立请求。结构指标来自独立资格检查。<br>
+<a href="../../03_Official_Workloads_910B2_Evaluation.md">评测报告</a> · <a href="cells.csv">逐格主表</a> · <a href="mechanisms.csv">结构证据</a> · <a href="calls.csv.gz">逐次记录</a></footer></main>
+<script type="application/json" id="data">@@DATA@@</script><script>@@JS@@</script></body></html>

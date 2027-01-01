@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 916" width="1420" height="916" role="img" aria-labelledby="title desc">
+<title id="title">先证明字节可以改名，再重建物理依赖</title>
+<desc id="desc">上半部来自 C++ 三壳见证。下半部来自同一二进制的官方负载资格检查。</desc>
+<rect x="0" y="0" width="1420" height="916" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1420" height="9" rx="0" fill="#00776e" stroke="none" stroke-width="1"/>
+<text x="44" y="54" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#00776e" text-anchor="start">HBG-UNIFIED   /   v4.1     +     ASCEND 910B2</text>
+<text x="44" y="99" font-family="Helvetica,Arial,sans-serif" font-size="33" font-weight="700" fill="#102f44" text-anchor="start">先证明字节可以改名，再重建物理依赖</text>
+<text x="44" y="135" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">上半部来自 C++ 三壳见证。下半部来自同一二进制的官方负载资格检查。</text>
+<rect x="42" y="161" width="1336" height="354" rx="16" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="70" y="201" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">01   /   手动纯写严格先于累加和末读</text>
+<rect x="72" y="234" width="336" height="116" rx="10" fill="#ffffff" stroke="#00776e" stroke-width="2"/>
+<text x="90" y="266" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">壳 0      ·      颜色 0</text>
+<rect x="90" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="127.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">纯写</text>
+<path d="M171 308 L189.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M194 308 L187 304.22 L187 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="201" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="238.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">累加</text>
+<path d="M282 308 L300.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M305 308 L298 304.22 L298 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="349.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">末读</text>
+<path d="M414 300 L534 300" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="474" y="278" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#b74721" text-anchor="middle">异色消边</text>
+<path d="M468 293 L480 307" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 307 L480 293" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="540" y="234" width="336" height="116" rx="10" fill="#ffffff" stroke="#235b94" stroke-width="2"/>
+<text x="558" y="266" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="start">壳 1      ·      颜色 1</text>
+<rect x="558" y="288" width="75" height="40" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="595.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">纯写</text>
+<path d="M639 308 L657.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M662 308 L655 304.22 L655 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="669" y="288" width="75" height="40" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="706.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">累加</text>
+<path d="M750 308 L768.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M773 308 L766 304.22 L766 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="780" y="288" width="75" height="40" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="817.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">末读</text>
+<path d="M882 300 L1002 300" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+<text x="942" y="278" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#b74721" text-anchor="middle">异色消边</text>
+<path d="M936 293 L948 307" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M936 307 L948 293" fill="none" stroke="#b74721" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1008" y="234" width="336" height="116" rx="10" fill="#ffffff" stroke="#00776e" stroke-width="2"/>
+<text x="1026" y="266" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="start">壳 2      ·      颜色 0</text>
+<rect x="1026" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1063.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">纯写</text>
+<path d="M1107 308 L1125.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1130 308 L1123 304.22 L1123 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1137" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1174.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">累加</text>
+<path d="M1218 308 L1236.1 308" fill="none" stroke="#476071" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1241 308 L1234 304.22 L1234 311.78 Z" fill="#476071" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1248" y="288" width="75" height="40" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1285.5" y="313.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">末读</text>
+<path d="M312 350 L312 395 L1059 395 L1059 357" fill="none" stroke="#00776e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1059 350 L1053.6 360 L1064.4 360 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="685" y="386" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">同色复用仍须等待上一次访问完成</text>
+<text x="70" y="461" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#102f44" text-anchor="start">单测    跨壳边 2 → 1 条      /      重命名 64 B      /      备用 256 B      /      完整平移 3 个描述符</text>
+<text x="70" y="491" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#476071" text-anchor="start">备用分配保留全部视图的起始偏移和缓冲区大小，未迁移的相邻状态仍留在原位。</text>
+<text x="44" y="560" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#102f44" text-anchor="start">02   /   真实模型 · 6T · 结构审计</text>
+<text x="64" y="609" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#476071" text-anchor="start">负载</text>
+<text x="431" y="609" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#476071" text-anchor="end">活入 / 重复闭包</text>
+<text x="736" y="609" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#476071" text-anchor="end">O2 → O3 跨壳边</text>
+<text x="1024" y="609" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#476071" text-anchor="end">O2 → O3 提前交付</text>
+<text x="1344" y="609" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#476071" text-anchor="end">仅模变换消边</text>
+<path d="M44 622 L1375 622" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="654" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">Qwen m</text>
+<text x="431" y="654" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">22 / 22</text>
+<text x="736" y="654" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">602 → 1418</text>
+<text x="1024" y="654" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">0 → 234</text>
+<text x="1344" y="654" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#b74721" text-anchor="end">0</text>
+<path d="M44 677 L1375 677" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="709" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">Stack 43 层</text>
+<text x="431" y="709" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">10 / 10</text>
+<text x="736" y="709" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">2831 → 2223</text>
+<text x="1024" y="709" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">0 → 374</text>
+<text x="1344" y="709" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#b74721" text-anchor="end">0</text>
+<path d="M44 732 L1375 732" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="64" y="764" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">Local 32</text>
+<text x="431" y="764" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">谓词路径</text>
+<text x="736" y="764" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">282 → 175</text>
+<text x="1024" y="764" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#102f44" text-anchor="end">0 → 209</text>
+<text x="1344" y="764" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="600" fill="#b74721" text-anchor="end">0</text>
+<rect x="42" y="804" width="1336" height="80" rx="10" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="63" y="838" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#b74721" text-anchor="start">官方图没有可证明的重复纯写闭包。跨壳提前交付的增加只能归属 O3 组合。</text>
+<text x="63" y="865" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#476071" text-anchor="start">提前交付计到前一 Graph 进入 join 之前。它描述队列行为，不能换算成硬件重叠时间。</text>
+</svg>
