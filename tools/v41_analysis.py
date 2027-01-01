@@ -35,7 +35,7 @@ def topology(audited):
     return witnesses
 
 
-def admission(target, singles="check1", packets="stream2", probe="probe1"):
+def admission(target, singles="check2", packets="stream3", probe="probe2"):
     all_data,all_checks,receipts,stamps=[],[],[],[]
     for name,phase in [(singles,"verify"),(packets,"stream"),(probe,"probe")]:
         data,checks,proc,stamp=read_trial(name,phase)

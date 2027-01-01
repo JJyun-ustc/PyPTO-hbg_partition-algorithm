@@ -163,6 +163,20 @@ def logs(path,j):
         if level<4 or c["threads"]<=c["owners"]+1:
             assert not c["observed_prepared_m"] and not c["observed_changes"]
     assert next(links,None) is None and next(schema,None) is None and next(modulo,None) is None
+    if any("[HBG-image-rings]" in s for s in lines):
+        rings=[positive(s.split("[HBG-image-rings]",1)[1]) for s in lines if "[HBG-image-rings]" in s]
+        images=[c for c in calls if c["level"]==1]
+        for c,r in zip(images,rings,strict=True):
+            assert r["schedulers"]==c["threads"]-1 and r["bytes"]>0
+            c["ring_bytes"]=r["bytes"]
+            c["ring_schedulers"]=r["schedulers"]
+        if phase=="matrix":
+            attach=[positive(s.split("[HBG-image-attach]",1)[1]) for s in rows(path/"events.log")
+                    if "[HBG-image-attach]" in s]
+            assert Counter((r["schedulers"],r["bytes"]) for r in rings)==Counter(
+                (r["schedulers"],r["schedulers"]*r["slots"]*8) for r in attach)
+    if path.parent.name in ("check2","probe2","study_v41"):
+        assert all(c.get("ring_bytes") for c in calls if c["level"]==1)
     if phase=="matrix":
         assert next(audit,None) is None
         device_evidence(path,calls,adaptive_level=4)
@@ -213,6 +227,15 @@ def read_trial(name,phase):
     data,checks,process=[],[],[]
     stop=0
     for idx,j in enumerate(design["jobs"],1):
+        if phase=="study_v41" and j["label"]=="U" and idx==4 and (directory/"amendment.json").is_file():
+            amendment=directory/"amendment.json"
+            fixed=json.loads(amendment.read_text())
+            assert fixed["parent"]==previous and fixed["after"]==idx-1
+            assert all(x["label"]!="U" for x in design["jobs"][:idx-1])
+            assert fixed["gate"]==sha(ROOT/"reviews/v41/rings.md")
+            assert {k for k in fixed["builds"] if stamp["builds"][k]!=fixed["builds"][k]}=={"U.runtime.sha256"}
+            stamp=stamp|{k:fixed[k] for k in ("builds","src","head")}
+            previous=sha(amendment)
         path=directory/f"{idx:03d}"
         file=path/"receipt.json"
         receipt=json.loads(file.read_text())
