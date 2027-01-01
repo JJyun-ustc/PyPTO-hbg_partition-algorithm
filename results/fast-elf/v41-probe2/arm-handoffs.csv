@@ -1,0 +1,15 @@
+handoff,publisher,publisher_code,publisher_pc,observer,observer_code,observer_pc
+visibility,prepare,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:181,1b030,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:258,1cf98
+budget,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:307,1d3d8,materialize,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:197,1b134
+assist,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:307,1d3d8,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:173,1ff70
+window,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:288,1d2ac,prepare,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:153,1ad98
+request,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:203,1c8c4,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:155,1f190
+ready,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:84,218a0,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:210,1c7a8 1c91c
+grant,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:87,218d4,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:90,214cc
+sent,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:97,215e4,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:210,1c7a8 1c91c
+stop_S,resolve,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:361,1d9d4,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193,1f0e8 1f168 1ff98
+stop_M,resolve,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:361,1d9d4,materialize,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193,1b11c 1b184
+observe_grant,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:87,218d4,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:207,1c8dc
+join,finish,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:77,1c1a0,issue,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:151,1b9f8
+retire,finish,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:82,1c154,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:276,1d120
+standby_exit,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:306,1d428,materialize,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:196,1b128

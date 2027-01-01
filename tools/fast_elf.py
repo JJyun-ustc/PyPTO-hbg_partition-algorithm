@@ -24,9 +24,9 @@ PAIRS = [
 ]
 
 
-def check(tag,record):
+def check(tag,record,output=None):
     base=ROOT/"raw/fast-elf"/tag
-    out=ROOT/"results/fast-elf"/tag
+    out=output if output is not None else ROOT/"results/fast-elf"/tag
     newer = tag.startswith("v41-")
     trial = (ROOT/"raw/v41"/tag[4:]) if newer else (ROOT/"raw/fast"/tag)
     location=trial/"001/U.runtime.sha256"

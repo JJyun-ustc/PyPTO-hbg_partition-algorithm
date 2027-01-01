@@ -1,0 +1,83 @@
+origin,indirect,direct_path,without_assertion
+.plt,1,False,False
+AicpuExecutor::run(Runtime*),2,False,False
+AicpuExecutor::~AicpuExecutor(),2,False,False
+"AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)",4,False,False
+CheckLogLevel@plt,1,False,False
+DlogRecord@plt,1,False,False
+NativeInvocationEntry::initialize(void*),2,False,False
+SharedMemoryHandle::create_and_init_default(DeviceArena&),1,False,False
+_Unwind_Resume@plt,1,False,False
+__ashlti3@plt,1,False,False
+__assert_fail@plt,1,False,False
+__cxa_allocate_exception@plt,1,False,False
+__cxa_atexit@plt,1,False,False
+__cxa_begin_catch@plt,1,False,False
+__cxa_demangle@plt,1,False,False
+__cxa_end_catch@plt,1,False,False
+__cxa_finalize@plt,1,False,False
+__cxa_free_exception@plt,1,False,False
+__cxa_guard_acquire@plt,1,False,False
+__cxa_guard_release@plt,1,False,False
+__cxa_rethrow@plt,1,False,False
+__cxa_throw@plt,1,False,False
+__errno_location@plt,1,False,False
+__gmon_start__@plt,1,False,False
+__gxx_personality_v0@plt,1,False,False
+__lshrti3@plt,1,False,False
+__udivti3@plt,1,False,False
+aicpu_device_free(void*),2,False,False
+aicpu_device_malloc(unsigned long),1,False,False
+backtrace@plt,1,False,False
+backtrace_symbols@plt,1,False,False
+deregister_tm_clones,1,False,False
+dladdr@plt,1,False,False
+dlerror@plt,1,False,False
+dlsym@plt,1,False,False
+fgets@plt,1,False,False
+fprintf@plt,1,False,False
+free@plt,1,False,False
+getpid@plt,1,False,False
+malloc@plt,1,False,False
+memchr@plt,1,False,False
+memcmp@plt,1,False,False
+memcpy@plt,1,False,False
+memmove@plt,1,False,False
+memset@plt,1,False,False
+open@plt,1,False,False
+operator delete(void*)@plt,1,False,False
+"operator delete(void*, unsigned long)@plt",1,False,False
+operator delete[](void*)@plt,1,False,False
+operator new(unsigned long)@plt,1,False,False
+operator new[](unsigned long)@plt,1,False,False
+pclose@plt,1,False,False
+"platform_aicpu_affinity_gate_filter(int const*, int, int, void (*)(), int*)",1,False,False
+"platform_aicpu_entry_gate_filter(int const*, int, int, AicpuEntryGateInitializer)",1,False,False
+popen@plt,1,False,False
+pthread_getspecific@plt,1,False,False
+pthread_key_create@plt,1,False,False
+pthread_key_delete@plt,1,False,False
+pthread_mutex_lock@plt,1,False,False
+pthread_mutex_unlock@plt,1,False,False
+pthread_setspecific@plt,1,False,False
+register_tm_clones,1,False,False
+sched_getcpu@plt,1,False,False
+sched_getscheduler@plt,1,False,False
+sched_setscheduler@plt,1,False,False
+"simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)",4,True,True
+simpler_aicpu_exec,1,False,False
+snprintf@plt,1,False,False
+"std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > __gnu_cxx::__to_xstring<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>(int (*)(char*, unsigned long, char const*, std::__va_list), unsigned long, char const*, ...)",1,False,False
+std::__throw_length_error(char const*)@plt,1,False,False
+std::__throw_logic_error(char const*)@plt,1,False,False
+"std::__throw_out_of_range_fmt(char const*, ...)@plt",1,False,False
+std::__throw_system_error(int)@plt,1,False,False
+std::logic_error::logic_error(char const*)@plt,1,False,False
+std::out_of_range::out_of_range(char const*)@plt,1,False,False
+"std::runtime_error::runtime_error(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@plt",1,False,False
+std::runtime_error::what() const@plt,1,False,False
+std::runtime_error::~runtime_error()@plt,1,False,False
+std::terminate()@plt,1,False,False
+strlen@plt,1,False,False
+syscall@plt,1,False,False
+vsnprintf@plt,1,False,False
