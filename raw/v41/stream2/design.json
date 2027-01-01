@@ -1,0 +1,126 @@
+{
+  "identity": {
+    "builds": {
+      "U.runtime.sha256": "eaf5c0f13f1f1145288dd937ed48f250ca9472b58f29ea0a75234a6532ea7a83",
+      "attention_burst.sha256": "766d1e87d757a08dcc5511168819cd49aea109132562a882a2d1de2222d11590",
+      "bgemm_burst.sha256": "6a449f60f87c7b25eb666d2134ec3d560f770a3f61adb45cd92acf61094ae04d",
+      "local_burst.sha256": "03fda72d1fc4be7aa3258443cd1a5fce0569f76bc0263f91dbe40c6e43ca3d73"
+    },
+    "examples": "3fa3ef57cb54132606ed44878775f43c165fafe0",
+    "gate": null,
+    "head": "a4db5a2a70f263da13782af56df8c85680ec62c6",
+    "inputs": "b269f68225f92da05c0c6055d70862361fdb1d3d64a0a049f9ffde5ac1acd64f",
+    "src": "e442a30ed5b1673c858b9791b6e4ff3f267587d3",
+    "workloads": "38201b49210b880ecc7e7ba902171f65bd1b1487"
+  },
+  "jobs": [
+    {
+      "block": 0,
+      "label": "U",
+      "mode": "matrix",
+      "protocol": "v41",
+      "rounds": 1,
+      "segments": [
+        {
+          "sequence": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "128x2x250x1",
+            "128x2x32x32"
+          ],
+          "suite": "bgemm_burst"
+        },
+        {
+          "sequence": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "wide"
+          ],
+          "suite": "attention_burst"
+        },
+        {
+          "sequence": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "32"
+          ],
+          "suite": "local_burst"
+        }
+      ]
+    }
+  ],
+  "phase": "stream",
+  "utc": "2027-01-01T10:19:52.515+00:00"
+}

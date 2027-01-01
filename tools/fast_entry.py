@@ -21,15 +21,21 @@ def run(path):
     configure_logging("info" if mode == "matrix" else "timing")
     worker = Worker(level=2, platform="a2a3", runtime="host_build_graph", device_id=DEVICE)
     prepared = []
+    registered = set()
     for segment in spec["segments"]:
         suite = segment["suite"]
         name = label if suite == "qwen" else suite
         assert label == "U" or suite == "qwen"
         code = artifact(name)
-        prepared.append((code, worker.register(code)))
+        # The L2 registry deduplicates handles by callable digest. A second
+        # live reference would keep the first registration's cache alive.
+        prepared.append((code, None if name in registered else worker.register(code)))
+        registered.add(name)
     worker.init()
     try:
-        for seg, (binary, handle) in zip(spec["segments"], prepared, strict=True):
+        for position, (seg, (binary, handle)) in enumerate(zip(spec["segments"], prepared, strict=True)):
+            if handle is None:
+                handle = worker.register(binary)
             name, shapes = seg["suite"], seg["shapes"]
             sequence = seg["sequence"]
             event("start_segment", **seg, time_ns=time.monotonic_ns())
@@ -60,6 +66,8 @@ def run(path):
                 cls, call = operators.scene(family, form == "graph")
                 for shape in shapes:
                     operators.exercise(worker, handle, cls(), call, name, shape, budget, mode, dose)
+            if any(next_seg["suite"] == name for next_seg in spec["segments"][position + 1:]):
+                worker.unregister(handle.current if isinstance(handle, Comparison) else handle)
             event("end_segment", suite=name, time_ns=time.monotonic_ns())
     finally:
         worker.close()
