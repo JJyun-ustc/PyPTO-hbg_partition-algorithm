@@ -63,6 +63,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -Bu tools/crosscheck.py study1 --gate placement_b
     python3 -Bu tools/secondary.py study1 --gate placement_b
     python3 -Bu tools/temporal.py study1
+    python3 -Bu tools/sensitivity.py study1
     python3 -B tools/phase_axes.py placement_b --timed study1
     python3 -B tools/mechanisms.py placement_b --timed study1
     python3 -B tools/placements.py --timed study1
