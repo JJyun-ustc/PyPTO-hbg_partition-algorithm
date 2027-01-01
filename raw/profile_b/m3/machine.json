@@ -1,0 +1,55 @@
+{
+  "components": {
+    "database": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/sqlite/hbm.db",
+      "sha256": "609429534556fd60dcdf1296659f1d8c008f860a57bf0095960a546e701edfd0",
+      "size": 901120
+    },
+    "dev_start.log": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/dev_start.log.0",
+      "sha256": "10228800daca642f390cdf20307bcfb4fc02975bbb29d6530352bf14a0256f96",
+      "size": 58
+    },
+    "end_info": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/end_info.0",
+      "sha256": "3d2703e8b63e523dbb12d0247de2a9c5fd76e1c45d9e6eed7cd2804d61c70546",
+      "size": 176
+    },
+    "hbm.data.0.slice_0": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/data/hbm.data.0.slice_0",
+      "sha256": "d716ef64a2cca7fe3eb3e5c2a671a940af556df7a69165a8e0c67e4284c01937",
+      "size": 380736
+    },
+    "host_start.log": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/host_start.log.0",
+      "sha256": "380a6fe230bd17230b4bd1d50270399a320f46a7f77fa289bd387681870cf451",
+      "size": 83
+    },
+    "machine": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/info.json.0",
+      "sha256": "3a3de24671c5e9f0c45242e667403307e40081c1a234e61d6afd68c443c6f3f7",
+      "size": 926
+    },
+    "parameters": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/sample.json",
+      "sha256": "5364c84089c69442b342d4a8a7ae7ac018a3da935792d4576b4bf38bbc7f03ef",
+      "size": 3062
+    },
+    "published": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/mindstudio_profiler_output/hbm_20270101053354.csv",
+      "sha256": "7481ff70aa7bc511fad49de1d591080f614291eb6a28b5e71121c52d2eb556fb",
+      "size": 159
+    },
+    "start_info": {
+      "file": "prof/PROF_000001_20270101053324606_00082232RNPDOJDK/device_0/start_info.0",
+      "sha256": "b853d8109d38d1de20e4d18c1f0d9d720cebc6502726bea3f479f8e2da9984c9",
+      "size": 176
+    }
+  },
+  "host_frequency_MHz": "100.000000",
+  "hwts_frequency_MHz": "50.000000",
+  "rate_hz": 100.0,
+  "sample": {
+    "hbm_profiling_events": "read,write"
+  }
+}

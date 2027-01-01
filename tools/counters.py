@@ -1,5 +1,6 @@
 """Independent HBM series. No measurements here feed a timed study."""
 from collections import defaultdict
+from decimal import Decimal, ROUND_HALF_EVEN
 import argparse
 import bisect
 import json
@@ -234,13 +235,19 @@ def vendor(path,clock,point):
     report=csvin(path/"hbm.csv")
     expected={"Average"}|{str(i) for d,i in channels}
     insist({row["Metric"] for row in report}==expected and len(report)==len(expected),point,"vendor channel census")
-    for row in report:
-        for direction in ("read","write"):
+    # CANN 9.0.0 get_hbm_summary_data uses float_calculate twice.
+    # Each operation (sum, then division) rounds to three decimal places.
+    # Check the actual exported decimal, keeping the interval integration unrounded.
+    quantum=Decimal(".001")
+    for direction in ("read","write"):
+        means={c:statistics.fmean(series) for (kind,c),series in channels.items() if kind==direction}
+        subtotal=sum(Decimal(str(v)) for v in means.values()).quantize(quantum,rounding=ROUND_HALF_EVEN)
+        predicted={c:Decimal(str(round(v,3))) for c,v in means.items()}
+        predicted["Average"]=(subtotal/len(means)).quantize(quantum,rounding=ROUND_HALF_EVEN)
+        for row in report:
             match=row["Metric"]
-            values=[v for (kind,c),series in channels.items() if kind==direction and match in ("Average",c)
-                    for v in series]
-            insist(abs(float(row[direction.title()+"(MB/s)"])-statistics.fmean(values))<=.00051,
-                   point,match,"vendor average mismatch")
+            published=Decimal(row[direction.title()+"(MB/s)"])
+            insist(published==predicted[match],point,match,direction,"vendor CSV mismatch",published,predicted[match])
     return dict(vendor_counts=len(events),vendor_rates=len(rates),vendor_csv_rates=2*len(report))
 
 

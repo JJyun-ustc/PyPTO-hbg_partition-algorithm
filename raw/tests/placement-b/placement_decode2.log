@@ -1,0 +1,10 @@
+Fri Jan  1 05:41:16 UTC 2027
+Equal decompressed content 954118 only gzip timestamp changed True
+m3 HBM groups 1983 median period ns 10000000.0 window coverage [('series', 409, 893.2296122901004), ('inside', 309, 910.906597219353), ('inside_500us', 287, 925.5282850247328), ('inside_1ms', 279, 929.2088688930199), ('inside_2ms', 267, 931.6525771408452)]
+m0 HBM groups 1961 median period ns 10000000.0 window coverage [('series', 401, 912.505305933828), ('inside', 300, 977.2544243176187), ('inside_500us', 293, 981.1916188427792), ('inside_1ms', 283, 990.2425651805718), ('inside_2ms', 262, 996.3298172411511)]
+large HBM groups 1156 median period ns 10000000 window coverage [('series', 299, 106.58859062527905), ('inside', 46, 18.245009159500437), ('inside_500us', 31, 18.003917283050317), ('inside_1ms', 22, 18.050753255364214), ('inside_2ms', 7, 18.099737727306465)]
+small HBM groups 90 median period ns 10000000 window coverage [('series', 34, 1.9437604102950172), ('inside', 2, 2.513053471667997), ('inside_500us', 2, 2.513053471667997), ('inside_1ms', 1, 0.9756193888723002), ('inside_2ms', 0, '')]
+16 profile volume bounds cross-checked
+card records by bundle (including shared receipts and exclusions) Counter({'gate2_initial': 19, 'verified': 19, 'placement_b': 19, 'engineering': 5, 'profile_b': 4, 'inputs': 3, 'transfer': 3, 'profile_a': 3, 'precision': 1, 'transfers_b': 1, 'precision_b': 1})
+all 104 final admission manifest references match preflight
+Fri Jan  1 05:41:18 UTC 2027

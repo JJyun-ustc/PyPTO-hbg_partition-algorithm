@@ -1,0 +1,8 @@
+Fri Jan  1 05:41:02 UTC 2027
+m3 HBM groups 1891 median period ns 10000000.0 window coverage [('series', 408, 895.8076936314476), ('inside', 307, 919.0306646936255), ('inside_500us', 297, 921.4900382359201), ('inside_1ms', 287, 923.7005017123377), ('inside_2ms', 270, 929.5081507518173)]
+m0 HBM groups 1875 median period ns 10000000.0 window coverage [('series', 394, 927.2813067495703), ('inside', 293, 1012.1867943229774), ('inside_500us', 283, 1018.3119925547674), ('inside_1ms', 271, 1027.6077023396865), ('inside_2ms', 250, 1033.2878316904103)]
+large HBM groups 1337 median period ns 10000000.0 window coverage [('series', 306, 104.94907109351053), ('inside', 53, 102.86036668823719), ('inside_500us', 47, 99.08265809445982), ('inside_1ms', 36, 103.36474403938804), ('inside_2ms', 11, 96.33423747281117)]
+12 profile volume bounds cross-checked
+diff --git a/results/profile_a/channels.csv.gz b/results/profile_a/channels.csv.gz
+index 71beb03..27d0a7b 100644
+Binary files a/results/profile_a/channels.csv.gz and b/results/profile_a/channels.csv.gz differ

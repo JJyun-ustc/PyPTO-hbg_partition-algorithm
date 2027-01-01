@@ -1,0 +1,213 @@
+Fri Jan  1 05:17:52 UTC 2027
+ostepB
+Fri Jan  1 05:17:52 UTC 2027
+device=0 soc=Ascend910B2 stream.cube=24 stream.vector=48
+attribute.cube rc=0 value=24
+attribute.vector rc=0 value=48
+attribute.aicpu rc=0 value=6
+archived both placements, matched 81 inputs and 768 installed paths
+heapB
+Fri Jan  1 05:18:14 UTC 2027
+PROBE attention_graph
+RUN 0 0 HBG 206
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+RUN 5 5 HBG 0
+RUN 6 0 HBG 23
+RUN 7 1 HBG 0
+RUN 8 2 HBG 0
+RUN 9 3 HBG 0
+RUN 10 4 HBG 0
+RUN 11 5 HBG 0
+RUN 12 0 HBG 0
+RUN 13 1 HBG 0
+RUN 14 2 HBG 0
+RUN 15 3 HBG 0
+RUN 16 4 HBG 0
+RUN 17 5 HBG 0
+RUN 18 0 HBG 0
+RUN 19 1 HBG 0
+RUN 20 2 HBG 0
+RUN 21 3 HBG 0
+RUN 22 4 HBG 0
+RUN 23 5 HBG 0
+PROBE bgemm_graph
+RUN 0 0 HBG 204
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+RUN 5 5 HBG 0
+RUN 6 0 HBG 20
+RUN 7 1 HBG 0
+RUN 8 2 HBG 0
+RUN 9 3 HBG 0
+RUN 10 4 HBG 0
+RUN 11 5 HBG 0
+RUN 12 0 HBG 18
+RUN 13 1 HBG 0
+RUN 14 2 HBG 0
+RUN 15 3 HBG 0
+RUN 16 4 HBG 0
+RUN 17 5 HBG 0
+RUN 18 0 HBG 0
+RUN 19 1 HBG 0
+RUN 20 2 HBG 0
+RUN 21 3 HBG 0
+RUN 22 4 HBG 0
+RUN 23 5 HBG 0
+RUN 24 0 HBG 0
+RUN 25 1 HBG 0
+RUN 26 2 HBG 0
+RUN 27 3 HBG 0
+RUN 28 4 HBG 0
+RUN 29 5 HBG 0
+PROBE stack
+RUN 0 0 HBG 229
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+PROBE local
+RUN 0 0 HBG 223
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 0 HBG 0
+RUN 5 1 HBG 0
+RUN 6 2 HBG 0
+RUN 7 3 HBG 0
+RUN 8 0 HBG 0
+RUN 9 1 HBG 0
+RUN 10 2 HBG 0
+RUN 11 3 HBG 0
+PROBE qwen
+RUN 0 0 HBG 220
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+PROBE attention_graph:4:1
+RUN 0 0 HBG 206
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+RUN 5 5 HBG 0
+RUN 6 0 HBG 23
+RUN 7 1 HBG 0
+RUN 8 2 HBG 0
+RUN 9 3 HBG 0
+RUN 10 4 HBG 0
+RUN 11 5 HBG 0
+RUN 12 0 HBG 0
+RUN 13 1 HBG 0
+RUN 14 2 HBG 0
+RUN 15 3 HBG 0
+RUN 16 4 HBG 0
+RUN 17 5 HBG 0
+RUN 18 0 HBG 0
+RUN 19 1 HBG 0
+RUN 20 2 HBG 0
+RUN 21 3 HBG 0
+RUN 22 4 HBG 0
+RUN 23 5 HBG 0
+PROBE stack:4:2
+RUN 0 0 HBG 229
+RUN 1 1 HBG 0
+RUN 2 2 HBG 0
+RUN 3 3 HBG 0
+RUN 4 4 HBG 0
+admitB
+Fri Jan  1 05:28:52 UTC 2027
+O verified 8 calls 24 checks
+F verified 16 calls 48 checks
+C verified 16 calls 48 checks
+D2 verified 16 calls 48 checks
+ZW2 verified 16 calls 48 checks
+U verified 64 calls 192 checks
+stack verified 16 calls 16 checks
+local verified 96 calls 288 checks
+attention_graph verified 96 calls 96 checks
+attention_flat verified 24 calls 24 checks
+bgemm_graph verified 336 calls 336 checks
+bgemm_flat verified 84 calls 84 checks
+stationary dispatchers and resolver {('24', '48', 3): (4, 5, 6, 7)}
+first 11 HBG allocations 1601 bytes 759245285
+repeat 59 HBG allocations 0 bytes 0
+relink 26 HBG allocations 0 bytes 0
+revisit 6 HBG allocations 0 bytes 0
+new_payload 2 HBG allocations 0 bytes 0
+verified 49 argument and submission records
+validated expanded stack against the twelve PRG calls
+validated expanded stack against the twelve PRG calls
+verified 788 calls 1252 oracles 27 operator configurations
+hot allocation owners {'_task_interface.cpython-311-aarch64-linux-gnu.so': 1939, 'libpython3.11.so.1.0': 620, 'libruntime_v100.so': 79497, 'libascend_hal.so': 3, 'libunified_dlog.so': 2}
+new order witnesses 228 exact reuses 228 strong obligations 1771742 invocation joins 18510
+deferred completion count 0
+first 11 rtMalloc 50 rtFree 8
+new_payload 2 rtMalloc 0 rtFree 0
+relink 26 rtMalloc 0 rtFree 0
+repeat 59 rtMalloc 0 rtFree 0
+revisit 6 rtMalloc 0 rtFree 0
+unchanged oracle and structural records 2040 records with identical error statistics 1459
+all families [('cells', 394), ('calls', 788), ('checks', 1252), ('elements', 3626749952), ('preserved', 980953333760), ('state_hashes', 784), ('untouched_predicated', 124780544), ('prg', 456), ('closure_builds', 228), ('exact_reuses', 228), ('strong_paths', 1771742), ('joins', 18510), ('join_members', 351516), ('direct_join_csr', 130328), ('deferred', 0)]
+all non-initial {'phase': 'all_nonfirst', 'windows': 93, 'hits': 61, 'hbg_count': 0, 'hbg_bytes': 0, 'driver_count': 79500, 'binding_count': 2559, 'other_count': 2, 'dropped': 0, 'rtMalloc': 0, 'rtMalloc_bytes': 0, 'rtFree': 0}
+firmware and host control observations 456
+tile [16, 32, 64, 128]
+grid_k [1, 2, 4, 8]
+groups [1, 4, 16, 32, 128, 250]
+incore_loop [1, 2, 4, 8, 16, 32, 64, 128]
+additional points ['128x2x250x4', '16x2x4x1']
+76 matched structural treatments across optimization levels
+xferB
+Fri Jan  1 05:28:55 UTC 2027
+SUCCESS PA transfer lifetimes
+numb
+Fri Jan  1 05:29:13 UTC 2027
+SUCCESS fixed-input numerical repeats
+proFB
+Fri Jan  1 05:33:16 UTC 2027
+PROFILE m3
+SUCCESS qwen m U 6 3 profile 107
+PROFILE m0
+SUCCESS qwen m U 4 0 profile 107
+PROFILE large
+SUCCESS bgemm_graph 128x2x32x128 U 6 3 profile 107
+PROFILE small
+SUCCESS bgemm_graph 128x2x32x1 U 6 3 profile 107
+auxB
+Fri Jan  1 05:39:25 UTC 2027
+final 144 windows 141 warm 96 warm hits 0 HBG allocations in warm cases
+24 numerical checks of read-only device data 32 output checks
+attention_flat short 0 4 out 13312 of 32768 max delta 0.00024812761694192886
+attention_flat short 0 6 out 9984 of 32768 max delta 0.0002666916698217392
+attention_graph short 0 4 out 6016 of 32768 max delta 0.00024597044102847576
+attention_graph short 3 6 out 5504 of 32768 max delta 0.00029219500720500946
+attention_flat ragged 0 4 out 79740 of 196608 max delta 0.00015765242278575897
+attention_flat ragged 0 6 out 72063 of 196608 max delta 0.00012771631008945405
+attention_graph ragged 0 4 out 30847 of 196608 max delta 0.00015765242278575897
+attention_graph ragged 3 6 out 12928 of 196608 max delta 0.00011549144983291626
+bgemm_graph 128x2x250x4 0 4 C 0 of 16384000 max delta 0.0
+bgemm_graph 128x2x250x4 3 6 C 0 of 16384000 max delta 0.0
+qwen m 0 4 out 17930 of 81920 max delta 0.0625
+qwen m 0 4 k_cache 192656 of 655360 max delta 0.015625
+qwen m 0 4 v_cache 193154 of 655360 max delta 0.03125
+qwen m 3 6 out 17713 of 81920 max delta 0.0625
+qwen m 3 6 k_cache 190056 of 655360 max delta 0.015625
+qwen m 3 6 v_cache 190708 of 655360 max delta 0.03125
+m3 HBM groups 1983 median period ns 10000000.0 window coverage [('series', 409, 893.2296122901004), ('inside', 309, 910.906597219353), ('inside_500us', 287, 925.5282850247328), ('inside_1ms', 279, 929.2088688930199), ('inside_2ms', 267, 931.6525771408452)]
+m0 HBM groups 1961 median period ns 10000000.0 window coverage [('series', 401, 912.505305933828), ('inside', 300, 977.2544243176187), ('inside_500us', 293, 981.1916188427792), ('inside_1ms', 283, 990.2425651805718), ('inside_2ms', 262, 996.3298172411511)]
+large HBM groups 1156 median period ns 10000000 window coverage [('series', 299, 106.58859062527905), ('inside', 46, 18.245009159500437), ('inside_500us', 31, 18.003917283050317), ('inside_1ms', 22, 18.050753255364214), ('inside_2ms', 7, 18.099737727306465)]
+Traceback (most recent call last):
+  File "/data/hbg/unified-v4/delivery/tools/counters.py", line 318, in <module>
+    derive(opts.tag,opts.points,opts.gate)
+  File "/data/hbg/unified-v4/delivery/tools/counters.py", line 292, in derive
+    clocks.append(dict(point=point,**clock,**vendor(d,clock,point),binary_records=len(raw)//24,timestamps=1+len(groups),
+                                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/tools/counters.py", line 242, in vendor
+    insist(abs(float(row[direction.title()+"(MB/s)"])-statistics.fmean(values))<=.00051,
+  File "/data/hbg/unified-v4/delivery/tools/evidence.py", line 24, in insist
+    raise ValueError(why)
+ValueError: ('small', 'Average', 'vendor average mismatch')
