@@ -70,6 +70,7 @@ python3 -B tools/mechanisms.py replay_gate
 if [[ "$1" == qualify ]]; then exit 0; fi
 bash tools/supplement.sh "$LAB/supplement/replay_profile" m3 m0 large small
 python3 -B tools/counters.py replay_profile --from-run replay_profile --gate replay_gate
+python3 -B tools/traffic.py replay_profile --gate replay_gate
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"
 python3 -Bu tools/ledger.py replay

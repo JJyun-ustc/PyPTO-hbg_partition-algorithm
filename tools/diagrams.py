@@ -126,6 +126,53 @@ def architecture(source,dest):
     fig.save(dest/"architecture.svg")
 
 
+def routing(source,dest):
+    """Display the actual per-expert receive counts. Zeros remain visible."""
+    routes=csvin(source/"routes.csv")
+    n,={len(r["distribution"].split()) for r in routes}
+    sites,={int(r["task_sites_per_expert"]) for r in routes}
+    pitch=800/n
+    left=170
+    columns=(1044,1150,1262)
+    title="The local expert count and the routed row count differ"
+    height=241+len(routes)*48
+    fig=Sheet(1320,height,title,"Each column is a local expert. A nonzero entry enables all the guarded "
+              "tasks on that tile. Native is the captured local route, the other rows vary its payload mapping.")
+    fig.text(40,49,title,30,INK,700)
+    fig.text(40,83,f"DeepSeek-V4 Flash    /    rank 0    /    {n} local experts    /    {sites} predicate sites per expert",18,MUTED)
+    fig.line(40,105,1280,105)
+    fig.text(42,138,"Input",17,MUTED,700)
+    for index in range(n):
+        if index%4==0 or index==n-1:
+            fig.text(left+(index+.5)*pitch,139,index,15,MUTED,400,"middle")
+    for x,label in zip(columns,("Experts","Rows","Skipped")):
+        fig.text(x,138,label,17,MUTED,700,"end")
+    for i,r in enumerate(routes):
+        counts=list(map(int,r["distribution"].split()))
+        active=sum(x>0 for x in counts)
+        skipped=(len(counts)-active)*sites
+        insist(active==int(r["active"]) and sum(counts)==int(r["rows"]) and
+               skipped==int(r["skipped"]) and skipped+int(r["passed"])==int(r["predicates"]),
+               r["shape"],"route geometry")
+        top=154+i*48
+        native=r["shape"]=="native"
+        shade=TEAL if native else BLUE
+        if native:
+            fig.rect(31,top-6,1258,45,TEAL_L,radius=7)
+        fig.text(42,top+23,"Native" if native else "Target "+r["shape"],17,shade,700)
+        for j,value in enumerate(counts):
+            x=left+j*pitch
+            fig.rect(x+1,top,pitch-2,32,shade if value else GRAY,radius=3)
+            if value:
+                fig.text(x+.5*pitch,top+22,value,16,WHITE,700,"middle")
+        for x,value in zip(columns,(active,sum(counts),skipped)):
+            fig.text(x,top+23,value,18,shade if native else INK,700,"end")
+    fig.line(40,height-78,1280,height-78)
+    fig.text(40,height-46,"Cells give the actual receive count by expert ID. Empty cells receive zero rows. Skipped counts refer to task sites.",17,MUTED)
+    fig.text(40,height-19,"Only Native uses the captured local assignments. The other inputs redistribute real payloads on the same expert grid.",17,MUTED)
+    fig.save(dest/"routing.svg")
+
+
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("gate")
@@ -135,3 +182,4 @@ if __name__=="__main__":
     dest=a.preview or origin
     dependency(origin,dest)
     architecture(origin,dest)
+    routing(origin,dest)

@@ -44,6 +44,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/transfer_audit.py transfer
     python3 -B tools/precision.py precision
     python3 -B tools/counters.py profile_a --points m3 m0 large
+    python3 -B tools/traffic.py profile_a
     python3 -Bu tools/pack_validation.py placement_b --reparse
     python3 -B tools/structure.py --matrix placement_b
     python3 -B tools/admission.py placement_b
@@ -57,6 +58,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/transfer_audit.py transfers_b
     python3 -B tools/precision.py precision_b --gate placement_b
     python3 -B tools/counters.py profile_b --gate placement_b
+    python3 -B tools/traffic.py profile_b --gate placement_b
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1
