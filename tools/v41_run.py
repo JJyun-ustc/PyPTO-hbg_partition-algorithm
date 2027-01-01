@@ -103,7 +103,7 @@ def run_segments(jobs,folder,raw,builds,previous,first,offset=0):
         rec.update(rc=rc,end=time.monotonic_ns(),utc_end=timestamp())
         rec["elapsed_s"]=(rec["end"]-rec["start"])/1e9
         write(path/"end.json",rec)
-        assert rc==0,(name,index,rc)
+        assert rc==0,(folder.name,index,rc)
         validate_card(path)
         for file in [j["label"]+".runtime.sha256",*manifests(j)]:
             insist(sha(path/file)==builds[file],key,file)
