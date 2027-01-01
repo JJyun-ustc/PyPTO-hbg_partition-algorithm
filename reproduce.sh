@@ -10,6 +10,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 -B tools/seal.py --verify
 python3 -B tools/reviews.py
 python3 -B tools/doc_links.py
+python3 -B tools/paper.py study1 --verify
 echo "Published file checks passed"
 if [[ "$mode" == verify ]]; then exit 0; fi
 blocks=$(python3 -B -c 'import csv;print(max(int(j["block"]) for j in csv.DictReader(open("results/study1/workers.csv"))))')
@@ -77,6 +78,8 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/placements.py --timed study1
     python3 -B tools/figures.py study1
     python3 -B tools/explore.py study1
+    python3 -B tools/paper.py study1
+    python3 -B tools/paper.py study1 --verify
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"
