@@ -8,7 +8,7 @@
 
 [逐文件清单](audit/lineage.csv)和[候选点](audit/candidates.csv)由 [inventory.py](tools/inventory.py) 复算。范围为 src、examples、python、simpler_setup、cmake、tests，剔除生成的 compile_commands 和 Python 字节码。O/F/C/D2/ZW2 分别含 724/730/758/763/738 个文件。相邻比较有 35/50/21/65 处差异，最后一项是跨分支比较。F 没有更换 Qwen 编排，C、D2、ZW2 都改了 HBG 的 `decode_fwd_layers.cpp`。Qwen 示例中共享的核文件在五棵树逐字节相同。[官方文件表](audit/official.csv)覆盖原始驱动、编排和共享核，目录中的辅助文件数与 callable 的函数数分开统计。DeepSeek 有 368 个内核源文件，单卡切片不会声称执行其中全部。原样基线与新系统比较的是整个框架，只有 U 内的相邻级差才是同一编排上的消融。
 
-**核数冲突**　[本次加锁探针](audit/topology.txt)中 npu-smi 报 910B2、65536 MiB，aclrtGetSocName 报 Ascend910B2。aclrtGetStreamResLimit 的 Cube/Vector 和 aclrtGetDeviceInfo 的两项设备属性独立得到 **24/48**，AICPU 属性为 6。此前 `run/work/logs/extraO4/1_O4/stderr.log` 也记录 `max_block_dim=24 (cube=24, vector=48)`。板型名不能用作容量表索引。20/40 覆盖属于路由和约束单测，除非另有实机回执，不能标为实机数据。实际调度仍要核对本次握手、流限制和允许的 CPU 集。
+**核数冲突**　[部署 A 的加锁探针](audit/placement-a/topology.txt)与[部署 B 的独立复测](audit/topology.txt)中 npu-smi 报 910B2、65536 MiB，aclrtGetSocName 报 Ascend910B2。aclrtGetStreamResLimit 的 Cube/Vector 和 aclrtGetDeviceInfo 的两项设备属性独立得到 **24/48**，AICPU 属性为 6。此前 `run/work/logs/extraO4/1_O4/stderr.log` 也记录 `max_block_dim=24 (cube=24, vector=48)`。板型名不能用作容量表索引。20/40 覆盖属于路由和约束单测，除非另有实机回执，不能标为实机数据。实际调度仍要核对本次握手、流限制和允许的 CPU 集。
 
 [历史单次检查](audit/historical-smoke.csv)为原 `logs/all-13.csv` 的原样副本，仅 m，seed=1234，每臂一次。下表为设备窗口 ms，非稳态、非配对，不能推断均值、P99 或正扩展。
 

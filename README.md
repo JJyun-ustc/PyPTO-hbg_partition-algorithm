@@ -24,7 +24,7 @@ bash reproduce.sh analyze
 
 |命令|作用|
 |---|---|
-|`bash reproduce.sh verify`|校验 [SHA256SUMS](SHA256SUMS) 的文件清单与实际内容，并对照当前 Git 索引|
+|`bash reproduce.sh verify`|校验 [SHA256SUMS](SHA256SUMS) 的文件清单与实际内容，并对照当前 Git 索引，再核对[两次重建](tools/rebuild_record.py)、审稿原文、本地引用和正式主表|
 |`bash reproduce.sh analyze`|克隆到独立目录，移开已有结果表，从封存的日志、配置与回执重新生成，比较每张表的实际内容，压缩表解压后比对|
 |`bash reproduce.sh build`|从源码重新生成边界包装、重建 O/F/C/D2/ZW2/U、编译官方 callable、运行优化版与消毒器测试、原生测试、静态调用和核载荷核验，交叉核对两次完整生成的 W3 和 W4 数据|
 |`bash reproduce.sh qualify`|包含 build，重建输入与单卡参考，执行独立数值门禁、[同输入逐位复测](tests/repeatability.py)、不同主机传输策略和延迟回读测试、LD_PRELOAD 分配审计与逐项证据核验|

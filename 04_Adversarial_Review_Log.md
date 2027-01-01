@@ -110,3 +110,11 @@
 **原目标重连。** 容器暂时失联后只重连原目标 jin_ver。底层新分配的设备与主机标识均已变化。程序及数据目录保留。连接期间未转用其他服务器，也未修改云端实例设置。恢复时交付仓库 HEAD 为 `c081ca8`。生产源码、官方编排与定时驱动仍在原准入范围内，预登记顺序和剂量保持不变。两次部署各自只使用一张卡。
 
 **主机复核。** 在部署 B 原样执行此前构建的优化、消毒器与原生 C++ 测试程序。两次合约套件和 50 项图测试、5 项图像测试、6 项调度与完成测试全部通过。[运行记录](raw/tests/placement-b/placement_cpu.log)与[程序摘要](raw/tests/placement-b/host-units.sha256)可核查。另从生产 ELF 核对发布与读取的源码位置，见 [02 第 8 节](02_HBG_Unified_Architecture.md)。本次静态检查没有更换上卡的任何程序。
+
+**在 B 独立重建。** 从 `da443b1` 在独立目录重建全部基线、U 及官方用例。自 `626aff3` 起生产源码保持不变。优化和消毒器版合约、原始 50 + 5 + 6 项测试全部通过。独立生成的 27 份 W3/W4 输入和参考摘要，分别按 Graph 与 Flat 对照正式清单。13 份程序的 1,338 条核载荷、参数和签名记录逐项一致。对重新生成的 ELF 再提取 56 个同步相关指令位置、按方法统计和 11 对交接，与先前保存的三份表逐字节相同。该检查不要求不同工作目录的完整 ELF 相同。重建用于检验复现性。重新准入和正式计时使用已通过 Gate 2 的同一组安装。
+
+[构建、测试和比较日志](raw/tests/placement-b/clean-build.log)及其[退出码](raw/tests/placement-b/clean-build.rc)、[新建核记录](raw/tests/placement-b/rebuilt-callables.csv)、[逐程序比较](raw/tests/placement-b/rebuilt.csv)与前次记录分别存放。在交付根目录运行 `python3 -B tools/rebuild_record.py --verify` 即可核对两份重建摘要、测试计数和对应源码版本，直接检查文件内容时无需保留两个私有构建目录。
+
+**部署身份。** [A 的环境](audit/placement-a/platform.json)与[B 的环境](audit/platform.json)除采集时间和主机名摘要外，各记录项相同。[A 的空卡快照](audit/placement-a/topology.txt)为 NPU 3、PCI `0000:02:00.0`，[B 的复测](audit/topology.txt)为 NPU 2、PCI `0000:C2:00.0`。两次均为 65,536 MiB，ACL 流资源与设备属性为 24 AIC、48 AIV，AICPU 属性为 6。B 的 456 次 PRG 资格调用分两个预算各 228 次，实际三个 S 为 CPU 4、5、6，P 为 CPU 7，6T 另外有 CPU 2、3。首次矩阵的[启动总日志](raw/tests/placement-b/placement_b.log)和[返回码](raw/tests/placement-b/placement_b.rc)保留。
+
+[迁移检查](tools/placements.py)在正式计时前重算 81 份输入的完整摘要，记录[迁移后指纹](audit/placement-b.json)。它含 768 项安装内容，其中 666 份是项目 Python 源码，另有激活脚本摘要与 48 项测量驱动、输入清单和构建清单的摘要。复核生产代码、用例边界与登记协议相对 `5358b95` 无变化。主机名摘要和现场证据足以在本项目内发现混用，不构成对外的机器身份证明。

@@ -1,0 +1,27 @@
+Fri Jan  1 04:29:53 UTC 2027
+Matched original input set
+QUALIFY U
+SUCCESS qwen m,s,d,w U 4 0 matrix 2
+QUALIFY stack
+SUCCESS stack all U 4 0 matrix 2
+QUALIFY local
+SUCCESS local 0,1,4,16,native,32 U 4 0 matrix 2
+QUALIFY attention_graph
+SUCCESS attention_graph short,wide,head256,long,ragged,many U 4 0 matrix 2
+QUALIFY attention_flat
+SUCCESS attention_flat short,wide,head256,long,ragged,many U 4 0 matrix 2
+QUALIFY bgemm_graph
+SUCCESS bgemm_graph 16x2x4x1,16x2x32x1,32x2x32x1,64x2x32x1,128x2x32x1,128x1x32x1,128x4x32x1,128x8x32
+QUALIFY bgemm_flat
+SUCCESS bgemm_flat 16x2x4x1,16x2x32x1,32x2x32x1,64x2x32x1,128x2x32x1,128x1x32x1,128x4x32x1,128x8x32x
+QUALIFY O
+SUCCESS qwen m,s,d,w O 4 0 matrix 2
+QUALIFY F
+SUCCESS qwen m,s,d,w F 4 0 matrix 2
+QUALIFY C
+SUCCESS qwen m,s,d,w C 4 0 matrix 2
+QUALIFY D2
+SUCCESS qwen m,s,d,w D2 4 0 matrix 2
+QUALIFY ZW2
+SUCCESS qwen m,s,d,w ZW2 4 0 matrix 2
+Fri Jan  1 05:17:29 UTC 2027

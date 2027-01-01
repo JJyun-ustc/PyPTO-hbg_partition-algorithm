@@ -1,0 +1,62 @@
+{
+  "alias": "jin_ver",
+  "arch": "aarch64",
+  "cann": "/usr/local/Ascend/cann-9.0.0",
+  "compiler": {
+    "bisheng": "2026-04-25T15:46:25+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)",
+    "cmake": "cmake version 3.27.9",
+    "g++": "g++ (GCC) 12.3.1 (openEuler 12.3.1-99.oe2403sp2)",
+    "ninja": "1.13.2.git.kitware.jobserver-pipe-1"
+  },
+  "hardware": {
+    "AICoreSpec": {
+      "cube_freq": "1800",
+      "cube_k_size": "16",
+      "cube_m_size": "16",
+      "cube_n_size": "16",
+      "l0_a_size": "65536",
+      "l0_b_size": "65536",
+      "l0_c_size": "131072",
+      "l1_size": "524288",
+      "ub_size": "196608"
+    },
+    "SoCInfo": {
+      "ai_cpu_cnt": "6",
+      "cube_core_cnt": "24",
+      "l2_size": "201326592",
+      "memory_size": "68719476736",
+      "vector_core_cnt": "48"
+    },
+    "version": {
+      "AIC_version": "AIC-C-220",
+      "SoC_version": "Ascend910B2"
+    }
+  },
+  "hostname_sha256": "7762568ab415a023266382e4b6b19924d28b4a7266f2b66f927f1874626df72c",
+  "isa": "83b1b2b52ded9ec5d91e02532a57cd95e497ba86",
+  "kernel": "5.10.0-136.108.0.188.31.oe2203sp1.bclinux.aarch64",
+  "manifest": "/usr/local/Ascend/cann-9.0.0/aarch64-linux/data/platform_config/Ascend910B2.ini",
+  "os": "openEuler 24.03 (LTS-SP2)",
+  "profile_sha256": "3a6d3c793660446a266ad75843d39f3c6757c9a8ad1bfd8d732b82f64acbd2b2",
+  "python": "3.11.15",
+  "sources": {
+    "/data/hbg/run/bench/fixture.py": "c290e925ee8a3f26bf6218dbcfe051828ece50664cfd52f3577b3391c991e1cd",
+    "/data/hbg/run/bench/inputs.sh": "8e59a3ce63d1fe36153841219582536b442443a764fb0f0784331cf02fb4217f",
+    "/data/hbg/run/bench/layered.py": "299ea7eb6511e48ac256506c4293759c06ce04cb78c477169cca249ba449f697",
+    "/data/hbg/run/bench/run.sh": "73d7b37c1b49b04b59003c580e31155150de96d57f105001171a925ff9942121",
+    "/usr/local/Ascend/cann-9.0.0/tools/profiler/profiler_tool/analysis/msmodel/hardware/hbm_model.py": "3468ff4ba0f2bbee925351d55441cfb44a6173cb2e1c689c27ab88561ec21abf",
+    "/usr/local/Ascend/cann-9.0.0/tools/profiler/profiler_tool/analysis/msparser/hardware/hbm_parser.py": "d6fefda7b10d50373925a5d4d1226d0c3641bcbf9f669c492d02d5297b440dc4"
+  },
+  "threads": {
+    "MKL_NUM_THREADS": "4",
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "4"
+  },
+  "time_utc": "2026-12-31T17:13:03.508459+00:00",
+  "torch": "2.8.0+cpu",
+  "versions": {
+    "nanobind": "2.13.0",
+    "numpy": "2.2.6",
+    "scikit-build-core": "0.12.2"
+  }
+}

@@ -2,7 +2,7 @@
 
 ## 1　实验口径与证据边界
 
-[环境快照](audit/platform.json)记录了 jin_ver 的 aarch64 容器、openEuler 24.03 LTS-SP2、CANN 9.0.0、GCC 12.3.1、毕昇 clang 15.0.5、Python 3.11.15 与 PyTorch 2.8.0+cpu。实际计算走 simpler 的 A2/A3 onboard 路径。设备可见序号为 0，[空卡快照](audit/topology.txt)中物理 NPU 为 3，名称为 910B2，HBM 为 65,536 MiB。流资源限制、芯片属性、平台配置与固件握手均指向 **24 AIC、48 AIV**。AICPU 属性为 6。切换线程预算时 K 均为 3。4T 的常驻 S 和 P 在 CPU 4、5、6 与 7，6T 增加 CPU 2、3。20/40 是 CPU 约束测试覆盖的拓扑，未作为此卡实测。官方 Qwen [decode_fwd_layers.cpp](simpler/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp#L497) 在第 497、519–521 行要求 24 个 MIX block 同启。该请求无法在 20 个完整簇上同时满足。[合约测试](tests/prg_contract_test.cpp)验证同一请求在 20/40 上被拒绝、在 24/48 上获准。该限制属于负载的并发语义，不能通过分波消除。
+正式计时只用部署 B 的同一张卡。此前部署 A 用于开发和首次资格审查。两次部署的设备及主机不同，计时样本不跨部署配对或合并。A 的[初次设备记录](audit/placement-a/topology.txt)为物理 NPU 3、PCI `0000:02:00.0`。B 的[环境快照](audit/platform.json)记录了 jin_ver 的 aarch64 容器、openEuler 24.03 LTS-SP2、CANN 9.0.0、GCC 12.3.1、毕昇 clang 15.0.5、Python 3.11.15 与 PyTorch 2.8.0+cpu。实际计算走 simpler 的 A2/A3 onboard 路径。设备可见序号为 0，[空卡快照](audit/topology.txt)中物理 NPU 为 2、PCI `0000:C2:00.0`，名称为 910B2，HBM 为 65,536 MiB。流资源限制、芯片属性、平台配置与固件握手均指向 **24 AIC、48 AIV**。AICPU 属性为 6。切换线程预算时 K 均为 3。4T 的常驻 S 和 P 在 CPU 4、5、6 与 7，6T 增加 CPU 2、3。20/40 是 CPU 约束测试覆盖的拓扑，未作为此卡实测。官方 Qwen [decode_fwd_layers.cpp](simpler/examples/a2a3/host_build_graph/qwen3_14b_decode/kernels/orchestration/decode_fwd_layers.cpp#L497) 在第 497、519–521 行要求 24 个 MIX block 同启。该请求无法在 20 个完整簇上同时满足。[合约测试](tests/prg_contract_test.cpp)验证同一请求在 20/40 上被拒绝、在 24/48 上获准。该限制属于负载的并发语义，不能通过分波消除。
 
 [输入清单](raw/inputs/inputs.sha256)覆盖 81 个文件。每个独立进程使用相同调度入口，重新激活运行环境、获取 `/data/hbg/check.lock`、核实唯一可见设备处于健康空闲状态、核验运行库与 callable，再创建 worker。日志、CPU 侧 host spans、设备计数、单调时钟、按实际进程记录的 oracle 和空卡快照支持再解析。主机名哈希、机器侧时间和本地回执链支持同源性与顺序检查，不能替代外部签名。
 
@@ -53,7 +53,7 @@
 
 ## 2　数值与结构门禁
 
-独立门禁把每个合法的配置、版本、优化级别和线程组合执行两遍。共 394 个条件格，788 次设备调用，1,252 项输出比较，合计 3,626,749,952 个被比较元素。全部通过。另有 980,953,333,760 个 Qwen 其余 KV 元素的逐位保持检查、784 次 DeepSeek 原地状态摘要检查和 124,780,544 个未命中专家输出元素的哨兵检查。重复检查的同一地址按调用累计。[按臂汇总](results/verified/summary.csv)、[逐元素比较的统计](results/verified/checks.csv)、[调用表](results/verified/validation.csv)与[原始输入及日志](raw/verified/receipts.csv)可相互核对。
+下文至第 2.7 节保留部署 A 在 Gate 2 时的原始数据。第 2.8 节单独核对部署 B 重新执行的同一套门禁。对每次部署，独立门禁把每个合法的配置、版本、优化级别和线程组合执行两遍。共 394 个条件格，788 次设备调用，1,252 项输出比较，合计 3,626,749,952 个被比较元素。全部通过。另有 980,953,333,760 个 Qwen 其余 KV 元素的逐位保持检查、784 次 DeepSeek 原地状态摘要检查和 124,780,544 个未命中专家输出元素的哨兵检查。重复检查的同一地址按调用累计。[按臂汇总](results/verified/summary.csv)、[逐元素比较的统计](results/verified/checks.csv)、[调用表](results/verified/validation.csv)与[原始输入及日志](raw/verified/receipts.csv)可相互核对。
 
 |负载|调用|输出比较|最大绝对误差|采样的最高占用 GiB|参照|
 |---|---:|---:|---:|---:|---|
