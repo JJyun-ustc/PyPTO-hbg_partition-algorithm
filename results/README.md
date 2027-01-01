@@ -18,7 +18,7 @@
 |调度、CPU 和 ARM64|[最终架构](fast/architecture.svg)、[发布后拓扑](fast/compiled.csv)、[静态同步指令](fast-elf/r2verify/arm-sites.csv)、[交接端点](fast-elf/r2verify/arm-handoffs.csv)、[读改写对](fast-elf/r2verify/arm-rmw.csv)|
 |第二轮修正前的任务诊断|[三批采集](diagnostic/workers.csv)、[逐节点](diagnostic/nodes.csv.gz)、[逆向还原链](diagnostic/chain.csv)、[时段概要](diagnostic/summary.csv)、[原始时标与 CSV](../raw/diagnostic)|
 |未修改的真实算子|[核载荷](../audit/core-callables.csv)、[官方源码](../audit/official.csv)、[原始提交](../audit/submissions.csv)、[参数顺序](../audit/argument-order.csv)、[独立生成的短网格输入和答案摘要](../raw/operators/short.csv)|
-|修改范围|[运行库补丁](../audit/runtime.patch)、[逐文件改动](../audit/runtime-files.csv)、[分配与配置审计行](../audit/runtime-review.csv)、[历史版本逐文件来源](../audit/lineage.csv)|
+|修改范围|[运行库补丁](../audit/runtime.patch)、[逐文件改动](../audit/runtime-files.csv)、[全新构建逐件对照](../audit/clean-rebuild.csv)、[分配与配置审计行](../audit/runtime-review.csv)、[历史版本逐文件来源](../audit/lineage.csv)|
 |已终止研究|[33 个完整进程](../raw/study1)、[初步单块单元](stopped/cells.csv)、[被排除的第 34 个进程](../raw/stopped/0034-1)。这些来自 `prg-stopped`，只解释为何需要重构|
 
 ## 从一格还原到一次同步调用

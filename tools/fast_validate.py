@@ -84,8 +84,18 @@ def main():
         d=evidence(tag)
         assert d["passed"] and d["invocations"]==64 and d["checks"]==112 and d["state_checks"]==168
     print("passed constraints in chronological order",[screen(k) for k in GATES])
+    phases=[]
     for p in RAW.glob("*/design.json"):
+        phases.append(json.loads(p.read_text())["phase"])
         if p.parent.name not in GATES:evidence(p.parent.name)
+    assert sorted(phases)==sorted(["check","gate"]*3+["probe"])
+    assert not json.loads((F/"r2gate/decision.json").read_text())["passed"]
+    assert not (ROOT/"raw/study_fast").exists()
+    probe=json.loads((F/"finalprobe/decision.json").read_text())
+    assert probe["passed"] and probe["hot"]==40 and not (probe["hbg_count"] or probe["rtMalloc"] or probe["rtFree"])
+    visit=[x for x in csvin(ROOT/"results/final_transport/transfers.csv") if x["initial"]=="0"]
+    assert len(visit)==141 and all(not int(x[k]) for x in visit for k in ("hbg_count","rtMalloc","rtFree","dropped"))
+    assert len(csvin(F/"compiled.csv"))==21
     report=(ROOT/"03_Official_Workloads_910B2_Evaluation.md").read_text()
     parts=re.findall(r"<!-- fast ([^\n]+?) -->\n(.*?)\n<!-- end fast \1 -->",report,re.S)
     assert parts and len(parts)==report.count("<!-- fast ")
@@ -94,6 +104,8 @@ def main():
         assert embed(tag,kind,table) in report and table in (F/tag/"tables.md").read_text()
     assert set(GATES)=={s.split()[0] for s,_ in parts}
     workers=csvin(F/"ledger.csv")
+    assert len(workers)==17 and sum(int(r["calls"]) for r in workers)==6140
+    assert sum(int(r["checks"]) for r in workers)==879
     assert all(int(a["end_ns"])<int(b["start_ns"]) for a,b in zip(workers,workers[1:]))
     assert same(sum(float(r["seconds"]) for r in workers),workers[-1]["cumulative_s"])
     index=csvin(ROOT/"audit/runtime-files.csv")

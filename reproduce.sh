@@ -21,6 +21,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 -B tools/seal.py --verify
 python3 -B tools/reviews.py
 python3 -B tools/doc_links.py
+python3 -B tools/clean_rebuild.py
 python3 -B tools/fast_validate.py
 python3 -B tools/direct_check.py
 echo "Published evidence verified"

@@ -42,6 +42,8 @@ bash reproduce.sh analyze
 
 入口不提供未经准入的正式实验，也不会重启中止的 `study1`。所有副本位于 `/data/hbg/unified-v4/replays/`。上卡必须经 [env.sh](tools/env.sh) 激活和 [onboard.sh](tools/onboard.sh) 取得 `/data/hbg/check.lock`，且卡健康空闲。重跑是新的测量，不保证复现相同时延或相同判定。严禁在原始历史树直接打补丁。
 
+[全新构建日志](raw/tests/fast/full_cpu.log)与[逐件比对](audit/clean-rebuild.csv)对应 31 份关键产物。重建和独立解析均已在隔离克隆执行。
+
 本包针对该容器的已有安装和文件布局。离线分析需要 Python 3.11、Git、bash、coreutils 及完整历史。重建依赖 CANN、编译工具、`/data/hbg/env`、`isa`、`repo/work`、`official_simpler_examples` 及 `unified-v4/work` 的 [81 份冻结输入](raw/inputs/inputs.sha256)。独立副本只读引用输入目录，不重复传输权重。原始仓库缺少的测试依赖由 [native_deps.py](tools/native_deps.py) 与 [sanitizers.py](tools/sanitizers.py) 在隔离目录校验，首次获取可能需要网络。新上卡验证会核对部署 B 的主机、卡和激活身份。重新分配的机器需要单独准入和新证据目录，不能与已签收记录合并。
 
 ## 集成与适用范围
