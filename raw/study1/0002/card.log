@@ -1,0 +1,27 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 94.2                 42                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                5500 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+2027-01-01T05:46:11Z
+local 32,native,0,4,1,16 U 4 1 timing 107
+2027-01-01T05:46:11Z
+2027-01-01T05:48:34Z
+RESULT {"event": "check", "exact": 65536, "index": 106, "maximum": 0.0, "n": 65536, "name": "expert_out", "passed": true, "shape": "1"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 11722412032}
+RESULT {"event": "pass", "rounds": 107, "shape": "1"}
+RESULT {"event": "check", "exact": 524288, "index": 106, "maximum": 0.0, "n": 524288, "name": "states", "passed": true, "shape": "16"}
+RESULT {"event": "check", "exact": 32768, "index": 106, "maximum": 0.0, "n": 32768, "name": "shared_out", "passed": true, "shape": "16"}
+RESULT {"event": "check", "exact": 1048576, "index": 106, "maximum": 0.0, "n": 1048576, "name": "expert_out", "passed": true, "shape": "16"}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 11722334208}
+RESULT {"event": "pass", "rounds": 107, "shape": "16"}
+SUCCESS local 32,native,0,4,1,16 U 4 1 timing 107
