@@ -201,3 +201,20 @@ Host 录制与参数绑定生成当前调用的定义与实例。分块摘要覆
 **谓词跳过的语义。** 已有条件任务仍只占一份原始成员索引。P 在 `rmb()` 后判谓词，清除 false 成员位。O1 经本地待终结序列传播，O2/O3 直接终结。全部成员跳过时不向 S 发出空命令。所有路径仍需到达 fence 和 join。相同输入下各级应当跳过相同数量的成员，O2 可能节省的仅为控制开销的一部分。与兼容路径的性能差异不等于从一个无条件计算所有专家的实现节约的时间。
 
 **空间约束。** [分配审计](audit/allocation-boundaries.md)逐项标出重复录制、重定位、入口校验、超容量和诊断分支。任意用户配置对象、隐藏的外部写、任意自定义分配器和通信进展都不能由这份实现自动证明。公开 API 仍允许用兼容级运行未被优化路径覆盖的合法程序。
+
+## 8　从运行库复核 ARM64 交接
+
+[静态检查器](tools/arm_order.py)直接读取上卡所用的 `libaicpu_kernel.so`，与[资格清单](raw/verified/matrix/U/U.runtime.sha256)核对摘要。它从[实际 ELF 指令](raw/ordering/executor.asm)和[内联位置信息](raw/ordering/source-lines.txt)恢复方法及源码位置，按源端和接收端匹配[11 组交接](results/ordering/arm-handoffs.csv)。[56 个相关指令位置](results/ordering/arm-sites.csv)含内联扩展及重复位置，均为静态点数。两份独立构建对这三张表的复算一致。地址只用于定位该 ELF，编译与调度不读取它们。
+
+|交接|发布侧 PC|读取侧 PC|证据的含义|
+|---|---|---|---|
+|物化完成 → P|`1aa14`|`1b050 / 1b0d0`|构造和统计写入先于 visible 通知|
+|P → M 及保底 S|`1b238`|`1ab1c / 1e5e8`|同一许可字控制两个取工入口|
+|P 调整可见窗口|`1b54c`|`1a8d8`|按退休前沿更新准许领取的上界|
+|P → S 就绪队尾|`1ba7c`|`1e5ac`|消息体写完再推进尾部|
+|冻结、准备、同启、已发出|`1b8ac / 1e30c / 1bc00 / 1e78c`|`1de68 / 1bb68 或 1bb98 / 1e314 / 1bb68 或 1bb98`|按代次观察 request、ready、go 和 sent|
+|正常停止 → S 与 M|`1c668`|见 `stop_S` 与 `stop_M`|字节宽的 STLRB 与 LDARB|
+
+表中 PC 为十六进制。前五行均可在相应源码点看到 STLR / LDAR。主张成立需要读到对应的一次发布。仅有相邻指令名称不足以证明生命周期或跨设备可见性。`claim_` 的普通取号使用 LDXR / STXR，负责唯一领取，读者依赖各壳独立的 visible 交接。冻结与普通取号竞争同一原子字，冻结使用 LDAXR / STLXR。实际还可见读取谓词前的 `dsb ld` 及发布硬件任务前的 `dsb st`，不能用线程间通知替代这两类设备屏障。候选物化器的等待点是 `yield`，没有睡眠保证。
+
+**进展边界。** 排他的发射队列、物化可见字和许可协议不要求拿主机互斥锁。设备侧进展依赖所有必要参与者得到调度、已发硬件任务返回、异常路径能够退出。Cohort 必须收齐全体 owner 的回执，不提供任一线程停顿下的无等待保证。若原生异步完成表有工作，[harvest](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp#L202) 进入平台的 [poll_and_complete](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h#L1759)。该路径保留 [try_lock](simpler/src/a2a3/runtime/host_build_graph/runtime/async_wait.h#L167)，争用时本次轮询直接返回。宿主缓存也有独立互斥区。因此全文不声称整个系统满足形式化 lock-free 进展性质。

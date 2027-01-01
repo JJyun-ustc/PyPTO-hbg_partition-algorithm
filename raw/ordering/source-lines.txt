@@ -1,0 +1,348 @@
+0x000000000001a8d8
+std::__atomic_base<unsigned int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+simpler::hbg::prg::Executor::prepare(Runtime&, GraphImageView const&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:110
+0x000000000001a8fc
+std::__atomic_base<unsigned int>::compare_exchange_weak(unsigned int&, unsigned int, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:434
+std::__atomic_base<unsigned int>::compare_exchange_weak(unsigned int&, unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:456
+simpler::hbg::prg::Executor::prepare(Runtime&, GraphImageView const&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:113
+0x000000000001a908
+std::__atomic_base<unsigned int>::compare_exchange_weak(unsigned int&, unsigned int, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:434
+std::__atomic_base<unsigned int>::compare_exchange_weak(unsigned int&, unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:456
+simpler::hbg::prg::Executor::prepare(Runtime&, GraphImageView const&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:113
+0x000000000001aa14
+simpler::hbg::prg::Executor::prepare(Runtime&, GraphImageView const&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:132
+0x000000000001ab10
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::materialize(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:146
+0x000000000001ab1c
+std::__atomic_base<unsigned int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+simpler::hbg::prg::Executor::materialize(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:147
+0x000000000001ab2c
+simpler::hbg::prg::Executor::materialize(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:151
+0x000000000001ab3c
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::materialize(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:146
+0x000000000001b050
+simpler::hbg::prg::Executor::observe(unsigned long)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:57
+0x000000000001b0d0
+simpler::hbg::prg::Executor::observe(unsigned long)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:57
+0x000000000001b238
+std::__atomic_base<unsigned int>::store(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+simpler::hbg::prg::Executor::observe(unsigned long)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:83
+0x000000000001b4b8
+std::atomic<ChipTaskState>::store(ChipTaskState, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:239
+SharedMemoryTaskHeader::store_completed(int, std::memory_order) const
+src/a2a3/platform/onboard/aicpu/../../../../common/host_build_graph/shared_memory.h:119
+simpler::hbg::prg::Executor::finish(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:101
+0x000000000001b54c
+std::__atomic_base<unsigned int>::store(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+simpler::hbg::prg::Executor::finish(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:104
+0x000000000001b5ac
+std::__atomic_base<unsigned char>::compare_exchange_weak(unsigned char&, unsigned char, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:434
+graph_execution_set_phase(GraphExecution&, GraphExecutionPhase, std::memory_order)
+src/common/host_build_graph/graph_execution.h:272
+graph_execution_mark_completed(GraphExecution&)
+src/common/host_build_graph/graph_execution.h:288
+simpler::hbg::prg::Executor::finish(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:99
+0x000000000001b5b8
+std::__atomic_base<unsigned char>::compare_exchange_weak(unsigned char&, unsigned char, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:434
+graph_execution_set_phase(GraphExecution&, GraphExecutionPhase, std::memory_order)
+src/common/host_build_graph/graph_execution.h:272
+graph_execution_mark_completed(GraphExecution&)
+src/common/host_build_graph/graph_execution.h:288
+simpler::hbg::prg::Executor::finish(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:99
+0x000000000001b6b0
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)::{lambda(void*, ChipTaskSlotState&)#1}::_FUN(void*, ChipTaskSlotState&)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:206
+_FUN
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:208
+0x000000000001b714
+simpler::hbg::prg::Executor::release(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:131
+0x000000000001b85c
+std::__atomic_base<unsigned int>::fetch_or(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:544
+simpler::hbg::prg::Executor::release(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:160
+0x000000000001b864
+std::__atomic_base<unsigned int>::fetch_or(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:544
+simpler::hbg::prg::Executor::release(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:160
+0x000000000001b8ac
+std::__atomic_base<unsigned int>::store(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+simpler::hbg::prg::Executor::release(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:165
+0x000000000001ba7c
+simpler::hbg::prg::Executor::release(unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:176
+0x000000000001bb68
+simpler::hbg::prg::Executor::advance()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:187
+0x000000000001bb98
+simpler::hbg::prg::Executor::advance()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:187
+0x000000000001bbd0
+std::__atomic_base<unsigned int>::fetch_and(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:534
+simpler::hbg::prg::Executor::advance()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:192
+0x000000000001bbd8
+std::__atomic_base<unsigned int>::fetch_and(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:534
+simpler::hbg::prg::Executor::advance()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:192
+0x000000000001bc00
+std::__atomic_base<unsigned int>::store(unsigned int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+simpler::hbg::prg::Executor::advance()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:191
+0x000000000001bc7c
+std::__atomic_base<unsigned long>::store(unsigned long, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+CompletedTaskQueue::pop()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:97
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:198
+0x000000000001bca8
+std::__atomic_base<unsigned long>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+CompletedTaskQueue::pop()
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:93
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:198
+0x000000000001bcf4
+std::__atomic_base<unsigned long>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+AICoreCompletionMailbox::has_pending()
+src/a2a3/platform/onboard/aicpu/../../../../common/host_build_graph/full_arena/aicore_completion_mailbox.h:99
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:204
+0x000000000001bcf8
+std::__atomic_base<unsigned long>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+AICoreCompletionMailbox::has_pending()
+src/a2a3/platform/onboard/aicpu/../../../../common/host_build_graph/full_arena/aicore_completion_mailbox.h:99
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:204
+0x000000000001bd1c
+std::__atomic_base<int>::compare_exchange_strong(int&, int, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:477
+AsyncWaitList::try_lock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:169
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1759
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001bd28
+std::__atomic_base<int>::compare_exchange_strong(int&, int, std::memory_order, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:477
+AsyncWaitList::try_lock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:169
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1759
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001bdd0
+std::__atomic_base<int>::store(int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AsyncWaitList::unlock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:172
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1795
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001be50
+std::__atomic_base<int>::store(int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AsyncWaitList::unlock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:172
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1821
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001bfd8
+std::__atomic_base<int>::store(int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AsyncWaitList::unlock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:172
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1834
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001c00c
+std::__atomic_base<unsigned long>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+AICoreCompletionMailbox::try_pop(AICoreCompletionMsgView&)
+src/a2a3/platform/onboard/aicpu/../../../../common/host_build_graph/full_arena/aicore_completion_mailbox.h:206
+AsyncWaitList::drain_aicore_completion_mailbox_locked(AICoreCompletionMailbox*, AsyncWaitList::DrainCompletionSink&, int&)
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:219
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1769
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001c034
+std::__atomic_base<unsigned long>::store(unsigned long, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AICoreCompletionMailbox::try_pop(AICoreCompletionMsgView&)
+src/a2a3/platform/onboard/aicpu/../../../../common/host_build_graph/full_arena/aicore_completion_mailbox.h:214
+AsyncWaitList::drain_aicore_completion_mailbox_locked(AICoreCompletionMailbox*, AsyncWaitList::DrainCompletionSink&, int&)
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:219
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1769
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001c27c
+std::__atomic_base<int>::store(int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AsyncWaitList::unlock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:172
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1772
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001c288
+std::__atomic_base<int>::store(int, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+AsyncWaitList::unlock()
+src/a2a3/runtime/host_build_graph/runtime/async_wait.h:172
+AsyncPollResult AsyncWaitList::poll_and_complete<false>(AICoreCompletionMailbox*, SchedulerState*, AsyncWaitList::Terminal const*)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler.h:1772
+simpler::hbg::prg::Executor::harvest(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:215
+0x000000000001c330
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::resolve(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:231
+0x000000000001c4b8
+std::__atomic_base<int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+simpler::hbg::prg::Executor::resolve(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:288
+0x000000000001c668
+std::__atomic_base<bool>::store(bool, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:374
+std::atomic<bool>::store(bool, std::memory_order)
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:103
+simpler::hbg::prg::Executor::resolve(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:274
+0x000000000001de00
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:65
+0x000000000001de58
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:70
+0x000000000001de68
+std::__atomic_base<unsigned int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:72
+0x000000000001e300
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:127
+0x000000000001e30c
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:128
+0x000000000001e314
+std::__atomic_base<unsigned int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:129
+0x000000000001e32c
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:130
+0x000000000001e544
+std::__atomic_base<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396
+std::atomic<bool>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/atomic:111
+SchedulerContext::is_completed() const
+src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:65
+0x000000000001e5ac
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:73 (discriminator 1)
+0x000000000001e5e8
+std::__atomic_base<unsigned int>::load(std::memory_order) const
+/usr/local/Ascend/cann-9.0.0/tools/hcc/aarch64-target-linux-gnu/include/c++/7.3.0/bits/atomic_base.h:396 (discriminator 3)
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:138 (discriminator 3)
+0x000000000001e6c0
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:61
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:100
+0x000000000001e78c
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:135
+0x000000000001ea0c
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:61
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:109
+0x000000000001ec58
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:61
+simpler::hbg::prg::Executor::schedule(Runtime&, unsigned int)
+src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:133

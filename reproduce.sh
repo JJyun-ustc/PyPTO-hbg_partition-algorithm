@@ -21,9 +21,10 @@ sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
     # Recreate from raw logs. No pre-existing summary may satisfy a comparison.
     mkdir "$out/published"
-    for table in gate2_initial verified transfer precision profile_a placement_b transfers_b precision_b profile_b identity study1; do
+    for table in gate2_initial verified transfer precision profile_a placement_b transfers_b precision_b profile_b identity ordering study1; do
         mv "results/$table" "$out/published/$table"
     done
+    python3 -B tools/arm_order.py
     python3 -B tools/rounds.py
     python3 -B tools/pack_validation.py gate2_initial --reparse
     python3 -B tools/structure.py --matrix gate2_initial

@@ -22,6 +22,7 @@ python3 -B tools/native_deps.py
 python3 -Bu tools/native_test.py
 bash tools/alloc.sh
 python3 -B tools/device_static.py
+python3 -B tools/arm_order.py --live
 (
     source simpler/.venv/bin/activate
     python -Bu tools/kernel_identity.py
