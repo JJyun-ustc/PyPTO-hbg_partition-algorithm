@@ -118,3 +118,9 @@
 **部署身份。** [A 的环境](audit/placement-a/platform.json)与[B 的环境](audit/platform.json)除采集时间和主机名摘要外，各记录项相同。[A 的空卡快照](audit/placement-a/topology.txt)为 NPU 3、PCI `0000:02:00.0`，[B 的复测](audit/topology.txt)为 NPU 2、PCI `0000:C2:00.0`。两次均为 65,536 MiB，ACL 流资源与设备属性为 24 AIC、48 AIV，AICPU 属性为 6。B 的 456 次 PRG 资格调用分两个预算各 228 次，实际三个 S 为 CPU 4、5、6，P 为 CPU 7，6T 另外有 CPU 2、3。首次矩阵的[启动总日志](raw/tests/placement-b/placement_b.log)和[返回码](raw/tests/placement-b/placement_b.rc)保留。
 
 [迁移检查](tools/placements.py)在正式计时前重算 81 份输入的完整摘要，记录[迁移后指纹](audit/placement-b.json)。它含 768 项安装内容，其中 666 份是项目 Python 源码，另有激活脚本摘要与 48 项测量驱动、输入清单和构建清单的摘要。复核生产代码、用例边界与登记协议相对 `5358b95` 无变化。主机名摘要和现场证据足以在本项目内发现混用，不构成对外的机器身份证明。
+
+**重新准入。** [部署 B 的 147 份记录](raw/placement_b/receipts.csv)覆盖 12 个完整矩阵进程和 7 个分配探针进程，均重新执行。所有历史臂也重新启动，不沿用 A 的数值检查。另行执行[主机传输](raw/transfers_b/receipts.csv)、[同输入复测](raw/precision_b/receipts.csv)和[四个独立剖析](raw/profile_b/receipts.csv)。[104 项最终清单引用](results/identity/admissions.csv)与准入指纹一致。[按来源划分的设备记录](results/identity/placements.csv)含工程异常和共享的历史资格回执，其行数不代表独立试验次数。覆盖范围、同输入差异和未覆盖的异步任务详见 [03 第 2.8 节](03_Official_Workloads_910B2_Evaluation.md)。
+
+**带宽解析的两次非零退出。** [第一份总日志](raw/tests/placement-b/placement_sub.log)显示所有单卡进程正常完成，离线解析在最后一项 CSV 的 Average 读速率检查处退出。原解析器把各通道全部值直接平均，未复现厂商的中间舍入。按本机 CANN 的两层十进制舍入重建后，改为逐个核验导出小数精确相等。[第二次检查](raw/tests/placement-b/placement_decode.log)因旧结果的 gzip 容器时间不同而在 Git 比对处退出。复核确认只有四字节时间戳改变，解压后 954,118 B 完全相同。保留原 A 压缩文件，所有表按解压内容验收。[最终日志](raw/tests/placement-b/placement_decode2.log)对应[正常退出](raw/tests/placement-b/placement_decode2.rc)。未重跑、删减或手工拼接任何计数样本。
+
+**迁移后的离线重算。** 从 `95ad75c` 独立克隆，移走先前生成的结果和五份可再生审计表。两个部署的全部资格数据、强序、结构、活动、内存、传输、同输入、带宽和机器身份恢复，计 83 份结果与 5 份审计记录均一致。保留[复算日志](raw/tests/placement-b/reparseb.log)和[返回码](raw/tests/placement-b/reparseb.rc)。

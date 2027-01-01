@@ -213,3 +213,16 @@ B 上[全部 12 个矩阵进程和 7 个分配进程](raw/placement_b/receipts.c
 [活动核验](results/placement_b/visibility-summary.csv)来自带设备日志的资格调用。它能检查候选线程是否取得了实际工作，不能说明获得的图缩短了多少关键路径。尤其 W2A 只有两次资格调用，不足以推断正式序列中是否有 M 活动。
 
 **分配边界。** [七进程复测](results/placement_b/probe-summary.csv)中，11 次首次使用共 1,601 笔 HBG 申请，50 次 `rtMalloc` 和 8 次 `rtFree`。其余 93 窗含 61 次命中和 32 次重链，三项均为零。所有 104 个窗口的[设备申请与释放](results/placement_b/device-allocations.csv)和 A 逐行一致。每窗采集闭合，无丢样。热窗口仍有 79,500 笔来自驱动和 HAL，2,559 笔来自绑定和 Python，另有两笔来自 `libunified_dlog.so`。[原始栈](raw/placement_b/heap/stack/heap.log.gz)中两笔分别为 4,097 B 和 472 B，与[模块表](results/placement_b/modules.csv)一致。
+
+**传输与重复性。** B 的[三种传输策略](results/transfers_b/transfers.csv)分别有 71、35、35 个非首次窗口。共 144 次同步调用、4,718,592 个元素通过检查。141 个非首次窗口里，HBG 堆申请、`rtMalloc` 和 `rtFree` 仍是零。同期驱动与 HAL 8,767 次，绑定和 Python 3,597 次，另有两笔[外部日志库申请](raw/transfers_b/final/heap.log.gz)。[两个未交付的提交](results/transfers_b/delayed.csv)使用不同的暂存区，仍可按相反顺序回读，各 32,768 个值通过。
+
+[同输入复测](results/precision_b/summary.csv)有 24 次调用、32 项原版比较、16 对输出。只读回核 108,456,743,552 B 全部一致。下表列两次输出之间的逐元素差异，最后一列不是相对于 Golden 的误差。
+
+|组|逐位相同的输出对 / 总对数|位模式变化的元素 / 所比较元素|两次间最大绝对差|
+|---|---:|---:|---:|
+|Qwen m|0 / 6|802,217 / 2,785,280|0.0625|
+|PA Flat|0 / 4|175,099 / 458,752|0.000267|
+|PA Graph|0 / 4|55,295 / 458,752|0.000292|
+|BGEMM Graph 默认点|2 / 2|0 / 32,768,000|0|
+
+这与 A 的判定相符。W1、W3 只能声称通过既定容差。W4 此处的逐位一致性限于该点和该复测，W2 的确定性检查仍限于单卡兼容参照。[两轮门禁逐表核验](results/identity/replication.csv)把输出误差、控制器的实际活动与必需保持一致的列分开。

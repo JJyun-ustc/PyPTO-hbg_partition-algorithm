@@ -77,6 +77,37 @@ def audit(folder,gate):
                        incompatible_with_read_min=int(b<demand) if demand else "")
 
 
+def sampled_calls(folder):
+    """Show which steady calls contribute complete intervals, including long-tail selection."""
+    intervals=csvin(folder/"channels.csv.gz")
+    windows=csvin(folder/"windows.csv")
+    summary=csvin(folder/"coverage.csv")
+    for row in summary:
+        if row["method"]!="inside":
+            continue
+        point=row["point"]
+        population=[w for w in windows if w["point"]==point and int(w["steady"])]
+        selected=[x for x in intervals if x["point"]==point and int(x["steady"])]
+        totals=[]
+        wall=[int(w["wall_ns"]) for w in population]
+        for w in population:
+            i=w["index"]
+            samples=[s for s in selected if s["call"]==i]
+            begin,end=int(w["begin_ns"]),int(w["end_ns"])
+            for s in samples:
+                insist(begin<=int(s["begin_ns"])<int(s["end_ns"])<=end,point,i,"sample outside individual call")
+            total=sum(int(s["ns"]) for s in samples)
+            totals.append(total)
+            insist(total<=end-begin,point,i,"implausible coverage")
+            yield dict(point=point,index=i,wall_ns=w["wall_ns"],device_ns=w["device_ns"],
+                       descending_wall_rank=1+sum(v>int(w["wall_ns"]) for v in wall),
+                       wall_over_median=int(w["wall_ns"])/st.median(wall),
+                       bins=len(samples),covered_ns=total,covered_fraction=total/(end-begin),
+                       bins_2ms=sum(int(s["margin_ns"])>=2000000 for s in samples))
+        insist(len(population)==101 and sum(t>0 for t in totals)==int(row["calls"]) and
+               sum(totals)==int(row["sample_ns"]),point,"call selection totals")
+
+
 def figures(folder):
     data=list(csvin(folder/"traffic.csv"))
     cases=[x["point"] for x in data if not int(x["alignment_margin_ns"])]
@@ -120,5 +151,6 @@ if __name__=="__main__":
     folder=ROOT/"results"/args.tag
     evidence=list(audit(folder,args.gate))
     csvout(folder/"traffic.csv",evidence)
+    csvout(folder/"coverage-calls.csv",list(sampled_calls(folder)))
     figures(folder)
     print(len(evidence),"profile volume bounds cross-checked")
