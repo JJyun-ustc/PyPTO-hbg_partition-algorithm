@@ -33,6 +33,7 @@ if [[ "$1" == build ]]; then exit 0; fi
 bash tools/fixtures.sh
 bash tools/ds_fixture.sh
 simpler/.venv/bin/python -B tools/platform_record.py
+bash tools/topology.sh "$LAB/logs/topology.txt"
 # Create the route once from the real prefix. All references are produced
 # in this clone. Reference generation is disjoint from performance trials.
 reference() {
@@ -56,6 +57,7 @@ bash tools/onboard.sh bash tools/repeatability.sh "$LAB/scratch/precision" > "$L
 bash tools/check_alloc.sh "$LAB/qualification/probe" attention_graph bgemm_graph stack local qwen attention_graph:4:1 stack:4:2
 python3 -B tools/pack_validation.py replay_gate --references reference --qwen primary --others other --heap probe
 python3 -B tools/precision.py replay_precision --from-run precision --gate replay_gate --inputs replay_inputs
+python3 -B tools/structure.py --matrix replay_gate
 python3 -B tools/admission.py replay_gate
 python3 -B tools/heap_sites.py replay_gate
 python3 -B tools/witness.py replay_gate
@@ -65,6 +67,8 @@ python3 -B tools/diagrams.py replay_gate
 python3 -B tools/phase_axes.py replay_gate
 python3 -B tools/mechanisms.py replay_gate
 if [[ "$1" == qualify ]]; then exit 0; fi
+bash tools/supplement.sh "$LAB/supplement/replay_profile" m3 m0 large small
+python3 -B tools/counters.py replay_profile --from-run replay_profile --gate replay_gate
 python3 -Bu tools/run_study.py replay --blocks "$2"
 python3 -Bu tools/collect.py replay --blocks "$2"
 python3 -Bu tools/ledger.py replay

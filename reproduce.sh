@@ -21,7 +21,7 @@ sha256sum --quiet -c SHA256SUMS
 if [[ "$mode" == analyze ]]; then
     # Recreate from raw logs. No pre-existing summary may satisfy a comparison.
     mkdir "$out/published"
-    for table in gate2_initial verified transfer precision study1; do
+    for table in gate2_initial verified transfer precision profile_a placement_b transfers_b precision_b profile_b identity study1; do
         mv "results/$table" "$out/published/$table"
     done
     python3 -B tools/rounds.py
@@ -42,14 +42,29 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/mechanisms.py verified
     python3 -B tools/transfer_audit.py transfer
     python3 -B tools/precision.py precision
+    python3 -B tools/counters.py profile_a --points m3 m0 large
+    python3 -Bu tools/pack_validation.py placement_b --reparse
+    python3 -B tools/structure.py --matrix placement_b
+    python3 -B tools/admission.py placement_b
+    python3 -B tools/heap_sites.py placement_b
+    python3 -B tools/witness.py placement_b
+    python3 -B tools/gates.py placement_b --baseline verified
+    python3 -B tools/visibility.py placement_b
+    python3 -B tools/diagrams.py placement_b
+    python3 -B tools/phase_axes.py placement_b
+    python3 -B tools/mechanisms.py placement_b
+    python3 -B tools/transfer_audit.py transfers_b
+    python3 -B tools/precision.py precision_b --gate placement_b
+    python3 -B tools/counters.py profile_b --gate placement_b
     python3 -Bu tools/collect.py study1 --blocks "$blocks"
     python3 -Bu tools/ledger.py study1
     python3 -Bu tools/estimate.py study1
-    python3 -Bu tools/crosscheck.py study1
-    python3 -Bu tools/secondary.py study1
+    python3 -Bu tools/crosscheck.py study1 --gate placement_b
+    python3 -Bu tools/secondary.py study1 --gate placement_b
     python3 -Bu tools/temporal.py study1
-    python3 -B tools/phase_axes.py verified --timed study1
-    python3 -B tools/mechanisms.py verified --timed study1
+    python3 -B tools/phase_axes.py placement_b --timed study1
+    python3 -B tools/mechanisms.py placement_b --timed study1
+    python3 -B tools/placements.py --timed study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"
