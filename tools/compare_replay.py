@@ -6,6 +6,8 @@ import sys
 
 from evidence import insist
 
+AUDITS = ('argument-order.csv', 'stack-census.csv', 'structural-rounds.csv', 'source-spans.csv', 'submissions.csv')
+
 
 def digest(path):
     h=hashlib.sha256()
@@ -27,7 +29,10 @@ def compare(original, replica):
         for file in sorted(old):
             insist(digest(original/file)==digest(replica/file), file,"recovered content differs")
             n+=1
-    print("verified",n,"independently regenerated tables (comparison after decompression)")
+    for name in AUDITS:
+        file=Path("audit")/name
+        insist(digest(original/file)==digest(replica/file),file,"recovered audit differs")
+    print("verified",n,"result files and",len(AUDITS),"regenerated audits (after decompression)")
 
 
 if __name__=="__main__":

@@ -8,6 +8,8 @@ mode=${1:-verify}
 case "$mode" in verify|analyze|build|qualify|full) ;; *) echo 'verify | analyze | build | qualify | full' >&2; exit 2 ;; esac
 sha256sum --quiet -c SHA256SUMS
 python3 -B tools/seal.py --verify
+python3 -B tools/reviews.py
+python3 -B tools/doc_links.py
 echo "Published file checks passed"
 if [[ "$mode" == verify ]]; then exit 0; fi
 blocks=$(python3 -B -c 'import csv;print(max(int(j["block"]) for j in csv.DictReader(open("results/study1/workers.csv"))))')
@@ -23,6 +25,10 @@ if [[ "$mode" == analyze ]]; then
     mkdir "$out/published"
     for table in gate2_initial verified transfer precision profile_a placement_b transfers_b precision_b profile_b identity ordering study1; do
         mv "results/$table" "$out/published/$table"
+    done
+    mkdir "$out/published/audits"
+    for audit in argument-order stack-census structural-rounds source-spans submissions; do
+        mv "audit/$audit.csv" "$out/published/audits/"
     done
     python3 -B tools/arm_order.py
     python3 -B tools/rounds.py
