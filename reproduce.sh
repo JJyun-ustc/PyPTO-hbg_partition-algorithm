@@ -69,6 +69,7 @@ if [[ "$mode" == analyze ]]; then
     python3 -B tools/phase_axes.py placement_b --timed study1
     python3 -B tools/mechanisms.py placement_b --timed study1
     python3 -B tools/placements.py --timed study1
+    python3 -B tools/figures.py study1
     python3 -B tools/compare_replay.py "$here" "$out/delivery"
 else
     bash tools/fresh.sh "$mode" "$blocks" 2>&1 | tee "$out/reproduction.log"

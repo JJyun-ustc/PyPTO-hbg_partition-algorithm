@@ -81,3 +81,4 @@ python3 -Bu tools/temporal.py replay
 python3 -Bu tools/sensitivity.py replay
 python3 -B tools/phase_axes.py replay_gate --timed replay
 python3 -B tools/mechanisms.py replay_gate --timed replay
+python3 -B tools/figures.py replay
