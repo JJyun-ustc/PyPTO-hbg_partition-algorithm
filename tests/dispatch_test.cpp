@@ -15,12 +15,35 @@
 #include <vector>
 
 #include "lane_reservation.h"
+#include "scheduler_context.h"
 #include "host_build_graph/prg/image.h"
 #include "host_build_graph/host/orchestration/graph_config.h"
 
 namespace {
 
 using namespace simpler::hbg::prg;
+
+TEST(CompletionRing, RetainedSpscWrapAndReattach) {
+    ASSERT_EQ(completion_ring_slots(1), 256u);
+    ASSERT_EQ(completion_ring_slots(256), 256u);
+    ASSERT_EQ(completion_ring_slots(257), 512u);
+    ASSERT_EQ(completion_ring_slots(UINT32_MAX), uint64_t{1} << 32);
+    ChipTaskSlotState *slots[4]{};
+    CompletedTaskQueue queue;
+    for (int run = 0; run < 2; ++run) {
+        queue.attach(slots, 4);
+        ASSERT_EQ(queue.pop(), nullptr);
+        for (uintptr_t n = 1; n < 13; ++n) {
+            auto *item = reinterpret_cast<ChipTaskSlotState *>(n * alignof(ChipTaskSlotState));
+            queue.push(item);
+            EXPECT_EQ(slots[(n - 1) % 4], item);
+            EXPECT_EQ(queue.pop(), item);
+        }
+        EXPECT_EQ(queue.size(), 0u);
+    }
+    queue.destroy();  // a borrowed ring never releases caller memory
+    EXPECT_EQ(queue.buf, nullptr);
+}
 
 TEST(PartitionedRoutes, EveryBlockExactlyOnceEvenAtRoundingAndWaveBoundaries) {
     for (uint32_t n : {1, 2, 7, 16, 20, 24, 31, 36}) {

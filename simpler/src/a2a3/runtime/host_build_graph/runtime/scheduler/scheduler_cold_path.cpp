@@ -1033,6 +1033,21 @@ int32_t SchedulerContext::post_handshake_init(Runtime *runtime) {
         return -1;
     }
 
+    image_rings_ = nullptr;
+    if (!release_.active() && runtime->dev.release_workspace) {
+        const uint64_t stride = simpler::hbg::prg::completion_ring_slots(runtime->dev.host_total_tasks);
+        const uint64_t bytes = stride * active_sched_threads_ * sizeof(ChipTaskSlotState *);
+        const auto base = reinterpret_cast<uintptr_t>(runtime->get_gm_sm_ptr());
+        const auto tail = base + runtime->dev.sm_image_bytes;
+        if (!base || tail < base || tail % alignof(ChipTaskSlotState *) ||
+            bytes != runtime->dev.release_workspace || bytes > UINTPTR_MAX - tail) {
+            LOG_ERROR("HBG: invalid image completion arena");
+            emergency_shutdown(runtime);
+            return -1;
+        }
+        image_rings_ = reinterpret_cast<ChipTaskSlotState **>(tail);
+    }
+
     // Profiling-subsystem buffer/state init: single-threaded cold path (leader
     // only), so the "do it once" guarantee is structural (no CAS needed). Runs
     // after the handshake / assign_cores_to_threads because pmu_aicpu_init needs
@@ -1214,15 +1229,17 @@ void SchedulerContext::on_graph_attached(RuntimeContext *rt, [[maybe_unused]] in
     // rounded up to a power of two and floored at 256. That bound is exact, so
     // there is no artificial ceiling and a producer never has to spin on a full
     // queue.
-    uint64_t sp_bound = static_cast<uint64_t>(total_tasks);
-    uint64_t sp_cap = 256;
-    while (sp_cap < sp_bound) {
-        sp_cap <<= 1;
-    }
+    const auto sp_cap = simpler::hbg::prg::completion_ring_slots(total_tasks);
     for (int32_t t = 0; t < active_sched_threads_; t++) {
-        sp_queues_[t].destroy();  // free a prior run's buffer before re-alloc
-        sp_queues_[t].init(sp_cap);
+        if (image_rings_) {
+            sp_queues_[t].attach(image_rings_ + t * sp_cap, sp_cap);
+        } else {
+            sp_queues_[t].destroy();
+            sp_queues_[t].init(sp_cap);
+        }
     }
+    if (image_rings_) LOG_INFO("[HBG-image-attach] schedulers=%d slots=%llu", active_sched_threads_,
+                               static_cast<unsigned long long>(sp_cap));
 
     // Fold tasks completed inline during orchestration
     int32_t inline_completed = static_cast<int32_t>(rt->inline_completed_tasks);

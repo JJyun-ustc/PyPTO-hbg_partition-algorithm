@@ -738,6 +738,7 @@ struct GraphHostStateBinding {
 
 struct HostPreparePlan : RetainedHostPreparePlan<RuntimeArenaLayout> {
     const prg::Program *release{};
+    uint32_t image_rings{};
     HostTensorAccessor registered;
     GraphHostStatePtr graph_state;
     std::vector<HostMetadataRegion> metadata;
@@ -772,7 +773,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
     const int32_t total_tasks = plan.total_tasks;
     const auto &bind_usage = plan.bind_usage;
     const uint64_t release_bytes = plan.release ? plan.release->bytes : 0;
-    const uint64_t release_workspace = plan.release ? plan.release->workspace : 0;
+    const uint64_t release_workspace = plan.release ? plan.release->workspace : plan.image_rings;
     const uint64_t device_arena_bytes = layout.off_copied_end + image_bytes + release_bytes + release_workspace;
     const BindPhaseMark static_arena_phase = bind_phase_begin();
     runtime->dev.sm_image_bytes = image_bytes;
@@ -1099,9 +1100,10 @@ int32_t run_host_orchestration(
     // Bind Graph tasks to retained Definition addresses. The slot holds the
     // prepared source until synchronous publication consumes it.
     plan.release = nullptr;
+    plan.image_rings = 0;
+    const auto requested = runtime->get_aicpu_thread_num();
+    const uint32_t participants = requested > 0 ? requested : PLATFORM_DEFAULT_AICPU_THREAD_NUM;
     if (archive && !graph_state->pending_uploads.empty()) {
-        const auto requested = runtime->get_aicpu_thread_num();
-        const uint32_t participants = requested > 0 ? requested : PLATFORM_DEFAULT_AICPU_THREAD_NUM;
         const prg::Topology topology{static_cast<uint32_t>(orchestrator.total_cluster_count),
                                      static_cast<uint32_t>(orchestrator.total_aiv_count), participants};
         const bool audit = std::getenv("HBG_VERIFY_ORDER") != nullptr;
@@ -1143,6 +1145,13 @@ int32_t run_host_orchestration(
             runtime->publish_graph_section(static_cast<GraphSectionSource>(source), base, section.length);
             definition_uploads.count = graph_state->definitions.size();
             definition_uploads.bytes = section.length;
+            // Keep the native S -> P queues, using the device arena's
+            // non-uploaded tail instead of an AICPU new[] per scheduler.
+            const uint64_t stride = prg::completion_ring_slots(total_tasks) * sizeof(ChipTaskSlotState *);
+            if (participants < 2 || participants - 1 > UINT32_MAX / stride)
+                return PTO_RUNTIME_ERR_INVALID_ARGUMENT;
+            plan.image_rings = static_cast<uint32_t>((participants - 1) * stride);
+            LOG_TIMING("[HBG-image-rings] schedulers=%u bytes=%u", participants - 1, plan.image_rings);
             plan.release = nullptr;  // native scheduler, owners and completion path
         } else {
             runtime->publish_graph_section(GraphSectionSource::None, 0, 0);

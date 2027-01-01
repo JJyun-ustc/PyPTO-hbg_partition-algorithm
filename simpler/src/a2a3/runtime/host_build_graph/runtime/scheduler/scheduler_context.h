@@ -64,10 +64,11 @@ struct CompletedTaskQueue {
         tail.store(0, std::memory_order_relaxed);
     }
     void attach(ChipTaskSlotState **storage, uint64_t capacity) {
+        debug_assert(storage && capacity && (capacity & (capacity - 1)) == 0);
         destroy();
         buf = storage;
         cap = capacity;
-        mask = UINT64_MAX;
+        mask = capacity - 1;
         borrowed = true;
         head.store(0, std::memory_order_relaxed);
         tail.store(0, std::memory_order_relaxed);
@@ -83,7 +84,6 @@ struct CompletedTaskQueue {
         while (t - head.load(std::memory_order_acquire) >= cap) {
             SPIN_WAIT_HINT();
         }
-        always_assert(!borrowed || t < cap);
         buf[t & mask] = s;
         tail.store(t + 1, std::memory_order_release);
     }
@@ -278,6 +278,7 @@ private:
     // sp_queues_[its_thread_idx].
     int32_t p_thread_idx_{-1};
     CompletedTaskQueue sp_queues_[MAX_AICPU_THREADS];
+    ChipTaskSlotState **image_rings_{nullptr};
     simpler::hbg::prg::Executor release_;
 
     // Cluster-ordered worker_id lists, populated by post_handshake_init().

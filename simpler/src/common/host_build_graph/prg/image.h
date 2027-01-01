@@ -17,6 +17,13 @@
 
 namespace simpler::hbg::prg {
 
+// Keep the compatibility scheduler's existing power-of-two ring geometry.
+inline uint64_t completion_ring_slots(uint32_t tasks) {
+    uint64_t slots = 256;
+    while (slots < tasks) slots <<= 1;
+    return slots;
+}
+
 struct Node {
     uint32_t shell;
     uint32_t fanout;
