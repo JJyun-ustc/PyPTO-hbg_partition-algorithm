@@ -38,9 +38,11 @@ function render(){
   const entries=Object.keys(data.names).map(id=>{
     const b1=threads(group(id,1)),b2=threads(group(id,2)),all=group(id,block);
     const a=all.find(x=>label(x)==="U-O4 4T"),b=all.find(x=>label(x)==="U-O4 6T");
-    return ['<button data-scene="'+id+'">'+data.names[id]+'</button>',fmt(val(a)),fmt(val(b)),badge(threads(all)),badge(b1),badge(b2),b1*b2<0?'↔':'',b.m_nonzero+'/'+b.steady];
+    const paired=100*(1-Math.sqrt((1-b1/100)*(1-b2/100)));
+    const decision=b1*b2<0?'↔':b1*threads(group(id,'both'))<0&&b2*threads(group(id,'both'))<0?'≠':'';
+    return ['<button data-scene="'+id+'">'+data.names[id]+'</button>',fmt(val(a)),fmt(val(b)),badge(threads(all)),badge(b1),badge(b2),badge(paired),decision,b.m_nonzero+'/'+b.steady];
   });
-  $('all').innerHTML=table(['场景','4T','6T','当前降幅','B1','B2','反转','M 参与'],entries);
+  $('all').innerHTML=table(['场景','4T','6T','当前降幅','B1','B2','块内等权','差异','M 参与'],entries);
   $('all').querySelectorAll('button').forEach(el=>el.onclick=()=>{$('scene').value=el.dataset.scene;selected='U-O4 6T';render();window.scrollTo({top:0,behavior:'smooth'})});
 }
 function trace(chosen){

@@ -21,7 +21,7 @@
 <section><div class="panelhead"><h2 id="traceTitle">逐次计时</h2><label>样本范围<select id="scope"><option value="steady">仅稳态</option><option value="full">含冷态与预热</option></select></label></div>
 <div id="trace" class="tab"></div><div id="detail" class="tab"></div>
 <p class="note">横轴为块内调用编号，0 是冷调用，1–3 为预热，4–28 为稳态。点提示提供原始窗口。上方单位选择只影响图形，表格保留整次调用的毫秒数。</p></section>
-<section><h2>跨负载观察 6T</h2><p class="note">统一比较 U-O4 的 4T 与 6T。B1 与 B2 两列单列块内降幅，↔ 表示正反块方向相反。选择负载可跳回上方图表。</p><div class="tab" id="all"></div></section>
+<section><h2>跨负载观察 6T</h2><p class="note">统一比较 U-O4 的 4T 与 6T。B1 与 B2 两列单列块内降幅，块内等权列将两个速度比作几何平均再换算成降幅。↔ 表示两块方向相反，≠ 表示合并值与两块都相反。选择负载可跳回上方图表。</p><div class="tab" id="all"></div></section>
 <footer>固件计数器与 Worker.run 墙钟分别采集。runner 与固件之间的差值包含多种开销，不能直接命名为驱动排队。8 步批次是独立请求。结构指标来自独立资格检查。<br>
 <a href="../../03_Official_Workloads_910B2_Evaluation.md">评测报告</a> · <a href="cells.csv">逐格主表</a> · <a href="mechanisms.csv">结构证据</a> · <a href="calls.csv.gz">逐次记录</a></footer></main>
 <script type="application/json" id="data">@@DATA@@</script><script>@@JS@@</script></body></html>

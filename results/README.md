@@ -7,7 +7,7 @@
 | [cells.csv](v41/cells.csv) | 每格 50 个稳态点，209 格 |
 | [blocks.csv](v41/blocks.csv) | 每块每格 25 个稳态点，418 行 |
 | [calls.csv.gz](v41/calls.csv.gz) | 每次调用，含冷态、预热、稳态与原始 ns |
-| [comparisons.csv](v41/comparisons.csv) | 级间、线程间、Flat、历史、单步对 K8 的全精度速度比与反转标记 |
+| [comparisons.csv](v41/comparisons.csv) | 级间、线程间、Flat、历史、单步对 K8 的全精度速度比与反转标记。paired 为事后块内速度比的等权几何平均，pool_disagrees 标示合并方向与两块均相反 |
 | [output_checks.csv](v41/output_checks.csv) | 正式每格最后一次调用的输出检查，K8 逐步列出 |
 | [clock_fits.csv](v41/clock_fits.csv) · [clock_windows.csv.gz](v41/clock_windows.csv.gz) · [clock_summary.csv](v41/clock_summary.csv) | 同一个 U 进程、负载和形状内的主机与设备时间包络可行性、逐调用界限、汇总 |
 | [processes.csv](v41/processes.csv) | 进程标签、块、墙钟秒数与回执摘要 |

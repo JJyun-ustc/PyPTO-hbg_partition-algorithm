@@ -129,7 +129,12 @@ def comparisons(cells,blocks):
                 return x[field]/y[field]
             speed=ratio(a,b)
             paired=[ratio(indexed[l,n],indexed[r,n]) for n in (1,2)]
+            # Secondary sensitivity only. Pooling the 50 observations can
+            # reverse a contrast even if both within-block signs agree.
+            paired_speed=math.sqrt(paired[0]*paired[1])
             rec.update({f+"_speedup":speed, f+"_reduction_pct":100*(1-1/speed),
+                        f+"_paired_speedup":paired_speed,f+"_paired_reduction_pct":100*(1-1/paired_speed),
+                        f+"_pool_disagrees":int(all((x-1)*(speed-1)<0 for x in paired)),
                         f+"_block1":paired[0],f+"_block2":paired[1],
                         f+"_reversal":int((paired[0]-1)*(paired[1]-1)<0),
                         f+"_band":int(abs(1-1/speed)<.005)})

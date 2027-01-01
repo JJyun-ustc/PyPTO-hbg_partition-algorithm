@@ -214,7 +214,12 @@ def records():
                 else:
                     assert close(r[metric+"_block"+block],ratio)
         for metric in ("bind","device","wall"):
-            assert int(r[metric+"_reversal"])==int((float(r[metric+"_block1"])-1)*(float(r[metric+"_block2"])-1)<0)
+            first,second=(float(r[metric+"_block"+n]) for n in ("1","2"))
+            p=float(r[metric+"_speedup"])
+            assert int(r[metric+"_reversal"])==int((first-1)*(second-1)<0)
+            assert close(float(r[metric+"_paired_speedup"])**2,first*second)
+            assert close(r[metric+"_paired_reduction_pct"],100*(1-1/math.sqrt(first*second)))
+            assert int(r[metric+"_pool_disagrees"])==int((p-1)*(first-1)<0 and (p-1)*(second-1)<0)
     print("Independent raw replay passed",total,"calls,",len(pooled),"summaries,",len(comp),"contrasts")
 
 

@@ -91,8 +91,14 @@ def sensitivity():
             for b in ("1","2"):
                 a,z=[blocks[s,x,"O4",t,b] for t in (4,6)]
                 vals.append(reduction(a,z,k))
-        rows.append([title+(" ×8" if s.endswith("_burst") else ""),*vals])
-    return md(["场景","B1 设备","B2 设备","B1 墙钟","B2 墙钟"],rows)
+        from math import sqrt
+        z=[blocks[s,x,"O4",t,b] for b in ("1","2") for t in (4,6)]
+        byblock=[]
+        for m in ("device_ms","wall_ms"):
+            relative=sqrt(float(z[1][m])*float(z[3][m])/(float(z[0][m])*float(z[2][m])))
+            byblock.append(f"{100*(1-relative):+.2f}%")
+        rows.append([title+(" ×8" if s.endswith("_burst") else ""),*vals[:2],byblock[0],*vals[2:],byblock[1]])
+    return md(["场景","B1 设备","B2 设备","等权设备","B1 墙钟","B2 墙钟","等权墙钟"],rows)
 
 
 def structures():
