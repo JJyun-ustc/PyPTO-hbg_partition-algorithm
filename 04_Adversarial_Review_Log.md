@@ -1,475 +1,87 @@
-# 04　独立审查、返工与证据索引
+# 04　独立审查、实验中断与可复现性
 
-**快速版停在性能门槛。** 原始 Gate 1 和 Gate 2 由独立上下文审稿人执行，结论限定于当时的设计、实现和测量协议。后续应急重写的两轮修正均已完成，没有满足用户对新一轮独立代码及实验审查、正式试验和最终统计审查的前置条件。以下区分原始意见、作者的处理和验证范围。原稿与复审意见分别保留，后续修改不回填到前一版。提交号均指本机 `delivery/.git`，UTC 时间以远端记录为准。
+## 1　核查结论与证据入口
 
-## Gate 1　大规模实现之前
-
-两名审稿人并行审阅 14:40 UTC 冻结的 [01](reviews/gate1/01_V1_to_V3_Synthesis_and_Audit.md)、[02](reviews/gate1/02_HBG_Unified_Architecture.md) 和原仓库。[任务记录](reviews/gate1/assignments.txt)和原始返回如下。
-
-|视角|首审|二审|
+| 问题 | 判断依据 | 可重复的检验 |
 |---|---|---|
-|编译与形式化安全|[A 拒绝，5 个 P0 和前沿验证 P1](reviews/gate1/A.md)|[A 通过设计](reviews/gate1/v2/A.md)|
-|系统、硬件与 ARM64|[B 暂不通过，3 个 P0、3 个 P1](reviews/gate1/B.md)|[B 通过设计，留 1 个 P2](reviews/gate1/v2/B.md)|
+| 先备份还是先修改 | 原提交 `61384ade926fd2461e3351c295f6c512ec268a62` 同时位于 `v4.0-baseline` 及 `v4.0-60339ea-verified` | 对远端分支与标签运行 `git ls-remote`。本版保留原历史 |
+| 是否改模型或算子 | 示例、业务包装、goldens、Python 运行库和忽略规则与原标签无差异 | `tools/v41_validate.py` 对比 Git 路径和提交，核对 517 个安装文件 |
+| 是否偷偷识别形状 | 审稿人检查生产树差异。形状表仅驱动实验。模型调用位置只在测试输入与读回中使用 | [独立审查](reviews/v41/gate-a.md)、[工作负载方案](tools/v41_protocol.py) |
+| 双缓冲是否真实消边 | 可执行 C++ 正例穿过序列化、重展开和真实载荷挂接。所有真实业务录制拒绝换槽 | [测试日志](raw/tests/v41/unit3.log)、[录制观察](raw/tests/v41/build4.log)、[图展开](results/v41/topology.csv) |
+| 主机零分配能否代表设备 | 不能。主机调用栈、设备 API、AICPU 原生环及 PRG 直接调用四种证据分列 | [池化修正](audit/v41-rings.md)、[设备汇编映射](results/fast-elf/v41-probe2/arm-sites.csv)、[探针](results/v41/probe.csv) |
+| 两块是否真的反序 | 每块 209 个唯一条件，先展开计划，再独立读取原始条件事件 | [预登记代码](tools/v41_protocol.py)、[原始顺序](raw/v41/study_v41/design.json)、[二次审计器](tools/v41_validate.py) |
+| 能否解释成生产端收益 | 单步是同步窗口，8 步合批有独立输出及状态，控制线程不能等同更多计算核 | [配对表](results/v41/tables.md)、[独立终审](reviews/v41/gate-b.md) |
 
-[逐条修订](reviews/gate1/revision.md)与[复审稿](reviews/gate1/v2/02_HBG_Unified_Architecture.md)保留了完整争议。二审后在[02 第 5 节](02_HBG_Unified_Architecture.md)补上 `covered` 的精确定义，已领取且尚未可见的物化不算覆盖。`7c090f0` 记录编码前设计冻结。设计复审只允许进入实现，不能替代下两道门禁。
+## 2　原版封存与隔离
 
-|编号|能破坏结论的情况|落地修正与可检查位置|
+在 `jin_ver` 的 `/data/hbg/unified-v4/delivery` 确认当前版本及干净工作树，先在旧提交创建轻量标签，再通过 `git bundle create ... --all` 生成 `/data/hbg/unified-v4-v4.0-backup.bundle`。原包 SHA256 为 `4e56ae21a8b1c7b1e8a6b5940ca940597f464e88afb97b6a8da15b04e05aa734`。服务器与已认证宿主备份内容一致。Git 完整性检查和远端引用读取均指向上述原提交。原默认分支没有用实验分支覆盖。开发及所有芯片实验限定在原独立工作区，宿主承担 Git 离线包传递与远端写入。
+
+提交链中的关键节点按发生次序排列。
+
+| 阶段 | 提交或证据 | 意义 |
 |---|---|---|
-|A1|显式边与数据边去重后再删边，可能丢失控制语义|捕获来源、原 PARAM instance 与显式整序，见 [capture.h](simpler/src/common/host_build_graph/host/prg/capture.h)。|
-|A2、A3|壳内 WAR 漏边、重叠写以及不同宽度视图，最近写者又可能不同于分配者|[memory.h](simpler/src/common/host_build_graph/host/prg/memory.h) 核对真实字节租约和独立 heap，逐实例修补，手工并行限定在同壳的调用者契约。|
-|A4、A5|谓词变量被覆盖、跳过伪造已定义值，先依赖后物化导致重复终结|[liveness.cpp](simpler/src/common/host_build_graph/host/prg/liveness.cpp) 区分必写与可能访问。[resolver](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp) 使依赖与可见性共同决定唯一释放。|
-|A6|只检查相邻壳，或只校验优化器自己保留的边|[verify.cpp](simpler/src/common/host_build_graph/host/prg/verify.cpp) 独立计算冲突与成品闭包。原始访问声明仍是共同输入，不能发现未声明副作用。撤去全局最早性推断。|
-|B1、B2|旧提前派发跨 owner 写门铃，完成汇合缺少可见性|新路径唯一调度写者，区分同步同启和 MIX，汇合链、代次、命令冻结、授权、MMIO 和 GM 屏障分开处理。见 [scheduler](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp)。|
-|B3|配置 key 跨代复用、未对齐重定位和悬挂引用|录制串行化、回调保活、精确类型和值、代次与行列几何、帧内对象和整段边界。见 [recipe.h](simpler/src/common/host_build_graph/host/prg/recipe.h)。|
-|B4、B5|启动上限误当作实际预算，分配移到重录或隐藏在标准库|分别核对占用集合、启动日志、入场 CPU、核握手与每壳完成计数。预载分配探针从实际 `Worker.run` 入口覆盖所有主机线程，包括重录和双地址切换。|
-|B6|启动豁免反复重入、缺少启停和退避的可检验定义|冻结统一估计量、驻留与滞回，验证预算上界和进展。把候选、授予和实际完成的壳数分开。|
+| 原版 | `61384ad`，核心 `60339ea` | 材料与实现均可按原标签恢复 |
+| 新版首轮 | `b529273`、`09d9859` | 新编译与调度开关、可写实参复制、字节定值与测例 |
+| 预检 | `23e9ee8` | 进入独立源码审查。`check1`、`stream2`、`probe1` 对应此轮生产源码 |
+| 第一个纠偏项 | `ae21fae` | 重建逐项逆序，关闭 P1 |
+| 首批正式对照 | `9df0c5e` | 三个历史库，未启动 U。输入、驱动与生产库分开封存 |
+| 第二个纠偏项 | `815ab06` | 修复原生完成队列在 AICPU 上的分配 |
+| 最终 U | `b42ec40` | 修订记录所指源码及实证门禁。两块 U 共用同一套运行库 |
 
-## 工程记录
+## 3　Gate A 与未进入主表的尝试
 
-### 编码与验证
+**首轮 BLOCK，零项 P0，一项 P1。** 独立上下文审稿人发现对共享列表作原地逆转会抵消掉部分反转，两个计划表面各有 209 个唯一条件，位置仍有 146 处不符。第一处位于零基序号 48。首轮预检脚本尚未走到正式顺序验证，漏掉了该错误。修正把每段的序列和形状分别取逆序切片，计划返回前强制逐项镜像。三次独立展开与复算均通过后放行。完整判定见 [Gate A 记录](reviews/v41/gate-a.md)。
 
-* C++ 合约测试分别走优化版与 ASan、UBSan，覆盖多核簇、稀疏编号、边界容量、别名、谓词、字节视图、重定位、物化交错和自适应状态机。[源码](tests/prg_contract_test.cpp)与[运行记录](raw/tests/unit7.log)可复查。其中构造的边界对象仅用于单元断言。性能研究没有人工图。
-* [原版和扩展测试记录](raw/tests/native8.log)包括 50 项原始图缓存测试、[5 项 PRG 图像测试](tests/prg_wire_test.cpp)和 6 项原生调度诊断及完成测试。截短仓库缺少一份原生辅助头，按同一版本的测试文件验证后恢复，依赖处理见 [native_deps.py](tools/native_deps.py)。这些测试不证明所有硬件故障交错。主机并发模拟也不能替代在设备上注入丢铃和异常中断。
-* [运行时新增行索引](audit/runtime-review.csv)列出每个待查容器和分配点，文件全集见[路径清单](audit/runtime-files.csv)。[设备直接调用](audit/device-allocation-sites.csv)和[间接调用](audit/device-indirect.csv)为静态审查的线索，不能据此宣称动态拦截了 AICPU 堆。业务层的真实模型维度、官方 kernel ID、拓扑单元测试常量和离线工作量定义与生产编译决策分开审查。
+**未通过的打包尝试。** `stream1` 两档 BGEMM 检查通过，PA 参数构造因先放入标量、后追加张量而被入口 API 拒绝。已保留 [命令与返回码](raw/v41/stream1/end.json) 和 [错误日志](raw/v41/stream1/stderr.log.gz)。`a4db5a2` 将可写张量副本放在标量尾段之前。整套 K8 从头验证，未将失败批次中的任何测量补入主表。
 
-### 失败、修正与冻结
+**首批对照之后的补充核查。** 对设备汇编再次追踪时发现，已通过主机探针的 O1 仍在原生调度器的完成环上调用 `new[]`。此时 O、F、ZW2 完成，U 尚未计时。暂停后续发车，当前进程正常收尾。笔记和原始停止回执见[中断记录](audit/v41-rings.md)。保留对照，杜绝以重新启动为由丢弃已测条件。原生环改借设备池尾段，O0 仍是兼容对照。独立审稿人核验变更、内存跨度、所有权和续跑边界并给出[有条件放行](reviews/v41/rings.md)。在 `stream3` 及最终全套复算通过后，才从第 004 进程继续。`amendment.json` 绑定了前一回执摘要与最终 U 库。生产驱动、工作负载、全部条件和顺序保持不变。
 
-1. 首次单卡堆栈提取中，输入和输出视图分散在不同外层张量，触发原版边界匹配失败。改为同一真实状态银行的互斥连续分段，并导出每层，重跑兼容路径。[内部错误](raw/tests/ds-stack-ref1.stderr)出现在驱动返回前，该次[包装脚本](raw/tests/ds-stack-ref1.log)另有运行中修改后的语法报错。整次废弃并重新生成。该失败与[成功的参考采集](raw/inputs/stack/card.log)分别留存。参考采集早于最终运行库，刻意保留当时的独立库摘要。正式验证使用最终重编译的同一 U 产物。
-2. 初版主机探针在 PagedAttention 热绑定记录到 110 个来自 HBG 的分配，包括日志字符串、每次录制的容器和临时对象。[归址记录](raw/tests/pa-heap1.counts)保留。修正采用定长或按水位复用的容器、分 slot 计划和保留容量的元数据。调用驱动和 Python 层仍可能申请堆。
-3. 新的严格指针核验一度[拒绝真实 Qwen](raw/tests/lease1.stderr)，因为把最近写者当成分配者。恢复按入口及外层实际分配的租约、分别检查合法前缀和写者，保留越界与跨对象拒绝。单元测试另曾错误要求一个 owner 接收超位图容量的全部簇。[错误断言](raw/tests/tests_u5.log)改为预期该准入失败。
-4. 只进行了两轮结构调整。第一轮按可达性裁撤冗余直接前驱，验证删边义务，合并同 owner 派发屏障，收紧定位与读取过程。第二轮固定可嵌套的调度器和解析者 CPU 集，隔离授权行并使不工作的参与者在适当的终结门退出。代码检查点为 `d22c4da` 与 `b360a57`。每一步均以原版数学核为准。冻结后不按计时挑选变体。
-5. 我在中间诊断进程 `primary3` 执行时为启动脚本增加可选剖析模式。Bash 继续读取已变化的文件，在 Python 完成 64 次调用和 192 项输出检查后出现语法错误，外层返回 1。[原始退出证据](raw/engineering/primary3/card.log)保留。由原 stdout、stderr 和未改动的设备日志恢复活动记录，只用来解释结构调整，标记 `recovered`。见[三阶段记录](audit/structural-rounds.csv)和[提取器](tools/rounds.py)。最终资格门禁从头独立重跑。正式执行冻结启动脚本和驱动摘要，失败进程不能按这种方式进入主表。
+## 4　证据分层与否证范围
 
-### 独立目录重建
+1. [正反例](tests/prg_contract_test.cpp)在优化版和 ASan/UBSan 下运行。[设备载荷单测](tests/prg_wire_test.cpp)检查平移后实际 payload 的张量地址，覆盖错误补丁和边界未被修改。[原生/调度测试日志](raw/tests/v41/native3.log)的四组分别通过 50、6、6、10 项。读者可由 `bash tools/test.sh` 在已激活的构建环境重跑。
+2. [录制回放](tests/official_link.py)取得 28 组定义/级别组合，含 O1。每组四次绑定。输出的 21 张 O2–O4 图逐行验证拓扑顺序、目标组、成员、完整 join 和最终跨壳边。O1 沿用兼容 CSR，不伪造 PRG 边。时序对照见[硬件握手](audit/topology.txt)。
+3. [全量预检](results/v41/preflight_processes.csv)的 156 次单步、24 次合批和 192 次探针，分别在独立进程中完成。O1 的 28 次单步设备挂接与主机预留容量分布一致。`check2` 与 `stream3` 的深度状态散列共 686 次。[输出检查明细](results/v41/preflight_checks.csv)与条件事件关联。
+4. 主机 [interposer](tests/alloc_watch.cpp)包围同步调用，按首次非分配器栈帧归因。[160 次非首轮](results/v41/probe.csv)包括 144 次命中和 16 次实际改变地址的重绑。HBG 归属堆申请、截获的 rtMalloc、rtFree、丢样为零。绑定层另有 4,660 次，驱动层有 260,864 次。该探针不会自动捕获设备 libc。原生队列另有冷路径审阅和设备挂接记录。静态直接调用图和 [未解析间接跳转](raw/fast-elf/v41-probe2/device-indirect.csv)一并保留。
+5. [ARM 指令交接表](results/fast-elf/v41-probe2/arm-handoffs.csv)由本次 U 的 ELF 反汇编、地址到源码映射及 Git 版本重新生成。检查 14 个发布和获取端点对、14 组读改写指令。可达性、指令和压力执行是不同维度，均不构成对全部未声明机器行为的形式证明。
 
-在 `ba9778c` 处创建无硬链接的私有克隆。真实执行 `tools/fresh.sh build`，从空 .venv、build 和独立代码路径重新构造 O、F、C、D2、ZW2、U，重新提取五个单卡与 Graph 单元、构建全部 callable。两套优化与消毒器合约、50 + 5 + 6 项原生和图像测试、设备直接调用审计均通过。[原始构建日志](raw/tests/first/clean-build.log)、[逐项载荷](raw/tests/first/rebuilt-callables.csv)和[对照结果](raw/tests/first/rebuilt.csv)可复查。原目录和新目录的 1,338 个子 callable 条目完全一致，包括签名与二进制有效载荷。该证据没有宣称含调试路径的宿主 DSO 在不同目录也逐字节相同。
+## 5　Gate B 与最终边界
 
-另将当时版本的运行时补丁应用到私有 O 的完整 src 副本，验证 56 个变更文件摘要并递归比较整个源码目录。官方 examples 和 simpler_setup 自输入基座以来没有改动。源跨度核验、提交点核验与数值门禁分别承担不同责任，任一项通过均不能单独证明程序等价。
+审稿人将独立核对正式回执、统计与解释。下列时间账目保留全部中断和未通过尝试。
 
-## Gate 2　正式计时之前
+### 预算核算
 
-一名独立代码审计员按[委托全文](reviews/gate2/assignment.txt)审阅 `d2a7c26..c9d1ca8` 的工程差异、工作负载、实编载荷和门禁。[首审全文](reviews/gate2/A.md)结论为**拒绝，需返工**。首轮驻留矩阵已经通过，仍不足以覆盖公开的传输模式。[首轮回执](raw/gate2_initial/receipts.csv)与[首轮复算](results/gate2_initial/summary.csv)留作审稿证据，不用于正式计时。下列变更均属于正确性、内存和可审计性修复，无计时筛选或增设调度策略。
+正式实验的 [8 个进程](results/v41/processes.csv)均按实际运行秒数记账，包含驱动启动、数值回读、框架开销和第 003 进程收尾等待。合计 36.45 分钟，首个正式进程到末回执的总跨度为 52.83 分钟，包含补充核查造成的约 16 分 22 秒中断。全程阶段另有 7 个预检进程，含一次未通过的打包尝试，共 1,826.79 秒（30.45 分钟）。预检与中断有重叠，不可再把中断重复相加。把所有正式与预检进程用时相加为 66.90 分钟。最初希望在约 45 分钟内交付全部工作，这一目标没有达到。
 
-### P0　从公开传输反例到存储生命周期修复
+| 独立预检 | 秒 | 用途 |
+|---|---:|---|
+| check1 | 488.08 | 首次单步矩阵 |
+| stream1 | 39.34 | PA 入参顺序错误，未计入任何正式估计 |
+| stream2 | 335.79 | 全部 8 步验证 |
+| probe1 | 129.96 | 首次主机和设备 API 分配检查 |
+| probe2 | 144.44 | 修复完成队列后的重新探测 |
+| check2 | 476.37 | 最终 U 单步数值和结构复核 |
+| stream3 | 212.81 | 最终 U 的每步输出和状态复核 |
 
-1. [原始试验程序](reviews/gate2/host_staged.py)选取 PA 的官方 HostStaged。首审写为 O1/4T 的 18 次。核对 [逐项数据](results/transfer/transfers.csv)后更正为 O1/4T、O2/4T 和 O3/6T 各 6 次。第一次以后 15 次命中、2 次重链，每窗均有 8 笔共 608 B 的申请。该更正不改变拒绝结论。根据[栈和二进制回执](raw/transfer/receipts.csv)，默认 vector 承担其中 4 笔，临时区、引用和工作区登记承担另 4 笔。
-2. 首先改为复用容器并延后临时区脱离，仍有一次 128 B 申请出现在第一个热命中，未通过。随后改为从 `CHIP_MAX_TENSOR_ARGS` 推导内联租约容量，有界的 park/resume 交接取代每次生长。每个入口张量至多产生一项租约。只有准备资源持有同一临时区时才保留缓存别名。后继非空写者在锁内检查共享代，必要时分离。未证实同代时保持原退役路径。见 [runtime.h](simpler/src/common/host_build_graph/runtime.h)、[retained_prepare_plan.h](simpler/src/common/host_build_graph/host/retained_prepare_plan.h) 和 [device_runner_base.cpp](simpler/src/common/platform/onboard/host/device_runner_base.cpp)。
-3. 扩展验证第一次错误地向 L2 Worker 传入了仅对 L3 及以上有效的 pipeline_depth。[参数错误](raw/tests/hostAfter2.stderr)在实际执行前发生，未出现在通过样本中。改用该接口本身的 submit、done 和 wait。按相反顺序消费两份不同种子的输出，证实退役与回读之间的存储独立。另在三种传输策略下完成 144 次同步校验。141 个后续窗口全部满足 HBG 零系统堆与被跟踪的 rtMalloc/rtFree 零调用。详细分母、首次开销和限制见 [03 第 2.4 节](03_Official_Workloads_910B2_Evaluation.md)。
+## 6　怎样重算和找错
 
-### P1　强序独立性与资源准入
+在完整、非浅克隆的 Linux 工作树中检出 `v4.1-modulo-renaming-final`。默认验证仅用 Git、Bash、Python 3.10+ 和基础命令行工具。执行 `bash reproduce.sh`。工作树与索引先要求干净，再比对 [SHA256SUMS](SHA256SUMS) 的内容和文件集合，检查链接、两条独立计时解析、数表、指令映射、静态图和内嵌交互数据。若希望查看新生成的数据，执行 `bash reproduce.sh analyze`，输出在新建临时目录，不覆盖发布件。
 
-* [order_audit.h](simpler/src/common/host_build_graph/host/prg/order_audit.h) 从定义 fanout 逆向核对 fanin 降低的结果。对每一实例的 PARAM 位另取实际实参 owner。外层强序要求每个真实任务都位于该前驱的传递闭包内。[verify.cpp](simpler/src/common/host_build_graph/host/prg/verify.cpp) 再逐一核查壳成员对 join 的可达性。五类无冲突漏序反例与无缺失阳性例见 [audit_omissions](tests/prg_contract_test.cpp)。两条检查仍共享原始录制和 ABI，无法发现越出声明的核行为。
-* 新路径要求 [measured_partition](simpler/src/common/platform/include/host/scheduler_affinity.h) 通过。[宿主准入](simpler/src/a2a3/platform/onboard/host/device_runner.cpp) 只要缺少有效流核数或可用完整簇就拒绝优化启动。兼容分支沿用平台行为。[测试](raw/tests/g2unit2.log)含零值、缺簇、过多 owner、20/40 与 24/48，以及官方 Qwen 同启请求在两者下的不同结果。此项属于 CPU 合约测试，没有在硬件上人为破坏流资源。
+* [第一条解析](tools/v41_read.py)读逐进程回执、可调用体路径、条件切换、输出验证、主机和设备时钟及探针。每次实际调用与设计逐项比对。一次耗时必须能由固件起止周期及频率复算，差异上限约 1 ns。
+* [估计器](tools/v41_analysis.py)按条件及块分组。热段固定为块内序号 4–28。冷态、预热不参与稳态中位数。所有设备、绑定和同步结果均保留原始 ns。
+* [独立重读](tools/v41_validate.py)不调用估计器或协议生成器，另列设计要求，以独立正则和逐条事件读取所有计时。对 418 个块条件及 209 个合并条件重算中位数、P95、吞吐和 M 活动。另核对全量相邻级差、同级线程差、Flat 与 K8 口径。任何指标对不上就失败。
+* [交互图](results/v41/index.html)内嵌 12,122 次原始点、627 条摘要及独立机制计数。[浏览器逻辑测试](tests/v41_ui_test.py)使用 QuickJS 和最小 DOM 驱动全部 21 个场景、三个窗口、三个块选择。另检验导出列数、切换和逐点计数。该检查不衡量真实浏览器的排版。
+* [全新硬件重放](tools/v41_fresh.sh)仅供已配置的 `jin_ver` 环境。显式 `build`、`probe`、`check`、`study` 在独立克隆中构建，按原有安装点读取本机夹具。原始权重、Ascend 软件栈、基线构建依赖和大二进制缓存不随 Git 分发。新实验给出新的计时值，不能承诺逐 ns 相同。默认离线校验不申请设备。
 
-### P2　证据与计时防护
+**恢复命令。** 在持有离线包的可信环境中，进入 `/data/hbg`，校验配套的 `.sha256`。在空目标目录用下列命令恢复所需版本。Git 完整性检查仅针对传输和内容一致性，不提供签名身份认证。
 
-[入口](tools/trial.py)显式检查 `__debug__` 和锁描述符。[计时进程](tools/arm.sh)拒绝预载、观察器或 Python 优化变量。[运行器](tools/run_study.py)冻结实际安装目录的运行产物、原版 Python 包、比较器与辅助代码。单独说明 Qwen 的 24 块同启限制、不发生的设备异步分支和[分配观测范围](audit/allocation-boundaries.md)。无后端动态拦截之处按静态可达性陈述。
+```bash
+sha256sum -c unified-v4-v4.1-final.bundle.sha256
+git clone -b v4.1-modulo-renaming unified-v4-v4.1-final.bundle restored-v41
+cd restored-v41
+git bundle verify ../unified-v4-v4.1-final.bundle
+git fsck --full --strict
+git switch --detach v4.1-modulo-renaming-final
+bash reproduce.sh
+```
 
-### 返工后的独立重建
-
-`626aff3` 包含上述运行时与门禁修复。另在 `8e5336a` 从无硬链接的私有克隆重新生成所有源码差异、构建六棵树和全部 callable。[运行时补丁](audit/runtime.patch)从原版 O 应用到单独的源码副本，整树对照一致，共 60 个源文件、261,208 字节。原始基座相对最终生产代码的统计为新增 3,763 行、删除 222 行。此次重建的补丁、来源摘要、官方文件清单、提取跨度、提交参数顺序、栈展开表和全部子 callable 清单与交付树逐字节相同。
-
-* [独立构建与测试原文](raw/tests/clean-build.log)、[签名与载荷指纹](raw/tests/rebuilt-callables.csv)和[按程序比对](audit/rebuilt.csv)记录 13 份程序、1,338 项逐一相同。首次和复建的宿主动态库均保留各自的路径与调试信息，未作跨目录逐字节同一主张。
-* 合约测试在优化和 ASan/UBSan 构建均通过，另有 50 项原始图测试、5 项图像测试和 6 项调度诊断及完成测试。交付目录内的[直接构建](raw/tests/g2build2.log)、[扩展负载](raw/tests/g2cases.log)、[最终合约测试](raw/tests/g2unit2.log)与[原生套件](raw/tests/g2native1.log)另附。
-* [活动线程准入](audit/thread-limits.csv)从各原始版本的上限和真实入口 guard 生成。复审时发现原 652 份 Python 源码未覆盖 HBG 动态加载的 TMR 驱动。已将六套安装的 `examples/a2a3` 全部纳入，逐件比对 666 份项目 Python 源码，另冻结 6 个 editable 加载器与 12 个随包构建配置。解析实际 editable 目标，核对映射集合、扩展模块与搜索路径。六套解释器、激活入口、.pth、环境配置及全局激活脚本也纳入摘要。整个环境共 768 项安装记录，另列全局激活脚本。共享的第三方包未全部封存。另记录父进程单调时钟边界。该增补不修改 Worker.run、用例、同步位置、剂量、排程或估计量。
-
-### 探针日志并发失败与数据取舍
-
-复审前第六个驻留探针进程在 4T、O1 的 PA 下完成 24 次同步调用，解析器退出 1。原记录第 1,950 行的 HEAP 栈头和后台 `proof.stream_wait` 写入同一行，接着又插入了一次 `observe_return`。[原始 stderr](raw/engineering/interleaved-stack/stderr.log.gz)、[退出和解析栈](raw/engineering/interleaved-stack/collector.log)保留。这 24 个窗口整体排除，未拆接断行或补写计数。此前五个完整 6T 进程各自可通过独立的闭合检查。
-
-[诊断器](tests/alloc_watch.cpp)在关闭窗口后把分配记录改写到独立的 `heap.log`。采样点、归属和业务计时代码不变。此后重新执行完整的 4T PA 和 4T 注意力栈探针。新旧格式按[回执的源目录](raw/verified/receipts.csv)分辨。[读取器](tools/qualification.py)强制每窗无丢样、总计等于聚合、序号与 Worker 调用一一对应。该次返工只改观察器与记录，未更换运行库。
-
-### 原 Gate 2 的资格矩阵
-
-[完整 394 格](results/verified/gate-summary.csv)复核通过。保留五套历史臂的原始有效回执，72 次，不宣称重新执行。U 的 716 次及其强序见证、7 个分配探针进程均在修复后重新取得。93 个热窗中 HBG 系统堆、rtMalloc 和 rtFree 均未观测到调用。另有 [24 次相同设备输入复测](results/precision/summary.csv)。W1 和 W3 存在通过原容差但位模式不同的输出，兼容或 Flat 路径也有此现象。详见 [03 第 2 节](03_Official_Workloads_910B2_Evaluation.md)。正式进程另对实际生成的 W3、W4 张量与 Golden 逐项核验摘要，放在 `Worker.run` 窗口之外。
-
-### 复审中的动态加载补漏
-
-在 `89cf6ff` 的复核中，审计员另指出 HBG 的 [Qwen 入口](simpler/examples/a2a3/host_build_graph/qwen3_14b_decode/main.py) 动态加载 [TMR 驱动](simpler/examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py)。原冻结范围没有包括后者。以下为复审中的即时意见原文。
-
-> 89cf6ff 复查，首审 P0、两项 P1 的实际修正和 141+93 热窗已核实有效。计时冻结仍有一处可直接补齐，run_study.py:91 的 652 份 Python 文件漏了六树 examples/a2a3/tensormap_and_ringbuffer/qwen3_14b_decode/main.py。HBG main.py:19,25–35 明确动态载入该文件，真正 _compare_tensor、_build_config 与参数驱动都在这里。请将 6 个该文件加入 installed()，或整 examples/a2a3 加入，并同步 04 的计数，建议同时加各 .venv 的 _simpler_editable.py 与 .pth 和 activate 入口摘要。我将继续看实际安装映射和强序明细，可同轮复查增量。
-
-`5358b95` 扩展了[安装检查](tools/run_study.py)和[原始来源对照](tools/collect.py)。对交付树与两份独立私有重建[分别复核](raw/tests/import-paths.csv)，三次均为 768 项安装记录、666 份项目 Python 源码。
-
-另据复审时的时间边界核对，03 第 2.6 节已分清计算摘要和比对摘要的时机。以下是审计员第二条即时反馈。
-
-> 5358b95 的安装项、历史原树、editable 字典、6 个 TMR 入口和 584 项计划均已独立重算通过。03:156 的末句建议更精确写成“正式试验在每个进程、每个配置计时前计算实际生成输入和 Golden 的摘要，进程结束后、回执接纳前逐项比对。摘要计算和比对均不进入计时。”实际代码 operators.py:43–47 生成，run_study.py:126–144、220–234 再比对。这是表述细节，不阻断准入。
-
-### 复算及工作区记录
-
-在独立克隆移开全部结果，按[复算入口](reproduce.sh)逐个调用资格分析脚本，34 份文件重新生成，递归比较一致。[复算日志](raw/tests/gate-regenerate.log)保留。第一次启动这个辅助检查时，子 shell 未继承工作区变量，导致 `/tmp/verified-reparse` 空目录误建。Git 因空的来源路径退出，未写入项目文件。确认实际绝对路径、非符号链接和创建时间后用 `rmdir` 移除该空目录，修复启动器并检查根目录。后一次的独立克隆、所有安装和测量都在 `/data/hbg/unified-v4` 下。
-
-### Gate 2 复审结论
-
-同一位源代码审计员受[复审委托](reviews/gate2/recheck.txt)检查实际增量，并复查中途补正的动态加载路径。[复审全文](reviews/gate2/A2.md)给出 **通过，可进入正式计时**。编译器与运行时保持 `626aff3` 的修复，冻结测量入口到 `5358b95`。所有计时只在收到该结论后启动。资格与正式证据分库保留。
-
-## 两次单卡部署的分界
-
-**正式实验前的中断。** 初次部署 A 在 Gate 2 复审通过后进行独立 HBM 采样。三个进程有完整成功标记。[第四个进程](raw/engineering/placement-a-small/exclusion.json)的 107 对调用与外层包络确实写出，原生工具也导出了表，随后会话中断。没有发现该进程的外层 `SUCCESS`、返回码和完整 `events.log`。保留原始标准输出、错误输出、卡状态、运行库摘要和带宽文件，整项排除。正式试验尚未启动，无正式样本需要接续。原因未知，不能由中断推断驱动或程序故障。
-
-**原目标重连。** 容器暂时失联后只重连原目标 jin_ver。底层新分配的设备与主机标识均已变化。程序及数据目录保留。连接期间未转用其他服务器，也未修改云端实例设置。恢复时交付仓库 HEAD 为 `c081ca8`。生产源码、官方编排与定时驱动仍在原准入范围内，预登记顺序和剂量保持不变。两次部署各自只使用一张卡。
-
-**主机复核。** 在部署 B 原样执行此前构建的优化、消毒器与原生 C++ 测试程序。两次合约套件和 50 项图测试、5 项图像测试、6 项调度与完成测试全部通过。[运行记录](raw/tests/placement-b/placement_cpu.log)与[程序摘要](raw/tests/placement-b/host-units.sha256)可核查。另从生产 ELF 核对发布与读取的源码位置，见 [02 第 8 节](02_HBG_Unified_Architecture.md)。本次静态检查没有更换上卡的任何程序。
-
-**在 B 独立重建。** 从 `da443b1` 在独立目录重建全部基线、U 及官方用例。自 `626aff3` 起生产源码保持不变。优化和消毒器版合约、原始 50 + 5 + 6 项测试全部通过。独立生成的 27 份 W3/W4 输入和参考摘要，分别按 Graph 与 Flat 对照正式清单。13 份程序的 1,338 条核载荷、参数和签名记录逐项一致。对重新生成的 ELF 再提取 56 个同步相关指令位置、按方法统计和 11 对交接，与先前保存的三份表逐字节相同。该检查不要求不同工作目录的完整 ELF 相同。重建用于检验复现性。重新准入和正式计时使用已通过 Gate 2 的同一组安装。
-
-[构建、测试和比较日志](raw/tests/placement-b/clean-build.log)及其[退出码](raw/tests/placement-b/clean-build.rc)、[新建核记录](raw/tests/placement-b/rebuilt-callables.csv)、[逐程序比较](raw/tests/placement-b/rebuilt.csv)与前次记录分别存放。在交付根目录运行 `python3 -B tools/rebuild_record.py --verify` 即可核对两份重建摘要、测试计数和对应源码版本，直接检查文件内容时无需保留两个私有构建目录。
-
-**部署身份。** [A 的环境](audit/placement-a/platform.json)与[B 的环境](audit/platform.json)除采集时间和主机名摘要外，各记录项相同。[A 的空卡快照](audit/placement-a/topology.txt)为 NPU 3、PCI `0000:02:00.0`，[B 的复测](audit/topology.txt)为 NPU 2、PCI `0000:C2:00.0`。两次均为 65,536 MiB，ACL 流资源与设备属性为 24 AIC、48 AIV，AICPU 属性为 6。B 的 456 次 PRG 资格调用分两个预算各 228 次，实际三个 S 为 CPU 4、5、6，P 为 CPU 7，6T 另外有 CPU 2、3。首次矩阵的[启动总日志](raw/tests/placement-b/placement_b.log)和[返回码](raw/tests/placement-b/placement_b.rc)保留。
-
-[迁移检查](tools/placements.py)在正式计时前重算 81 份输入的完整摘要，记录[迁移后指纹](audit/placement-b.json)。它含 768 项安装内容，其中 666 份是项目 Python 源码，另有激活脚本摘要与 48 项测量驱动、输入清单和构建清单的摘要。复核生产代码、用例边界与登记协议相对 `5358b95` 无变化。主机名摘要和现场证据足以在本项目内发现混用，不构成对外的机器身份证明。
-
-**重新准入。** [部署 B 的 147 份记录](raw/placement_b/receipts.csv)覆盖 12 个完整矩阵进程和 7 个分配探针进程，均重新执行。所有历史臂也重新启动，不沿用 A 的数值检查。另行执行[主机传输](raw/transfers_b/receipts.csv)、[同输入复测](raw/precision_b/receipts.csv)和[四个独立剖析](raw/profile_b/receipts.csv)。[104 项最终清单引用](results/identity/admissions.csv)与准入指纹一致。[按来源划分的设备记录](results/identity/placements.csv)含工程异常和共享的历史资格回执，其行数不代表独立试验次数。覆盖范围、同输入差异和未覆盖的异步任务详见 [03 第 2.8 节](03_Official_Workloads_910B2_Evaluation.md)。
-
-**带宽解析的两次非零退出。** [第一份总日志](raw/tests/placement-b/placement_sub.log)显示所有单卡进程正常完成，离线解析在最后一项 CSV 的 Average 读速率检查处退出。原解析器把各通道全部值直接平均，未复现厂商的中间舍入。按本机 CANN 的两层十进制舍入重建后，改为逐个核验导出小数精确相等。[第二次检查](raw/tests/placement-b/placement_decode.log)因旧结果的 gzip 容器时间不同而在 Git 比对处退出。复核确认只有四字节时间戳改变，解压后 954,118 B 完全相同。保留原 A 压缩文件，所有表按解压内容验收。[最终日志](raw/tests/placement-b/placement_decode2.log)对应[正常退出](raw/tests/placement-b/placement_decode2.rc)。未重跑、删减或手工拼接任何计数样本。
-
-**迁移后的离线重算。** 从 `95ad75c` 独立克隆，移走先前生成的结果和五份可再生审计表。两个部署的全部资格数据、强序、结构、活动、内存、传输、同输入、带宽和机器身份恢复，计 83 份结果与 5 份审计记录均一致。保留[复算日志](raw/tests/placement-b/reparseb.log)和[返回码](raw/tests/placement-b/reparseb.rc)。
-
-增加[按调用检查带宽采样选择偏差](results/profile_b/coverage-calls.csv)后，从 `dfd0487` 再做独立克隆。两组剖析各多一份逐调用表，全部 [85 份结果、5 份审计表](raw/tests/placement-b/reparsec.log)按内容复原，[返回码为零](raw/tests/placement-b/reparsec.rc)。
-
-### Gate 2 在部署 B 的增量结论
-
-同一审查员收到[迁移核验委托](reviews/gate2/placement.txt)，独立检查 `dfd0487` 的 25 个新进程和两次复算。[原始回复](reviews/gate2/A3.md)明确同意在 B 启动正式计时，未发现新增 P0 或 P1。审查员核对了 768 项安装路径，独立重算其中 762 份内容，未跟随六个指到系统解释器的软链接。主运行器按实际安装指纹对全部 768 项重算，并核对激活文件。此后单独开展正式试验，限定在当前主机和设备。
-
-## 应急中止与重新登记
-
-用户检查初期数据后明确撤销八块计划。核对 PID、完整命令行和工作目录后，仅向 `run_study.py study1 --blocks 8` 的控制进程发送 TERM。控制进程返回 143。第 34 个已取得卡锁的 worker 正常完成，未再启动下一个。没有删除锁文件、重置设备或中断运行中的硬件命令。[系统检查](raw/stopped/study1-stop-idle.txt)显示两把锁可以同时重新取得，NPU 2 健康空闲，检查结束后再验证释放。
-
-[调度日志](raw/stopped/run1.log)对应 [33 个已签收进程](raw/study1)，172 组、18,404 次调用。第 [34 份启动和输出](raw/stopped/0034-1)虽有 worker 成功标记，但父进程已退出，没有回执，不并入任何数字。`prg-stopped` 标签将旧状态固定在 `dba4e79`。对旧初步记录的复核确认了新执行器的多个真实退化。审查合格只支持当时的代码与数值准入，不能替代性能验证。
-
-[短试验登记](study/fast.md)及[判据](tools/fast_analyze.py)在首次快速计时前冻结。原版比较器、固定输入、Host 计时窗口与独占入口保留。快速批次以 Callable 重新注册代替为每一臂重启容器内的整个 Python Worker。首次时钟与进程首次在每格单列。独立记录每次查询的物理卡与包络。受限的 5 分钟目标与实际外层耗时分开。
-
-### 重写版的 CPU 验收和第一轮门槛
-
-真实编排的宿主回放先抓到一处错误。旧 `graph_commit_inner` 在没有录制线程时直接退出。新缓存全命中时仍有等待确定虚拟堆位置的壳。已在该分支恢复有序的延迟保留，并用真实编排覆盖首次、热复用、带独立闭包的重新链接和再复用。另修正测试本身对 PA 额外标量的输入计数方法，张量签名与随入口递交的标量单独核对。初版压缩链接把 O2 的 Qwen 跨壳引用扩到 66,351 条。改用逐壳对的位关系和闭包删边后，卸下冗余要求，保留 1,418 条，并重新验收全部真实冲突、强序与 join。这些检查发生在第一次设备性能准入前。
-
-`2f23ecd` 完成首轮重写。[编译](raw/tests/fast/build_fast.log)、[核载荷核查](raw/tests/fast/versioncallables.log)、[优化和消毒器测试、67 项 C++ 测试](raw/tests/fast/new_units.log)通过。[设备正确性](results/fast/baseverify/decision.json)通过。首次[快速门槛](results/fast/basegate/decision.json)有 17 项条件不满足。计时中有 196 次 runner 与固件时长之差超过 1 ms，127 次超过 5 ms，全部保留。[窗口分解](results/fast/basegate/spans.csv)只给出共现线索，不能分离系统调度和驱动等各项贡献。
-
-### 第 1 轮定向修正
-
-在 `92e9fa2` 封存首版结果后，按三条线索修正。PA wide 的 O2-4T 固件中位数为 0.954 ms，兼容路径为 0.674 ms，旧前望按总节点密度把包含 64 个独立壳的图限制在 19 个可见壳。Qwen 同一预算下 O1 相对 O2 有约 0.41 ms 的设备差距，故将同一所有者的物理完成先在本核合并，发往同一通道的就绪批次合并发布。W2B native 失分时设备中位数基本不变，而提交与返回窗口较大，故改用运行图像携带不可变定义，移除每读者的重复启动载荷。诊断是选择修正方向的依据，不能把联合改动归因成单独机制的收益。
-
-[第 1 轮安装](raw/tests/fast/r1build.log)与[单元测试](raw/tests/fast/r1units.log)通过。新增多生产者多批次的发布与顺序检查后，独立的 C++ 测试共 68 项，另有优化和消毒器两版合约测试。[第一批宿主回放](raw/tests/fast/r1links.log)曾与重新安装并发，测试依赖的构建缓存动态库在安装过程中被重新生成，后续进程加载失败。整批不用。测试改为等待安装完成并链接最终安装库。[第二批完整检查](raw/tests/fast/r1links2.log)重算 1,338 项载荷，执行 21 组真实编排链接，每次按图像偏移核对所有定义，拒绝截断帧。无额外 NPU 调用。
-
-`ff74eb9` 的[64 项资格调用](results/fast/r1verify/decision.json)通过，48 个 PRG 调用中 36,084 条本地直通消息与 70,944 条跨线程消息全部闭合，后者通过 43,422 次批发布送达。这里计的是就绪字，不等于 ALU 指令或实际核心数。[11 组发布交接](results/fast-elf/r1verify/arm-handoffs.csv)和[13 对原子读改写位置](results/fast-elf/r1verify/arm-rmw.csv)来自实际 ELF。文中的静态统计不能证明每条指令的动态执行次数。
-
-[第一轮定向修正后的摸底](results/fast/r1gate/thresholds.csv)通过 64 / 82 项。Qwen 的优化臂均未追平当轮 F，O1-4T 首次 wall 达 75.891 ms。PA wide 的 O2-6T 设备窗口已从 0.954 ms 缩短到 0.613 ms，wall 仍因固件窗口外的大间隔退化。保留全部原始时长。没有把同一轮中表现好的点替换入下一轮。
-
-### 最后一轮的定向诊断
-
-第二轮修正前，使用第 1 轮安装、同一 Qwen m 及原生芯片时间线。仅检查任务编排，不作为速度样本。一次诊断含四次调用，末次回读核对三个输出。没有在每个中间调用上宣称独立 Golden。
-
-|证据|现象|处置|
-|---|---|---|
-|[默认采集](raw/diagnostic/legacy)|四次调用正常结束，只有一份完整核记录|保留并排除|
-|[跨调用留存](raw/diagnostic/retained)|四份文件齐全，O0 有 19,208 条，O1–O3 文件为空|保留并排除。确认 PRG 调度分支缺少原采集器的启用与收尾刷新|
-|[观测修复](raw/diagnostic/observer)|仅恢复诊断入口、核归属和刷新，主机库、模型核与现有调度策略未变。四次各 19,208 条，72 核均有记录|逐一核对元数据、队列丢失计数、调用代次、签收标志与任务多重度。采用此批进行定向分析|
-
-`039f098` 是本轮的观测修复，只用于恢复任务诊断，没有开展额外的性能筛选。采集时的前两批失败指记录完整性失败，均有正常的进程返回。所有批次都计入[设备总时长](results/fast/ledger.csv)。[原始文件清单](raw/diagnostic/receipts.csv)也保留 CPU 侧从同一官方入口导出的发布表。采集器的 `dispatch.status` 为 `unidentified`，没有用外部派发身份作证明。进程、次序、构建、参数与输出摘要仅提供本机内部的可复核链条。
-
-[回算](tools/fast_critical.py)用完整的任务令牌和调用代次切分记录。各占用区间按固件的 50 MHz 时标还原。AIC、AIV 与两类合计使用各自活动区间的并集。O0 仅借 O1 的同一官方任务集合做数量和身份核对，不反推 O0 依赖图。对三个 PRG 级别，从最后完成的节点逆向取实测结束最晚的前驱。控制点取前驱最大完成时刻，硬件点按最早核开始和最晚核结束计包络。间隔非负，沿链的间隔与包络可还原测得的首尾跨度。间隔期间可能有其他有效工作，不能把总和当作纯开销或可收回的时长。O1 有 10,083 个入度为一的组，O2 和 O3 各 2,205 个。这是逻辑入度，实际可免计数还需检查可见性令牌及其他实例的额外输入。[逐点重建](results/diagnostic/nodes.csv.gz)、[链](results/diagnostic/chain.csv)、[汇总](results/diagnostic/summary.csv)均不并入计时表。
-
-### 第 2 轮定向修正与停止决定
-
-`60339ea` 是实际测试的最终代码。针对单来源高频到达、同启前后的空隙和 O1 冷链接代价，加入单到达资格、唯一目的、一次控制点转发、按配额预备后最后一方授权，以及 O1 逐别名类的保守冲突包络。保留上一轮的独立壳可见性策略。没有再派生性能变体。具体协议、内存序和核组证明见 [02 第 10 节](02_HBG_Unified_Architecture.md)。
-
-[安装记录](raw/tests/fast/r2build.log)、[C++ 结果](raw/tests/fast/r2units.log)及[真实入口回放](raw/tests/fast/r2links.log)分别记录全量构建、优化与消毒器合约、50 项图测试、5 项图像测试、6 项调度测试及 9 项新增测试。真实入口回放覆盖七个编排或形状组合，每种核对三个优化级别，合计 21 份表。native 与 32 使用同一套静态谓词图，设备端的两个数据条件另行验证。
-
-[最终资格](results/fast/r2verify/decision.json)通过，三种硬件形态的就绪分发、5,760 个同启逻辑块和 168 项原地状态检查有记录。48 次 PRG 资格调用中，54,110 个释放组走单来源通知，36,220 次本地直达和 70,808 次远端传递均与消费数量闭合。远端传递共 44,056 次批发布。这些量分别记录组、按 owner 分发的就绪字和批次数，不能相加得到任务数。
-
-[最后一次快速摸底](results/fast/r2gate/decision.json)通过 76 / 82 项。未满足判据为同轮 F 的一项对照、Qwen 的一项线程扩展、本地专家的两项线程扩展和 BGEMM 的两项同预算比较。三项小差距在 0.5% 内，其余三项仍超过这个范围。记录中出现自发射接口前的主机标记到固件窗口开始之间的显著等待，定位依赖[跨时钟假设](study/clock-intervals.md)。该分析在看到结果后增加，只用于诊断，未参与门槛判定。
-
-**按紧急指令停止。** 两轮修正用尽。没有进入快速版过线后的独立代码与实验复核，没有运行 `study_fast`，也没有触发统计终审。不得以早期 Gate 2 通过、C++ 覆盖、作者的二次核算或下列原始评审意见冒充快速版的正式独立审查。四分布的历史横表、六档 Graph / Flat 正式比较和完整相变曲线属于未执行的后续阶段。
-
-**最后的非性能检查。** 保持相同二进制，单独核对[驻留热窗](results/fast/finalprobe/decision.json)、[公开传输](results/final_transport/transfers.csv)和[延迟回读](results/final_transport/delayed.csv)。预载分配探针与性能采集互斥。181 个热窗包含 128 次命中及 53 次重链，对 HBG、编排库、`rtMalloc` 和 `rtFree` 的观察计数均为零，未漏采。此结论不涵盖所有外部库或 AICPU 的任意间接调用。终止原长跑之后的新增 17 个进程由[时间账](results/fast/ledger.csv)逐个相邻核对，合计 2,270.61 s。三把锁最后均可单独复获并释放，[NPU 2 为空闲且健康](raw/tests/fast/final-idle.txt)。所有后续离线分析均未再申请 NPU。
-
-**来源和文档的一致性。** 从最终候选到交付树，`simpler/src` 内只更新调用者说明。补丁重新从 `d2a7c26` 导出并在私有 O 副本上先检查再实际应用，62 份文件与目标源树匹配。扫描在新增生产 C/C++ 文件和改动行上发现 163 个涉及申请或容器的待查行、10 个编译或环境开关待查行。模型名称、列出的特化常量和硬件核数模式的命中均为零。静态扫描无法证明没有其他形式的特化。动态属性由本次的资格与探针记录补充。
-
-[核对器](tools/reviews.py)将七份实际收到的原始意见逐件嵌入，并逐字节核对。披露的过程错误和中断不回填到审稿原文。
-
-### 离线交叉核验
-
-[第二个解析程序](tools/direct_check.py)直接读取三轮的压缩标准输出和原始 STRACE，按进程号、调用号、形状、优化级和预算逐次匹配。它不调用主程序的解析、计算均值或判定函数。以整数纳秒重算首次与稳态指标，单独判断 82 条约束，不用显示时舍入的值。另用有理数代入两侧斜率之外的点验证不可行，在内部三个斜率及各自平移量端点检查时钟包络。[检查结果](raw/tests/fast/rawtest.log)覆盖 5,742 个时钟对、354 项末次输出、198 格和 246 条判据。程序交叉核算与独立审稿分列。
-
-[首轮完整复算日志](raw/tests/fast/post_analysis.log)记录 `44c6613` 的 175 个结果文件全部与独立副本一致。历史版本在单独工作区执行当时的解析程序，重新验证中断片段。压缩表按解压后的内容比较。所有计时、源代码和表格核对均未改变三轮准入判据。
-
-**最终隔离重建。** 在 `1c0625f` 的全新私有克隆，从本盘五套历史源码和交付 U 重建 O、F、C、D2、ZW2、U。只读引用冻结输入，不复用旧版编译目录，没有上卡。六个版本均构建成功，优化及消毒器合约、70 项 C++ 测试和 21 组真实入口回放通过。[完整日志](raw/tests/fast/full_cpu.log)、[启动脚本](raw/tests/fast/full_cpu.sh)与[退出码](raw/tests/fast/full_cpu.rc)保留。
-
-[31 份比对记录](audit/clean-rebuild.csv)包括源文件与改动清单、运行时补丁、1,338 行签名及核载荷清单、三份算子输入与答案摘要、21 份展开拓扑和三张 ARM 指令定位表。压缩记录按解压内容计算摘要。独立重建不要求含绝对路径和调试信息的整个动态库逐字节相同。可直接运行 [clean_rebuild.py](tools/clean_rebuild.py)复核这些记录。
-
-## 附录　独立审稿意见全文
-
-以下为各轮交回的原文。保留当时的版本判断和审稿人表述，事实更正与处置记录在上文。
-
-<details>
-<summary>Gate 1 A　编译与形式化安全，首审</summary>
-
-[原文件](reviews/gate1/A.md) · SHA256 `592cd6f03b6be4921e7498b8c78bfd870368554c7c99bf20b09394459a022053`
-
-**Gate 1 A　拒绝通过，须重审。** 02 的区间归纳在访问全集完整、壳内冲突合法、每条路径均传递完成事实的前提下成立。冻结稿没有建立这三个前提，现有官方代码还有与之冲突的行为。以下为静态审查，反例为语义反例，未上卡或生成替代工作图。
-
-**P0-1　显式顺序在录制阶段已经丢失。** 02 §1、§2.1 第三条。`host/graph_submit.cpp:764–774` 遇到 `set_dependencies({param.owner_task_id})` 直接跳过，依靠整壳入口兑现。设 B 的子任务只消费 Y，却显式等待参数 X 的创建者，细化后 X 与 Y 无区间冲突，该任务可越过创建者。外层仅记“含显式依赖”捕获不到这一类。须在去重及跳过前记录参数索引、消费者、边来源，实例化时绑定真实 owner，强序与内存边重合时仍保留强序。验收须证明无数据重叠的显式等待仍可达，并验证不同实例重绑 owner。
-
-**P0-2　跨壳证明无法修复壳内缺边。** 01 §4、02 §2.1。`host/dep_compute.h:101–169` 不登记普通读者，`OUTPUT_EXISTING` 不查旧修改者，manual scope 直接返回。壳内 A 读共享 scratch，B 原地覆写，无其他边时两者可并行。跨壳前沿再完整也救不了本壳。`NO_DEP`、`manual_dep` 和 INPUT 初始化均须有明确效果来源。对原 DAG 逐片段验证所有不可比冲突，普通区补足合法顺序，手工归约仅凭可审计契约豁免，无法证明时拒绝该优化并标明原路径安全假设。验收覆盖读后写、连续覆盖、两个不可比归约者及共享 scratch 的跨实例复用。
-
-**P0-3　重绑定与物理别名缺少统一判定。** 02 §2.1、§2.4。`graph_boundary_match.h:87–109,233–247` 按首地址分组、元素偏移差复核。相同基址的 FP32 和 FP16 单元素视图从偏移 `(0,2)` 同移到 `(1,3)`，原来不交，现有字节 `[4,8)` 与 `[6,8)` 相交，元素差仍相同。不同起点的重叠缓冲也会漏判。须以可追溯分配与字节坐标统一录制、绑定、壳内验证和跨壳切分，明确稿中 `o` 的单位。未知物理别名禁止跨越，原壳内安全也无保证时拒绝。验收要求以上重绑触发重验或拒绝，另测异名映射、空视图与算术溢出。
-
-**P0-4　谓词相同不等于取值相同。** 02 §2.2。生产者受 `p==1` 守卫，读到零跳过，随后另一任务写 `p=1`，消费者用相同表达式即会读取未定义 OUT。即使所有谓词 WAR 都已补齐，反例仍成立。守卫蕴含必须绑定同一到达定义及读值版本，并逐片段证明定义覆盖。缺失证明应拒绝未定义消费。`graph_submit.cpp:643–654` 还明确谓词本身不产生依赖，DUMMY 不执行谓词。验收覆盖谓词覆写、跳过后读旧 INOUT、部分 OUT 及无核 join。
-
-**P0-5　完成证明与运行时状态机脱节。** 02 §2.1–§3。`device/graph_execution.cpp:438–474` 在物化时重置状态并继承旧 ED 标记，`graph_execution.h:52–67` 仍为整壳单一外部门。前驱先完成、后继尚未物化时，若到达记在待重置槽位就会永远少一次唤醒。沿用早发路径还可能把发布当完成。须明确 P 独占、独立于物化槽的逐实例计数，统一普通、跳过、DUMMY、整壳 join 的一次终结，重新核准或关闭旧 ED。验收交错两门到达顺序、全跳过长链、重复边、末尾异步完成，核对零遗留和无早发。
-
-**P1　前沿与 Pass 验证缺口。** 02 §2.1、§2.4。A 有两个不可比读者，B/C 不触碰，D 仅条件覆写左半，E 写右半。D 跳过仍须结清左半控制债务，E 必须等待 A 的两个读者。把“覆盖”严格定义为同片段上已证明的完成可达性。每次降低输出边来源和片段证据，用独立全对冲突检查器验证最终 CSR 闭包、强序、正反邻接及唯一到达，按官方录制实例报告实际提前释放与保守退化。仅有无反向边检查不能验收。
-
-**P2　收缩最早性主张。** 01 研究问题、02 §2.1 允许超集与整壳包围，无法推出最早可运行。应分别报告安全性、可证明的最早点、实际放行点及差距，避免用非零释放组替代有效提前量。
-
-</details>
-
-<details>
-<summary>Gate 1 B　系统与硬件，首审</summary>
-
-[原文件](reviews/gate1/B.md) · SHA256 `b02c358bbd54a00f30750c681c656d32000de9df5971cec9c08802e8b6f53f38`
-
-# Gate 1 B　系统与 Ascend 架构独立盲审
-
-**结论为暂不通过，需修订后复审。** 01 的史料边界与 02 的基本方向可信。未发现设计以模型名、层数、kernel ID、固定节点编号或 20/24 核选择优化路径。以下意见针对冻结稿的契约缺口，尚未审查新实现。
-
-## P0　正确性与活性
-
-1. **02 §2.3、§3，同启与原版提前派发存在冲突。** O 的 `scheduler.h:1058–1088,1258–1269` 允许释放者直接敲其他核的门铃，违反新方案的 S 排他写权。`submit_types.h:112` 的同启属性也独立于 MIX。若 P 等全体排空，S 遇到已占位但等待 P 释放的 gated pending，或向满的异步 mailbox 投递，可能互等。要求明确 U 各级是否禁用原提前派发，或将全部敲铃改经 owner。对 AIC、AIV、部分 lane MIX 分别验证完整簇可配对性，定义关闭准入、持续轮询与排空、逐块预留、全员授权、完成或致命退出的状态机。注入旧 ACK、满队列、授权前后超时及单 owner 延迟，验证无漏发、重发、永久等待。
-
-2. **02 §3，ARM64 可见性证明未闭合。** SPSC 头尾协议正确，但 M→P→S 之外缺少物化写者变更、跨 S 最后一个 lane 汇合、异常退出与复位的同步边。例若两个 S 各完成一半，末个 S 仅 relaxed 加计数再 release 入队，P 未必取得前一 S 的写入。要求逐字段给出写者及读者、代次、初始化与复用条件，提供 acq_rel 汇合或逐 S acquire 证明。保留 `scheduler_completion.cpp:33–74,285–321` 对 pending ACK、gated FIN 的区分及 MMIO 后 `rmb()`，发送前 `wmb()`，并证明 GM 谓词和延迟效果可见。压力测试故意倒置到达和物化顺序。
-
-3. **02 §2.4，跨代档案身份仍有漏洞。** O `graph_config.h:150–190` 使用库内静态注册表，清空后 key 从 1 重起。双 slot 重叠 bind 若共用该表，一方清空可令另一方复用旧序号。须按 bind 隔离或明确串行化，绑定 callable/代码版本、Config 类型与等值、常量及 ABI。共享区仅存偏移，沿用 `graph_image_view.h` 的非对齐 memcpy、对象和整段双重边界。测试同 key 异定义、同摘要不同内容、读者提前退出、跨对象偏移以及失败后立即换代，验证无悬垂和串图。
-
-## P1　目标可证性
-
-4. **01 §1、02 §2.3，K 算术成立，6T 仍待证明。** 20/40 的 k=2、3 同为 16，按并列规则取 3；24/48 的 k=3 为 17，优于 k=2、4 的 18。两种拓扑 4T、6T 都取 3。探针只证明本机 24/48 和属性 6。`platform_config.h:52,68` 活跃上限 4，启动上限 6。须同步核查亲和表、运行时数组、DFX/PMU 共享布局与全部退出门，记录 OCCUPY、实际入场 CPU、握手配对及 K/M。补测 T=1 拒绝、T=2 的 72 位、非整组和稀疏核号。
-
-5. **02 §2.4，零堆须覆盖重录与真实调用。** `graph_recording.cpp:545` 临时游标、`graph_submit.cpp:935`、Config 注册表、`runtime_maker.cpp:543,554,1394,1531,1654`、`device_runner.cpp:470–508` 的向量与日志字符串，以及 `scheduler_cold_path.cpp:1200` 的逐轮重建均需处理。按 slot 和录制线程分别探测分配次数、字节、调用栈，预热后交错多个定义及动态标量、地址、别名变化。禁止把每次重录或普通重绑归为冷 miss 来取得零值。
-
-6. **02 §3，自适应 M 缺少可执行判据。** 未指定采样窗口、平滑、死区宽度、连续次数、最小驻留、启动豁免结束条件及授权人数。连续短壳可能反复触发启动缺料。要求实验前冻结统一规则及最大并发数，给出无 M 时的有界推进保证，以交替长短负载、无准备负载、持续缺料回放核对启停、空转、暴露等待和实际完成量。
-
-## P2　证据解释
-
-02 §4 应单列同线程预算下 U-O2→U-O3 的增量、相同 K 的空闲候选线程成本与实际 M 收益。保留全部负扩展结果。现有史料和 K 代理公式均不足以承诺 6T 优于 4T。
-
-</details>
-
-<details>
-<summary>Gate 1 A　编译与形式化安全，复审</summary>
-
-[原文件](reviews/gate1/v2/A.md) · SHA256 `d04240a53c5dae6a7c1f27dbef486e6e3bebb0e60480fdd7a9913275533a68d5`
-
-**Gate 1 A 复审结论：设计通过，可进入实现。** 以 02 §5 的强制条件为准，首轮 P0/P1 已在设计层闭环。尚未验证实现。
-
-- **A1** 已补齐去重前显式依赖来源、PARAM 实例重绑和完整 join，覆盖无区间冲突的强序。
-- **A2** 已要求逐实例修复壳内冲突，并限制手工归约豁免。共享 scratch、INPUT 隐式写须有可审计契约。
-- **A3** 已统一字节别名、混合精度和未知映射处理。编码时统一公式为 `分配基址 + 当前指针字节位移 + 元素宽度 × 视图元素偏移`，避免重复计入指针位移。
-- **A4** 已绑定谓词到达定义并要求逐字节定义覆盖。须区分可能访问包络与必然写入集合，跨步写的空隙不得被当成已初始化。
-- **A5** 独立计数、双门、统一终结和禁用旧 ED 解决首轮状态机缺口。验收须交错两门、全跳过链、空壳和异步末尾。
-- **A6** 独立闭包验证及热命中精确匹配满足设计要求。必须从原始访问事实生成检查对，避免与优化器共享漏边逻辑。保留多壳未触碰、不可比读者及条件局部覆盖组合反例。
-
-01 已收缩最早性主张。以上列为 Gate 2 编码核查项，无须再做一轮设计冻结。
-</details>
-
-<details>
-<summary>Gate 1 B　系统与硬件，复审</summary>
-
-[原文件](reviews/gate1/v2/B.md) · SHA256 `cea659ed84b890baa5a614f7aa9b218eb4929f047e7a15bfa123b8a3d2031ee3`
-
-**Gate 1 B 复审通过。** 以 v2 第 5 节为优先规范，首轮 B1–B6 的实质性设计缺口均已闭环。无剩余 P0/P1 设计阻塞，可进入实现。通过范围仅限设计。
-
-- **B1、B2**　A5 禁用 PRG 路径旧 ED，明确各类同启、冻结队尾、持续收 FIN、全员授权与故障清场。跨线程汇合和设备屏障已分开规定。编码时确保参与完成汇合的每一方都进入 acq_rel 链，故障注入覆盖零份额 owner 与授权后部分已敲铃。
-- **B3**　整次 bind 隔离、代码租约、精确等值及双层边界已补全。检查错误清理是否也等待录制线程和设备读者退出。
-- **B4、B5**　实际参与数与启动数已区分，K 公式复核成立。6T 仍须提供实际入场证据。重录、图切换、容量内计划 miss 均纳入零堆分母，验收应覆盖实际动态库与设备队列。
-- **B6**　窗口、采样、滤波、滞回、授权上限、一次启动豁免及 S 保底推进均已明确。余一项 P2，编码前将“已有充足覆盖”落实为可重放的布尔条件，明确窗口满但仍有在途物化时是否计为覆盖，避免此分支绕过防抖。按冻结规则回放授权序列。
-
-未见模型或芯片核数特化重新进入设计。零堆和非负扩展仍属待验证目标。
-</details>
-
-<details>
-<summary>Gate 2　源码与官方负载，首审</summary>
-
-[原文件](reviews/gate2/A.md) · SHA256 `52d434df6c30b2a056620b14fb75a3cdc4d80392250af433524e70ee6db9c28c`
-
-# Gate 2 首审意见
-
-**拒绝，需返工。暂不准入正式计时。** 审查基点为 `c9d1ca8`，基座为 `d2a7c26`。已确认一个可重复触发的热态堆分配问题，以及两个需要补齐的准入条件。未发现四套负载存在替换 InCore、模型分支或人为缩减计时工作量的证据。
-
-## P0　官方 HostStaged 路径每次仍申请系统堆
-
-直接复核 `/data/hbg/unified-v4/scratch/hostBefore/{stdout.log,stderr.log,sites.txt}`，两份二进制清单与原资格证据相同。官方 PA Graph、`child_memory=False`、4T、O1、batch 16、context 1024，共 18 次 Golden 通过且探针无丢失。首窗 HBG 申请 213 笔，随后 **17 窗每窗 8 笔、608 字节**，其中 15 次精确命中、2 次重新链接。仅凭精确命中样本已经足以否定成功热路径的零系统堆主张。
-
-|每热窗|来源及证据|
-|---|---|
-|4 笔，480 B|`simpler/src/common/host_build_graph/runtime.h:496–502` 使用默认 `std::vector<TensorLease>`。`a2a3/runtime/host_build_graph/host/runtime_maker.cpp:1508–1595` 为上传参数追加租约。`common/host_build_graph/host/retained_prepare_plan.h:44–59` 只在同一次调用内转移所有权。`common/platform/onboard/host/c_api_shared.cpp:2465–2487` 释放后析构 Runtime，下次重新构造。对象外壳入池并未保留 vector 容量。|
-|1 笔，24 B，加 1 笔，32 B|`common/platform/include/host/workspace_manager.h:1312–1318` 新块的 `refs.resize` 及 `common/platform/onboard/host/device_runner_base.cpp:1123–1124` 的分配器登记节点。|
-|1 笔，24 B，加 1 笔，48 B|`workspace_manager.h:764` 的 `BackingReference`，以及 `device_runner_base.cpp:1172–1187,4092–4095,6164–6167` 延迟回读引发的 `TemporaryStorage` 脱离与新建。|
-
-这是公开接口可达路径。`common/utils/program_tensor_args.h:33–66` 接受 HOST/H2D，`simpler/simpler_setup/scene_test.py:798–845` 有对应官方入口。原探针漏检的原因可定位到 `tools/cases.py:25–32` 和 `tools/operators.py:24–35` 对输入统一改成设备驻留。
-
-整改需同时覆盖租约、工作区登记和延迟观察生命周期，不能在前一读取者退出前复用地址。建议保留上述失败证据，加测仅 query 取 HOST/H2D、输入输出均 HostStaged 和全驻留三种模式，覆盖精确命中、换址、回访、4T/6T、O1–O3。另核实 `workspace_manager.h:1318` 对后端的真实申请次数，避免只消除主机记账分配。
-
-## P1　两处准入缺口
-
-1. **A6 缺少来自原始记录的强制顺序独立复核。** `common/host_build_graph/host/prg/verify.cpp:49–52,73–103` 从成品反建邻接并与 `inputs` 比较，闭包另查 `elided` 和访问冲突。若 `archive.cpp:244–249,278–283,394–407` 生成 `inputs` 之前漏掉不产生内存冲突的显式等待、PARAM 真实 owner，或者 `compiler.cpp:35–41` 缺了一条终结依赖，这三类检查均可能通过。`tests/prg_contract_test.cpp:194–202` 测的是伪造删边凭据。建议只在审计模式从原始 Graph fanin、PARAM 等待、外层显式来源和壳成员独立列出强序，再查成品闭包。补无数据冲突等待、换 owner、漏 join 的负例。当前代码可见这些边的生成逻辑，尚无证据表明已测四套发生错序。
-2. **资源查询失败时仍以平台固定上限推导优化拓扑。** `common/platform/onboard/host/device_runner_base.cpp:2016–2020,2059–2063,2262–2280,3875–3913` 保留原生回退。任一查询失败或返回零时，资源计数记零，`max_block_dim_` 却取 `PLATFORM_MAX_BLOCKDIM`。`runtime_maker.cpp:986–993,1099–1107` 据此建立优化计划。设备 `release_executor.cpp:32–53` 有真实握手复核，但已经进入启动阶段。建议优化级在缺少有效流资源时提前拒绝，保留兼容级原行为，补查询失败、零值、不完整簇和正常 20/40、24/48 的测试。现卡资格记录均为实际 24/48，没有证据表明它们触发回退。
-
-## P2　证据边界与试验防护
-
-- 官方 Qwen `decode_fwd_layers.cpp:497,519–521` 明确要求 24 个 MIX block 同启。`prg/compiler.cpp:126–128` 在 20/40 正确拒绝。通用路由覆盖这两种拓扑，不足以证明原版 Qwen 可在 20/40 运行。03 应明示这一限制。
-- 全部 456 次 PRG 资格调用的 `deferred=0`。`release_resolver.cpp:196–221`、`scheduler.h:1723–1826` 有延迟完成汇合，尚无本矩阵实际触发证据。`compiler.h:63–70`、`compiler.cpp:128–136` 也没有按运行时发现的异步标识预先分族。应限定相关表述。`tools/device_static.py:16–53` 只覆盖可解析的直接调用，无法替代设备 CPU 动态拦截。
-- `tools/arm.sh:19,49–57` 仍可继承堆观察器环境，`tools/trial.py:24` 的 `assert __debug__` 本身也会被 Python 优化模式删除。建议正式计时显式拒绝观察器、优化关闭断言的环境，冻结实际导入的官方比较器和辅助 Python 文件。零堆口径宜明确排除非空诊断输出路径和大于池化范围的自定义配置。
-
-## 独立核验结果
-
-- 亲自检查目录、`git diff d2a7c26 c9d1ca8 -- simpler/src` 和新增源码。生产差异 56 文件、增加 3,583 行、删除 204 行。新增行未发现模型名、固定 20/40、24/48 路由或新增 `#define`。`prg/protocol.h:21–79` 确实按资源求 owner 和块划分。`archive.cpp:86–168,479–508` 精确比较实际绑定。一个 slot 保留最近一份计划，计划内多定义同时驻留，每次仍重录。`runtime_maker.cpp:551–643` 和 `device/graph_execution.cpp:277–298,540–590` 确实打包与重定位。`liveness.cpp:101–176,218–243` 可见跨壳冲突和守卫检查，未发现 BGEMM INOUT 被去除或缓存谓词真值。
-- 独立读取 140 份资格证据并核对摘要。788 次调用、1,252 次输出检查、784 份状态比对、96 次局部专家跳过检查。456 次 PRG 记录中 228 次命中，逐次节点完成数和组发放数均对齐。原 104 个堆窗口的 11 个首次窗口共 1,601 笔 HBG 申请。其余 93 窗为 59 次重复、26 次换址重链、6 次回访、2 次新 payload，HBG 和编排库归属共零笔，驱动 67,045 笔，绑定及 Python 2,559 笔。池内构造仍有成本。这个结果只支持原驻留测例。
-- 比对官方源码、五份历史源树，并直接解析 13 个 `callable.bin` 的 1,338 个子记录，核对 ID、签名、大小及载荷，同系列相同。Qwen 五套历史和 U 各 37 核，C、D2、ZW2 的历史编排有变化。`tools/qwen.py:11–37,62–101` 的 m 是原参考，s 改输入，d/w 逐层移位，均使用原 Golden 和 KV 保留检查。
-- `workloads/stack.cpp:3317–3349,4143–4151` 为 43 层注意力子栈。`local.cpp:1623–1638,1671–1875` 每个本地专家有六个实际谓词点。`tools/ds_run.py:32–58,105–136` 使用真实切点 payload，native 有 20 条本地路由，其他为显式重映射压力输入。这里证明与 U-O0 一致，未证明端到端 EP2 数学等价。PA `attention_graph.cpp:181–210,265–304` 保留手工依赖，四个官方几何、两个扩展。BGEMM `bgemm_graph.cpp:100–125` 边界和 ADD 都是 INOUT，21 点仅 `128x2x250x4` 为官方原点。
-- `tools/trial.py:86–98` 主时钟覆盖同步 `Worker.run`。`tools/design.py:9–36,57–85` 与计划一致，584 进程、394 格、8 块反序配对，计划 337,264 次调用。各臂计时范围一致，正式只验末次的限制已预登记。尚未开展正式计时，本审不作性能判断。
-
-本次只读查源、比对产物并重算已存在的记录，未编译、运行项目或使用 NPU。补充 HostStaged 数据由主审方采集，我独立复核了原始栈和清单。**P0 与 P1 闭环、重新构建并通过资格复核后再决定准入。**
-
-</details>
-
-<details>
-<summary>Gate 2　源码与官方负载，复审</summary>
-
-[原文件](reviews/gate2/A2.md) · SHA256 `a354ee3567637e7fb2d57c2bebb2be5da7c52d988ff702c241365e3a93b436f6`
-
-# Gate 2 独立复审意见
-
-**通过，可进入正式计时。** 复审基点为 `b305988`，生产代码与 `8e5336a` 独立重建版本一致。首审的一个 P0、两个 P1 已闭合。复审中发现的 Qwen 动态比较器冻结遗漏已在 `5358b95` 修正，`b305988` 补齐了摘要校验时机的说明。未发现需要再次返工的阻断项。
-
-本结论限定于当前冻结的生产代码、载荷、计时驱动和预登记试验矩阵。尚未开展正式计时，不作性能判断。
-
-## P0　公开 HostStaged 热路径分配已修复
-
-**先更正首审的测试剂量。** 我重新解析了 `raw/transfer/before` 的原始记录。18 次调用实际分别为 O1/4T、O2/4T、O3/6T 各 6 次。此前将其全部写为 O1/4T 有误。首窗 213 笔 HBG 申请，之后 15 次命中、2 次重链，每窗均有 8 笔、608 B。首审拒绝依据仍成立。中间修订的首个复用窗口仍有一笔 128 B 申请，也已如实保留。
-
-最终实现直接解决了原始分配来源。
-
-- `common/host_build_graph/runtime.h:466–470,501–507`、`host/bounded.h:23–50` 和 `host/retained_prepare_plan.h:45–61` 依据入口 ABI 的 `CHIP_MAX_TENSOR_ARGS` 保存有界租约，避免 Runtime 重建后重新扩容。容量来源及每个入口张量至多生成一项租约的关系成立。
-- `common/platform/onboard/host/c_api_shared.cpp:2459–2514,2850–2875` 在待回读结果仍存在时保留对应准备资源，回读结束后才释放绑定。
-- `device_runner_base.cpp:1172–1217,4092–4100,4443–4459,6161–6177` 仅在确认相同临时区代时保留缓存别名。后续非空写入者在锁内检查共享状态，仍有读者时分离存储。`workspace_manager.h:335–359,573–591,760–766` 的工作区引用保护与该生命周期一致。
-
-独立核验 `raw/transfer/receipts.csv` 的 24 份记录，逐项比对原始栈、设备 API 计数、调用序号与 `results/transfer/transfers.csv`。
-
-| 最终传输策略 | 总窗口 | 首次 HBG 申请 | 后续窗口 | 后续命中 / 重链 | 后续 HBG、rtMalloc、rtFree |
-|---|---:|---:|---:|---:|---:|
-| HostStaged | 72 | 204 | 71 | 60 / 11 | 0 / 0 / 0 |
-| QueryHost | 36 | 6 | 35 | 18 / 17 | 0 / 0 / 0 |
-| ChildMemory | 36 | 0 | 35 | 18 / 17 | 0 / 0 / 0 |
-
-144 次同步数值检查全部通过。进程首次实际观察到 7 次 `rtMalloc`，共 18,168,973 B，说明后端分配拦截具备阳性证据。三种策略首次出现时的历史水位不同，已分别列出。
-
-另两次 `submit` 使用不同种子，前一次物理执行完成但尚未回读时，后一次获得不同的临时区地址。两次物理完成时均未提前交付宿主输出。按相反顺序 `wait` 后，各自通过 Golden。该实验有效覆盖了旧代尚有读者时的新写入，不能计入串行零堆分母。
-
-重新核算 `raw/verified/heap` 的七个完整进程，共 104 窗。11 个首次窗口合计 1,601 笔 HBG 申请。其余 93 窗包含 59 次重复、26 次换址重链、6 次回访、2 次新 payload，HBG、编排库、`rtMalloc`、`rtFree` 均为零。驱动与 HAL 仍有 72,496 笔，绑定及 Python 有 2,559 笔。原始日志中的损坏进程已整体排除，后续两份独立 `heap.log.gz` 与其余五份完整旧格式记录可逐窗闭合。
-
-**判定为 P0 闭合。** 在当前定义的普通、成功、已达到容量水位的 PRG 路径内，未发现新的可复现 HBG 系统堆申请。新增并发读者、容量增长、超出池化范围的自定义配置、外部回调及诊断路径仍可能申请。主机探针不能验证设备 CPU 的全部动态行为。`audit/allocation-boundaries.md` 对这些限制的说明成立。
-
-## P1　强序见证与拓扑准入均已闭合
-
-### 1. 独立强序恢复
-
-`common/host_build_graph/host/prg/order_audit.h:23–96` 从提交槽、原始定义的 fanout、实际实例的 PARAM owner、外层 fanin 和显式等待恢复路径义务。恢复过程独立于编译器选择的 `inputs`、删边清单和根节点。`verify.cpp:75–121` 从最终程序恢复闭包，逐一检查强序义务，并单独核验每个壳成员对终结节点的可达性。
-
-`tests/prg_contract_test.cpp:377–405` 有完整阳性例和五类无冲突负例，覆盖显式等待遗漏、PARAM 依赖遗漏、错误 owner、定义边遗漏和 join 遗漏。普通校验能够通过这些错误降低结果，完整审计能够分别拒绝。负例在编译器输入层注入，覆盖了闭包校验的独立性。原始录制器和 ABI 仍由两条路径共享，因此无法据此排除所有录制错误和核越界行为。
-
-我从资格原始 `stderr.log.gz`、`events.log.gz` 独立汇总得到以下计数。
-
-| 项目 | 复算结果 |
-|---|---:|
-| PRG 实际执行 | 456 |
-| 新链接 / 精确复用 | 228 / 228 |
-| 恢复的强序路径义务 | 1,771,742 |
-| 新链接 Graph 数 | 18,510 |
-| 成员至 join 的闭包义务 | 351,516 |
-| 直接进入 join 的 CSR 边 | 130,328 |
-
-456 次全部标记为已审计，逐次节点完成数与程序节点数一致，发放组数与程序组数一致。可见多定义同时驻留，其中 PA Graph 出现 8 个定义，DeepSeek 两类负载各出现 3 个定义。未发现复用时绕过已审计计划要求的证据。
-
-### 2. 实测资源准入
-
-`common/platform/include/host/scheduler_affinity.h:21–27` 和 `a2a3/platform/onboard/host/device_runner.cpp:525–533` 要求优化路径取得足以覆盖所选完整簇的真实流资源。资源查询失败、零值或容量不足时拒绝优化启动。原有平台兼容回退可以继续用于兼容执行。
-
-`tests/prg_contract_test.cpp:407–432` 覆盖零资源、缺簇、过多 owner、20/40、24/48 及 24 块 MIX 同启请求。后者在 20/40 上被拒绝，符合官方 Qwen 的实际并发语义。
-
-我按 `audit/thread-limits.csv` 逐树核对平台头文件、真实入口 guard 和文件摘要。原 O 活动上限为 4、启动上限为 6，F/C/D2/ZW2/U 活动及启动上限均为 6。O 未被安排 6T。788 次资格调用全部发现 24 AIC、48 AIV。456 次 PRG 执行中，4T 和 6T 各 228 次，均为 3 个 owner。76 次 O3/6T 出现两个候选角色。
-
-**判定为两项 P1 闭合。** 20/40 的证据属于 CPU 合约测试。全部 456 次设备记录均为 `deferred=0`，尚未动态验证需要异步回执的设备任务。03 已明确区分该限制与宿主延迟回读实验。
-
-## P2　重建、来源冻结、试验剂量与数值边界
-
-### 源码和产物
-
-直接复查 `git diff c9d1ca8 HEAD -- simpler/src tools tests`，其中生产部分修订 13 个文件，增加 184 行、删除 22 行。相对 `d2a7c26` 的生产代码总差异为 60 文件、增加 3,763 行、删除 222 行。原基座 498 个生产源码条目逐一匹配 O 原树。新增生产代码未发现模型名称路由、固定 20/40 或 24/48 分支以及新增 `#define`。
-
-我重新比对官方样例、五套历史源码与独立重建目录，直接解析 13 份 `callable.bin` 的子记录，核对 ID、参数数、大小和载荷摘要。Qwen 六份各 37 核、DeepSeek 三份各 368 核、PA 两份各 4 核、BGEMM 两份各 2 核，共 **1,338 项同系列一致**。独立重建的对应子记录也一致。宿主动态库保留目录和调试信息，不能推广为整个二进制文件跨目录逐字节相同。
-
-重建及直接构建日志、优化和 ASan/UBSan 合约测试日志、50 项原始图测试、5 项图像测试、6 项调度及完成测试与报告相符。自独立重建基点至最终版本，`simpler` 和 `workloads` 没有新增修改。
-
-首审关于载荷范围的结论保持。Qwen 包含原参考及扩展输入。DeepSeek 覆盖 43 层注意力子栈和单卡本地专家，与 U-O0 的一致性不能外推为完整 EP2 等价。PA 包含四个官方几何和两个扩展。BGEMM 的 21 点中仅 `128x2x250x4` 为官方原点。未发现替换原版 InCore、删除真实 INOUT、跳过动态谓词计算或偏置计时范围的证据。
-
-### 最终资格矩阵和正式设计
-
-我核对了 `raw/verified/receipts.csv` 全部 142 份文件摘要。394 格、788 次调用、1,252 项输出检查、784 项状态比对和 96 次专家跳过检查均与原始记录一致。五个历史臂的 35 份回执文件与 `raw/gate2_initial` 逐字节相同，因此其中 72 次为沿用记录。修复后重新执行的是 U 的 716 次。04 已准确披露。
-
-独立读取 `study/plan.csv`，584 个进程、394 格，每格覆盖 8 个块，每相邻配对块的分层顺序和臂顺序完全反转。每个配置为 1 次首次、5 次预热、101 次稳态，共计划 337,264 次同步调用。每格至少有一次位于对应进程首配置。
-
-`tools/trial.py:22–29,89–101` 显式拒绝关闭断言的环境，主时钟仅包围同步 `Worker.run`。`tools/arm.sh:19–28` 清理诊断变量，拒绝继承预载、堆探针和 Python 优化环境。正式设计仍只对每配置末次输出做完整 Golden 检查，这一限制已预登记。
-
-### 动态入口及环境冻结
-
-复审发现 `89cf6ff` 的原 652 份 Python 冻结清单漏掉实际动态载入的 TMR Qwen 驱动。其 `_compare_tensor`、`_build_config` 和参数驱动直接影响实验。`5358b95` 已在 `tools/run_study.py:72–117` 和 `tools/collect.py:18–43` 补齐。
-
-我独立解析六套安装的 editable 字典、`.pth` 顺序、扩展模块路径，并比对实际源码。重算得到 768 项安装记录，其中项目 Python 源码 666 份、editable 加载器 6 个、随包配置 Python 文件 12 份，共 684 份 Python 文件。六份 TMR 驱动均与 O 原树一致。另有全局激活脚本摘要。共享第三方依赖和整个操作系统环境没有完全封存，04 已说明这一边界。
-
-### CPU 输入身份与同输入数值复测
-
-`tools/operator_bytes.py:12–39` 对生成张量的名称、类型、形状、内容及标量建立输入摘要，另取 Golden 内容摘要。两份 CPU 清单中 6 个 PA 和 21 个 BGEMM 输入与 Golden 逐项一致。复测日志与之相符。
-
-正式 W3/W4 每进程、每配置在 `tools/operators.py:43–47` 生成摘要，随后才进入传输与调用。`tools/run_study.py:126–144,220–234` 在进程结束、接纳回执之前强制校验，采集和比对均在计时窗口之外。该摘要证明生成阶段的数据身份，设备只读字节检查由另行复测承担。`b305988` 的 03 第 2.6 节已准确区分两阶段。
-
-我独立读取额外设备复测原文，核算 24 次调用、32 项官方比较、16 个输出对，累计只读回核 108,456,743,552 B。
-
-| 复测组 | 位模式变化元素 / 总元素 | 两次间最大绝对差 |
-|---|---:|---:|
-| Qwen m，O0/4T 和 O3/6T | 777,593 / 2,785,280 | 0.0625 |
-| PA Flat，4T 和 6T | 164,987 / 458,752 | 0.00026251 |
-| PA Graph，O0/4T 和 O3/6T | 47,230 / 458,752 | 0.00023999 |
-| BGEMM 默认点，O0/4T 和 O3/6T | 0 / 32,768,000 | 0 |
-
-两轮资格矩阵的 1,252 项比较中，有 312 项最大或平均误差统计变化，包括 192 项 U 的 Qwen、96 项 PA Graph、24 项 PA Flat。同一轮连续调用中，U 的 96 个 Qwen 输出对、60 个 PA 输出对也均存在统计变化，历史 Qwen 各臂同样可见。
-
-**数值判定维持原官方容差通过，不能宣称逐位确定性。** 兼容执行器和未经 Graph 转换的 Flat 均出现同输入变化，足以排除仅由 O3 引入这一解释。现有试验无法区分核内算术、物理核差异及其他并发因素，也不能据此证明所有潜在竞争均已排除。BGEMM 逐位相同的结论仅覆盖额外复测的默认点。03 对这些证据的限定准确，当前没有足以据此拒绝准入的独立证据。
-
-## 最终裁定
-
-**通过，可进入正式计时。** 允许按 `b305988` 所对应的冻结实现和预登记设计开展正式试验。首审 P0 与两项 P1 均有源码整改、相应反例或合约测试及设备资格证据支撑。剩余风险已明确限定于未覆盖的设备异步任务、设备 CPU 间接调用、扩容和额外读者场景、共享第三方环境以及数值非逐位确定性。
-
-本次为独立只读查源、产物解析与既有原始记录重算。我没有编译、运行项目、操作 NPU 或修改交付文件。实际重建与设备实验由主审方执行。正式性能和最终统计结论仍须依据后续真实计时数据审查。
-
-</details>
-
-<details>
-<summary>Gate 2　第 3 轮</summary>
-
-[原文件](reviews/gate2/A3.md) · SHA256 `d70fba62af413a5680afbb9c70974b2dd1e3ddc9b36cf13c5f89687e81694cd6`
-
-## Gate 2 迁移增量核验
-
-**通过，可在部署 B 进入正式计时。未发现新增 P0 或 P1。** 核验基点为 `dfd0487`，并检查了随后补充的复算记录。原准入条件保持成立。
-
-- **部署与冻结。** 确认 `jin_ver` 同时为激活及已连接目标。A、B 的主机和物理设备确实发生变化，均为 910B2、65,536 MiB、24 AIC、48 AIV、6 AICPU。相对 `b305988` 的生产代码、四套负载、固定试验入口和登记计划无变化。独立核对 48 项冻结摘要、81 份输入共 15,584,022,847 B、768 项安装路径及六套 editable 映射。762 项安装文件重新计算摘要一致。其余六个解释器入口指向 `/data/hbg` 之外，遵守只读范围未跟随读取，存档中六份摘要相同。
-- **重建与静态证据。** 直接解析 B 独立重建的 13 份 callable，1,338 项核载荷、参数及签名全部匹配。27 项算子输入及 Golden 摘要一致。56 个同步指令位置、33 行方法统计和 11 对交接表逐字节一致。原部署保留的测试程序及 B 独立重建均通过两版合约测试和 50+5+6 项原生测试。两次离线重算分别核对 83 和 85 份结果文件，内容一致。
-- **正确性与分配。** 逐项校验 B 的 147 份资格文件，12 个矩阵进程和 7 个探针进程均为新执行，含全部历史臂。394 格、788 次调用、1,252 项输出比较、784 项状态比对、96 项专家跳过检查全部通过。456 次 PRG 执行含 228 次新链接，恢复 1,771,742 项强序义务，节点完成和组发放逐次闭合。104 个驻留窗口中 93 个热窗、144 个传输窗口中 141 个后续窗口，HBG、编排库及所跟踪 `rtMalloc/rtFree` 均为零。两次延迟回读使用独立临时区，逆序取回结果均通过。日志库另有真实申请，已从栈确认其归属。
-- **数值与剖析。** A、B 间有 528 项误差统计变化，均仍符合原比较器。B 的 24 次同输入复测、32 项比较全部通过。Qwen 与 PA 仍存在位模式变化，BGEMM 默认点两对输出逐位一致。不能据此主张整体确定性。单独核对 B 的 9 份传输、10 份数值和 60 份剖析文件。四个剖析进程各 107 次调用，原始计数与只读数据库的 41,520 条记录逐项一致，厂商导出小数按两次舍入复核通过。A 中断进程虽写出 107 次调用，缺少成功回执，已保留并排除。
-
-部署 B 的全部 25 个运行进程均匹配 B 的卡记录，53 项构建清单引用与冻结指纹一致。两次部署没有混用资格数据。正式计时应继续限定于 B，并在启动时核对 `audit/placement-b.json` 的冻结身份。
-
-本次仅通过授权目标只读比较源码、产物、原始日志及数据库，未执行项目、编译、安装或操作 NPU。设备异步任务仍无动态覆盖，主机零堆结论保留原有适用范围。性能统计和带宽解释留待 Gate 3。
-
-</details>
+旧版可从 `unified-v4-v4.0-backup.bundle` 或同一完整历史的 `v4.0-60339ea-verified` 恢复。两份最终包和校验文件位于仓库外，以避免自引用。

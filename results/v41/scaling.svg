@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 1282" width="1420" height="1282" role="img" aria-labelledby="title desc">
+<title id="title">6T 的收益落在哪个窗口？</title>
+<desc id="desc">U-O4    /    每个点比较 50 次稳态中位数，向右代表 6T 耗时更短。圆点为合并值，线段连接两个配对块的估计。</desc>
+<rect x="0" y="0" width="1420" height="1282" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1420" height="9" rx="0" fill="#00776e" stroke="none" stroke-width="1"/>
+<text x="44" y="54" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#00776e" text-anchor="start">HBG-UNIFIED   /   v4.1     +     ASCEND 910B2</text>
+<text x="44" y="99" font-family="Helvetica,Arial,sans-serif" font-size="33" font-weight="700" fill="#102f44" text-anchor="start">6T 的收益落在哪个窗口？</text>
+<text x="44" y="135" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">U-O4    /    每个点比较 50 次稳态中位数，向右代表 6T 耗时更短。圆点为合并值，线段连接两个配对块的估计。</text>
+<text x="358" y="186" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#235b94" text-anchor="start">固件窗口   ·   耗时降幅</text>
+<text x="358" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">-35%</text>
+<path d="M358 231 L358 1167" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="465.435" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">0%</text>
+<path d="M465.435 231 L465.435 1167" fill="none" stroke="#102f44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="711" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">80%</text>
+<path d="M711 231 L711 1167" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880" y="186" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="start">同步墙钟   ·   耗时降幅</text>
+<text x="880" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">-35%</text>
+<path d="M880 231 L880 1167" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="987.435" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">0%</text>
+<path d="M987.435 231 L987.435 1167" fill="none" stroke="#102f44" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1233" y="220" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="middle">80%</text>
+<path d="M1233 231 L1233 1167" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="186" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">场景与档位</text>
+<path d="M44 232 L1372 232" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="258" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W1   Qwen</text>
+<text x="199" y="258" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">m</text>
+<path d="M465.42 252 L465.496 252" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.42" cy="252" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.496" cy="252" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.561" cy="252" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="258" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.04%</text>
+<path d="M988.75 252 L987.633 252" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="988.75" cy="252" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="987.633" cy="252" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="988.018" cy="252" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="258" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.19%</text>
+<text x="52" y="302" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W1   Qwen</text>
+<text x="199" y="302" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">s</text>
+<path d="M466.025 296 L465.658 296" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="466.025" cy="296" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.658" cy="296" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.437" cy="296" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="302" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.00%</text>
+<path d="M987.484 296 L987.825 296" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="987.484" cy="296" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="987.825" cy="296" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="987.605" cy="296" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="302" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.06%</text>
+<text x="52" y="346" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W1   Qwen</text>
+<text x="199" y="346" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">d</text>
+<path d="M465.822 340 L465.782 340" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.822" cy="340" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.782" cy="340" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.533" cy="340" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="346" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.03%</text>
+<path d="M987.643 340 L988.551 340" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="987.643" cy="340" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="988.551" cy="340" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="987.826" cy="340" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="346" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.13%</text>
+<text x="52" y="390" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W1   Qwen</text>
+<text x="199" y="390" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">w</text>
+<path d="M465.884 384 L465.575 384" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.884" cy="384" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.575" cy="384" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.597" cy="384" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="390" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.05%</text>
+<path d="M987.898 384 L988.706 384" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="987.898" cy="384" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="988.706" cy="384" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="988.097" cy="384" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="390" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.22%</text>
+<path d="M44 408 L1372 408" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="434" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W2A  Stack</text>
+<text x="199" y="434" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">all</text>
+<path d="M465.489 428 L465.851 428" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.489" cy="428" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.851" cy="428" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.684" cy="428" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="434" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.08%</text>
+<path d="M985.562 428 L1101.212 428" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="985.562" cy="428" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1101.212" cy="428" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="995.455" cy="428" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="434" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+2.61%</text>
+<path d="M44 452 L1372 452" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="478" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W2B  Local</text>
+<text x="199" y="478" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">0</text>
+<path d="M463.915 472 L463.876 472" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="463.915" cy="472" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="463.876" cy="472" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="464.091" cy="472" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="478" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.44%</text>
+<path d="M956.351 472 L938.066 472" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="956.351" cy="472" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="938.066" cy="472" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="955.502" cy="472" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="478" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-10.40%</text>
+<text x="52" y="522" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W2B  Local</text>
+<text x="199" y="522" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">4</text>
+<path d="M463.535 516 L464.287 516" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="463.535" cy="516" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="464.287" cy="516" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="463.953" cy="516" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="522" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.48%</text>
+<path d="M998.732 516 L983.824 516" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="998.732" cy="516" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="983.824" cy="516" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="880.588" cy="516" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="522" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-34.81%</text>
+<text x="52" y="566" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W2B  Local</text>
+<text x="199" y="566" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">32</text>
+<path d="M464.674 560 L464.693 560" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="464.674" cy="560" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="464.693" cy="560" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="464.779" cy="560" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="566" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.21%</text>
+<path d="M1007.627 560 L1010.322 560" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1007.627" cy="560" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1010.322" cy="560" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1008.299" cy="560" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="566" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+6.80%</text>
+<text x="52" y="610" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W2B  Local</text>
+<text x="199" y="610" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">native</text>
+<path d="M464.96 604 L465.572 604" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="464.96" cy="604" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.572" cy="604" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.018" cy="604" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="610" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.14%</text>
+<path d="M1219.653 604 L988.928 604" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1219.653" cy="604" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="988.928" cy="604" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1158.018" cy="604" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="610" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+55.57%</text>
+<path d="M44 628 L1372 628" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="654" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W3   PA</text>
+<text x="199" y="654" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">short</text>
+<path d="M464.965 648 L474.114 648" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="464.965" cy="648" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="474.114" cy="648" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.886" cy="648" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="654" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+1.45%</text>
+<path d="M990.8 648 L995.624 648" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="990.8" cy="648" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="995.624" cy="648" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="991.637" cy="648" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="654" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+1.37%</text>
+<text x="52" y="698" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W3   PA</text>
+<text x="199" y="698" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">wide</text>
+<path d="M469.391 692 L469.345 692" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="469.391" cy="692" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.345" cy="692" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.249" cy="692" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="698" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+1.24%</text>
+<path d="M954.425 692 L974.515 692" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="954.425" cy="692" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="974.515" cy="692" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="960.131" cy="692" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="698" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-8.89%</text>
+<text x="52" y="742" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W3   PA</text>
+<text x="199" y="742" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">ragged</text>
+<path d="M471.328 736 L469.158 736" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="471.328" cy="736" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.158" cy="736" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.685" cy="736" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="742" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+1.38%</text>
+<path d="M1009.389 736 L990.858 736" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1009.389" cy="736" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="990.858" cy="736" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="992.783" cy="736" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="742" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+1.74%</text>
+<text x="52" y="786" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W3   PA</text>
+<text x="199" y="786" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">many</text>
+<path d="M471.709 780 L469.592 780" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="471.709" cy="780" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="469.592" cy="780" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="470.466" cy="780" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="786" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+1.64%</text>
+<path d="M1212.197 780 L986.856 780" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1212.197" cy="780" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="986.856" cy="780" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1008.612" cy="780" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="786" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+6.90%</text>
+<path d="M44 804 L1372 804" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="830" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W4   BGEMM</text>
+<text x="199" y="830" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x250x1</text>
+<path d="M566.906 824 L565.648 824" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="566.906" cy="824" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="565.648" cy="824" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="565.654" cy="824" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="830" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+32.65%</text>
+<path d="M988.373 824 L1003.782 824" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="988.373" cy="824" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1003.782" cy="824" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="986.004" cy="824" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="830" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.47%</text>
+<text x="52" y="874" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W4   BGEMM</text>
+<text x="199" y="874" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x250x2</text>
+<path d="M551.623 868 L550.985 868" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="551.623" cy="868" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="550.985" cy="868" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="551.193" cy="868" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="874" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+27.94%</text>
+<path d="M1013.877 868 L1020.054 868" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1013.877" cy="868" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1020.054" cy="868" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="958.454" cy="868" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="874" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-9.44%</text>
+<text x="52" y="918" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W4   BGEMM</text>
+<text x="199" y="918" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x250x4</text>
+<path d="M527.347 912 L526.378 912" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="527.347" cy="912" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="526.378" cy="912" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="526.994" cy="912" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="918" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+20.05%</text>
+<path d="M982.696 912 L1002.657 912" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="982.696" cy="912" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1002.657" cy="912" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="999.449" cy="912" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="918" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+3.91%</text>
+<text x="52" y="962" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">W4   BGEMM</text>
+<text x="199" y="962" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x32x32</text>
+<path d="M464.581 956 L463.632 956" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="464.581" cy="956" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="463.632" cy="956" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="463.737" cy="956" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="962" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-0.55%</text>
+<path d="M958.689 956 L982.894 956" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="958.689" cy="956" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="982.894" cy="956" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="962.385" cy="956" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="962" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#b74721" text-anchor="end">-8.16%</text>
+<path d="M44 980 L1372 980" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="1006" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">K8   PA</text>
+<text x="199" y="1006" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">wide</text>
+<path d="M467.173 1000 L466.519 1000" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="467.173" cy="1000" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="466.519" cy="1000" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="466.937" cy="1000" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="1006" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.49%</text>
+<path d="M988.688 1000 L997.526 1000" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="988.688" cy="1000" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="997.526" cy="1000" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="995.993" cy="1000" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="1006" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+2.79%</text>
+<path d="M44 1024 L1372 1024" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="1050" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">K8   BGEMM</text>
+<text x="199" y="1050" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x250x1</text>
+<path d="M585.314 1044 L582.237 1044" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="585.314" cy="1044" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="582.237" cy="1044" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="583.491" cy="1044" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="1050" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#235b94" text-anchor="end">+38.46%</text>
+<path d="M988.118 1044 L1005.816 1044" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="988.118" cy="1044" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1005.816" cy="1044" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1000.07" cy="1044" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="1050" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+4.12%</text>
+<text x="52" y="1094" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">K8   BGEMM</text>
+<text x="199" y="1094" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">128x2x32x32</text>
+<path d="M465.459 1088 L465.701 1088" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.459" cy="1088" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.701" cy="1088" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.748" cy="1088" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="1094" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">+0.10%</text>
+<path d="M992.509 1088 L1015.31 1088" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="992.509" cy="1088" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1015.31" cy="1088" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="996.737" cy="1088" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="1094" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+3.03%</text>
+<path d="M44 1112 L1372 1112" fill="none" stroke="#c7d5dc" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="1138" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="650" fill="#102f44" text-anchor="start">K8   Local</text>
+<text x="199" y="1138" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="500" fill="#476071" text-anchor="start">32</text>
+<path d="M465.313 1132 L465.111 1132" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="465.313" cy="1132" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.111" cy="1132" r="3.3" fill="#ffffff" stroke="#235b94" stroke-width="1.5"/>
+<circle cx="465.326" cy="1132" r="5.7" fill="#235b94" stroke="#ffffff" stroke-width="1"/>
+<text x="819" y="1138" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#476071" text-anchor="end">-0.04%</text>
+<path d="M990.533 1132 L986.25 1132" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="990.533" cy="1132" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="986.25" cy="1132" r="3.3" fill="#ffffff" stroke="#00776e" stroke-width="1.5"/>
+<circle cx="1004.702" cy="1132" r="5.7" fill="#00776e" stroke="#ffffff" stroke-width="1"/>
+<text x="1341" y="1138" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#00776e" text-anchor="end">+5.63%</text>
+<path d="M44 1175 L1372 1175" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="50" y="1215" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#102f44" text-anchor="start">定义为 100 × (1 − T6 / T4)。同一横轴适用于两列。小于 0.5% 的变化落入预设描述带。</text>
+<text x="50" y="1247" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#476071" text-anchor="start">K8 每次启动处理 8 个独立请求。块间跨度表示顺序敏感性，不是置信区间。</text>
+</svg>

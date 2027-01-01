@@ -1,6 +1,6 @@
 """Deterministic publication figures. Every number is read from the checked tables."""
 import argparse
-from statistics import median
+import math
 from pathlib import Path
 import tempfile
 

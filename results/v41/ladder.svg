@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 980" width="1420" height="980" role="img" aria-labelledby="title desc">
+<title id="title">五级开关如何改变一次调用？</title>
+<desc id="desc">固定 6T    /    每行分别按自身 O0 中位数归一化。每个格子显示耗时相对变化，正值为节省。</desc>
+<rect x="0" y="0" width="1420" height="980" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1420" height="9" rx="0" fill="#00776e" stroke="none" stroke-width="1"/>
+<text x="44" y="54" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#00776e" text-anchor="start">HBG-UNIFIED   /   v4.1     +     ASCEND 910B2</text>
+<text x="44" y="99" font-family="Helvetica,Arial,sans-serif" font-size="33" font-weight="700" fill="#102f44" text-anchor="start">五级开关如何改变一次调用？</text>
+<text x="44" y="135" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">固定 6T    /    每行分别按自身 O0 中位数归一化。每个格子显示耗时相对变化，正值为节省。</text>
+<text x="352" y="197" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">O0  兼容</text>
+<text x="562" y="197" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">O1  镜像</text>
+<text x="772" y="197" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">O2  自治</text>
+<text x="982" y="197" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">O3  释放</text>
+<text x="1192" y="197" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">O4  自适应</text>
+<text x="50" y="257" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">Qwen m</text>
+<text x="50" y="287" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">m</text>
+<rect x="256" y="222" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="248" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="249" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">38.664 ms</text>
+<rect x="256" y="267" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="293" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="294" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">39.914 ms</text>
+<rect x="466" y="222" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="476" y="248" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="249" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#476071" text-anchor="end">+0.04%</text>
+<rect x="466" y="267" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="476" y="293" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="294" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+0.57%</text>
+<rect x="676" y="222" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="686" y="248" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="249" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+6.80%</text>
+<rect x="676" y="267" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="686" y="293" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="294" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+6.89%</text>
+<rect x="886" y="222" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="248" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="249" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+7.33%</text>
+<rect x="886" y="267" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="896" y="293" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="294" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+7.47%</text>
+<rect x="1096" y="222" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="248" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="249" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+7.35%</text>
+<rect x="1096" y="267" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1106" y="293" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="294" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+7.64%</text>
+<text x="50" y="361" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">Stack</text>
+<text x="50" y="391" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">all</text>
+<rect x="256" y="326" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="352" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="353" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">18.301 ms</text>
+<rect x="256" y="371" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="397" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="398" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">19.665 ms</text>
+<rect x="466" y="326" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="476" y="352" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="353" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#476071" text-anchor="end">+0.07%</text>
+<rect x="466" y="371" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="476" y="397" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="398" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#476071" text-anchor="end">+0.32%</text>
+<rect x="676" y="326" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="686" y="352" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="353" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+9.47%</text>
+<rect x="676" y="371" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="686" y="397" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="398" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-14.89%</text>
+<rect x="886" y="326" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="352" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="353" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+9.79%</text>
+<rect x="886" y="371" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="896" y="397" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="398" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-18.01%</text>
+<rect x="1096" y="326" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="352" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="353" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+9.81%</text>
+<rect x="1096" y="371" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1106" y="397" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="398" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+9.43%</text>
+<text x="50" y="465" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">Local 32</text>
+<text x="50" y="495" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">32</text>
+<rect x="256" y="430" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="456" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="457" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">2.030 ms</text>
+<rect x="256" y="475" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="501" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="502" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">3.784 ms</text>
+<rect x="466" y="430" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="476" y="456" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="457" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#476071" text-anchor="end">+0.18%</text>
+<rect x="466" y="475" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="476" y="501" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="502" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-132.31%</text>
+<rect x="676" y="430" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="686" y="456" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="457" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+10.57%</text>
+<rect x="676" y="475" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="686" y="501" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="502" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-234.37%</text>
+<rect x="886" y="430" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="456" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="457" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+11.07%</text>
+<rect x="886" y="475" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="896" y="501" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="502" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-201.44%</text>
+<rect x="1096" y="430" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="456" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="457" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+11.07%</text>
+<rect x="1096" y="475" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1106" y="501" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="502" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-193.21%</text>
+<text x="50" y="569" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">PA wide</text>
+<text x="50" y="599" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">wide</text>
+<rect x="256" y="534" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="560" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="561" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">0.678 ms</text>
+<rect x="256" y="579" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="605" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">1.644 ms</text>
+<rect x="466" y="534" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="476" y="560" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="561" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+1.70%</text>
+<rect x="466" y="579" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="476" y="605" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+5.79%</text>
+<rect x="676" y="534" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="686" y="560" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="561" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+9.57%</text>
+<rect x="676" y="579" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="686" y="605" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+9.91%</text>
+<rect x="886" y="534" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="560" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="561" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+9.39%</text>
+<rect x="886" y="579" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="896" y="605" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+17.31%</text>
+<rect x="1096" y="534" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="560" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="561" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+11.08%</text>
+<rect x="1096" y="579" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1106" y="605" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+10.13%</text>
+<text x="50" y="673" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">BGEMM fine</text>
+<text x="50" y="703" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">128x2x250x1</text>
+<rect x="256" y="638" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="664" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="665" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">1.030 ms</text>
+<rect x="256" y="683" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="709" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="710" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">9.993 ms</text>
+<rect x="466" y="638" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="476" y="664" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="665" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-0.91%</text>
+<rect x="466" y="683" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="476" y="709" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="710" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-9.08%</text>
+<rect x="676" y="638" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="686" y="664" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="665" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+22.32%</text>
+<rect x="676" y="683" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="686" y="709" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="710" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+20.34%</text>
+<rect x="886" y="638" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="664" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="665" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+23.93%</text>
+<rect x="886" y="683" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="896" y="709" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="710" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-10.35%</text>
+<rect x="1096" y="638" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="664" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="665" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+49.92%</text>
+<rect x="1096" y="683" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1106" y="709" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="710" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-5.16%</text>
+<text x="50" y="777" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="start">BGEMM coarse</text>
+<text x="50" y="807" font-family="Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#476071" text-anchor="start">128x2x32x32</text>
+<rect x="256" y="742" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="768" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="437" y="769" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">0.803 ms</text>
+<rect x="256" y="787" width="192" height="40" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="266" y="813" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="437" y="814" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#102f44" text-anchor="end">1.877 ms</text>
+<rect x="466" y="742" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="476" y="768" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="647" y="769" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-2.65%</text>
+<rect x="466" y="787" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="476" y="813" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="647" y="814" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+9.04%</text>
+<rect x="676" y="742" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="686" y="768" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="857" y="769" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-6.30%</text>
+<rect x="676" y="787" width="192" height="40" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="686" y="813" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="857" y="814" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="end">-1.38%</text>
+<rect x="886" y="742" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="896" y="768" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1067" y="769" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+5.35%</text>
+<rect x="886" y="787" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="896" y="813" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1067" y="814" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+10.88%</text>
+<rect x="1096" y="742" width="192" height="40" rx="6" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1106" y="768" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">设备</text>
+<text x="1277" y="769" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#235b94" text-anchor="end">+5.09%</text>
+<rect x="1096" y="787" width="192" height="40" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1106" y="813" font-family="Helvetica,Arial,sans-serif" font-size="14" font-weight="500" fill="#476071" text-anchor="start">墙钟</text>
+<text x="1277" y="814" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="end">+5.11%</text>
+<path d="M44 863 L1375 863" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="902" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="650" fill="#102f44" text-anchor="start">蓝色与绿色表示节省，橙色为耗时增加。灰色包括基线和小于 0.5% 的差异。</text>
+<text x="48" y="935" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#476071" text-anchor="start">每级对应一组机制。O3 的变化包括合并和释放粒度，官方负载中的单独模重命名消边数为零。</text>
+</svg>

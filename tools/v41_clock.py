@@ -80,7 +80,12 @@ def build(path):
     assert sum(f["windows"] for f in fits)==len(actual)==11832
     for obs in bounds:
         match=actual.pop((obs["job"],obs["inv"]))
-        for k in ("suite","shape","level","threads","index","runner_ns","device_ns"):
+        # The runner converts cycles through a floating-point duration and
+        # truncates to integer ns. Preserve its exact value and both clocks.
+        obs["cycle_interval_ns"]=obs["device_ns"]
+        assert abs(obs["cycle_interval_ns"]-int(match["device_ns"]))<=1
+        obs["device_ns"]=int(match["device_ns"])
+        for k in ("suite","shape","level","threads","index","runner_ns"):
             assert str(obs[k])==match[k],(k,obs[k],match[k])
     assert len(actual)==sum(f["windows"] for f in fits if not f["feasible"])
     csvout(path/"clock_fits.csv",fits)

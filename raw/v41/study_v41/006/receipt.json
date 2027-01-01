@@ -1,0 +1,55 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/study_v41/006",
+    "ZW2",
+    "timing",
+    "ZW2.qwen.sha256"
+  ],
+  "checks": 6,
+  "elapsed_s": 159.56238965,
+  "end": 99885917279140,
+  "files": {
+    "ZW2.qwen.sha256": "44d4a352fe37ee2295519f46b31214dbb61f6de1e7091e69c411f85c3be6f7df",
+    "ZW2.runtime.sha256": "27f3b3fb46215362ec634c796834db1a8e8bc15b37de73a6accf5c8f96fbceee",
+    "card.log": "956fb56661a5ff6c1b953408956c824c84651914523b06cf5b9e97d58430c4f7",
+    "events.log.gz": "3e1bdb9cc7be12385d05c17d678631a89f9ffa416d7d88df162badf725795b46",
+    "initialization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log.gz": "87206d4918264e16811f3f6c8f992dee25c803ef34e56d5feae59c6948697300",
+    "stdout.log.gz": "061e465e90e3013bf59bc379d3a84cbdef7acf5502cda2d60812629fc90461c8"
+  },
+  "invocations": 58,
+  "job": {
+    "block": 2,
+    "label": "ZW2",
+    "mode": "timing",
+    "protocol": "v41",
+    "rounds": 29,
+    "segments": [
+      {
+        "sequence": [
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      }
+    ]
+  },
+  "parent": "a734f736bd53d531dd11509f8f7d6a8c9eeb1d7ec93af7530578c499a8eae57d",
+  "rc": 0,
+  "start": 99726354889490,
+  "utc_end": "2027-01-01T11:21:57.351+00:00",
+  "utc_start": "2027-01-01T11:19:17.789+00:00"
+}
