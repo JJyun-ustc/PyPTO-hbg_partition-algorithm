@@ -38,7 +38,58 @@ def launch(phase, name):
     write(raw/"design.json",dict(phase=phase,identity=identity,jobs=jobs,utc=timestamp()))
     previous=sha(raw/"design.json")
     first=time.monotonic()
-    for index,j in enumerate(jobs,1):
+    run_segments(jobs,folder,raw,builds,previous,first)
+
+
+def continue_after_ring_review():
+    """One documented interruption before the first U call. No cell may be retimed."""
+    phase="study_v41"
+    jobs=plan(phase)
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+    folder=LAB/"v41"/phase
+    raw=ROOT/"raw/v41"/phase
+    lock=open(LAB/"v41/exclusive.lock","a")
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    design=json.loads((raw/"design.json").read_text())
+    old=design["identity"]
+    assert design["jobs"]==jobs and not (raw/"complete.json").exists()
+    assert not git("status","--porcelain","--","simpler/src","simpler/examples","workloads","tools","tests")
+    assert not git("diff",old["head"],"--name-only","--","simpler/examples","workloads","tools/v41_protocol.py",
+                   "tools/trial.py","tools/fast_entry.py","tools/fast_arm.sh","tools/qwen.py","tools/operators.py",
+                   "tools/ds_run.py","tools/v41_packet.py","tools/v41_burst.py")
+    assert old["gate"]==sha(ROOT/"reviews/v41/gate-a.md")
+    assert sha(ROOT/"raw/inputs/inputs.sha256")==old["inputs"]
+    check_inputs()
+    checkpoint=sha(raw/"design.json")
+    prefix=next(i for i,j in enumerate(jobs) if j["label"]=="U")
+    for idx,j in enumerate(jobs[:prefix],1):
+        d=raw/f"{idx:03d}"
+        rec=json.loads((d/"receipt.json").read_text())
+        assert rec["parent"]==checkpoint and rec["rc"]==0 and rec["job"]==j
+        for f,h in rec["files"].items():
+            assert sha(d/f)==h
+        checkpoint=sha(d/"receipt.json")
+    for i in range(prefix+1,len(jobs)+1):
+        assert not (raw/f"{i:03d}").exists() and not (folder/f"{i:03d}").exists()
+    builds={k:sha(LAB/"logs"/k) for k in old["builds"]}
+    assert {k for k in builds if old["builds"][k]!=builds[k]}=={"U.runtime.sha256"}
+    for qual in ("check2","stream3","probe2"):
+        d=json.loads((ROOT/"raw/v41"/qual/"design.json").read_text())
+        assert d["identity"]["builds"]["U.runtime.sha256"]==builds["U.runtime.sha256"]
+        assert d["identity"]["src"]==git("rev-parse","HEAD:simpler/src")
+    addendum=ROOT/"reviews/v41/rings.md"
+    assert "APPROVED" in addendum.read_text()
+    amendment=dict(parent=checkpoint,after=prefix,head=git("rev-parse","HEAD"),
+                   src=git("rev-parse","HEAD:simpler/src"),builds=builds,
+                   gate=sha(addendum),utc=timestamp(),reason="Pool O1 AICPU completion queues before first U call")
+    write(raw/"amendment.json",amendment)
+    print("CONTINUE",prefix+1,amendment["utc"],flush=True)
+    start=json.loads((raw/"001/receipt.json").read_text())["start"]
+    run_segments(jobs,folder,raw,builds,sha(raw/"amendment.json"),start/1e9,prefix)
+
+
+def run_segments(jobs,folder,raw,builds,previous,first,offset=0):
+    for index,j in enumerate(jobs[offset:],offset+1):
         key=f"{index:03d}"
         path=folder/key
         path.mkdir()
@@ -69,4 +120,7 @@ def launch(phase, name):
 
 
 if __name__=="__main__":
-    launch(*sys.argv[1:])
+    if sys.argv[1:]==["--complete-pairs"]:
+        continue_after_ring_review()
+    else:
+        launch(*sys.argv[1:])
