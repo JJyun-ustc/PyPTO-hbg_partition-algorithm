@@ -37,7 +37,14 @@ def check(tag,record):
     revision=design["base"]
     tree=subprocess.check_output(["git","rev-parse",revision+":simpler/src"],cwd=ROOT,text=True).strip()
     insist(tree==design["identity"]["source"],"source revision mismatch")
-    sites=arm_order.derive(base,out,False,pairs=PAIRS,reference=expected,source_rev=revision)
+    version=subprocess.check_output(["git","show",revision+":simpler/src/common/host_build_graph/prg/image.h"],
+                                    cwd=ROOT,text=True)
+    collective="VERSION = 4;" in version
+    obligations=PAIRS
+    if collective:
+        obligations=[(k,("schedule","go_.store(") if k=="grant" else u,v) for k,u,v in PAIRS]
+        obligations.append(("observe_grant",("schedule","go_.store("),("advance","go_.load(")))
+    sites=arm_order.derive(base,out,False,pairs=obligations,reference=expected,source_rev=revision)
     checks=[]
     required=[
         ("wake","__atomic_fetch_sub(&debt",("ldaxr","stlxr")),
@@ -51,6 +58,8 @@ def check(tag,record):
     if any(s["method"]=="credit" for s in sites):
         required.extend([("flush","__atomic_compare_exchange_n(&head",("ldaxr","stlxr")),
                          ("credit","completed_subtasks.fetch_add(",("ldaxrh","stlxrh"))])
+    if collective:
+        required.append(("schedule","arrivals.fetch_add(",("ldaxr","stlxr")))
     for method,source,ops in required:
         results=[s for s in sites if s["method"]==method and source in s["source"]]
         seq=collections.Counter(s["mnemonic"] for s in results)
@@ -58,7 +67,7 @@ def check(tag,record):
         checks.append(dict(function=method,operation=source,load=ops[0],store=ops[1],pairs=seq[ops[0]],
                            pc=" ".join(r["pc"] for r in results)))
     csvout(out/"arm-rmw.csv",checks)
-    print(len(PAIRS),"handoffs and",sum(r["pairs"] for r in checks),"RMW instruction pairs")
+    print(len(obligations),"handoffs and",sum(r["pairs"] for r in checks),"RMW instruction pairs")
 
 
 if __name__=="__main__":

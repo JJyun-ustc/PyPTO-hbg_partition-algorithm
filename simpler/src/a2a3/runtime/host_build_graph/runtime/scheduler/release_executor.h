@@ -28,6 +28,8 @@ struct alignas(64) WorkerState {
     L0ReadyBuf outgoing[PLATFORM_MAX_AICPU_THREADS][3];
     uint64_t dirty{};
     uint32_t publications{};
+    uint32_t direct_debts{};
+    bool forwarding{};
     uint64_t ticks{};
     uint64_t polls{};
     uint32_t count{};
@@ -80,6 +82,7 @@ private:
     alignas(64) std::atomic<uint32_t> grants_{0};
     alignas(64) std::atomic<uint32_t> request_{0};
     std::atomic<uint32_t> go_{0};
+    std::atomic<uint32_t> arrived_{0};
     Ticket command_{};
     Channel sync_;
     Channel guarded_;

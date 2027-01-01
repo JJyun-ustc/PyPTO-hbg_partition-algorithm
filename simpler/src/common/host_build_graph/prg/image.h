@@ -45,6 +45,8 @@ struct Group {
     bool sync;
     bool predicated;
     bool join;
+    bool direct{false};
+    uint32_t unique_owner{UINT32_MAX};
 };
 
 struct Route {
@@ -89,7 +91,7 @@ struct Record {
 };
 
 struct Program {
-    static constexpr uint32_t VERSION = 3;
+    static constexpr uint32_t VERSION = 4;
     uint32_t version;
     uint32_t bytes;
     uint32_t workspace;
@@ -193,6 +195,14 @@ struct View {
             }
         }
         return true;
+    }
+    uint32_t unique(Ticket g) const {
+        uint32_t local = groups[g.index].unique_owner;
+        if (instances && local != UINT32_MAX) {
+            local += instances[g.shell].rotation;
+            if (local >= header->owners) local -= header->owners;
+        }
+        return local;
     }
     const Route &placed(Ticket g, uint32_t owner) const {
         if (instances && groups[g.index].blocks == 1 && !groups[g.index].sync) {

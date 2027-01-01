@@ -1,0 +1,17 @@
+RESULT {"event": "callable", "key": "5bd020ad7a003e7a623f0f228598b3da8f99ab08193533abcd9c9aff17460310", "manifest": "U"}
+RESULT {"event": "memory", "point": "before", "total": 65452113920, "used": 393076736}
+RESULT {"event": "memory", "point": "uploaded", "total": 65452113920, "used": 41254862848}
+RESULT {"event": "case", "label": "U", "level": "0", "mode": "pilot", "rounds": 4, "seed": 1234, "seq": 3500, "shape": "m", "threads": 4, "workload": "qwen"}
+RESULT {"event": "diagnostic", "index": 0, "level": 0, "threads": 4}
+RESULT {"event": "run", "index": 0, "wall_ns": 142952830}
+RESULT {"event": "diagnostic", "index": 1, "level": 1, "threads": 4}
+RESULT {"event": "run", "index": 1, "wall_ns": 44787350}
+RESULT {"event": "diagnostic", "index": 2, "level": 2, "threads": 4}
+RESULT {"event": "run", "index": 2, "wall_ns": 41460100}
+RESULT {"event": "diagnostic", "index": 3, "level": 3, "threads": 6}
+RESULT {"event": "run", "index": 3, "wall_ns": 81147320}
+RESULT {"event": "check", "index": 3, "maximum": 0.0625, "mean": 0.0016571615124121308, "n": 81920, "name": "out", "passed": true, "preserved": 0}
+RESULT {"event": "check", "index": 3, "maximum": 0.015625, "mean": 0.0010442070197314024, "n": 655360, "name": "k_cache", "passed": true, "preserved": 3606446080}
+RESULT {"event": "check", "index": 3, "maximum": 0.03125, "mean": 0.001536108204163611, "n": 655360, "name": "v_cache", "passed": true, "preserved": 3606446080}
+RESULT {"event": "memory", "point": "after", "total": 65452113920, "used": 41451790336}
+RESULT {"event": "pass", "rounds": 4, "shape": "m"}

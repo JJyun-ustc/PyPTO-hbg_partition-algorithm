@@ -185,6 +185,50 @@ TEST(ReleaseProtocol, LastArrivalAcquiresAllWritersAndVisibility) {
     }
 }
 
+TEST(LaneQuotas, FinalPublisherAcquiresEveryStagedOwnerAndEpoch) {
+    constexpr unsigned n = 5, rounds = 257;
+    std::atomic<unsigned> request{}, go{}, arrivals{}, sent{};
+    std::array<unsigned, n> staged{};
+    std::atomic<unsigned> total{};
+    std::vector<std::thread> peers;
+    for (unsigned owner = 0; owner < n; ++owner) peers.emplace_back([&, owner] {
+        for (unsigned epoch = 1; epoch <= rounds; ++epoch) {
+            while (request.load(std::memory_order_acquire) != epoch) std::this_thread::yield();
+            staged[owner] = epoch;
+            if (last_reservation(arrivals, n)) {
+                ++total;
+                go.store(epoch, std::memory_order_release);
+            }
+            while (go.load(std::memory_order_acquire) != epoch) std::this_thread::yield();
+            for (auto x : staged) EXPECT_EQ(x, epoch);
+            sent.fetch_add(1, std::memory_order_acq_rel);
+        }
+    });
+    for (unsigned epoch = 1; epoch <= rounds; ++epoch) {
+        sent.store(0, std::memory_order_relaxed);
+        arrivals.store(0, std::memory_order_relaxed);
+        request.store(epoch, std::memory_order_release);
+        while (sent.load(std::memory_order_acquire) != n) std::this_thread::yield();
+    }
+    for (auto &p : peers) p.join();
+    ASSERT_EQ(total.load(), rounds);
+}
+
+TEST(LaneQuotas, UnpublishedSlotsAreExcludedFromHardwarePolling) {
+    CoreTracker tracker{};
+    tracker.init(3);
+    tracker.change_core_state(2);
+    auto unrelated = tracker.get_all_running_cores();
+    LaneReservation r;
+    ASSERT_TRUE(r.select(tracker, LaneMask(true, true, false), 2));
+    ASSERT_TRUE(r.ready(tracker));
+    auto bits = r.held;
+    while (bits.has_value()) tracker.change_core_state(bits.pop_first());
+    EXPECT_EQ((tracker.get_all_running_cores() & ~r.held).count(), unrelated.count());
+    EXPECT_TRUE((tracker.get_all_running_cores() & ~r.held & unrelated).has_value());
+    EXPECT_EQ(tracker.get_all_running_cores().count(), r.held.count() + 1);
+}
+
 struct Colliding : simpler::hbg::ConfigBase {
     int value;
     explicit Colliding(int v) : value(v) {}

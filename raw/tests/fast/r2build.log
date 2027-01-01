@@ -1,0 +1,25 @@
+Fri Jan  1 08:08:08 UTC 2027
+Building U in /data/hbg/unified-v4/delivery/simpler
+Fri Jan  1 08:08:08 UTC 2027
+/data/hbg/unified-v4/delivery/simpler/.venv/bin/python
+Obtaining file:///data/hbg/unified-v4/delivery/simpler
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: simpler
+  Building editable for simpler (pyproject.toml): started
+  Building editable for simpler (pyproject.toml): still running...
+  Building editable for simpler (pyproject.toml): finished with status 'done'
+  Created wheel for simpler: filename=simpler-0.1.0-cp311-cp311-linux_aarch64.whl size=36058675 sha256=b95a24ca6c39540f5f9d0d6b44f5b41d884a009da4fb96a631d65ebceec400af
+  Stored in directory: /data/hbg/unified-v4/tmp/pip-ephem-wheel-cache-u3ydjv70/wheels/6b/fe/d7/57127e6df457bd8e774858e29b7bfb8ebc7378b28fcf430229
+Successfully built simpler
+Installing collected packages: simpler
+  Attempting uninstall: simpler
+    Found existing installation: simpler 0.1.0
+    Uninstalling simpler-0.1.0:
+      Successfully uninstalled simpler-0.1.0
+Successfully installed simpler-0.1.0
+/data/hbg/unified-v4/delivery/simpler/simpler_setup/__init__.py
+Fri Jan  1 08:09:30 UTC 2027
+Fri Jan  1 08:09:30 UTC 2027

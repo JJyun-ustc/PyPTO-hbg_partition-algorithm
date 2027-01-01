@@ -30,6 +30,14 @@ def ledger(tags):
                         start_ns=begin,end_ns=end,calls=len(rows),oracle_calls=sum(int(x["verified"]) for x in rows),
                         checks=header["checks"],seconds=(end-begin)/1e9,lead_s=lead/1e9,tail_s=tail/1e9,
                         chip_s=internal/1e9,other_between_calls_s=gaps/1e9,receipt=sha(receipt)))
+    diagnostic=ROOT/"results/diagnostic/workers.csv"
+    if diagnostic.is_file():
+        for worker in csvin(diagnostic):
+            running.append(dict(tag="task-records",worker=worker["source"],phase="diagnostic",version="U",
+                                revision="039f098" if worker["source"]=="observer" else "ff74eb9",
+                                start_ns=int(worker["start_ns"]),end_ns=int(worker["end_ns"]),
+                                calls=int(worker["invocations"]),checks=int(worker["checks"]),oracle_calls=1,
+                                seconds=float(worker["seconds"]),receipt=sha(ROOT/"raw/diagnostic"/worker["source"]/"span.json")))
     ordered=sorted(running,key=lambda x:x["start_ns"])
     running_seconds=0
     for i,d in enumerate(ordered):
@@ -37,7 +45,7 @@ def ledger(tags):
         running_seconds+=d["seconds"]
         d["cumulative_s"]=running_seconds
     csvout(ROOT/"results/fast/ledger.csv",ordered)
-    print(len(tags),"campaigns",len(ordered),"disjoint workers",round(running_seconds,2),"seconds",
+    print(len(tags),"admission batches",len(ordered),"disjoint workers",round(running_seconds,2),"seconds",
           sum(d["calls"] for d in ordered),"invocations",sum(d["checks"] for d in ordered),"output checks")
 
 

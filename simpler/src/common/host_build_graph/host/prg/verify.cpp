@@ -42,6 +42,9 @@ bool Compiler::validate(const View &view, bool audit) {
             (!group.members.width && !view.header->members.contains(group.members.base, group.count))) {
             return reject("invalid group");
         }
+        if (group.unique_owner != UINT32_MAX &&
+            (group.sync || group.count != 1 || group.blocks != 1 || group.unique_owner >= owners ||
+             view.route(id, group.unique_owner).mask != 1)) return reject("wrong singleton destination");
         const Shell &shell = view.shells[group.shell];
         if (!view.header->groups.contains(shell.first_group, shell.groups) ||
             id < shell.first_group || id >= shell.first_group + shell.groups) return reject("group outside shell");

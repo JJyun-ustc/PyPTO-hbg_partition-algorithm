@@ -107,6 +107,9 @@ def unpack(path,spec):
                 remote={r["tid"]:r["remote"] for r in group}
                 insist(all(x["publishes"]<=remote[x["tid"]] for x in parties),path,"more batches than words")
                 row["publishes"]=sum(x["publishes"] for x in parties)
+                if "single" in parties[0]:
+                    row["single_arrivals"]=sum(x["single"] for x in parties)
+                    insist(row["single_arrivals"]<=row["groups"],path,"too many direct gates")
             at+=n
             insist(sorted(x["tid"] for x in group)==list(range(n)),path,"partial worker group")
             totals={key:sum(x[key] for x in group) for key in ("direct","remote","admitted","sync_blocks","complete","groups")}

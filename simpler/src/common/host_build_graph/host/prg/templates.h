@@ -256,6 +256,27 @@ class TemplateLink {
             }
             s.faces.push_back(face);
         }
+        if (out_.program.level == Level::Ownership) {
+            // O1 promises whole-invocation ordering for conflicts. Coarsen
+            // the actual footprint of each alias class to its hull; widening
+            // cannot drop a conflict. Do not form member-pair relations.
+            size_t used = 0;
+            for (const auto &f : s.faces) {
+                const Parameter &operand = params[f.argument];
+                if (used) {
+                    auto &prior = s.faces[used - 1];
+                    const Parameter &first = params[prior.argument];
+                    if (first.allocation == operand.allocation) {
+                        prior.relative.end = operand.origin + f.relative.end - first.origin;
+                        prior.writes |= f.writes;
+                        prior.live_in |= f.live_in;
+                        continue;
+                    }
+                }
+                s.faces[used++] = f;
+            }
+            s.faces.resize(used);
+        }
         return true;
     }
 
@@ -297,6 +318,23 @@ class TemplateLink {
             } while (k < events.size() && events[k].address == address);
             if (!nwrite || active.size() < 2) continue;
             ++out_.program.fragments;
+            if (out_.program.level == Level::Ownership) {
+                // Add only shell-level edges in this mode. The previous
+                // writer dominates all older writers and earlier readers.
+                uint32_t writer = EMPTY;
+                size_t read_begin = 0;
+                for (size_t j = 0; j < active.size(); ++j) {
+                    const auto &now = slices_[active[j]];
+                    if (writer != EMPTY && !barrier(writer, now.shell)) return false;
+                    if (!now.face->writes) continue;
+                    for (size_t r = read_begin; r < j; ++r) {
+                        if (!barrier(slices_[active[r]].shell, now.shell)) return false;
+                    }
+                    writer = now.shell;
+                    read_begin = j + 1;
+                }
+                continue;
+            }
             writers.clear();
             readers.clear();
             uint32_t previous = UINT32_MAX;
@@ -368,6 +406,7 @@ class TemplateLink {
                 while (next < links_.size() && links_[next].to.shell == i && links_[next].to.index == index) ++next;
                 if (index < inst.group || index - inst.group >= schema(i).count ||
                     next - key >= UINT32_MAX - out_.groups[index].predecessors) return false;
+                out_.groups[index].direct = false;
                 out_.extras.push_back({index, static_cast<uint32_t>(next - key)});
                 key = next;
             }
@@ -422,6 +461,10 @@ public:
         for (Group g : body.groups) {
             if (!g.predecessors) s.roots.push_back(static_cast<uint32_t>(out_.groups.size()));
             g.members.base += g.members.width ? s.node : static_cast<uint32_t>(out_.members.size());
+            // Only a sole immutable arrival may bypass a gate. Removing
+            // eligibility below for any incidence is conservative for all
+            // invocations of this shared template.
+            g.direct = g.predecessors <= 1;
             out_.groups.push_back(g);
         }
         for (auto x : body.members) out_.members.push_back(s.node + x);
@@ -477,6 +520,19 @@ public:
     bool barrier(uint32_t predecessor, uint32_t shell) {
         if (predecessor >= shell) return false;
         const auto &next = schema(shell);
+        if (out_.program.level == Level::Ownership) {
+            auto &head = heads_[shell];
+            for (uint32_t i = head; i != EMPTY; i = relations_[i].previous) {
+                if (relations_[i].source == predecessor) return true;
+            }
+            relations_.push_back({predecessor, shell, head, 0, nullptr});
+            head = static_cast<uint32_t>(relations_.size() - 1);
+            for (auto g : next.roots) {
+                links_.push_back({terminal(predecessor), {shell, g}});
+                ++out_.program.strong_edges;
+            }
+            return true;
+        }
         for (auto g : next.roots) {
             require(terminal(predecessor), {shell, g});
             ++out_.program.strong_edges;
@@ -486,6 +542,7 @@ public:
 
     bool wait_for(uint32_t predecessor, uint32_t shell, uint32_t member) {
         if (predecessor >= shell || member >= schema(shell).size) return false;
+        if (out_.program.level == Level::Ownership) return barrier(predecessor, shell);
         require(terminal(predecessor), group(node(shell, member)));
         ++out_.program.strong_edges;
         return true;
@@ -499,7 +556,7 @@ public:
             }
         }
         if (!cross_frontiers()) return false;
-        minimize();
+        if (out_.program.level != Level::Ownership) minimize();
         return pack();
     }
 };
@@ -533,6 +590,7 @@ inline bool recover_templates(Compiler &expanded, const View &packed) {
                 (!family.members.width && !p.members.contains(family.members.base, family.count))) return false;
             arity[s.first_group + j] = family.predecessors;
             family.shell = sid;
+            family.unique_owner = packed.unique(g);
             const uint32_t begin = static_cast<uint32_t>(expanded.members.size());
             for (uint32_t i = 0; i < family.count; ++i) {
                 const uint32_t task = packed.member(family, i);
@@ -577,6 +635,10 @@ inline bool recover_templates(Compiler &expanded, const View &packed) {
     if (expanded.groups.size() != p.logical_groups || expanded.flat.size() != p.logical_edges) return false;
     for (uint32_t g = 0; g < p.logical_groups; ++g) {
         if (arity[g] != reverse[g].size()) return false;
+        if (expanded.groups[g].direct) {
+            const auto internal = expanded.groups[g].predecessors;
+            if (internal > 1 || internal != arity[g]) return false;
+        }
         expanded.groups[g].predecessors = arity[g];
     }
     for (uint32_t id = 0; id < p.logical_nodes; ++id) {

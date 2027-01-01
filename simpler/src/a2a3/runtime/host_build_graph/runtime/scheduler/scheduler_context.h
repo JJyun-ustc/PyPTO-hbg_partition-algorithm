@@ -515,7 +515,7 @@ private:
 
     void check_running_cores_for_completion(
         int32_t thread_idx, Handshake *hank, int32_t &completed_this_turn, int32_t &cur_thread_completed,
-        bool &made_progress
+        bool &made_progress, CoreTracker::BitStates unpublished = {}
     );
 
     bool enter_drain_mode(ChipTaskSlotState *slot_state, int32_t block_num);

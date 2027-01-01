@@ -85,6 +85,7 @@ void Executor::boot() {
     grants_.store(0, std::memory_order_relaxed);
     request_.store(0, std::memory_order_relaxed);
     go_.store(0, std::memory_order_relaxed);
+    arrived_.store(0, std::memory_order_relaxed);
     LOG_INFO("[PRG-boot] level=%u cubes=%u vectors=%u threads=%u owners=%u candidates=%u graphs=%u",
              static_cast<unsigned>(p.level), p.topology.cubes, p.topology.vectors, budget_, owners(), candidates_, p.graphs);
 }
@@ -225,7 +226,7 @@ int32_t Executor::run(Runtime &runtime, uint32_t thread) {
     }
 #endif
     const auto &w = workers_[thread];
-    LOG_INFO("[PRG-batch] tid=%u publishes=%u", thread, w.publications);
+    LOG_INFO("[PRG-batch] tid=%u publishes=%u single=%u", thread, w.publications, w.direct_debts);
     LOG_INFO("[PRG-local] tid=%u direct=%u remote=%u admitted=%u sync_blocks=%u complete=%u groups=%u",
              thread, w.direct, w.sent, w.admitted, w.synchronous, w.complete, w.issued);
     LOG_INFO("[PRG-worker] tid=%u tasks=%d prepared=%u ticks=%llu polls=%llu", thread, rc, workers_[thread].count,

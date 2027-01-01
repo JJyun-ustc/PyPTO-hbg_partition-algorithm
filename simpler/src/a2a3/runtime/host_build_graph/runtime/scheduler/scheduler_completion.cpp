@@ -262,13 +262,13 @@ void SchedulerContext::clear_running_slot(CoreExecState &core) {
 
 void SchedulerContext::check_running_cores_for_completion(
     int32_t thread_idx, Handshake *hank, int32_t &completed_this_turn, int32_t &cur_thread_completed,
-    bool &made_progress
+    bool &made_progress, CoreTracker::BitStates unpublished
 ) {
 #if SIMPLER_SCHED_PROFILING
     auto &chip_swimlane = sched_chip_swimlane_[thread_idx];
 #endif
     CoreTracker &tracker = core_trackers_[thread_idx];
-    auto running_core_states = tracker.get_all_running_cores();
+    auto running_core_states = tracker.get_all_running_cores() & ~unpublished;
     while (running_core_states.has_value()) {
         int32_t bit_pos = running_core_states.pop_first();
         int32_t core_id = tracker.get_core_id_by_offset(bit_pos);

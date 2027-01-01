@@ -81,11 +81,23 @@ bool Executor::finish(uint32_t thread, Ticket node) {
 }
 
 bool Executor::wake(uint32_t thread, Ticket id) {
-    const uint32_t previous = arrive(space_.gates[view_.group_id(id)]);
-    if (previous != 1) return previous != 0;
     const auto &g = view_.groups[id.index];
     auto &work = workers_[thread];
+    if (g.direct) {
+        ++work.direct_debts;
+    } else {
+        const uint32_t previous = arrive(space_.gates[view_.group_id(id)]);
+        if (previous != 1) return previous != 0;
+    }
     ++work.issued;
+    // Forward a ready, unconditional control point before enqueuing
+    // later siblings. One inline hop only. A longer chain is iterative.
+    if (g.direct && g.resource == Resource::Control && !g.join && !g.predicated && !work.forwarding) {
+        work.forwarding = true;
+        const bool ok = finish(thread, {id.shell, view_.member(g, 0)});
+        work.forwarding = false;
+        return ok;
+    }
     if (g.resource == Resource::Control || g.predicated) {
         const uint32_t cell = slot(owners(), id);
         space_.messages[cell].ticket = id;
@@ -100,8 +112,8 @@ bool Executor::wake(uint32_t thread, Ticket id) {
     return true;
 }
 
-// Use a work list, never recursion: a long sequence of skipped tiles, fences
-// and joins has the same stack requirement as one ordinary completion.
+// One forwarding step is allowed. Further fences, joins and skipped tiles
+// use a work list whose stack requirement is independent of chain length.
 bool Executor::software(uint32_t thread) {
     WorkerState &work = workers_[thread];
     auto &queue = work.software;
@@ -141,9 +153,7 @@ void Executor::issue(uint32_t thread, Ticket id, uint64_t word) {
         return;
     }
     const unsigned lane = static_cast<unsigned>(g.resource) - 1;
-    for (uint32_t k = 0; k < owners(); ++k) {
-        const uint64_t selected = view_.placed(id, k).mask & word;
-        if (!selected) continue;
+    auto deliver = [&](uint32_t k, uint64_t selected) {
         const uint32_t cell = slot(k, id);
         space_.messages[cell] = {id, EMPTY, 0, selected};
         if (k == thread) {
@@ -155,6 +165,15 @@ void Executor::issue(uint32_t thread, Ticket id, uint64_t word) {
             work.outgoing[k][lane].prepend(space_.messages, cell);
             work.dirty |= uint64_t{1} << (3 * k + lane);
             ++work.sent;
+        }
+    };
+    const uint32_t owner = view_.unique(id);
+    if (owner != EMPTY) {
+        deliver(owner, word);
+    } else {
+        for (uint32_t k = 0; k < owners(); ++k) {
+            const uint64_t selected = view_.placed(id, k).mask & word;
+            if (selected) deliver(k, selected);
         }
     }
 }
@@ -176,17 +195,18 @@ bool Executor::advance() {
         state_.sync.take(sync_, space_.messages);
         if (state_.sync.empty() || !cohort.begin()) return false;
         command_ = space_.messages[state_.sync.pop(space_.messages)].ticket;
+        arrived_.store(0, std::memory_order_relaxed);
         request_.store(cohort.epoch, std::memory_order_release);
         return true;
     }
     const bool reserving = cohort.phase == Phase::Reserve;
+    if (reserving && go_.load(std::memory_order_acquire) != cohort.epoch) return false;
     for (uint32_t k = 0; k < owners(); ++k) {
         const auto &ack = space_.reservations[k];
         const uint32_t epoch = __atomic_load_n(reserving ? &ack.ready : &ack.sent, __ATOMIC_ACQUIRE);
         if (epoch != cohort.epoch) return false;
     }
     if (!cohort.advance(cohort.epoch)) return false;
-    if (reserving) go_.store(cohort.epoch, std::memory_order_release);
     return true;
 }
 

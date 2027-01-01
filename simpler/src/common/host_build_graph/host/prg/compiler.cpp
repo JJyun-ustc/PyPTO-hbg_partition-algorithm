@@ -191,6 +191,7 @@ bool Compiler::lower(bool fragment) {
                             owner = home[row[0]];
                         }
                         home[ids[i]] = owner;
+                        if (family.size == 1) groups.back().unique_owner = owner;
                         Route &route = routes[start + owner];
                         route.mask |= uint64_t{1} << i;
                         route.count = 1;

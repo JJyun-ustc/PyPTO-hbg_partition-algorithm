@@ -15,6 +15,12 @@
 
 namespace simpler::hbg::prg {
 
+// P resets this counter before its release of the next request and
+// only after observing all old sent flags. Exactly one arrival per owner.
+inline bool last_reservation(std::atomic<uint32_t> &arrivals, uint32_t owners) {
+    return arrivals.fetch_add(1, std::memory_order_acq_rel) + 1 == owners;
+}
+
 // Reservation is owner-private. Reserve exactly the lane identities in a
 // cohort's quota, preferring running-slot availability. Do not wait for
 // unrelated lanes, nor count a pending slot as available to a sync launch.

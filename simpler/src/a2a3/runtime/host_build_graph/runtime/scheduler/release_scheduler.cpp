@@ -40,6 +40,8 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
     WorkerState &worker = workers_[owner];
     Message *const messages = space_.messages;
     SchedulerContext::PublishHandle handles[CoreTracker::MAX_CORE_PER_THREAD];
+    SchedulerContext::PublishHandle staged[CoreTracker::MAX_CORE_PER_THREAD];
+    int staged_count = 0;
     uint32_t epoch = 0, selected = 0;
     bool acknowledged = false;
     LaneReservation lanes{};
@@ -68,18 +70,27 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
             acknowledged = false;
         }
         if (!acknowledged && lanes.ready(tracker)) {
+            // No COND read or MMIO dispatch is permitted on a staged lane
+            // until every owner has committed its payload. The private held
+            // mask keeps unrelated normal slots schedulable throughout.
+            uint32_t offset = route.first_block;
+            staged_count = 0;
+            while (lanes.targets.has_value()) {
+                const int32_t core = lanes.targets.pop_first();
+                staged_count += ctx_->prepare_block_for_dispatch(owner, core, work, work.active_mask.to_shape(),
+                                                                  false, offset++, staged + staged_count);
+            }
+            if (staged_count) wmb();
             __atomic_store_n(&reservation.ready, request, __ATOMIC_RELEASE);
             acknowledged = true;
+            if (last_reservation(arrived_, owners())) {
+                go_.store(request, std::memory_order_release);
+            }
         }
         if (!acknowledged || go_.load(std::memory_order_acquire) != request) return true;
-        int n = 0;
-        uint32_t offset = route.first_block;
-        while (lanes.targets.has_value()) {
-            const int32_t core = lanes.targets.pop_first();
-            n += ctx_->prepare_block_for_dispatch(owner, core, work, work.active_mask.to_shape(), false,
-                                                  offset++, handles + n);
-        }
-        publish(n);
+        const uint64_t stamp = staged_count && staged[0].dispatch_timestamp_slot ? get_sys_cnt_aicpu() : 0;
+        for (int j = 0; j < staged_count; ++j) ctx_->publish_subtask_to_core(staged[j], stamp, owner);
+        acknowledged = false;
         worker.synchronous += route.count;
         lanes.held = {};
         epoch = request;
@@ -136,7 +147,8 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
         bool progress = false;
         if (tracker.has_any_running_cores()) {
             int32_t local = 0;
-            ctx_->check_running_cores_for_completion(owner, runtime.get_workers(), local, completions, progress);
+            ctx_->check_running_cores_for_completion(owner, runtime.get_workers(), local, completions, progress,
+                                                      acknowledged ? lanes.held : Bits{});
             if (ctx_->is_completed()) break;
             if (worker.dirty) flush(owner);
         }
