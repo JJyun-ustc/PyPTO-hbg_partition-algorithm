@@ -38,6 +38,20 @@ def ledger(tags):
                                 start_ns=int(worker["start_ns"]),end_ns=int(worker["end_ns"]),
                                 calls=int(worker["invocations"]),checks=int(worker["checks"]),oracle_calls=1,
                                 seconds=float(worker["seconds"]),receipt=sha(ROOT/"raw/diagnostic"/worker["source"]/"span.json")))
+    extra=ROOT/"raw/final_transport/elapsed.json"
+    if extra.is_file():
+        d=json.loads(extra.read_text())
+        assert d["rc"]==0 and d["end_ns"]>d["start_ns"]
+        path=ROOT/"results/final_transport"
+        serial=csvin(path/"transfers.csv")
+        delayed=[r for r in csvin(path/"delayed.csv") if r["event"]=="delayed"]
+        count=len(serial)+len(delayed)
+        assert len(serial)==144 and len(delayed)==2
+        for k in ["U.runtime.sha256","attention_graph.sha256"]:
+            assert sha(extra.parent/"final"/k)==sha(ROOT/"raw/fast/r2verify/001"/k)
+        running.append(dict(tag="transport",worker="final",phase="allocation",version="U",
+                            revision="60339ea",start_ns=d["start_ns"],end_ns=d["end_ns"],
+                            calls=count,checks=count,oracle_calls=count,seconds=d["seconds"],receipt=sha(extra)))
     ordered=sorted(running,key=lambda x:x["start_ns"])
     running_seconds=0
     for i,d in enumerate(ordered):

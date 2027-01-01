@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 795" width="1440" height="795" role="img" aria-labelledby="title desc">
+<title id="title">Short admission screen  /  r2gate</title>
+<desc id="desc">Median steady milliseconds in each registration. Percent signs compare U-O3 to U-O0 at the same budget.</desc>
+<rect x="0" y="0" width="1440" height="795" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="44" y="54" font-family="Helvetica,Arial,sans-serif" font-size="33" font-weight="700" fill="#102f44" text-anchor="start">Latency by workload and budget</text>
+<text x="44" y="89" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">910B2   /   r2gate   /   synchronous wall   /   25 steady calls per cell   /   milliseconds</text>
+<rect x="1115" y="35" width="125" height="37" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1177.5" y="59.28" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">Faster</text>
+<rect x="1254" y="35" width="138" height="37" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1323" y="59.28" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#b74721" text-anchor="middle">Slower</text>
+<text x="293" y="139" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">4 threads</text>
+<path d="M292 152 L827 152" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="346" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O0</text>
+<text x="453" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O1</text>
+<text x="560" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O2</text>
+<text x="667" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O3</text>
+<text x="774" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O3 time Δ</text>
+<text x="859" y="139" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">6 threads</text>
+<path d="M858 152 L1393 152" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="912" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O0</text>
+<text x="1019" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O1</text>
+<text x="1126" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O2</text>
+<text x="1233" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O3</text>
+<text x="1340" y="180" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#476071" text-anchor="middle">O3 time Δ</text>
+<path d="M44 197 L1392 197" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="233" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W1 Qwen m</text>
+<rect x="295" y="205" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">39.415</text>
+<rect x="402" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.819</text>
+<rect x="509" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.589</text>
+<rect x="616" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.453</text>
+<text x="774" y="234" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-7.5%</text>
+<rect x="861" y="205" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">39.277</text>
+<rect x="968" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.706</text>
+<rect x="1075" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.496</text>
+<rect x="1182" y="205" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="234" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">36.474</text>
+<text x="1340" y="234" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-7.1%</text>
+<path d="M44 259 L1392 259" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="295" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W2A Stack all</text>
+<rect x="295" y="267" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">18.514</text>
+<rect x="402" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.917</text>
+<rect x="509" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.843</text>
+<rect x="616" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.874</text>
+<text x="774" y="296" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-3.5%</text>
+<rect x="861" y="267" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">19.689</text>
+<rect x="968" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.900</text>
+<rect x="1075" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.864</text>
+<rect x="1182" y="267" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="296" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">17.848</text>
+<text x="1340" y="296" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-9.4%</text>
+<path d="M44 321 L1392 321" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="357" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W2B Local native</text>
+<rect x="295" y="329" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">3.303</text>
+<rect x="402" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.851</text>
+<rect x="509" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.843</text>
+<rect x="616" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.825</text>
+<text x="774" y="358" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-14.5%</text>
+<rect x="861" y="329" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">3.339</text>
+<rect x="968" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.877</text>
+<rect x="1075" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.811</text>
+<rect x="1182" y="329" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="358" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.836</text>
+<text x="1340" y="358" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-15.1%</text>
+<path d="M44 383 L1392 383" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="419" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W2B Local 32</text>
+<rect x="295" y="391" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">3.569</text>
+<rect x="402" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.038</text>
+<rect x="509" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.148</text>
+<rect x="616" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.063</text>
+<text x="774" y="420" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-14.2%</text>
+<rect x="861" y="391" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">3.672</text>
+<rect x="968" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.211</text>
+<rect x="1075" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.067</text>
+<rect x="1182" y="391" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="420" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">3.195</text>
+<text x="1340" y="420" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-13.0%</text>
+<path d="M44 445 L1392 445" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="481" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W3 PA wide</text>
+<rect x="295" y="453" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">1.580</text>
+<rect x="402" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.399</text>
+<rect x="509" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.403</text>
+<rect x="616" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.440</text>
+<text x="774" y="482" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-8.8%</text>
+<rect x="861" y="453" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">1.575</text>
+<rect x="968" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.425</text>
+<rect x="1075" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.445</text>
+<rect x="1182" y="453" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="482" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.481</text>
+<text x="1340" y="482" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-6.0%</text>
+<path d="M44 507 L1392 507" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="543" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W3 PA ragged</text>
+<rect x="295" y="515" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">1.440</text>
+<rect x="402" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="453" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.197</text>
+<rect x="509" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.157</text>
+<rect x="616" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.162</text>
+<text x="774" y="544" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-19.3%</text>
+<rect x="861" y="515" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">1.405</text>
+<rect x="968" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.142</text>
+<rect x="1075" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.211</text>
+<rect x="1182" y="515" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="544" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">1.162</text>
+<text x="1340" y="544" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-17.3%</text>
+<path d="M44 569 L1392 569" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="605" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W4 BGEMM loop 1</text>
+<rect x="295" y="577" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">2.611</text>
+<rect x="402" y="577" width="101" height="45" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="453" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">12.175</text>
+<rect x="509" y="577" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.477</text>
+<rect x="616" y="577" width="101" height="45" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="667" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">12.266</text>
+<text x="774" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="middle">+369.8%</text>
+<rect x="861" y="577" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">11.568</text>
+<rect x="968" y="577" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.419</text>
+<rect x="1075" y="577" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.321</text>
+<rect x="1182" y="577" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1233" y="606" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.166</text>
+<text x="1340" y="606" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-81.3%</text>
+<path d="M44 631 L1392 631" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="667" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="start">W4 BGEMM loop 4</text>
+<rect x="295" y="639" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="346" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">8.046</text>
+<rect x="402" y="639" width="101" height="45" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="453" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">8.097</text>
+<rect x="509" y="639" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="560" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">5.671</text>
+<rect x="616" y="639" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="667" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.660</text>
+<text x="774" y="668" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#00776e" text-anchor="middle">-66.9%</text>
+<rect x="861" y="639" width="101" height="45" rx="6" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="912" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#102f44" text-anchor="middle">7.986</text>
+<rect x="968" y="639" width="101" height="45" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1019" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">8.499</text>
+<rect x="1075" y="639" width="101" height="45" rx="6" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1126" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#00776e" text-anchor="middle">2.920</text>
+<rect x="1182" y="639" width="101" height="45" rx="6" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1233" y="668" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="700" fill="#b74721" text-anchor="middle">10.827</text>
+<text x="1340" y="668" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="middle">+35.6%</text>
+<path d="M44 699 L1392 699" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="44" y="734" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Each cell is compared with O0 in its own row and budget. Negative time changes are improvements.</text>
+<text x="44" y="765" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">This screen is not a replicated study. A faster cell may still miss an absolute target or a 6-thread constraint.</text>
+</svg>

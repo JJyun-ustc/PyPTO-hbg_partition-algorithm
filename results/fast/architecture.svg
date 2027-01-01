@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1448 1010" width="1448" height="1010" role="img" aria-labelledby="title desc">
+<title id="title">HBG-Unified   /   execution of a release graph</title>
+<desc id="desc">Assembly and dynamic scheduling on the observed accelerator. One owner per physical cluster.</desc>
+<rect x="0" y="0" width="1448" height="1010" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="52" y="63" font-family="Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#102f44" text-anchor="start">From a retained definition to a physical lane</text>
+<text x="52" y="100" font-family="Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#476071" text-anchor="start">jin_ver    /    final qualification    /    24 AIC  +  48 AIV    /    6 AICPU participants</text>
+<path d="M52 125 L1396 125" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="161" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#235b94" text-anchor="start">HOST     •     ONE EXECUTABLE, FOUR OPTIMIZATION LEVELS</text>
+<rect x="52" y="184" width="306" height="142" rx="10" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="72" y="218" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#235b94" text-anchor="start">Identity</text>
+<text x="72" y="251" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Code generation + Config</text>
+<text x="72" y="276" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Checked alias partition</text>
+<text x="72" y="301" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Current addresses and waits</text>
+<path d="M362 256 L387.7 256" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M394 256 L385 251.14 L385 260.86 Z" fill="#235b94" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="398" y="184" width="306" height="142" rx="10" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="418" y="218" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#235b94" text-anchor="start">Template</text>
+<text x="418" y="251" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Byte ranges and local CSR</text>
+<text x="418" y="276" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Release sets at O2 and O3</text>
+<text x="418" y="301" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Capacity from stream limits</text>
+<path d="M708 256 L733.7 256" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M740 256 L731 251.14 L731 260.86 Z" fill="#235b94" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="744" y="184" width="306" height="142" rx="10" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="764" y="218" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#235b94" text-anchor="start">Instance links</text>
+<text x="764" y="251" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Last touch and first conflict</text>
+<text x="764" y="276" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Preserve required joins</text>
+<text x="764" y="301" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Check guarded versions</text>
+<path d="M1054 256 L1079.7 256" fill="none" stroke="#235b94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1086 256 L1077 251.14 L1077 260.86 Z" fill="#235b94" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1090" y="184" width="306" height="142" rx="10" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1110" y="218" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#235b94" text-anchor="start">One publication</text>
+<text x="1110" y="251" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Immutable frames + offsets</text>
+<text x="1110" y="276" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Per-invocation gate storage</text>
+<text x="1110" y="301" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Private completion counters</text>
+<text x="52" y="364" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#476071" text-anchor="start">Qwen m    /    11,127 logical nodes    /    285 stored records    /    40 graph invocations    /    1418 inter-shell references</text>
+<path d="M52 393 L1396 393" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="429" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="700" fill="#00776e" text-anchor="start">AICPU     •     PUBLISH ONLY WHEN THE INPUTS AND THE BODY ARE READY</text>
+<rect x="52" y="450" width="396" height="144" rx="10" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="72" y="484" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#00776e" text-anchor="start">P   /   coordination</text>
+<text x="72" y="517" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Visibility, events and retirement</text>
+<text x="72" y="542" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Cohort epochs and window progress</text>
+<text x="72" y="567" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">No ordinary per-task mailbox</text>
+<rect x="524" y="450" width="398" height="144" rx="10" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="544" y="484" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">Readiness</text>
+<text x="544" y="517" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">One arrival  →  direct notification</text>
+<text x="544" y="542" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Many arrivals  →  final writer</text>
+<text x="544" y="567" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">False predicate  →  no launch</text>
+<rect x="999" y="450" width="397" height="144" rx="10" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1019" y="484" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#00776e" text-anchor="start">M   /   permitted materialization</text>
+<text x="1019" y="517" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Claim once and publish visibility</text>
+<text x="1019" y="542" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">Qwen m   0 / 40 by M</text>
+<text x="1019" y="567" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">BGEMM loop 1   333 / 500 by M</text>
+<path d="M451 521 L513 521" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M520 521 L510 515.6 L510 526.4 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M994 521 L933 521" fill="none" stroke="#00776e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M926 521 L936 526.4 L936 515.6 Z" fill="#00776e" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M723 596 L723 629" fill="none" stroke="#102f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266 629 L1182 629" fill="none" stroke="#102f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266 629 L266 653" fill="none" stroke="#102f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M266 660 L271.4 650 L260.6 650 Z" fill="#102f44" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="52" y="664" width="428" height="180" rx="9" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="71" y="696" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">Owner 0    /    CPU 4</text>
+<text x="71" y="723" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Local L0 + remote ready batches</text>
+<rect x="71" y="742" width="124.667" height="38" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="133.333" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">Cube</text>
+<rect x="203.667" y="742" width="124.667" height="38" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="266" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">Vector</text>
+<rect x="336.333" y="742" width="124.667" height="38" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="398.667" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#b74721" text-anchor="middle">MIX</text>
+<text x="71" y="819" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#102f44" text-anchor="start">8 exclusive clusters    /    24 physical lanes</text>
+<path d="M724 629 L724 653" fill="none" stroke="#102f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M724 660 L729.4 650 L718.6 650 Z" fill="#102f44" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="510" y="664" width="428" height="180" rx="9" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="529" y="696" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">Owner 1    /    CPU 5</text>
+<text x="529" y="723" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Local L0 + remote ready batches</text>
+<rect x="529" y="742" width="124.667" height="38" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="591.333" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">Cube</text>
+<rect x="661.667" y="742" width="124.667" height="38" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="724" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">Vector</text>
+<rect x="794.333" y="742" width="124.667" height="38" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="856.667" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#b74721" text-anchor="middle">MIX</text>
+<text x="529" y="819" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#102f44" text-anchor="start">8 exclusive clusters    /    24 physical lanes</text>
+<path d="M1182 629 L1182 653" fill="none" stroke="#102f44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1182 660 L1187.4 650 L1176.6 650 Z" fill="#102f44" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="968" y="664" width="428" height="180" rx="9" fill="#f2f6f8" stroke="none" stroke-width="1"/>
+<text x="987" y="696" font-family="Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#102f44" text-anchor="start">Owner 2    /    CPU 6</text>
+<text x="987" y="723" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Local L0 + remote ready batches</text>
+<rect x="987" y="742" width="124.667" height="38" rx="7" fill="#e3effb" stroke="none" stroke-width="1"/>
+<text x="1049.333" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#235b94" text-anchor="middle">Cube</text>
+<rect x="1119.667" y="742" width="124.667" height="38" rx="7" fill="#dbf1eb" stroke="none" stroke-width="1"/>
+<text x="1182" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#00776e" text-anchor="middle">Vector</text>
+<rect x="1252.333" y="742" width="124.667" height="38" rx="7" fill="#fce9db" stroke="none" stroke-width="1"/>
+<text x="1314.667" y="766.78" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="700" fill="#b74721" text-anchor="middle">MIX</text>
+<text x="987" y="819" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#102f44" text-anchor="start">8 exclusive clusters    /    24 physical lanes</text>
+<text x="52" y="890" font-family="Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#00776e" text-anchor="start">AICore FIN  →  local credits  →  final owner  →  direct or cross-owner release</text>
+<path d="M52 914 L1396 914" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="948" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#102f44" text-anchor="start">A synchronous cohort reserves exactly its lane quota. The last owner authorizes launch after every payload is staged.</text>
+<text x="52" y="978" font-family="Helvetica,Arial,sans-serif" font-size="16" font-weight="400" fill="#476071" text-anchor="start">Here the CPU IDs and M counts describe specific validation calls. They are not fixed policy parameters.</text>
+</svg>

@@ -204,7 +204,7 @@ index b191fd83629ee128ec7bbc5bdf4a54e26fa4cc8c..e8a79d70b8b562f3a835eb5302b3ea87
                  LOG_ERROR("Thread %d: Scheduler failed with rc=%d", thread_idx, completed);
                  run_rc = completed;
 diff --git a/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp b/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp
-index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d4069933d 100644
+index 9504cec72b05c205bdedb26253d1c298826bc97b..78bc3772294125767c92c4c9c229036fb7409fac 100644
 --- a/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp
 +++ b/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp
 @@ -66,6 +66,7 @@
@@ -215,7 +215,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
  #include "host_build_graph/host/host_phase_trace.h"
  #include "host_build_graph/host/orchestrator.h"
  #include "host_build_graph/host/orch_ops.h"
-@@ -504,7 +505,20 @@ typedef void (*OrchestrationFinishFunc)();
+@@ -504,7 +505,21 @@ typedef void (*OrchestrationFinishFunc)();
  // the .so-private context pointer its inline rt_submit_* read) and stores its
  // pointer in CallableArtifacts::host_orch_func_ptr. Owned for the callable's
  // lifetime alongside host_dlopen_handle.
@@ -233,10 +233,11 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
 +
  struct HostOrchEntryPoints {
 +    uint64_t generation{};
++    void (*versioned)(bool){};
      OrchestrationEntryFunc entry{nullptr};
      OrchestrationBindFunc bind{nullptr};
      // Lets the .so release what it holds for a bind, once that bind's entry has returned.
-@@ -540,7 +554,7 @@ bool bind_graph_definitions(
+@@ -540,7 +555,7 @@ bool bind_graph_definitions(
  ) {
      *uploads = DefinitionUploads{};
      const size_t count = graph_host_upload_count(graph_state);
@@ -245,7 +246,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      const auto align_up = [](size_t value) {
          return (value + GRAPH_DEFINITION_OBJECT_ALIGN - 1) & ~(GRAPH_DEFINITION_OBJECT_ALIGN - 1);
      };
-@@ -551,7 +565,7 @@ bool bind_graph_definitions(
+@@ -551,7 +566,7 @@ bool bind_graph_definitions(
          ReadyQueuePopulations ready_queue_populations;
          bool populations_ready{false};
      };
@@ -254,7 +255,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      // Objects the recorders built already occupy the arena's used prefix at the
      // offsets they claimed, so the block starts out that long and the rest are
      // appended past them.
-@@ -721,7 +735,31 @@ struct GraphHostStateBinding {
+@@ -721,7 +736,31 @@ struct GraphHostStateBinding {
      OrchestratorState &orchestrator;
  };
  
@@ -287,7 +288,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
  
  int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &plan) {
      const auto &layout = plan.layout;
-@@ -732,7 +770,9 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
+@@ -732,7 +771,9 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
      const uint64_t image_bytes = plan.image_bytes;
      const int32_t total_tasks = plan.total_tasks;
      const auto &bind_usage = plan.bind_usage;
@@ -298,7 +299,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      const BindPhaseMark static_arena_phase = bind_phase_begin();
      runtime->dev.sm_image_bytes = image_bytes;
      if (const int rc = api->setup_static_arena(heap_bytes, /*gm_sm_size=*/0, device_arena_bytes); rc != 0) {
-@@ -752,6 +792,11 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
+@@ -752,6 +793,11 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
      }
      char *arena_dev = static_cast<char *>(device_arena);
      void *device_sm = arena_dev + layout.off_copied_end;
@@ -310,7 +311,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      runtime->set_gm_sm_ptr(device_sm);
      {
          char attrs[kBindAttrsCapacity];
-@@ -794,7 +839,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
+@@ -794,7 +840,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
      // CHIP_ALIGN_SIZE-aligned and ChipTaskSlotState is alignas(64), which a byte
      // vector's data() is not.
      const uint64_t copied_bytes = layout.off_copied_end - layout.off_copied_begin;
@@ -319,7 +320,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      // Assembled in staging the runner retains rather than in a buffer that dies
      // with this frame: publication is a separate step, so the bytes have to still
      // be here when it reads them. Over-allocated by the alignment the layout
-@@ -818,6 +863,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
+@@ -818,6 +864,7 @@ int32_t commit_host_plan(Runtime *runtime, const HostApi *api, HostPreparePlan &
          static_cast<const char *>(host_sm), task_capacity, bind_usage, heap_rebase, upload_base + copied_bytes
      );
      always_assert(compacted == image_bytes);
@@ -327,7 +328,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
  
      // Prepared, not published: `publish_run_image_impl` stages this write for
      // the launch-owned upload and records its host staging cost. The pool counters travel
-@@ -912,11 +958,25 @@ int32_t run_host_orchestration(
+@@ -912,11 +959,26 @@ int32_t run_host_orchestration(
          }
      }
  
@@ -344,26 +345,28 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
          return PTO_RUNTIME_ERR_INTERNAL;
      }
 +    const auto level = optimization_level();
++    const auto *module = reinterpret_cast<const HostOrchEntryPoints *>(host_orch_func_ptr);
 +    prg::Archive *archive = nullptr;
 +    if (level != prg::Level::Native) {
 +        if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
 +        archive = static_cast<prg::Archive *>(storage.release_archive.get());
-+        archive->capture.reset(GRAPH_MAX_DEFINITIONS);
++        archive->capture.reset(GRAPH_MAX_DEFINITIONS, module->versioned ? module->generation : 0);
 +        graph_state->capture = &archive->capture;
 +    }
      GraphHostStateBinding graph_binding(orchestrator, graph_state.get());
  
      // Install the ops table (host s_runtime_ops) and latch this run's cluster
-@@ -945,6 +1005,8 @@ int32_t run_host_orchestration(
+@@ -945,6 +1007,9 @@ int32_t run_host_orchestration(
      // orchestration/common.cpp, but nothing outside the .so includes
      // orchestration_api.h, so nothing reads that one — rt_scope_* and
      // rt_orchestration_done take the context as an argument.
 +    static std::mutex orchestration_registry;
 +    std::lock_guard<std::mutex> registration_lease(orchestration_registry);
++    if (entry_points->versioned) entry_points->versioned(level != prg::Level::Native);
      entry_points->bind(&orch_ctx);
  
      // What the .so holds for this bind is released when this function leaves, by whichever
-@@ -1033,6 +1095,28 @@ int32_t run_host_orchestration(
+@@ -1033,8 +1098,45 @@ int32_t run_host_orchestration(
  
      // Bind Graph tasks to retained Definition addresses. The slot holds the
      // prepared source until synchronous publication consumes it.
@@ -382,17 +385,35 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
 +        }
 +        plan.release = reinterpret_cast<const prg::Program *>(archive->image.data());
 +        const auto &p = *plan.release;
++        LOG_TIMING("[PRG-schema] handles=%u templates=%u stored_nodes=%u stored_groups=%u ports=%u internal=%u live_in=%u",
++                   static_cast<unsigned>(archive->capture.generation != 0), p.templates, p.nodes.length,
++                   p.groups.length, p.ports.length, p.repeated_internal, p.internal_live_in);
 +        LOG_TIMING("[PRG-link] level=%u hit=%d audited=%d defs=%zu graphs=%u nodes=%u groups=%u formulas=%u "
 +                 "edges=%u cross=%u strong=%u repairs=%u fragments=%u owners=%u image=%u work=%u scratch=%zu diff=%s/%zu",
 +                 static_cast<unsigned>(level), archive->hit, archive->audited, graph_state->definitions.size(),
-+                 p.graphs, p.nodes.length, p.groups.length, p.formulas, p.fanout.length, p.cross_edges,
++                 p.graphs, p.logical_nodes, p.logical_groups, p.formulas, p.logical_edges, p.cross_edges,
 +                 p.strong_edges, p.repaired, p.fragments, p.owners, p.bytes, p.workspace, archive->scratch.capacity(),
 +                 archive->signature.change(), archive->signature.difference());
 +    }
      DefinitionUploads definition_uploads{};
-     if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
+-    if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
++    if (plan.release) {
++        // PRG readers resolve checked offsets inside the immutable run image.
++        // Disable only the separate launch-envelope transport for this run.
++        runtime->publish_graph_section(GraphSectionSource::None, 0, 0);
++        ready_queue_populations.add(archive->queues);
++        // Keep recording capacity across shape switches. The archive already
++        // owns all sealed bytes, so a growth here cannot invalidate a reader.
++        if (!archive->hit) {
++            void *retained = nullptr;
++            if (api->acquire_graph_staging(plan.release->definitions.length, GRAPH_DEFINITION_OBJECT_ALIGN,
++                                           &retained) != 0 || !retained) return PTO_RUNTIME_ERR_INTERNAL;
++        }
++    } else if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
          return PTO_RUNTIME_ERR_INTERNAL;
-@@ -1272,7 +1356,9 @@ extern "C" int register_callable_impl(const ChipCallable *callable, const HostAp
+     }
+ 
+@@ -1272,12 +1374,15 @@ extern "C" int register_callable_impl(const ChipCallable *callable, const HostAp
              dlclose(handle);
              return PTO_RUNTIME_ERR_INTERNAL;
          }
@@ -402,7 +423,13 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
          eps->entry = reinterpret_cast<OrchestrationEntryFunc>(entry);
          eps->bind = reinterpret_cast<OrchestrationBindFunc>(bind_sym);
          // Optional, and looked up without failing the registration: a .so built before this
-@@ -1379,7 +1465,8 @@ extern "C" int bind_callable_to_runtime_impl(
+         // entry point existed holds nothing per bind. dlerror() is drained here so the next
+         // caller does not read this miss as its own failure.
++        eps->versioned = reinterpret_cast<void (*)(bool)>(dlsym(handle, "framework_graph_versions_v1"));
+         eps->finish = reinterpret_cast<OrchestrationFinishFunc>(dlsym(handle, "framework_finish_orch"));
+         (void)dlerror();
+         out->host_dlopen_handle = handle;
+@@ -1379,7 +1484,8 @@ extern "C" int bind_callable_to_runtime_impl(
  
      // Explicit HOST/NONE views are validated before any tensor copy and remain
      // bound until all host recording threads have finished.
@@ -412,7 +439,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      for (int i = 0; i < tensor_count; ++i) {
          const ChipTensor &t = orch_args->tensor(i);
          if (t.address_space == AddressSpace::HOST && t.transfer == TensorTransfer::NONE &&
-@@ -1391,7 +1478,7 @@ extern "C" int bind_callable_to_runtime_impl(
+@@ -1391,7 +1497,7 @@ extern "C" int bind_callable_to_runtime_impl(
  
      // Caller device writes remain recorded for the lane's dependency and
      // lifetime checks; they do not grant a host view of the allocation.
@@ -421,7 +448,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
  
      // A lease recorded by an earlier bind names an offset this bind is about to
      // re-slice, so carrying one over would copy this run's bytes back to that
-@@ -1528,13 +1615,12 @@ extern "C" int bind_callable_to_runtime_impl(
+@@ -1528,13 +1634,12 @@ extern "C" int bind_callable_to_runtime_impl(
      uint64_t sm_size = SharedMemoryHandle::calculate_size(task_capacity);
  
      const BindPhaseMark arena_build_phase = bind_phase_begin();
@@ -436,7 +463,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      if (host_arena.commit(DeviceArena::kDefaultBaseAlign) == nullptr) {
          LOG_ERROR("Failed to commit host arena for prebuilt runtime image");
          return PTO_RUNTIME_ERR_INTERNAL;
-@@ -1651,7 +1737,15 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
+@@ -1651,7 +1756,15 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
      // The slot snapshots prerequisites and image before this local record dies.
      // Onboard launch publishes the same pinned sources in this order before the
      // descriptor and entry fork. Synchronous backends use the HostApi fallback.
@@ -453,7 +480,7 @@ index 9504cec72b05c205bdedb26253d1c298826bc97b..b445e46568460f68188dda2ddbb2e42d
      metadata.reserve(publication.prerequisites.size() + 1);
      for (const auto &region : publication.prerequisites)
          metadata.push_back({region.device_target, region.source, region.bytes});
-@@ -1680,13 +1774,18 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
+@@ -1680,13 +1793,18 @@ extern "C" int publish_run_image_impl(Runtime *runtime, const HostApi *api) {
          );
          record_bind_phase(HostPhaseKind::BindImageStage, staging_phase, attrs, publication.bytes);
      }
@@ -502,12 +529,91 @@ index 96499950bf8e49a61b8172a0d2d47ec1a08aef4b..cc58ca840d82b2eb592df12471de5e3e
 +        , const Terminal *terminal = nullptr
      );
  };
+diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/lane_reservation.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/lane_reservation.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2af5c1c400aec1a21ec5d03fe5f2d8cd94f9f7c
+--- /dev/null
++++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/lane_reservation.h
+@@ -0,0 +1,73 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include "scheduler_types.h"
++
++namespace simpler::hbg::prg {
++
++// P resets this counter before its release of the next request and
++// only after observing all old sent flags. Exactly one arrival per owner.
++inline bool last_reservation(std::atomic<uint32_t> &arrivals, uint32_t owners) {
++    return arrivals.fetch_add(1, std::memory_order_acq_rel) + 1 == owners;
++}
++
++// Reservation is owner-private. Reserve exactly the lane identities in a
++// cohort's quota, preferring running-slot availability. Do not wait for
++// unrelated lanes, nor count a pending slot as available to a sync launch.
++struct LaneReservation {
++    using Bits = CoreTracker::BitStates;
++    Bits held{};
++    Bits targets{};
++
++    bool select(const CoreTracker &tracker, LaneMask lanes, uint32_t need) {
++        const auto shape = lanes.to_shape();
++        if (shape == ResourceShape::DUMMY) return false;
++        const auto clusters = tracker.get_cluster_offset_states();
++        const bool mix = shape == ResourceShape::MIX;
++        const Bits all = shape == ResourceShape::AIV ? (clusters << 1) | (clusters << 2) : clusters;
++        const Bits free = mix ? tracker.get_mix_running_cluster_offset_states(lanes) :
++                                tracker.get_idle_core_offset_states(shape);
++        held = {};
++        targets = {};
++        for (Bits set : {free, all & ~free}) {
++            while (need && set.has_value()) {
++                const int32_t offset = set.pop_first();
++                targets |= Bits::bit(offset);
++                held |= mix ? tracker.mix_used_cores(offset, lanes) : Bits::bit(offset);
++                --need;
++            }
++        }
++        return need == 0;
++    }
++
++    bool ready(const CoreTracker &tracker) const {
++        return !(tracker.get_all_running_cores() & held).has_value();
++    }
++    Bits available(const CoreTracker &tracker, ResourceShape shape, bool pending) const {
++        return (pending ? tracker.get_pending_core_offset_states(shape) :
++                          tracker.get_idle_core_offset_states(shape)) & ~held;
++    }
++    Bits available_mix(const CoreTracker &tracker, LaneMask lanes) const {
++        Bits free = tracker.get_mix_running_cluster_offset_states(lanes);
++        if (held.has_value()) {
++            Bits scan = free;
++            while (scan.has_value()) {
++                const int32_t k = scan.pop_first();
++                if ((held & tracker.mix_used_cores(k, lanes)).has_value()) free.clear_bit(k);
++            }
++        }
++        return free;
++    }
++};
++
++}  // namespace simpler::hbg::prg
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d6a5da84c
+index 0000000000000000000000000000000000000000..b5d5852d60ee17d82f204412765e8442e4abf01b
 --- /dev/null
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp
-@@ -0,0 +1,170 @@
+@@ -0,0 +1,237 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -535,6 +641,11 @@ index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d
 +#include "host_build_graph/runtime_status.h"
 +#include "runtime.h"
 +#include "spin_hint.h"
++#if SIMPLER_DFX
++#include "aicpu/chip_swimlane_collector_aicpu.h"
++#include "aicpu/pmu_collector_aicpu.h"
++#include "aicpu/args_dump_aicpu.h"
++#endif
 +
 +namespace simpler::hbg::prg {
 +
@@ -558,62 +669,96 @@ index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d
 +        actual.owners(CoreTracker::MAX_CORE_PER_THREAD) != program->owners) return false;
 +    budget_ = actual.threads;
 +    candidates_ = program->level == Level::Adaptive ? budget_ - 1 - owners() : 0;
-+    window_ = budget_;
++    stride_ = program->logical_groups;
++    // Expose at least one aggregate wave per hardware lane when most
++    // invocations are short. Retain a second tier for pending slots.
++    const uint64_t lanes = uint64_t(actual.cubes) + actual.vectors;
++    const uint32_t bodies = program->logical_nodes - program->shells.length;
++    if (!bodies) return false;
++    width_ = static_cast<uint32_t>(std::min<uint64_t>(
++        program->graphs, (lanes * program->graphs + bodies - 1) / bodies));
++    // A serial chain with several steps can expose only one ready block.
++    // Independent root invocations must be able to fill a complete wave,
++    // irrespective of the number of sequential operations in each chain.
++    width_ = std::max(width_, std::min(program->independent, std::max(actual.cubes, actual.vectors)));
++    window_ = static_cast<uint32_t>(std::min<uint64_t>(program->shells.length,
++        std::max<uint64_t>(budget_, uint64_t(width_) * 2 + owners())));
 +    char *storage = reinterpret_cast<char *>(runtime.dev.release_address) + program->bytes;
-+    return space_.layout(*program, storage, program->workspace) && space_.size == program->workspace;
++    return reader().valid() && space_.layout(*program, storage, program->workspace) && space_.size == program->workspace;
 +}
 +
 +void Executor::boot() {
 +    state_ = {};
 +    const Program &p = *view_.header;
-+    const uint64_t capacity = uint64_t(p.nodes.length) + 1;
-+    for (uint32_t owner = 0; owner < owners(); ++owner) {
-+        new (&space_.tails[owner]) Channel{};
-+        new (&space_.reservations[owner]) Reservation{};
-+        auto **ring = reinterpret_cast<ChipTaskSlotState **>(space_.completions + owner * capacity);
-+        ctx_->sp_queues_[owner].attach(ring, capacity);
++    sync_ = {};
++    guarded_ = {};
++    for (uint32_t i = 0; i < owners(); ++i) {
++        new (&space_.reservations[i]) Reservation{};
++        for (auto &q : inbox_[i]) q = {};
 +    }
 +    claim_.store(0, std::memory_order_relaxed);
 +    limit_.store(std::min(window_, p.shells.length), std::memory_order_relaxed);
 +    grants_.store(0, std::memory_order_relaxed);
 +    request_.store(0, std::memory_order_relaxed);
 +    go_.store(0, std::memory_order_relaxed);
++    arrived_.store(0, std::memory_order_relaxed);
 +    LOG_INFO("[PRG-boot] level=%u cubes=%u vectors=%u threads=%u owners=%u candidates=%u graphs=%u",
 +             static_cast<unsigned>(p.level), p.topology.cubes, p.topology.vectors, budget_, owners(), candidates_, p.graphs);
 +}
 +
 +void Executor::initialize(uint32_t thread) {
-+    stats_[thread] = {};
++    workers_[thread] = {};
++    if (thread < owners()) {
++        std::fill_n(space_.retired_lanes + size_t(thread) * view_.header->logical_nodes,
++                    view_.header->logical_nodes, uint16_t{0});
++    }
 +    const uint32_t length = view_.header->shells.length;
 +    const uint32_t begin = uint64_t(length) * thread / budget_;
 +    const uint32_t end = uint64_t(length) * (thread + 1) / budget_;
 +    for (uint32_t i = begin; i < end; ++i) {
 +        const Shell &shell = view_.shells[i];
 +        new (&space_.images[i]) Materialized{0, !shell.graph};
-+        uint32_t list = UINT32_MAX;
-+        for (uint32_t g = shell.first_group + shell.groups; g-- > shell.first_group;) {
-+            const uint32_t remaining = view_.groups[g].predecessors;
-+            new (&space_.gates[g]) Gate{remaining, remaining ? Gate::State::Waiting : Gate::State::Pending};
-+            if (!remaining) {
-+                space_.eager[g] = list;
-+                list = g;
++        space_.done[i] = 0;
++        uint32_t list = EMPTY;
++        const uint32_t begin_group = view_.group_start(i);
++        for (uint32_t k = shell.groups; k-- > 0;) {
++            const uint32_t degree = view_.groups[begin_group + k].predecessors;
++            // A non-root in a shared template has a local predecessor,
++            // so its last arrival necessarily happens after publication.
++            const bool wait = !view_.instances || !degree;
++            space_.gates[shell.first_group + k] = degree + wait;
++            if (wait) {
++                space_.eager[shell.first_group + k] = list;
++                list = begin_group + k;
++            }
++        }
++        if (view_.instances) {
++            const auto &instance = view_.instances[i];
++            for (uint32_t j = 0; j < instance.inputs; ++j) {
++                const auto &extra = view_.extras[instance.incoming + j];
++                space_.gates[shell.first_group + extra.group - begin_group] += extra.count;
 +            }
 +        }
 +        space_.pending[i] = list;
-+        for (uint32_t n = shell.first; n <= shell.terminal(); ++n) space_.done[n] = 0;
 +    }
++}
++
++GraphImageView Executor::reader() const {
++    const auto *program = view_.header;
++    const auto slice = program->definitions;
++    return {reinterpret_cast<const std::byte *>(program) + slice.offset, slice.length};
 +}
 +
 +ChipTaskSlotState &Executor::outer(uint32_t shell) {
 +    return ctx_->sched_->sm_header->tasks.get_slot_state_by_task_id(static_cast<int32_t>(shell));
 +}
 +
-+ChipTaskSlotState &Executor::task(uint32_t node) {
-+    const uint32_t index = view_.nodes[node].shell;
-+    const Shell &shell = view_.shells[index];
-+    auto &slot = outer(index);
-+    if (!shell.graph || shell.terminal() == node) return slot;
-+    return graph_execution_from_outer_slot(slot)->task_at(node - shell.first).slot;
++ChipTaskSlotState &Executor::task(Ticket node) {
++    const auto &shell = view_.shells[node.shell];
++    auto &slot = outer(node.shell);
++    const uint32_t offset = node.index - view_.node_start(node.shell);
++    if (!shell.graph || offset + 1 == shell.size) return slot;
++    return graph_execution_from_outer_slot(slot)->task_at(offset).slot;
 +}
 +
 +bool Executor::prepare(Runtime &runtime, const GraphImageView &image, uint32_t thread) {
@@ -636,8 +781,8 @@ index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d
 +        }
 +        auto &published = space_.images[cursor];
 +        const uint64_t elapsed = get_sys_cnt_aicpu() - start;
-+        stats_[thread].ticks += elapsed;
-+        ++stats_[thread].count;
++        workers_[thread].ticks += elapsed;
++        ++workers_[thread].count;
 +        published.ticks = elapsed;
 +        __atomic_store_n(&published.visible, 1u, __ATOMIC_RELEASE);
 +        return true;
@@ -649,12 +794,13 @@ index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d
 +    // Non-adaptive surplus participants already initialized their disjoint
 +    // metadata slice. They own no cores. Retire through the usual terminal
 +    // latch, leaving cleanup to the last participant.
-+    if (!candidates_) return 0;
-+    const auto image = graph_image_view_for_reader(runtime);
++    if (!candidates_ || view_.header->graphs <= budget_) return 0;
++    const auto image = reader();
 +    const uint32_t rank = thread - owners();
 +    uint64_t polls = 0;
 +    while (!ctx_->is_completed()) {
 +        if (rank < grants_.load(std::memory_order_acquire) && prepare(runtime, image, thread)) continue;
++        if (claim_.load(std::memory_order_relaxed) >= view_.header->shells.length) break;
 +        ++polls;
 +#if defined(__aarch64__)
 +        // A hint only. No event source is needed for error or shutdown.
@@ -663,27 +809,54 @@ index 0000000000000000000000000000000000000000..5f03e09845d220e48bfa26db7360da3d
 +        SPIN_WAIT_HINT();
 +#endif
 +    }
-+    stats_[thread].polls = polls;
-+    return stats_[thread].count;
++    workers_[thread].polls = polls;
++    return workers_[thread].count;
 +}
 +
 +int32_t Executor::run(Runtime &runtime, uint32_t thread) {
++#if SIMPLER_DFX
++    auto &tracing = ctx_->sched_chip_swimlane_[thread];
++    tracing.reset();
++    tracing.chip_swimlane_enabled = ctx_->chip_swimlane_level_ != ChipSwimlaneLevel::DISABLED;
++#endif
 +    LOG_INFO("[PRG-enter] tid=%u cpu=%d role=%s", thread, runtime.get_aicpu_allowed_cpus()[thread],
 +             thread < owners() ? "S" : thread == budget_ - 1 ? "P" : "M");
 +    const int32_t rc = thread < owners() ? schedule(runtime, thread) :
 +                       thread == budget_ - 1 ? resolve(runtime, thread) : materialize(runtime, thread);
-+    LOG_INFO("[PRG-worker] tid=%u tasks=%d prepared=%u ticks=%llu polls=%llu", thread, rc, stats_[thread].count,
-+             static_cast<unsigned long long>(stats_[thread].ticks), static_cast<unsigned long long>(stats_[thread].polls));
++#if SIMPLER_DFX
++    // Finish publication of each owned core's diagnostic buffer before
++    // returning the reader lease. This is also required at task level 1.
++    if (thread < owners()) {
++        auto &tracker = ctx_->core_trackers_[thread];
++        if (tracing.chip_swimlane_enabled) {
++            chip_swimlane_aicpu_flush(thread, tracker.core_ids(), tracker.core_num());
++            if (ctx_->chip_swimlane_level_ >= ChipSwimlaneLevel::SCHED_PHASES) {
++                chip_swimlane_aicpu_flush_sched_phase_buffer(thread);
++            }
++        }
++        if (is_dump_args_enabled()) {
++            dump_args_flush(thread);
++            dump_args_close_run(thread);
++        }
++        if (is_pmu_enabled()) pmu_aicpu_flush_buffers(thread, tracker.core_ids(), tracker.core_num());
++    }
++#endif
++    const auto &w = workers_[thread];
++    LOG_INFO("[PRG-batch] tid=%u publishes=%u single=%u", thread, w.publications, w.direct_debts);
++    LOG_INFO("[PRG-local] tid=%u direct=%u remote=%u admitted=%u sync_blocks=%u complete=%u groups=%u",
++             thread, w.direct, w.sent, w.admitted, w.synchronous, w.complete, w.issued);
++    LOG_INFO("[PRG-worker] tid=%u tasks=%d prepared=%u ticks=%llu polls=%llu", thread, rc, workers_[thread].count,
++             static_cast<unsigned long long>(workers_[thread].ticks), static_cast<unsigned long long>(workers_[thread].polls));
 +    return rc;
 +}
 +
 +}  // namespace simpler::hbg::prg
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..e73ca82944cdeb62442bcfc1225095fc5aef837e
+index 0000000000000000000000000000000000000000..84527fa0a3d9cdfed1b03b775e95ea7c33f4bbe9
 --- /dev/null
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.h
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,113 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -707,27 +880,36 @@ index 0000000000000000000000000000000000000000..e73ca82944cdeb62442bcfc1225095fc
 +
 +namespace simpler::hbg::prg {
 +
-+struct alignas(64) MaterializerStats {
++struct alignas(64) WorkerState {
++    L0ReadyBuf local[3];
++    L0ReadyBuf remote[3];
++    L0ReadyBuf software;
++    L0ReadyBuf outgoing[PLATFORM_MAX_AICPU_THREADS][3];
++    uint64_t dirty{};
++    uint32_t publications{};
++    uint32_t direct_debts{};
++    bool forwarding{};
 +    uint64_t ticks{};
 +    uint64_t polls{};
 +    uint32_t count{};
++    uint32_t complete{};
++    uint32_t issued{};
++    uint32_t skipped{};
++    uint32_t predicates{};
++    uint32_t overlapping{};
++    uint32_t direct{};
++    uint32_t sent{};
++    uint32_t admitted{};
++    uint32_t synchronous{};
 +};
 +
 +struct Resolver {
 +    Adaptive adaptive;
 +    Cohort cohort;
++    L0ReadyBuf sync;
 +    uint32_t visible{};
 +    uint32_t retired{};
-+    uint32_t queued{};
-+    uint32_t consumed{};
-+    uint32_t completed{};
-+    uint32_t hardware{};
-+    uint32_t skipped{};
-+    uint32_t predicates{};
-+    uint32_t overlapping{};
 +    uint32_t deferred{};
-+    uint32_t software_head{UINT32_MAX};
-+    uint32_t software_tail{UINT32_MAX};
 +    uint64_t blocked_ticks{};
 +    uint64_t busy_ticks{};
 +    uint64_t previous{};
@@ -742,6 +924,8 @@ index 0000000000000000000000000000000000000000..e73ca82944cdeb62442bcfc1225095fc
 +    void boot();
 +    void initialize(uint32_t thread);
 +    int32_t run(Runtime &runtime, uint32_t thread);
++    bool credit(uint32_t thread, ChipTaskSlotState &slot);
++    bool complete(uint32_t thread, ChipTaskSlotState &slot);
 +
 +private:
 +    SchedulerContext *ctx_{};
@@ -750,42 +934,48 @@ index 0000000000000000000000000000000000000000..e73ca82944cdeb62442bcfc1225095fc
 +    uint32_t budget_{};
 +    uint32_t window_{};
 +    uint32_t candidates_{};
-+
-+    // Valid invocation indices are non-negative signed 32-bit task ids.
-+    // A closed cohort sets the high bit in the same word as the claim CAS.
-+    static constexpr uint32_t PAUSED = uint32_t{1} << 31;
++    uint32_t width_{};
++    uint32_t stride_{};
 +    alignas(64) std::atomic<uint32_t> claim_{0};
 +    alignas(64) std::atomic<uint32_t> limit_{0};
-+    // Idle materializers read only the stable permit line and terminal flag.
 +    alignas(64) std::atomic<uint32_t> grants_{0};
 +    alignas(64) std::atomic<uint32_t> request_{0};
 +    std::atomic<uint32_t> go_{0};
-+    uint32_t command_{};
++    std::atomic<uint32_t> arrived_{0};
++    Ticket command_{};
++    Channel sync_;
++    Channel guarded_;
++    Channel inbox_[PLATFORM_MAX_AICPU_THREADS][3];
 +    alignas(64) Resolver state_{};
-+    MaterializerStats stats_[PLATFORM_MAX_AICPU_THREADS]{};
++    WorkerState workers_[PLATFORM_MAX_AICPU_THREADS]{};
 +
++    uint32_t coordinator() const { return budget_ - 1; }
++    uint32_t slot(uint32_t owner, Ticket g) const { return stride_ * owner + view_.group_id(g); }
++    GraphImageView reader() const;
 +    ChipTaskSlotState &outer(uint32_t shell);
-+    ChipTaskSlotState &task(uint32_t node);
++    ChipTaskSlotState &task(Ticket node);
 +    bool prepare(Runtime &runtime, const GraphImageView &image, uint32_t thread);
 +    int32_t schedule(Runtime &runtime, uint32_t thread);
 +    int32_t materialize(Runtime &runtime, uint32_t thread);
 +    int32_t resolve(Runtime &runtime, uint32_t thread);
-+    void observe(uint64_t now);
-+    void expose(uint32_t group);
-+    bool finish(uint32_t node);
-+    bool finish_hardware(ChipTaskSlotState &slot);
-+    bool release(uint32_t group);
++    bool observe(uint64_t now);
++    bool wake(uint32_t thread, Ticket group);
++    bool finish(uint32_t thread, Ticket node);
++    bool software(uint32_t thread);
++    void issue(uint32_t thread, Ticket group, uint64_t mask);
++    void flush(uint32_t thread);
 +    bool advance();
 +    bool harvest(Runtime &runtime, uint32_t thread);
++    bool reconcile();
 +};
 +
 +}  // namespace simpler::hbg::prg
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..0e469f44aba293c0edbf1f10ec2611fcb7414374
+index 0000000000000000000000000000000000000000..3501ca9056ee76fc0f6893d8017d5af06011a372
 --- /dev/null
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp
-@@ -0,0 +1,296 @@
+@@ -0,0 +1,374 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -816,183 +1006,196 @@ index 0000000000000000000000000000000000000000..0e469f44aba293c0edbf1f10ec2611fc
 +
 +namespace simpler::hbg::prg {
 +
-+
-+void Executor::expose(uint32_t id) {
-+    const uint32_t shell = view_.groups[id].shell;
-+    if (space_.gates[id].issue(shell < state_.visible)) {
-+        space_.ready[state_.queued++] = id;
-+    } else {
-+        space_.eager[id] = space_.pending[shell];
-+        space_.pending[shell] = id;
-+    }
-+}
-+
-+void Executor::observe(uint64_t now) {
-+    Resolver &p = state_;
-+    const uint32_t length = view_.header->shells.length;
-+    if (p.visible == length) return;
-+    const uint64_t elapsed = now - p.previous;
-+    p.previous = now;
-+    if (p.hardware) {
-+        p.busy_ticks += elapsed;
-+    } else if (space_.pending[p.visible] != UINT32_MAX && p.queued == p.consumed) {
-+        p.blocked_ticks += elapsed;
-+    }
-+    uint64_t work = 0;
-+    uint32_t batch = 0;
-+    while (p.visible < length) {
-+        const auto &materialized = space_.images[p.visible];
-+        if (!__atomic_load_n(&materialized.visible, __ATOMIC_ACQUIRE)) break;
-+        const uint32_t next = p.visible++;
-+        if (view_.shells[next].graph) {
-+            ++batch;
-+            work += materialized.ticks;
-+        }
-+        uint32_t group = space_.pending[next];
-+        while (group != UINT32_MAX) {
-+            const uint32_t successor = space_.eager[group];
-+            expose(group);
-+            group = successor;
-+        }
-+        p.last_progress = now;
-+    }
-+    if (batch) {
-+        const uint32_t limit = limit_.load(std::memory_order_relaxed);
-+        const bool demand = claim_.load(std::memory_order_relaxed) < limit;
-+        const bool covered = p.visible >= limit;
-+        p.adaptive.observe(work / batch, p.busy_ticks / batch, candidates_, demand, covered);
-+        p.busy_ticks = 0;
-+    } else if (!p.adaptive.started && p.visible < length && space_.pending[p.visible] != UINT32_MAX &&
-+               !p.hardware && p.queued == p.consumed) {
-+        p.adaptive.start(candidates_, true);
-+    }
-+    const uint32_t permission = p.visible == length ? 0 : p.adaptive.enabled;
-+    if (grants_.load(std::memory_order_relaxed) != permission) {
-+        grants_.store(permission, std::memory_order_release);
-+    }
-+}
-+
-+bool Executor::finish(uint32_t id) {
-+    if (id >= view_.header->nodes.length || space_.done[id]) return false;
-+    const Node &node = view_.nodes[id];
-+    if (space_.gates[node.group].state != Gate::State::Issued) return false;
-+    space_.done[id] = 1;
-+    ++state_.completed;
-+    const Shell &shell = view_.shells[node.shell];
-+    if (id == shell.terminal()) {
-+        if (shell.graph) {
-+            auto *body = graph_execution_from_outer_slot(outer(node.shell));
-+            body->remaining_tasks.store(0, std::memory_order_relaxed);
-+            body->retired_tasks.store(body->task_count, std::memory_order_relaxed);
-+            graph_execution_mark_completed(*body);
-+        }
-+        ctx_->sched_->sm_header->tasks.store_completed(node.shell);
-+        const uint32_t length = view_.header->shells.length;
-+        while (state_.retired < length && space_.done[view_.shells[state_.retired].terminal()]) ++state_.retired;
-+        limit_.store(std::min(length, state_.retired + window_), std::memory_order_release);
-+    }
-+    for (uint32_t i = 0; i < node.count; ++i) {
-+        const uint32_t group = view_.edges[node.fanout + i];
-+        Gate &gate = space_.gates[group];
-+        if (!gate.remaining) return false;
-+        if (gate.arrive()) expose(group);
-+    }
-+    return true;
-+}
-+
-+bool Executor::finish_hardware(ChipTaskSlotState &slot) {
-+    const TaskId task_id = slot.to_descriptor().task_id;
-+    const uint32_t parent = task_id.is_global() ? task_id.local_id() : task_id.parent_id();
-+    if (parent >= view_.header->shells.length || !state_.hardware) return false;
-+    const Shell &shell = view_.shells[parent];
-+    const uint32_t id = shell.first + (task_id.is_global() ? 0 : task_id.local_id());
-+    if (id > shell.terminal() || &task(id) != &slot) return false;
-+    --state_.hardware;
-+    return finish(id);
-+}
-+
-+bool Executor::release(uint32_t id) {
-+    const Group &group = view_.groups[id];
-+    if (group.resource == Resource::Control) return finish(view_.member(group, 0));
-+    uint64_t mask = low_bits(group.count);
-+    if (group.predicated) {
-+        rmb();
-+        for (uint32_t j = 0; j < group.count; ++j) {
-+            const uint32_t node = view_.member(group, j);
-+            ++state_.predicates;
-+            if (!task(node).to_payload().predicate.pass()) {
-+                mask &= ~(uint64_t{1} << j);
-+                ++state_.skipped;
-+                if (view_.header->level == Level::Ownership) {
-+                    // Preserve the native resolver's local dummy queue at O1.
-+                    // Singleton groups no longer need their visibility link.
-+                    if (group.count != 1) return false;
-+                    space_.eager[id] = UINT32_MAX;
-+                    if (state_.software_tail == UINT32_MAX) state_.software_head = id;
-+                    else space_.eager[state_.software_tail] = id;
-+                    state_.software_tail = id;
-+                } else if (!finish(node)) {
-+                    return false;
-+                }
-+            }
-+        }
-+        if (!mask) return true;
-+    }
-+    const uint32_t issued = __builtin_popcountll(mask);
-+    const uint32_t shell = group.shell;
-+    if (shell && view_.shells[shell].graph && view_.shells[shell - 1].graph &&
-+        !space_.done[view_.shells[shell - 1].terminal()]) state_.overlapping += issued;
-+    state_.hardware += issued;
-+    if (group.sync) {
-+        if (!state_.cohort.begin()) return false;
-+        claim_.fetch_or(PAUSED, std::memory_order_acq_rel);
-+        command_ = id;
-+        for (uint32_t s = 0; s < owners(); ++s) {
-+            space_.reservations[s].frozen = __atomic_load_n(&space_.tails[s].size, __ATOMIC_RELAXED);
-+        }
-+        request_.store(state_.cohort.epoch, std::memory_order_release);
++// Fold FIN credits within the exclusive owner. A multi-owner block wave
++// performs one acq_rel publication per involved owner, irrespective of its
++// number of blocks or lanes. Deferred registrations precede this reduction.
++bool Executor::credit(uint32_t thread, ChipTaskSlotState &slot_state) {
++    const uint32_t total = slot_state.total_required_subtasks;
++    if (total == 1) {
++        slot_state.completed_subtasks.store(1, std::memory_order_release);
 +        return true;
 +    }
-+    const size_t capacity = view_.header->groups.length;
-+    for (uint32_t owner = 0; owner < owners(); ++owner) {
-+        const uint64_t selected = view_.route(id, owner).mask & mask;
-+        if (!selected) continue;
-+        auto &tail = space_.tails[owner].size;
-+        const uint32_t cursor = __atomic_load_n(&tail, __ATOMIC_RELAXED);
-+        if (cursor >= capacity) return false;
-+        space_.messages[owner * capacity + cursor] = {selected, id};
-+        __atomic_store_n(&tail, cursor + 1, __ATOMIC_RELEASE);
++    const auto raw = slot_state.to_descriptor().task_id;
++    const uint32_t sid = raw.is_global() ? raw.local_id() : raw.parent_id();
++    const uint32_t local = raw.is_global() ? 0 : raw.local_id();
++    const auto &n = view_.nodes[view_.node_start(sid) + local];
++    const auto &r = view_.placed({sid, n.group}, thread);
++    const uint32_t share = r.count * slot_state.active_mask.count();
++    const uint32_t offset = view_.shells[sid].first + local;
++    uint16_t &done = space_.retired_lanes[size_t(thread) * view_.header->logical_nodes + offset];
++    if (++done != share) return false;
++    const uint32_t before = slot_state.completed_subtasks.fetch_add(static_cast<int16_t>(share),
++                                                                  std::memory_order_acq_rel);
++    return before + share == total;
++}
++
++// FIN reduces all participating blocks/lanes before entering here. A ready
++// word goes straight to the local scheduler or to the remote shape inbox.
++// No ordinary completion is copied into a P-thread queue.
++bool Executor::complete(uint32_t thread, ChipTaskSlotState &slot_state) {
++    const TaskId id = slot_state.to_descriptor().task_id;
++    const uint32_t s = id.is_global() ? id.local_id() : id.parent_id();
++    if (s >= view_.header->shells.length) return false;
++    const auto &shell = view_.shells[s];
++    const uint32_t offset = id.is_global() ? 0 : id.local_id();
++    if (offset >= shell.size - shell.graph) return false;
++    const Ticket node{s, view_.node_start(s) + offset};
++    if (&task(node) != &slot_state || !finish(thread, node)) return false;
++    return workers_[thread].software.empty() || software(thread);
++}
++
++bool Executor::finish(uint32_t thread, Ticket node) {
++    auto &work = workers_[thread];
++    ++work.complete;
++    if (!view_.successors(node, [&](Ticket g) { return wake(thread, g); })) return false;
++    const uint32_t sid = node.shell;
++    const auto &s = view_.shells[sid];
++    if (node.index + 1 == view_.node_start(sid) + s.size) {
++        // The join was proved reachable from every member at compile time.
++        // Publish only after the terminal's outgoing messages are complete.
++        __atomic_store_n(&space_.done[sid], uint8_t{1}, __ATOMIC_RELEASE);
 +    }
 +    return true;
++}
++
++bool Executor::wake(uint32_t thread, Ticket id) {
++    const auto &g = view_.groups[id.index];
++    auto &work = workers_[thread];
++    if (g.direct) {
++        ++work.direct_debts;
++    } else {
++        const uint32_t previous = arrive(space_.gates[view_.group_id(id)]);
++        if (previous != 1) return previous != 0;
++    }
++    ++work.issued;
++    // Forward a ready, unconditional control point before enqueuing
++    // later siblings. One inline hop only. A longer chain is iterative.
++    if (g.direct && g.resource == Resource::Control && !g.join && !g.predicated && !work.forwarding) {
++        work.forwarding = true;
++        const bool ok = finish(thread, {id.shell, view_.member(g, 0)});
++        work.forwarding = false;
++        return ok;
++    }
++    if (g.resource == Resource::Control || g.predicated) {
++        const uint32_t cell = slot(owners(), id);
++        space_.messages[cell].ticket = id;
++        if (g.predicated && view_.header->level == Level::Ownership && thread != coordinator()) {
++            guarded_.push(space_.messages, cell);
++        } else {
++            work.software.push(space_.messages, cell);
++        }
++    } else {
++        issue(thread, id, low_bits(g.count));
++    }
++    return true;
++}
++
++// One forwarding step is allowed. Further fences, joins and skipped tiles
++// use a work list whose stack requirement is independent of chain length.
++bool Executor::software(uint32_t thread) {
++    WorkerState &work = workers_[thread];
++    auto &queue = work.software;
++    while (!queue.empty()) {
++        const Ticket id = space_.messages[queue.pop(space_.messages)].ticket;
++        const Group &group = view_.groups[id.index];
++        if (group.resource == Resource::Control) {
++            if (!finish(thread, {id.shell, view_.member(group, 0)})) return false;
++            continue;
++        }
++        rmb();
++        uint64_t mask = low_bits(group.count);
++        work.predicates += group.count;
++        for (uint32_t i = 0; i < group.count; ++i) {
++            const Ticket item{id.shell, view_.member(group, i)};
++            if (!task(item).to_payload().predicate.pass()) {
++                mask &= ~(uint64_t{1} << i);
++                ++work.skipped;
++                if (!finish(thread, item)) return false;
++            }
++        }
++        if (mask) issue(thread, id, mask);
++    }
++    return true;
++}
++
++void Executor::issue(uint32_t thread, Ticket id, uint64_t word) {
++    const Group &g = view_.groups[id.index];
++    auto &work = workers_[thread];
++    if (id.shell && view_.shells[id.shell].graph && view_.shells[id.shell - 1].graph &&
++        !__atomic_load_n(&space_.done[id.shell - 1], __ATOMIC_ACQUIRE)) work.overlapping += __builtin_popcountll(word);
++    if (g.sync) {
++        // P chooses one epoch for the indivisible multi-owner operation.
++        const uint32_t cell = slot(owners(), id);
++        space_.messages[cell].ticket = id;
++        sync_.push(space_.messages, cell);
++        return;
++    }
++    const unsigned lane = static_cast<unsigned>(g.resource) - 1;
++    auto deliver = [&](uint32_t k, uint64_t selected) {
++        const uint32_t cell = slot(k, id);
++        space_.messages[cell] = {id, EMPTY, 0, selected};
++        if (k == thread) {
++            work.local[lane].push(space_.messages, cell);
++            ++work.direct;
++        } else {
++            // Preserve per-sender order while amortizing the remote CAS
++            // over all lanes harvested in this scheduling turn.
++            work.outgoing[k][lane].prepend(space_.messages, cell);
++            work.dirty |= uint64_t{1} << (3 * k + lane);
++            ++work.sent;
++        }
++    };
++    const uint32_t owner = view_.unique(id);
++    if (owner != EMPTY) {
++        deliver(owner, word);
++    } else {
++        for (uint32_t k = 0; k < owners(); ++k) {
++            const uint64_t selected = view_.placed(id, k).mask & word;
++            if (selected) deliver(k, selected);
++        }
++    }
++}
++
++void Executor::flush(uint32_t thread) {
++    static_assert(3 * PLATFORM_MAX_AICPU_THREADS <= 64);
++    auto &sender = workers_[thread];
++    for (uint64_t active = sender.dirty; active; active &= active - 1) {
++        unsigned bit = __builtin_ctzll(active);
++        sender.outgoing[bit / 3][bit % 3].publish(inbox_[bit / 3][bit % 3], space_.messages);
++        ++sender.publications;
++    }
++    sender.dirty = 0;
 +}
 +
 +bool Executor::advance() {
-+    Cohort &cohort = state_.cohort;
-+    if (cohort.phase == Phase::Open) return false;
-+    const bool draining = cohort.phase == Phase::Drain;
-+    for (uint32_t i = 0; i < owners(); ++i) {
-+        const Reservation &r = space_.reservations[i];
-+        const uint32_t ack = __atomic_load_n(draining ? &r.ready : &r.sent, __ATOMIC_ACQUIRE);
-+        if (ack != cohort.epoch) return false;
++    auto &cohort = state_.cohort;
++    if (cohort.phase == Phase::Open) {
++        state_.sync.take(sync_, space_.messages);
++        if (state_.sync.empty() || !cohort.begin()) return false;
++        command_ = space_.messages[state_.sync.pop(space_.messages)].ticket;
++        arrived_.store(0, std::memory_order_relaxed);
++        request_.store(cohort.epoch, std::memory_order_release);
++        return true;
++    }
++    const bool reserving = cohort.phase == Phase::Reserve;
++    if (reserving && go_.load(std::memory_order_acquire) != cohort.epoch) return false;
++    for (uint32_t k = 0; k < owners(); ++k) {
++        const auto &ack = space_.reservations[k];
++        const uint32_t epoch = __atomic_load_n(reserving ? &ack.ready : &ack.sent, __ATOMIC_ACQUIRE);
++        if (epoch != cohort.epoch) return false;
 +    }
 +    if (!cohort.advance(cohort.epoch)) return false;
-+    if (draining) go_.store(cohort.epoch, std::memory_order_release);
-+    else claim_.fetch_and(~PAUSED, std::memory_order_release);
 +    return true;
 +}
 +
 +bool Executor::harvest(Runtime &runtime, uint32_t thread) {
-+    for (uint32_t owner = 0; owner < owners(); ++owner) {
-+        while (auto *slot = ctx_->sp_queues_[owner].pop()) {
-+            if (!finish_hardware(*slot)) return false;
-+        }
-+    }
 +    auto &wait = ctx_->sched_->async_wait_list;
 +    auto *mailbox = ctx_->rt_->aicore_mailbox;
 +    if (!mailbox || (!wait.count && !mailbox->has_pending())) return true;
 +    const AsyncWaitList::Terminal terminal{this, [](void *owner, ChipTaskSlotState &slot) {
 +        rmb();
-+        return static_cast<Executor *>(owner)->finish_hardware(slot);
++        auto &executor = *static_cast<Executor *>(owner);
++        return executor.complete(executor.coordinator(), slot);
 +    }};
 +    const auto result = wait.poll_and_complete<false>(
 +        mailbox, ctx_->sched_
@@ -1009,67 +1212,128 @@ index 0000000000000000000000000000000000000000..0e469f44aba293c0edbf1f10ec2611fc
 +    return true;
 +}
 +
-+int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
++bool Executor::observe(uint64_t now) {
 +    auto &p = state_;
-+    const Program &image = *view_.header;
++    const uint32_t length = view_.header->shells.length;
++    const uint32_t thread = coordinator();
++    const uint64_t elapsed = now - p.previous;
++    p.previous = now;
++    if (p.visible > p.retired) p.busy_ticks += elapsed;
++    else if (p.visible < length) p.blocked_ticks += elapsed;
++
++    // A materializer prepares one full immutable definition independently.
++    // Acquire its release before removing the synthetic visibility debt on
++    // local roots. A successor can then be released by any finishing owner.
++    uint64_t work = 0;
++    uint32_t batch = 0;
++    while (p.visible < length) {
++        const uint32_t sid = p.visible;
++        const auto &m = space_.images[sid];
++        if (!__atomic_load_n(&m.visible, __ATOMIC_ACQUIRE)) break;
++        if (view_.shells[sid].graph) {
++            ++batch;
++            work += m.ticks;
++        }
++        ++p.visible;
++        for (uint32_t g = space_.pending[sid]; g != EMPTY;) {
++            const Ticket group{sid, g};
++            g = space_.eager[view_.group_id(group)];
++            if (!wake(thread, group)) return false;
++        }
++        p.last_progress = now;
++    }
++    if (view_.header->level == Level::Ownership) workers_[thread].software.take(guarded_, space_.messages);
++    if (!workers_[thread].software.empty() && !software(thread)) return false;
++    if (workers_[thread].dirty) flush(thread);
++
++    const uint32_t retired = p.retired;
++    while (p.retired < p.visible && __atomic_load_n(&space_.done[p.retired], __ATOMIC_ACQUIRE)) {
++        const uint32_t sid = p.retired++;
++        if (view_.shells[sid].graph) {
++            auto *body = graph_execution_from_outer_slot(outer(sid));
++            body->remaining_tasks.store(0, std::memory_order_relaxed);
++            body->retired_tasks.store(body->task_count, std::memory_order_relaxed);
++            graph_execution_mark_completed(*body);
++        }
++        ctx_->sched_->sm_header->tasks.store_completed(sid);
++    }
++    if (retired != p.retired) {
++        p.last_progress = now;
++        limit_.store(std::min(length, p.retired + window_), std::memory_order_release);
++    }
++
++    if (batch && candidates_ && view_.header->graphs > budget_) {
++        const uint32_t limit = limit_.load(std::memory_order_relaxed);
++        const bool demand = claim_.load(std::memory_order_relaxed) < limit;
++        const bool covered = p.visible >= limit;
++        // A wave of ready invocations can hide preparation. Discount time
++        // spent producing that wave, especially P's own preparation time.
++        const uint64_t service = work / batch;
++        const uint64_t busy = p.busy_ticks / batch;
++        const uint64_t slack = p.visible - p.retired >= width_ ? busy : busy - std::min(busy, service);
++        p.adaptive.observe(service, slack, candidates_, demand, covered);
++        p.busy_ticks = 0;
++        const uint32_t grant = p.visible == length ? 0 : p.adaptive.enabled;
++        if (grants_.load(std::memory_order_relaxed) != grant) grants_.store(grant, std::memory_order_release);
++    }
++    return true;
++}
++
++bool Executor::reconcile() {
++    const auto &p = state_;
++    uint32_t background = 0, complete = 0, issued = 0, skipped = 0, predicates = 0, early = 0;
++    // Every write counted below precedes some shell's completion token or
++    // a materializer's visibility token. All of those have now been acquired.
++    for (uint32_t t = 0; t < budget_; ++t) {
++        const auto &w = workers_[t];
++        if (t >= owners() && t != coordinator()) background += w.count;
++        complete += w.complete;
++        issued += w.issued;
++        skipped += w.skipped;
++        predicates += w.predicates;
++        early += w.overlapping;
++    }
++    if (complete != view_.header->logical_nodes || issued != view_.header->logical_groups) return false;
++    if (const auto base = get_platform_phase_base()) {
++        auto &entry = device_phase_buffer_header(reinterpret_cast<void *>(base))->scheduler;
++        entry.background_graphs = SchedulerActivity::bound(background);
++        entry.skipped = SchedulerActivity::bound(skipped);
++        entry.transitions = SchedulerActivity::bound(p.adaptive.changes);
++    }
++    LOG_INFO("[PRG-done] retired=%u complete=%u issued_groups=%u sync=%u predicates=%u skipped=%u "
++             "deferred=%u before_join=%u changes=%u exposed_ticks=%llu prep=%llu slack=%llu",
++             p.retired, complete, issued, p.cohort.epoch, predicates, skipped, p.deferred, early,
++             p.adaptive.changes, static_cast<unsigned long long>(p.blocked_ticks),
++             static_cast<unsigned long long>(p.adaptive.service), static_cast<unsigned long long>(p.adaptive.slack));
++    return true;
++}
++
++int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
++    const auto image = reader();
++    auto &p = state_;
 +    uint64_t timeout = SCHEDULER_TIMEOUT_CYCLES;
 +    const int32_t override_ms = get_scheduler_timeout_ms();
 +    if (override_ms > 0) timeout = uint64_t(override_ms) * PLATFORM_PROF_SYS_CNT_FREQ / 1000;
 +    p.last_progress = p.previous = get_sys_cnt_aicpu();
 +    while (!ctx_->is_completed()) {
 +        const uint64_t now = get_sys_cnt_aicpu();
-+        const uint32_t finished = p.completed;
-+        observe(now);
-+        if (!harvest(runtime, thread)) {
++        if (!harvest(runtime, thread) || !observe(now)) {
 +            ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_ASYNC_COMPLETION_INVALID);
 +            return -1;
 +        }
-+        if (advance() || finished != p.completed) p.last_progress = now;
-+        while (p.cohort.phase == Phase::Open && p.consumed != p.queued) {
-+            const uint32_t next = space_.ready[p.consumed++];
-+            if (!release(next)) {
-+                LOG_ERROR("PRG: invalid terminal or queue overflow at group %u", next);
++        if (advance()) p.last_progress = now;
++        if (p.retired == view_.header->shells.length && p.cohort.phase == Phase::Open) {
++            if (!reconcile()) {
 +                ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
 +                return -1;
-+            }
-+            p.last_progress = now;
-+        }
-+        while (p.software_head != UINT32_MAX) {
-+            const uint32_t id = p.software_head;
-+            p.software_head = space_.eager[id];
-+            if (p.software_head == UINT32_MAX) p.software_tail = UINT32_MAX;
-+            if (!finish(view_.member(view_.groups[id], 0))) {
-+                ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
-+                return -1;
-+            }
-+        }
-+        if (p.completed == image.nodes.length && p.cohort.phase == Phase::Open) {
-+            if (p.hardware || p.retired != image.shells.length || p.consumed != image.groups.length) {
-+                ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
-+                return -1;
-+            }
-+            // Every prepared graph was acquired via its visible flag before
-+            // its nodes could retire. Its writer cannot add another graph.
-+            if (const auto base = get_platform_phase_base()) {
-+                auto &entry = device_phase_buffer_header(reinterpret_cast<void *>(base))->scheduler;
-+                uint32_t background = 0;
-+                for (uint32_t t = owners(); t + 1 < budget_; ++t) background += stats_[t].count;
-+                entry.background_graphs = SchedulerActivity::bound(background);
-+                entry.skipped = SchedulerActivity::bound(p.skipped);
-+                entry.transitions = SchedulerActivity::bound(p.adaptive.changes);
 +            }
 +            ctx_->completed_tasks_.store(p.retired, std::memory_order_relaxed);
 +            ctx_->completed_.store(true, std::memory_order_release);
-+            LOG_INFO("[PRG-done] retired=%u complete=%u issued_groups=%u sync=%u predicates=%u skipped=%u "
-+                     "deferred=%u before_join=%u changes=%u exposed_ticks=%llu prep=%llu slack=%llu",
-+                     p.retired, p.completed, p.consumed, p.cohort.epoch, p.predicates, p.skipped, p.deferred,
-+                     p.overlapping, p.adaptive.changes, static_cast<unsigned long long>(p.blocked_ticks),
-+                     static_cast<unsigned long long>(p.adaptive.service), static_cast<unsigned long long>(p.adaptive.slack));
 +            return static_cast<int32_t>(p.retired);
 +        }
 +        if (now - p.last_progress > timeout) {
-+            LOG_ERROR("PRG: stalled visible=%u retired=%u issued=%u finished=%u active=%u cohort=%u",
-+                      p.visible, p.retired, p.consumed, p.completed, p.hardware, static_cast<unsigned>(p.cohort.phase));
++            LOG_ERROR("PRG: stalled visible=%u retired=%u cohort=%u", p.visible, p.retired,
++                      static_cast<unsigned>(p.cohort.phase));
 +            ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_SCHEDULER_TIMEOUT);
 +            return -1;
 +        }
@@ -1077,6 +1341,10 @@ index 0000000000000000000000000000000000000000..0e469f44aba293c0edbf1f10ec2611fc
 +            ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
 +            return -1;
 +        }
++        // P can now spend its slack on upcoming definitions. A pending
++        // reservation has precedence. Never wait for an optional materializer.
++        if (p.cohort.phase == Phase::Open && prepare(runtime, image, thread)) continue;
++        SPIN_WAIT_HINT();
 +    }
 +    return -1;
 +}
@@ -1084,10 +1352,10 @@ index 0000000000000000000000000000000000000000..0e469f44aba293c0edbf1f10ec2611fc
 +}  // namespace simpler::hbg::prg
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..088e58b304b62e214536e446b7ee68a1f2f45165
+index 0000000000000000000000000000000000000000..de6d5cfa7db0ab245ce7f9aa9a6a33305c73f3b2
 --- /dev/null
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,179 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -1100,6 +1368,10 @@ index 0000000000000000000000000000000000000000..088e58b304b62e214536e446b7ee68a1
 + */
 +
 +#include "scheduler_context.h"
++#include "lane_reservation.h"
++#if SIMPLER_DFX
++#include "aicpu/pmu_collector_aicpu.h"
++#endif
 +
 +#include <algorithm>
 +#include <cstdint>
@@ -1118,116 +1390,146 @@ index 0000000000000000000000000000000000000000..088e58b304b62e214536e446b7ee68a1
 +
 +namespace simpler::hbg::prg {
 +
-+
 +int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
-+    const auto image = graph_image_view_for_reader(runtime);
-+    const Program &p = *view_.header;
++    using Bits = CoreTracker::BitStates;
++    const auto image = reader();
 +    auto &tracker = ctx_->core_trackers_[owner];
-+    const auto *queue = space_.messages + size_t(p.groups.length) * owner;
 +    auto &reservation = space_.reservations[owner];
++    WorkerState &worker = workers_[owner];
++    Message *const messages = space_.messages;
 +    SchedulerContext::PublishHandle handles[CoreTracker::MAX_CORE_PER_THREAD];
-+    uint32_t head = 0;
-+    uint32_t epoch = 0;
-+    uint32_t offset = 0;
-+    uint64_t pending = 0;
++    SchedulerContext::PublishHandle staged[CoreTracker::MAX_CORE_PER_THREAD];
++    int staged_count = 0;
++    uint32_t epoch = 0, selected = 0;
++    bool acknowledged = false;
++    LaneReservation lanes{};
 +    int32_t completions = 0;
++#if SIMPLER_DFX
++    const bool single_issue = is_pmu_enabled();
++#else
++    constexpr bool single_issue = false;
++#endif
 +
-+    auto stage = [&](ChipTaskSlotState &slot, uint32_t start, uint32_t blocks, bool queued,
-+                     int &size) -> uint32_t {
-+        const ResourceShape shape = slot.active_mask.to_shape();
-+        if (queued && shape == ResourceShape::MIX) return 0;
-+        auto available = shape == ResourceShape::MIX ? tracker.get_mix_running_cluster_offset_states(slot.active_mask) :
-+                         queued ? tracker.get_pending_core_offset_states(shape) :
-+                                  tracker.get_idle_core_offset_states(shape);
-+        uint32_t placed = 0;
-+        while (available.has_value() && placed < blocks) {
-+            const int32_t core = available.pop_first();
-+            size += ctx_->prepare_block_for_dispatch(owner, core, slot, shape, queued, start + placed, handles + size);
-+            ++placed;
-+        }
-+        return placed;
-+    };
 +    auto publish = [&](int size) {
++        if (!size) return;
 +        wmb();
 +        const uint64_t stamp = handles[0].dispatch_timestamp_slot ? get_sys_cnt_aicpu() : 0;
 +        for (int i = 0; i < size; ++i) ctx_->publish_subtask_to_core(handles[i], stamp, owner);
 +    };
++
++    auto coordinate = [&](uint32_t request) {
++        const Ticket id = command_;
++        const Route &route = view_.placed(id, owner);
++        const auto &group = view_.groups[id.index];
++        auto &work = task({id.shell, view_.member(group, 0)});
++        if (selected != request) {
++            if (!lanes.select(tracker, work.active_mask, route.count)) return false;
++            selected = request;
++            acknowledged = false;
++        }
++        if (!acknowledged && lanes.ready(tracker)) {
++            // No COND read or MMIO dispatch is permitted on a staged lane
++            // until every owner has committed its payload. The private held
++            // mask keeps unrelated normal slots schedulable throughout.
++            uint32_t offset = route.first_block;
++            staged_count = 0;
++            while (lanes.targets.has_value()) {
++                const int32_t core = lanes.targets.pop_first();
++                staged_count += ctx_->prepare_block_for_dispatch(owner, core, work, work.active_mask.to_shape(),
++                                                                  false, offset++, staged + staged_count);
++            }
++            if (staged_count) wmb();
++            __atomic_store_n(&reservation.ready, request, __ATOMIC_RELEASE);
++            acknowledged = true;
++            if (last_reservation(arrived_, owners())) {
++                go_.store(request, std::memory_order_release);
++            }
++        }
++        if (!acknowledged || go_.load(std::memory_order_acquire) != request) return true;
++        const uint64_t stamp = staged_count && staged[0].dispatch_timestamp_slot ? get_sys_cnt_aicpu() : 0;
++        for (int j = 0; j < staged_count; ++j) ctx_->publish_subtask_to_core(staged[j], stamp, owner);
++        acknowledged = false;
++        worker.synchronous += route.count;
++        lanes.held = {};
++        epoch = request;
++        __atomic_store_n(&reservation.sent, epoch, __ATOMIC_RELEASE);
++        return true;
++    };
++
++    auto dispatch = [&](Resource resource, bool pending) {
++        const unsigned lane = static_cast<unsigned>(resource) - 1;
++        auto &direct = worker.local[lane];
++        auto &inbox = worker.remote[lane];
++        if (inbox.empty()) inbox.take(inbox_[owner][lane], messages);
++        if (direct.empty() && inbox.empty()) return false;
++        const bool mix = resource == Resource::Mixed;
++        const auto shape = mix ? ResourceShape::MIX :
++                           resource == Resource::Cube ? ResourceShape::AIC : ResourceShape::AIV;
++        Bits free{};
++        if (!mix) {
++            free = lanes.available(tracker, shape, pending);
++        }
++        int n = 0;
++        while ((mix || free.has_value()) && (!direct.empty() || !inbox.empty())) {
++            // Completion already covered the local gate's entire fan-in.
++            // Give L0 precedence within the same hardware service class.
++            auto &ready = !direct.empty() ? direct : inbox;
++            auto &message = messages[ready.first];
++            const Ticket id = message.ticket;
++            const auto &group = view_.groups[id.index];
++            const auto &route = view_.placed(id, owner);
++            if (mix) {
++                const auto &first = task({id.shell, view_.member(group, __builtin_ctzll(message.mask))});
++                free = lanes.available_mix(tracker, first.active_mask);
++            }
++            while (free.has_value() && message.mask) {
++                const uint32_t ord = __builtin_ctzll(message.mask);
++                auto &work = task({id.shell, view_.member(group, ord)});
++                const int32_t core = free.pop_first();
++                n += ctx_->prepare_block_for_dispatch(owner, core, work, shape, pending,
++                                                       route.first_block + message.offset, handles + n);
++                if (++message.offset == route.count) {
++                    message.offset = 0;
++                    message.mask &= message.mask - 1;
++                }
++            }
++            if (message.mask) break;
++            ready.pop(messages);
++            ++worker.admitted;
++        }
++        publish(n);
++        return n != 0;
++    };
++
 +    while (!ctx_->is_completed()) {
 +        bool progress = false;
 +        if (tracker.has_any_running_cores()) {
 +            int32_t local = 0;
-+            ctx_->check_running_cores_for_completion(owner, runtime.get_workers(), local, completions, progress);
++            ctx_->check_running_cores_for_completion(owner, runtime.get_workers(), local, completions, progress,
++                                                      acknowledged ? lanes.held : Bits{});
 +            if (ctx_->is_completed()) break;
++            if (worker.dirty) flush(owner);
 +        }
 +        const uint32_t request = request_.load(std::memory_order_acquire);
-+        const uint32_t tail = request == epoch ? __atomic_load_n(&space_.tails[owner].size, __ATOMIC_ACQUIRE) :
-+                                                 reservation.frozen;
-+        if (head < tail) {
-+            const Message &message = queue[head];
-+            const Group &group = view_.groups[message.group];
-+            const Route &route = view_.route(message.group, owner);
-+            if (!pending) pending = message.mask;
-+            int size = 0;
-+            const uint32_t member = __builtin_ctzll(pending);
-+            // A capacity-bounded family never mixes block shapes. Consume a
-+            // whole local ready word against one snapshot of disjoint lanes.
-+            // Poll FIN before switching tiers. Each selected core appears once,
-+            // so delayed publication cannot overwrite its previous doorbell.
-+            if (group.count > 1) {
-+                auto &first = task(view_.member(group, member));
-+                const auto shape = first.active_mask.to_shape();
-+                auto available = shape == ResourceShape::MIX ?
-+                                     tracker.get_mix_running_cluster_offset_states(first.active_mask) :
-+                                     tracker.get_idle_core_offset_states(shape);
-+                const bool queued = shape != ResourceShape::MIX && !available.has_value();
-+                if (queued) available = tracker.get_pending_core_offset_states(shape);
-+                while (pending && available.has_value()) {
-+                    auto &slot = task(view_.member(group, __builtin_ctzll(pending)));
-+                    const int32_t core = available.pop_first();
-+                    size += ctx_->prepare_block_for_dispatch(owner, core, slot, shape, queued, 0, handles + size);
-+                    pending &= pending - 1;
-+                }
-+                if (size) publish(size);
-+                if (!pending) ++head;
-+                continue;
-+            }
-+            auto &slot = task(view_.member(group, member));
-+            offset += stage(slot, route.first_block + offset, route.count - offset, false, size);
-+            if (!size && offset < route.count) {
-+                offset += stage(slot, route.first_block + offset, route.count - offset, true, size);
-+            }
-+            if (size) publish(size);
-+            if (offset == route.count) {
-+                offset = 0;
-+                pending &= pending - 1;
-+                if (!pending) ++head;
-+            }
-+            continue;
++        if (request != epoch && !coordinate(request)) {
++            ctx_->fail_scheduler(&runtime, owner, SIMPLER_ERROR_REQUIRE_SYNC_START_INVALID);
++            return -1;
 +        }
-+        if (request != epoch) {
-+            if (tracker.has_any_running_cores()) continue;
-+            const uint32_t id = command_;
-+            const Route &route = view_.route(id, owner);
-+            auto &slot = task(view_.member(view_.groups[id], 0));
-+            int size = 0;
-+            if (head != tail || pending || stage(slot, route.first_block, route.count, false, size) != route.count) {
-+                ctx_->fail_scheduler(&runtime, owner, SIMPLER_ERROR_REQUIRE_SYNC_START_INVALID);
-+                return -1;
-+            }
-+            wmb();
-+            __atomic_store_n(&reservation.ready, request, __ATOMIC_RELEASE);
-+            while (go_.load(std::memory_order_acquire) != request) {
-+                if (ctx_->is_completed()) return -1;
-+                SPIN_WAIT_HINT();
-+            }
-+            if (size) publish(size);
-+            epoch = request;
-+            __atomic_store_n(&reservation.sent, epoch, __ATOMIC_RELEASE);
-+            continue;
++        // Independent shape heads. In particular an unavailable Cube can
++        // never prevent the Vector pass, even when that Cube arrived first.
++        progress |= dispatch(Resource::Mixed, false);
++        progress |= dispatch(Resource::Cube, false);
++        progress |= dispatch(Resource::Vector, false);
++        if (!single_issue) {
++            progress |= dispatch(Resource::Cube, true);
++            progress |= dispatch(Resource::Vector, true);
 +        }
-+        if (!owner && !tracker.has_any_running_cores() && !grants_.load(std::memory_order_acquire) &&
-+            prepare(runtime, image, owner)) continue;
-+        if (!progress) SPIN_WAIT_HINT();
++        if (progress) continue;
++        // A small, independent graph is useful work for an otherwise idle S.
++        // A polling owner never leaves active cores unattended for a long copy.
++        if (request == epoch && width_ > owners() && !tracker.has_any_running_cores() &&
++            !grants_.load(std::memory_order_acquire) && prepare(runtime, image, owner)) continue;
++        SPIN_WAIT_HINT();
 +    }
 +    return completions;
 +}
@@ -1291,7 +1593,7 @@ index f5a5b3d6b135a1dea65ed47fdb8e7255a813c287..fa7775e23f5075aba028a0888a95773f
                  result.error_code = outcome.error_code;
                  result.failed_slot_state = entry.slot_state;
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
-index 5ff824392f48ca23a464231c89fb4a780ab0ec4d..dcfba9b5d4832e09683c36245ecd5d5a7b8b5f5c 100644
+index 5ff824392f48ca23a464231c89fb4a780ab0ec4d..a57a03c90642480602b0a360cc0c081e014e60f9 100644
 --- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp
 @@ -858,7 +858,7 @@ bool SchedulerContext::assign_cores_to_threads() {
@@ -1315,7 +1617,7 @@ index 5ff824392f48ca23a464231c89fb4a780ab0ec4d..dcfba9b5d4832e09683c36245ecd5d5a
      if (!assign_cores_to_threads()) {
          publish_all_retirement_cores(runtime);
          emergency_shutdown(runtime);
-@@ -1183,6 +1188,15 @@ void SchedulerContext::bind_runtime(RuntimeContext *rt) {
+@@ -1183,6 +1188,24 @@ void SchedulerContext::bind_runtime(RuntimeContext *rt) {
  // =============================================================================
  void SchedulerContext::on_graph_attached(RuntimeContext *rt, [[maybe_unused]] int32_t thread_idx, int32_t total_tasks) {
      total_tasks_ = total_tasks;
@@ -1326,13 +1628,22 @@ index 5ff824392f48ca23a464231c89fb4a780ab0ec4d..dcfba9b5d4832e09683c36245ecd5d5a
 +    }
 +    if (release_.active()) {
 +        release_.boot();
++#if SIMPLER_DFX
++        if (chip_swimlane_level_ >= ChipSwimlaneLevel::SCHED_PHASES) {
++            chip_swimlane_aicpu_init_core_assignments(cores_total_num_);
++            for (int32_t t = 0; t < active_sched_threads_; ++t) {
++                chip_swimlane_aicpu_write_core_assignments_for_thread(
++                    t, core_trackers_[t].core_ids(), core_trackers_[t].core_num());
++            }
++        }
++#endif
 +        return;
 +    }
  
      // Allocate the per-S CompletedTaskQueues here on the boot leader, before it
      // releases runtime_init_ready_ — no scheduler thread can push until then.
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
-index 2fb45d14c4153ba9e14d9e7ba5180038e97c7157..56273e53e1e71cac9770ce14cd75c939e9a347c7 100644
+index 2fb45d14c4153ba9e14d9e7ba5180038e97c7157..9a6365e6037d64e165edfae2cb37f24ddd3507d5 100644
 --- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp
 @@ -138,6 +138,7 @@ void SchedulerContext::complete_slot_task(
@@ -1343,7 +1654,17 @@ index 2fb45d14c4153ba9e14d9e7ba5180038e97c7157..56273e53e1e71cac9770ce14cd75c939
                      sched_->async_wait_list.mpsc_skipped_count.fetch_add(1, std::memory_order_relaxed);
                      SPIN_WAIT_HINT();
                  }
-@@ -166,6 +167,7 @@ void SchedulerContext::complete_slot_task(
+@@ -150,7 +151,8 @@ void SchedulerContext::complete_slot_task(
+         }
+     }
+ 
+-    bool task_complete = sched_->on_subtask_complete(slot_state);
++    bool task_complete = release_.active() ? release_.credit(thread_idx, slot_state) :
++                                          sched_->on_subtask_complete(slot_state);
+ 
+ #if SIMPLER_DFX
+     // Sub-block retire that did not finish the slot: record it so the poll
+@@ -166,6 +168,7 @@ void SchedulerContext::complete_slot_task(
          while (
              !mailbox->try_push_normal_done(slot_state.to_descriptor().task_id, reinterpret_cast<uint64_t>(&slot_state))
          ) {
@@ -1351,8 +1672,51 @@ index 2fb45d14c4153ba9e14d9e7ba5180038e97c7157..56273e53e1e71cac9770ce14cd75c939
              sched_->async_wait_list.mpsc_skipped_count.fetch_add(1, std::memory_order_relaxed);
              SPIN_WAIT_HINT();
          }
+@@ -185,12 +188,20 @@ void SchedulerContext::complete_slot_task(
+             );
+         }
+ #endif
+-        // 3S+1P: hand the finished task to the dedicated resolution (P) thread.
+-        // P publishes task_states and drains the wake list — and owns
+-        // completed_tasks_, so this scheduler thread neither
+-        // resolves nor bumps completed_this_turn. (The Resolve swimlane bar is
+-        // emitted by P, not here.)
+-        sp_queues_[thread_idx].push(&slot_state);
++        // The original completion reduction above has acquired every
++        // subtask. Keep ordinary PRG fan-out on this owner. Deferred
++        // conditions must still pass through the mailbox terminal.
++        if (release_.active()) {
++            if (!release_.complete(thread_idx, slot_state)) {
++                int32_t expected = SIMPLER_ERROR_NONE;
++                sched_->sm_header->sched_error_code.compare_exchange_strong(
++                    expected, SIMPLER_ERROR_INVALID_ARGS, std::memory_order_acq_rel, std::memory_order_acquire);
++                completed_.store(true, std::memory_order_release);
++                return;
++            }
++        } else {
++            sp_queues_[thread_idx].push(&slot_state);
++        }
+ #if SIMPLER_DFX
+         chip_swimlane.phase_complete_count++;
+ #endif
+@@ -251,13 +262,13 @@ void SchedulerContext::clear_running_slot(CoreExecState &core) {
+ 
+ void SchedulerContext::check_running_cores_for_completion(
+     int32_t thread_idx, Handshake *hank, int32_t &completed_this_turn, int32_t &cur_thread_completed,
+-    bool &made_progress
++    bool &made_progress, CoreTracker::BitStates unpublished
+ ) {
+ #if SIMPLER_SCHED_PROFILING
+     auto &chip_swimlane = sched_chip_swimlane_[thread_idx];
+ #endif
+     CoreTracker &tracker = core_trackers_[thread_idx];
+-    auto running_core_states = tracker.get_all_running_cores();
++    auto running_core_states = tracker.get_all_running_cores() & ~unpublished;
+     while (running_core_states.has_value()) {
+         int32_t bit_pos = running_core_states.pop_first();
+         int32_t core_id = tracker.get_core_id_by_offset(bit_pos);
 diff --git a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
-index 774ad211ba19c6279d027f7e1e9037771b4a77db..7a799af862a3f1b4957fb5835ed7cc8ecc0d91a7 100644
+index 774ad211ba19c6279d027f7e1e9037771b4a77db..c411e9f1ddf5093cd5349393283d4c51dfc5f7e7 100644
 --- a/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
 +++ b/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h
 @@ -18,6 +18,7 @@
@@ -1416,6 +1780,15 @@ index 774ad211ba19c6279d027f7e1e9037771b4a77db..7a799af862a3f1b4957fb5835ed7cc8e
  
      // Cluster-ordered worker_id lists, populated by post_handshake_init().
      int32_t aic_worker_ids_[RUNTIME_MAX_WORKER]{};
+@@ -499,7 +515,7 @@ private:
+ 
+     void check_running_cores_for_completion(
+         int32_t thread_idx, Handshake *hank, int32_t &completed_this_turn, int32_t &cur_thread_completed,
+-        bool &made_progress
++        bool &made_progress, CoreTracker::BitStates unpublished = {}
+     );
+ 
+     bool enter_drain_mode(ChipTaskSlotState *slot_state, int32_t block_num);
 diff --git a/src/common/aicpu_loader/host/load_aicpu_op.cpp b/src/common/aicpu_loader/host/load_aicpu_op.cpp
 index 7f68b0555da8ff5bd02ee01e67dd4d06b0fb72f7..2807eb5a3b7106fc62e2dea2a84bfcc7ea7bb091 100644
 --- a/src/common/aicpu_loader/host/load_aicpu_op.cpp
@@ -1796,10 +2169,18 @@ index c2773d15cd7a267b1ae7dd0e49262411613f6b36..c2fe592dc6d37f72c0506b0fa6f73975
      }
      return true;
 diff --git a/src/common/host_build_graph/host/graph_host_state.cpp b/src/common/host_build_graph/host/graph_host_state.cpp
-index 5324bcd6f4b8d9eb1fe764a5189b8534315f65ed..173b6e80cc149b65cfc2b81c5aa7e79094151ed9 100644
+index 5324bcd6f4b8d9eb1fe764a5189b8534315f65ed..a5d63339dde0df6b137be772ada2b8aff7dfbcf8 100644
 --- a/src/common/host_build_graph/host/graph_host_state.cpp
 +++ b/src/common/host_build_graph/host/graph_host_state.cpp
-@@ -53,9 +53,8 @@ std::optional<GraphHostUpload> graph_host_upload(GraphHostState &state, size_t i
+@@ -35,6 +35,7 @@ GraphHostStatePtr make_graph_host_state(const GraphImageArena &arena) {
+ void GraphHostStateDeleter::operator()(GraphHostState *state) const noexcept { delete state; }
+ 
+ const Graph *graph_record_definition(const GraphHostState &state, const GraphCacheRecord &record) {
++    if (record.immutable) return graph_definition(record.immutable, record.bytes);
+     if (record.object_offset == GRAPH_NO_OBJECT_OFFSET) {
+         return graph_definition(record.spill.data(), record.spill.size());
+     }
+@@ -53,11 +54,14 @@ std::optional<GraphHostUpload> graph_host_upload(GraphHostState &state, size_t i
  
  size_t graph_host_arena_used(const GraphHostState &state) { return state.arena_cursor.load(std::memory_order_acquire); }
  
@@ -1810,9 +2191,15 @@ index 5324bcd6f4b8d9eb1fe764a5189b8534315f65ed..173b6e80cc149b65cfc2b81c5aa7e790
 +    GraphImages list;
      for (const auto &[key, record] : state.definitions) {
          if (graph_record_definition(state, record) == nullptr) continue;
++        if (record.immutable) {
++            list.push_back(GraphHostImage{key, GRAPH_NO_OBJECT_OFFSET, record.immutable, record.bytes});
++            continue;
++        }
          const bool spilled = record.object_offset == GRAPH_NO_OBJECT_OFFSET;
+         list.push_back(
+             GraphHostImage{
 diff --git a/src/common/host_build_graph/host/graph_host_state.h b/src/common/host_build_graph/host/graph_host_state.h
-index 26516c694da820737d9d4dcf22c6c4076b6870ea..9bd058006c3040bcfa0683835d35ae4a0906a651 100644
+index 26516c694da820737d9d4dcf22c6c4076b6870ea..310d956076ca89423be77cebe1e1096ac796588f 100644
 --- a/src/common/host_build_graph/host/graph_host_state.h
 +++ b/src/common/host_build_graph/host/graph_host_state.h
 @@ -18,10 +18,11 @@
@@ -1844,7 +2231,15 @@ index 26516c694da820737d9d4dcf22c6c4076b6870ea..9bd058006c3040bcfa0683835d35ae4a
      std::unique_ptr<GraphRecording> fallback_scratch;
      uint64_t graph_key{0};
      GraphBoundary boundary;
-@@ -118,6 +121,7 @@ struct GraphCacheRecord {
+@@ -105,6 +108,7 @@ struct GraphCacheRecord {
+     size_t object_offset{GRAPH_NO_OBJECT_OFFSET};
+     size_t bytes{0};
+     std::vector<std::byte> spill;
++    const std::byte *immutable{};
+     // The boundary this Definition was recorded against, reduced to what a later
+     // invocation is checked against. Never reaches the device: materialize takes the
+     // boundary from the outer task's own payload, which carries that invocation's
+@@ -118,6 +122,7 @@ struct GraphCacheRecord {
  };
  
  struct GraphHostState {
@@ -1852,7 +2247,7 @@ index 26516c694da820737d9d4dcf22c6c4076b6870ea..9bd058006c3040bcfa0683835d35ae4a
      bool (*execution_storage_bytes)(const Graph &, uint64_t *) = [](const Graph &definition, uint64_t *bytes) {
          *bytes = definition.execution_storage_bytes;
          return *bytes != 0;
-@@ -130,10 +134,24 @@ struct GraphHostState {
+@@ -130,10 +135,24 @@ struct GraphHostState {
  
      // Definitions are keyed by graph_key in this run's cache. Separate runs own
      // independent caches, so orchestration callable identity is not part of the key.
@@ -1879,7 +2274,7 @@ index 26516c694da820737d9d4dcf22c6c4076b6870ea..9bd058006c3040bcfa0683835d35ae4a
      std::vector<GraphPendingUpload> pending_uploads;
      std::mutex recording_mutex;
      std::condition_variable recording_cv;
-@@ -205,4 +223,5 @@ size_t graph_host_upload_count(const GraphHostState &state);
+@@ -205,4 +224,5 @@ size_t graph_host_upload_count(const GraphHostState &state);
  // length of the region an upload must ship for the objects built in place.
  size_t graph_host_arena_used(const GraphHostState &state);
  std::optional<GraphHostUpload> graph_host_upload(GraphHostState &state, size_t index);
@@ -1977,7 +2372,7 @@ index f4d723693ebce2b912141e20d9e7bab19d18a2b6..4108c01eed253fa8e78253b226bc7ef7
          for (int32_t f = fanin_offsets[consumer]; f < fanin_offsets[consumer + 1]; ++f) {
              const int32_t producer = fanin_indices[f];
 diff --git a/src/common/host_build_graph/host/graph_submit.cpp b/src/common/host_build_graph/host/graph_submit.cpp
-index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e183fced7 100644
+index abdc78906bbfc87d23e91e31611d7d98419bab29..59a34ff11eaf9dd70bce4a8bd7a6084f2d411a8e 100644
 --- a/src/common/host_build_graph/host/graph_submit.cpp
 +++ b/src/common/host_build_graph/host/graph_submit.cpp
 @@ -284,6 +284,7 @@ bool graph_submit_outer(
@@ -2026,7 +2421,27 @@ index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e
              // A dependency named off a boundary parameter -- the shape an orchestration
              // writes as set_dependencies({param.owner_task_id}). It orders the body behind
              // whatever produced that argument, and the outer shell already carries exactly
-@@ -932,7 +947,20 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const
+@@ -850,6 +865,19 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const
+     // answers regardless of what else is recording. Gating it on an idle recorder
+     // would make an already-built Definition wait for an unrelated one.
+     auto definition_it = state->definitions.find(graph_key);
++    if (definition_it == state->definitions.end() && state->capture &&
++        state->inflight.find(graph_key) == state->inflight.end() &&
++        state->claimed_definitions() < GRAPH_MAX_DEFINITIONS) {
++        if (const auto *prior = state->capture->reuse(graph_key, args)) {
++            GraphCacheRecord cached;
++            cached.invocation_storage_bytes = prior->storage;
++            cached.bytes = prior->image.size();
++            cached.immutable = prior->image.data();
++            cached.boundary_match_info = prior->boundary;
++            state->definitions.emplace(graph_key, std::move(cached));
++            definition_it = state->definitions.find(graph_key);
++        }
++    }
+     if (definition_it != state->definitions.end()) {
+         TaskId submitted = TaskId::invalid();
+         ORCH_PHASE_START();
+@@ -932,7 +960,20 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const
      // recorder thread that picks the job up (bound at graph_prepare), so this path
      // allocates the boundary copy and nothing else — a megabyte-scale hazard map stood
      // up here would sit on the submitting thread, between two outer shells.
@@ -2048,7 +2463,7 @@ index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e
      entry->graph_key = graph_key;
  #if SIMPLER_DFX
      entry->submit_idx = g_orch_submit_idx;
-@@ -996,8 +1024,8 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const
+@@ -996,8 +1037,8 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const
          return result;
      }
      boundary.params.set_predicate(args.predicate());
@@ -2059,7 +2474,7 @@ index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e
      state->inflight_count.store(state->inflight.size(), std::memory_order_release);
  
      TaskId submitted = TaskId::invalid();
-@@ -1079,7 +1107,7 @@ void OrchestratorState::graph_abort(void *recording_handle) {
+@@ -1079,7 +1120,7 @@ void OrchestratorState::graph_abort(void *recording_handle) {
      const bool mine = active.owner == state && active.entry == entry;
      bool found = false;
      for (const auto &item : state->inflight) {
@@ -2068,16 +2483,30 @@ index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e
              found = true;
              break;
          }
-@@ -1190,7 +1218,7 @@ void OrchestratorState::graph_commit_inner() {
+@@ -1188,9 +1229,20 @@ void OrchestratorState::graph_commit() {
+ void OrchestratorState::graph_commit_inner() {
+     if (active_graph_recording(this) != nullptr) return;
      GraphHostState *state = graph_state_from(this);
-     if (state == nullptr || state->inflight_count.load(std::memory_order_acquire) == 0) return;
+-    if (state == nullptr || state->inflight_count.load(std::memory_order_acquire) == 0) return;
++    if (state == nullptr) return;
++    if (state->inflight_count.load(std::memory_order_acquire) == 0) {
++        // An all-cache-hit run has no recorder to join, but still reserves
++        // each shell's private storage at the same ordered commit boundary.
++        uint64_t key = 0;
++        if (state->capture && !state->pending_uploads.empty() &&
++            state->pending_uploads.back().deferred_heap &&
++            !graph_finalize_pending_submissions(this, state, &key)) {
++            report_fatal(SIMPLER_ERROR_INVALID_ARGS, __func__, "failed to link retained definition");
++        }
++        return;
++    }
  
 -    std::unordered_map<uint64_t, std::unique_ptr<GraphInflightRecording>> drained;
 +    GraphHostState::InFlight drained;
      {
          std::unique_lock<std::mutex> lock(state->recording_mutex);
          if (state->inflight.empty()) return;
-@@ -1201,7 +1229,7 @@ void OrchestratorState::graph_commit_inner() {
+@@ -1201,7 +1253,7 @@ void OrchestratorState::graph_commit_inner() {
              });
              ORCH_PHASE_END(HostPhaseKind::OrchRecordingWait, state->inflight.size());
          }
@@ -2087,7 +2516,7 @@ index abdc78906bbfc87d23e91e31611d7d98419bab29..44aad00fa979eaf70cead86e920a329e
      }
  
 diff --git a/src/common/host_build_graph/host/orchestration/graph_config.h b/src/common/host_build_graph/host/orchestration/graph_config.h
-index 1b2028b8ffe9ae2ddd53bb1b754e5e42d3cfc53e..f8a3a88bed2d83d383e09f0bd3af06389a779e9f 100644
+index 1b2028b8ffe9ae2ddd53bb1b754e5e42d3cfc53e..c5464da77127e33a836702db2ed292616ccaf2f8 100644
 --- a/src/common/host_build_graph/host/orchestration/graph_config.h
 +++ b/src/common/host_build_graph/host/orchestration/graph_config.h
 @@ -14,6 +14,9 @@
@@ -2111,31 +2540,96 @@ index 1b2028b8ffe9ae2ddd53bb1b754e5e42d3cfc53e..f8a3a88bed2d83d383e09f0bd3af0638
      virtual ~ConfigBase() = default;
  };
  
-@@ -145,14 +146,16 @@ inline void assert_config() {
+@@ -145,14 +146,17 @@ inline void assert_config() {
  struct RetainedGraphConfig {
      uint64_t graph_id;
      uint64_t graph_key;
 -    std::unique_ptr<ConfigBase> config;
 +    std::shared_ptr<ConfigBase> config;
 +    std::shared_ptr<void> callback;
++    bool referenced{true};
  };
  
  // Digest buckets may contain different Graph ids, Config types, or Config values.
- // Entries are only inserted during a bind and cleared together after recorder jobs
- // finish, matching the lifetime of the host Definition cache.
+-// Entries are only inserted during a bind and cleared together after recorder jobs
+-// finish, matching the lifetime of the host Definition cache.
 -inline std::unordered_multimap<uint64_t, RetainedGraphConfig> &config_registry() {
 -    static std::unordered_multimap<uint64_t, RetainedGraphConfig> registry;
++// The versioned ABI retains only identities touched by the most recent bind.
++// Recording callbacks and their borrowed references never survive the join.
 +inline std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> &config_registry() {
 +    static std::pmr::unsynchronized_pool_resource storage;
 +    static std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> registry(&storage);
      return registry;
  }
  
-@@ -186,8 +189,30 @@ template <typename ConfigT>
-         if (dynamic_cast<const ConfigT &>(*entry.config) == config) return entry.graph_key;
+@@ -163,15 +167,46 @@ inline std::mutex &config_registry_mutex() {
+     return mutex;
+ }
+ 
++inline bool &versioned_graph_handles() {
++    static bool enabled{};
++    return enabled;
++}
++
+ inline void clear_config_registry() {
+     const std::lock_guard<std::mutex> lock(config_registry_mutex());
+-    config_registry().clear();
++    auto &table = config_registry();
++    if (!versioned_graph_handles()) {
++        table.clear();
++        return;
++    }
++    for (auto it = table.begin(); it != table.end();) {
++        if (!it->second.referenced) {
++            it = table.erase(it);
++        } else {
++            it->second.callback.reset();
++            it->second.referenced = false;
++            ++it;
++        }
++    }
++}
++
++// Called by the exclusive host binder, before admitting any recording.
++// The legacy API remains per-bind and keeps its original ordinal convention.
++inline void set_versioned_graph_handles(bool enable) {
++    const std::lock_guard<std::mutex> lock(config_registry_mutex());
++    if (enable != versioned_graph_handles()) config_registry().clear();
++    versioned_graph_handles() = enable;
++}
++
++inline uint64_t next_graph_handle() {
++    static uint64_t high_water{};
++    if (high_water == UINT64_MAX) throw std::overflow_error("graph handle exhausted");
++    return ++high_water;
+ }
+ 
+ // Return the same key for an equal identity, or retain a copy with a fresh key.
+-// Keys are insertion ordinals, independent of digest values. With no per-entry erase,
+-// size() + 1 is unique until the bind ends; clearing the registry resets that namespace.
+-// The host Definition cache uses this key directly within the same bind.
++// In the versioned ABI an evicted identity never reuses a token in this DSO.
++// The host additionally scopes each token to the live callable generation.
+ // RTTI and operator== remain local to the orchestration library that owns the Config.
+ template <typename ConfigT>
+ [[nodiscard]] inline uint64_t retain_config(uint64_t graph_id, const ConfigT &config) {
+@@ -181,13 +216,38 @@ template <typename ConfigT>
+     auto &registry = config_registry();
+     const auto range = registry.equal_range(digest);
+     for (auto it = range.first; it != range.second; ++it) {
+-        const auto &entry = it->second;
++        auto &entry = it->second;
+         if (entry.graph_id != graph_id || typeid(*entry.config) != typeid(ConfigT)) continue;
+-        if (dynamic_cast<const ConfigT &>(*entry.config) == config) return entry.graph_key;
++        if (dynamic_cast<const ConfigT &>(*entry.config) == config) {
++            entry.referenced = true;
++            return entry.graph_key;
++        }
      }
-     const uint64_t graph_key = registry.size() + 1;
+-    const uint64_t graph_key = registry.size() + 1;
 -    registry.emplace(digest, RetainedGraphConfig{graph_id, graph_key, std::make_unique<ConfigT>(config)});
++    const uint64_t graph_key = versioned_graph_handles() ? next_graph_handle() : registry.size() + 1;
 +    auto owned = std::allocate_shared<ConfigT>(
 +        std::pmr::polymorphic_allocator<ConfigT>(registry.get_allocator().resource()), config
 +    );
@@ -2164,7 +2658,7 @@ index 1b2028b8ffe9ae2ddd53bb1b754e5e42d3cfc53e..f8a3a88bed2d83d383e09f0bd3af0638
 +
  }  // namespace simpler::hbg
 diff --git a/src/common/host_build_graph/host/orchestration/orchestration_api.h b/src/common/host_build_graph/host/orchestration/orchestration_api.h
-index 0f94d196b212bd875b90e54183a349469ad947fa..39f845fa4e3dddcb1ad3133a501949783c77bb75 100644
+index 0f94d196b212bd875b90e54183a349469ad947fa..fe48170717e717fc75077468b18184067ef4b03c 100644
 --- a/src/common/host_build_graph/host/orchestration/orchestration_api.h
 +++ b/src/common/host_build_graph/host/orchestration/orchestration_api.h
 @@ -509,7 +509,7 @@ static inline GraphSubmitResult rt_submit_graph_impl(uint64_t graph_key, const G
@@ -2190,6 +2684,27 @@ index 0f94d196b212bd875b90e54183a349469ad947fa..39f845fa4e3dddcb1ad3133a50194978
          OrchContext *record_ctx = current_orch_context();
          const bool queued = record_ctx->ops->graph_record_start != nullptr &&
                              record_ctx->ops->graph_record_start(record_ctx, params, &job);
+@@ -639,12 +646,14 @@ rt_submit_graph(GraphFunctionWithConfig<ConfigT> function, const GraphTaskArgs &
+     return rt_submit_graph(rt_graph_function_id(function), function, args, config);
+ }
+ 
+-// Release what this .so holds for the bind that just ended. The host calls it once per bind,
+-// after the orchestration entry returns, so anything retained here covers the same window as
+-// the host's Definition cache -- which is a local of run_host_orchestration and dies with it.
+-//
+-// Currently that is the Graph Config registry. Its internal keys share the lifetime of
+-// the host Definition cache; clearing both lets the next bind start a fresh key namespace.
++// The host opts in only for an immutable Definition contract. A new code
++// generation or an old orchestration DSO cannot impersonate an existing token.
++extern "C" __attribute__((visibility("default"), used)) inline void framework_graph_versions_v1(bool enable) {
++    simpler::hbg::set_versioned_graph_handles(enable);
++}
++
++// Drop every job after draining the recorders. A versioned module may retain
++// self-contained Config values and exact identities until the next such join.
+ //
+ // `used` because this is an inline definition nothing inside the .so calls: the host reaches
+ // it by dlsym, so the symbol has to be emitted anyway.
 diff --git a/src/common/host_build_graph/host/orchestrator.cpp b/src/common/host_build_graph/host/orchestrator.cpp
 index 50af194071bf01fc9a16fc9d91039bac65ea9f34..d5170e695bf39fc9d873b1b8f62ab23802c72857 100644
 --- a/src/common/host_build_graph/host/orchestrator.cpp
@@ -2227,10 +2742,10 @@ index 5e1f6eef00cc41e0411c530724997d3488b15be3..3e82af89b9a483a7e3db5e38eaddec11
      size_t fanin_seen_capacity{0};
 diff --git a/src/common/host_build_graph/host/prg/archive.cpp b/src/common/host_build_graph/host/prg/archive.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7dbf6ca522e
+index 0000000000000000000000000000000000000000..7bc1e053ea63431d70844097f6fe2d6b0bc7e414
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/archive.cpp
-@@ -0,0 +1,517 @@
+@@ -0,0 +1,735 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -2243,6 +2758,7 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 + */
 +
 +#include "host_build_graph/host/prg/archive.h"
++#include "host_build_graph/host/prg/templates.h"
 +
 +#include <cstring>
 +#include "common/unified_log.h"
@@ -2258,7 +2774,7 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +    changed_ = "-";
 +    region("header");
 +    equal_ = !fields_.empty();
-+    digest_ = graph_const_hash_impl("prg", Program::VERSION);
++    // Keep the prior fingerprint until an exact comparison misses.
 +}
 +
 +void Signature::append(const void *data, size_t length) {
@@ -2268,7 +2784,6 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +        fields_.resize(cursor_ + length);
 +        equal_ = false;
 +    }
-+    digest_ = graph_hash_bytes(digest_, src, length);
 +    if (std::memcmp(fields_.data() + cursor_, src, length) != 0) {
 +        if (equal_) {
 +            size_t i = 0;
@@ -2285,6 +2800,9 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +bool Signature::finish() {
 +    const bool hit = equal_ && fields_.size() == cursor_;
 +    fields_.resize(cursor_);
++    if (!hit) {
++        digest_ = graph_hash_bytes(graph_const_hash_impl("prg", Program::VERSION), fields_.data(), cursor_);
++    }
 +    return hit;
 +}
 +
@@ -2350,10 +2868,18 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +        bodies[i] = {graph, &effects, record.boundary_match_info.tensors.data()};
 +        key.region("definition");
 +        key.add(record.bytes);
-+        key.append(graph, record.bytes);
-+        key.region("effects");
-+        for (const Effects &entry : effects.rows) sign_effects(key, entry);
-+        for (const auto &boundary : record.boundary_match_info.tensors) key.add(boundary.tag);
++        key.add(effects.key);
++        if (archive.capture.generation) {
++            // A revision names the immutable image, effects and checked boundary
++            // as a unit. The slot cannot replace one without a new revision.
++            key.add(effects.revision);
++        } else {
++            // Legacy modules issue only per-call ordinals and must re-record.
++            key.append(graph, record.bytes);
++            key.region("effects");
++            for (const Effects &entry : effects.rows) sign_effects(key, entry);
++            for (const auto &boundary : record.boundary_match_info.tensors) key.add(boundary.tag);
++        }
 +    }
 +    size_t uploads = 0;
 +    for (uint32_t i = 0; i < count; ++i) {
@@ -2373,10 +2899,25 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +        key.add(reinterpret_cast<uintptr_t>(desc.packed_buffer_end));
 +        key.region("boundary");
 +        key.add(args.tensor_count);
-+        for (int32_t j = 0; j < args.tensor_count; ++j) {
-+            const auto &t = args.tensor_data()[j];
-+            if (t.ndims > MAX_TENSOR_DIMS || t.address_space != AddressSpace::DEVICE) return false;
-+            sign_tensor(key, t);
++        if (slot.task_kind == TaskKind::GRAPH && archive.capture.generation) {
++            // Shape, strides, kind, access mode, extent, alias partition and
++            // relative displacement are already established on submission.
++            // Payload scalars are always copied into the current run.
++            if (args.tensor_count > GRAPH_MAX_TENSOR_ARGS) return false;
++            struct Relocation { uint64_t base, offset, producer; };
++            Relocation rows[GRAPH_MAX_TENSOR_ARGS];
++            for (int32_t j = 0; j < args.tensor_count; ++j) {
++                const auto &t = args.tensor_data()[j];
++                if (t.address_space != AddressSpace::DEVICE) return false;
++                rows[j] = {t.buffer.addr, t.start_offset, TaskId::to_uint64(t.owner_task_id)};
++            }
++            key.append(rows, sizeof(rows[0]) * args.tensor_count);
++        } else {
++            for (int32_t j = 0; j < args.tensor_count; ++j) {
++                const auto &t = args.tensor_data()[j];
++                if (t.ndims > MAX_TENSOR_DIMS || t.address_space != AddressSpace::DEVICE) return false;
++                sign_tensor(key, t);
++            }
 +        }
 +        key.region("dependencies");
 +        key.add(args.fanin_count);
@@ -2446,7 +2987,7 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +};
 +
 +bool record_access(Compiler &c, const Binding &binding, const TensorData &t, uint32_t node, TensorArgType tag,
-+                   bool manual) {
++                   bool manual, uint32_t argument = UINT32_MAX) {
 +    Geometry geometry{};
 +    bool external, writable, dense;
 +    Region region{};
@@ -2458,7 +2999,8 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +    const bool write = tag != TensorArgType::INPUT || (writable && cooperative);
 +    const bool read = tag != TensorArgType::OUTPUT && tag != TensorArgType::OUTPUT_EXISTING;
 +    const bool initialized = external && read;
-+    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false});
++    if (binding.body && t.owner_task_id.space() == TaskId::Space::PARAM) argument = t.owner_task_id.local_id();
++    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false, argument});
 +    return true;
 +}
 +
@@ -2483,7 +3025,7 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +    return c.depend(c.shells[producer.local_id()].terminal(), node, true);
 +}
 +
-+bool record_body(Compiler &c, const Binding &binding, uint32_t shell) {
++bool record_body(Compiler &c, const Binding &binding, uint32_t shell, bool template_only = false) {
 +    TaskPayload &args = binding.args;
 +    const Body &body = *binding.body;
 +    const Graph &graph = *body.graph;
@@ -2512,7 +3054,7 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +        for (int32_t p = offsets[i]; p < offsets[i + 1]; ++p) {
 +            if (!c.depend(first + fanin[p], node, true)) return false;
 +        }
-+        for (int32_t p = 0; p < args.tensor_count; ++p) {
++        for (int32_t p = 0; !template_only && p < args.tensor_count; ++p) {
 +            if (effects.waits_for(p) && !add_owner(c, args.tensor_data()[p].owner_task_id, shell, node)) return false;
 +        }
 +        if (t.predicate_slot) {
@@ -2561,8 +3103,69 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +    return ledger.contains(arg.buffer.addr, arg.buffer.size);
 +}
 +
++bool instantiate(Compiler &c, TemplateLink &link, const Binding &binding, ChipTaskSlotState &slot,
++                 uint32_t shell, const Effects *outer) {
++    const auto &args = binding.args;
++    const auto *body = binding.body;
++    Parameter params[GRAPH_MAX_TENSOR_ARGS];
++    if (args.tensor_count > GRAPH_MAX_TENSOR_ARGS || slot.task_attrs.has_predicate()) return false;
++    for (int32_t j = 0; j < args.tensor_count; ++j) {
++        const auto &t = args.tensor_data()[j];
++        uint64_t end = 0, shift = 0, first = 0;
++        if (!add_checked(t.buffer.addr, t.buffer.size, end) ||
++            !mul_checked(t.start_offset, get_element_size(t.dtype), shift) ||
++            !add_checked(t.buffer.addr, shift, first) || first > end) return false;
++        params[j] = {{t.buffer.addr, end}, first, t.buffer.addr >= HEAP_VIRTUAL_BASE};
++        // Partially aliased distinct buffers take the full interval path.
++        for (int32_t k = 0; k < j; ++k) {
++            if (params[k].allocation.intersects(params[j].allocation) &&
++                !(params[k].allocation == params[j].allocation)) return false;
++        }
++    }
++    const uint64_t handle = body ? body->graph->graph_key : 0;
++    uint32_t index = body ? link.find(handle) : UINT32_MAX;
++    if (index == UINT32_MAX) {
++        Compiler local(c.scratch);
++        local.program.owners = c.program.owners;
++        local.program.level = c.program.level;
++        local.program.topology = c.program.topology;
++        local.program.version = Program::VERSION;
++        if (body) {
++            if (!handle || body->graph->predicate_count || !local.shell(body->graph->task_count, true) ||
++                !record_body(local, binding, 0, true)) return false;
++        } else {
++            if (!local.shell(1, false) ||
++                !operation(local, 0, slot.active_mask, slot.task_attrs, slot.logical_block_num)) return false;
++            for (int32_t j = 0; j < args.tensor_count; ++j) {
++                if (!record_access(local, binding, args.tensor_data()[j], 0, outer->tags[j], outer->manual, j)) return false;
++            }
++        }
++        if (!local.liveness() || !local.lower(true) ||
++            !link.define(handle, local, params, args.tensor_count, index)) return false;
++        if (body) {
++            for (uint32_t task = 0; task < body->effects->rows.size(); ++task) {
++                const auto &waits = body->effects->rows[task].waits;
++                for (uint32_t w = 0; w < waits.size(); ++w) {
++                    for (uint64_t bits = waits[w]; bits; bits &= bits - 1) {
++                        const uint32_t arg = w * 64 + __builtin_ctzll(bits);
++                        if (arg >= static_cast<uint32_t>(args.tensor_count)) return false;
++                        link.parameter_wait(index, arg, task);
++                    }
++                }
++            }
++        }
++    }
++    if (!link.instantiate(index, body != nullptr, params, args.tensor_count)) return false;
++    for (auto wait : link.at(shell).waits) {
++        const auto owner = args.tensor_data()[wait.shell].owner_task_id;
++        if (owner.is_valid() && (!owner.is_global() ||
++            !link.wait_for(owner.local_id(), shell, wait.index))) return false;
++    }
++    return true;
++}
++
 +bool record(Compiler &c, const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t count,
-+            const GraphHostState &state, const Body *bodies) {
++            const GraphHostState &state, const Body *bodies, TemplateLink *link = nullptr) {
 +    size_t uploads = 0;
 +    AllocationLedger ledger(&c.scratch);
 +    const auto &capture = *state.capture;
@@ -2603,8 +3206,14 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +                return c.reject("unbound or undersized definition");
 +            }
 +            strong |= upload.explicit_wait;
-+            if (!c.shell(body->graph->task_count, true) ||
-+                !record_body(c, {args, base, body->graph->required_heap, body}, i)) return false;
++            const Binding binding{args, base, body->graph->required_heap, body};
++            if (link) {
++                if (!instantiate(c, *link, binding, slot, i, nullptr)) return false;
++            } else if (!c.shell(body->graph->task_count, true) || !record_body(c, binding, i)) {
++                return false;
++            }
++        } else if (link) {
++            if (!instantiate(c, *link, {args, base, end - base, nullptr}, slot, i, &capture.outer[i])) return false;
 +        } else {
 +            if (!c.shell(1, false)) return false;
 +            const uint32_t node = c.shells.back().first;
@@ -2634,6 +3243,10 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +                if (args.tensor_data()[j].owner_task_id == TaskId::make_global(source)) creator = true;
 +            }
 +            if (!strong && prior.graph && !creator) continue;
++            if (link) {
++                if (!link->barrier(source, i)) return false;
++                continue;
++            }
 +            for (uint32_t node = invocation.first; node <= invocation.terminal() - invocation.graph; ++node) {
 +                const auto &row = c.inputs[node];
 +                if (std::any_of(row.begin(), row.end(), [&](uint32_t pred) { return pred >= invocation.first; })) continue;
@@ -2710,6 +3323,71 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +
 +}  // namespace
 +
++// The immutable Definition carrier travels once in the same slot-owned
++// upload as the release program. The mutable workspace starts after the
++// aligned end of both. No pointer into a host slot or an AICPU launch
++// argument is stored in the image.
++bool Archive::frame(const GraphHostState &state) {
++    const size_t base = image.size();
++    constexpr size_t alignment = GRAPH_DEFINITION_OBJECT_ALIGN;
++    static_assert(alignof(Channel) % alignment == 0);
++    uint64_t total = 0;
++    ReadyQueuePopulations per_definition[GRAPH_MAX_DEFINITIONS]{};
++    for (size_t k = 0; k < capture.used; ++k) {
++        const auto found = state.definitions.find(capture.definitions[k].key);
++        if (found == state.definitions.end()) return false;
++        const auto &record = found->second;
++        const Graph *g = graph_record_definition(state, record);
++        if (!g || g->total_bytes != record.bytes) return false;
++        const uint64_t object = sizeof(GraphImageHeader) + uint64_t(g->total_bytes);
++        total += (object + alignment - 1) / alignment * alignment;
++        if (total + base + alignof(Channel) > UINT32_MAX) return false;
++        const auto *tasks = graph_definition_array<SubTaskDefinition>(*g, g->off_sub_tasks, g->task_count);
++        if (!tasks) return false;
++        for (int32_t i = 0; i < g->task_count; ++i) {
++            const LaneMask mask = tasks[i].active_mask;
++            per_definition[k].add_task(mask, TaskAttrs(tasks[i].task_attrs),
++                                       mask.is_empty() ? TaskKind::DUMMY : TaskKind::KERNEL);
++        }
++    }
++    queues = {};
++    for (const auto &u : state.pending_uploads) {
++        const auto *effect = capture.find(u.graph_key);
++        if (!effect) return false;
++        queues.add(per_definition[effect - capture.definitions.data()]);
++    }
++    const uint64_t rounded = (total + alignof(Channel) - 1) / alignof(Channel) * alignof(Channel);
++    image.resize(base + rounded, 0);
++    auto *program = reinterpret_cast<Program *>(image.data());
++    program->definitions = {static_cast<uint32_t>(base), static_cast<uint32_t>(total)};
++    program->bytes = static_cast<uint32_t>(image.size());
++    uint32_t cursor = 0;
++    for (size_t k = 0; k < capture.used; ++k) {
++        const auto &entry = capture.definitions[k];
++        const auto &record = state.definitions.find(entry.key)->second;
++        GraphImageHeader header{GRAPH_DEFINITION_OBJECT_MAGIC, entry.key, static_cast<uint32_t>(record.bytes)};
++        std::memcpy(image.data() + base + cursor, &header, sizeof(header));
++        cursor += sizeof(header);
++        offsets[k] = cursor;
++        std::memcpy(image.data() + base + cursor, graph_record_definition(state, record), record.bytes);
++        cursor += record.bytes;
++        cursor = (cursor + alignment - 1) / alignment * alignment;
++    }
++    return total && cursor == total;
++}
++
++bool Archive::relocate(const GraphHostState &state) {
++    for (const auto &u : state.pending_uploads) {
++        const auto *entry = capture.find(u.graph_key);
++        if (!entry || !u.outer_slot) return false;
++        auto &desc = u.outer_slot->to_descriptor();
++        if (reinterpret_cast<uintptr_t>(desc.packed_buffer_base) % alignof(ChipTaskStorage)) return false;
++        desc.graph_definition_offset = offsets[entry - capture.definitions.data()];
++        u.outer_slot->graph_context = nullptr;
++    }
++    return true;
++}
++
 +bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t count, const GraphHostState &state, Topology topology,
 +                   uint32_t tracker_bits, Level level, uint64_t generation, bool audit) {
 +    error = "invalid recording";
@@ -2725,22 +3403,77 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +                return false;
 +            }
 +        }
-+        scratch.reset();
-+        Compiler compiler(scratch);
-+        View view{};
-+        if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
-+            !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
-+            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
-+            (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
-+            if (compiler.error) error = compiler.error;
-+            return false;
++        bool compact = capture.generation != 0;
++        for (size_t i = 0; i < capture.used; ++i) compact &= bodies[i].graph->predicate_count == 0;
++        if (compact) {
++            scratch.reset();
++            Compiler shared(scratch);
++            TemplateLink link(shared, count);
++            // Overlapping, independently translated bases and predicate-version
++            // dependencies require the per-instance reference lowering.
++            if (!shared.configure(topology, tracker_bits, level)) return false;
++            compact = record(shared, entry, sm, count, state, bodies, &link) && link.finish();
++            if (compact) {
++                View packed{};
++                if (!shared.serialize(image) ||
++                    !packed.attach(reinterpret_cast<const Program *>(image.data()), image.size())) {
++                    error = "invalid shared release templates";
++                    return false;
++                }
++                if (audit) {
++                    Compiler proof(scratch);
++                    View witness{};
++                    if (!proof.configure(topology, tracker_bits, level) ||
++                        !record(proof, entry, sm, count, state, bodies) ||
++                        !recover_templates(proof, packed) || !proof.serialize(audit_image) ||
++                        !witness.attach(reinterpret_cast<const Program *>(audit_image.data()), audit_image.size()) ||
++                        !capture_order(proof, witness, sm, count, state, level) || !proof.validate(witness, true)) {
++                        error = proof.error ? proof.error : "expanded template mismatch";
++                        return false;
++                    }
++                    LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", proof.obligations.size(), proof.program.graphs);
++                    inventory(proof, sm, state, bodies);
++                }
++            }
 +        }
-+        if (audit) {
-+            LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
-+            inventory(compiler, sm, state, bodies);
++        if (!compact) {
++            scratch.reset();
++            Compiler compiler(scratch);
++            View view{};
++            if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
++                !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
++                !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
++                (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
++                if (compiler.error) error = compiler.error;
++                return false;
++            }
++            if (audit) {
++                LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
++                inventory(compiler, sm, state, bodies);
++            }
++        }
++        if (capture.generation) {
++            for (size_t i = 0; i < capture.used; ++i) {
++                auto &entry = capture.definitions[i];
++                if (entry.sealed) continue;
++                const auto &record = state.definitions.find(entry.key)->second;
++                const auto *bytes = reinterpret_cast<const std::byte *>(bodies[i].graph);
++                entry.image.assign(bytes, bytes + record.bytes);
++                entry.boundary = record.boundary_match_info;
++                entry.storage = record.invocation_storage_bytes;
++                entry.sealed = true;
++            }
++        }
++        if (!frame(state)) {
++            error = "invalid definition frame";
++            return false;
 +        }
 +        fingerprint = signature.digest();
 +        audited = audit;
++    }
++    if (!relocate(state)) {
++        error = "invalid slot relocation";
++        return false;
 +    }
 +    valid = true;
 +    error = nullptr;
@@ -2750,10 +3483,10 @@ index 0000000000000000000000000000000000000000..63bd188d7c1b2ce09a954afcda0dc7db
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/archive.h b/src/common/host_build_graph/host/prg/archive.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..e4fa2d1cb1e650cb8c253d380e5516b77c5b042f
+index 0000000000000000000000000000000000000000..14027941270e236a3ef999983c3a733518d0b482
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/archive.h
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,67 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -2769,6 +3502,7 @@ index 0000000000000000000000000000000000000000..e4fa2d1cb1e650cb8c253d380e5516b7
 +
 +#include "host_build_graph/host/graph_host_state.h"
 +#include "host_build_graph/host/prg/compiler.h"
++#include "host_build_graph/host/ready_queue_sizing.h"
 +#include "host_build_graph/shared_memory.h"
 +
 +namespace simpler::hbg::prg {
@@ -2803,6 +3537,12 @@ index 0000000000000000000000000000000000000000..e4fa2d1cb1e650cb8c253d380e5516b7
 +    Signature signature;
 +    Scratch scratch;
 +    Bytes image;
++    Bytes audit_image;
++    ReadyQueuePopulations queues{};
++    std::array<uint32_t, GRAPH_MAX_DEFINITIONS> offsets{};
++
++    bool frame(const GraphHostState &state);
++    bool relocate(const GraphHostState &state);
 +    bool valid{};
 +    bool hit{};
 +    bool audited{};
@@ -2816,10 +3556,10 @@ index 0000000000000000000000000000000000000000..e4fa2d1cb1e650cb8c253d380e5516b7
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/capture.h b/src/common/host_build_graph/host/prg/capture.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921ea420def8
+index 0000000000000000000000000000000000000000..929dd78f0c411a5691b49d00867001923930fb6d
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/capture.h
-@@ -0,0 +1,87 @@
+@@ -0,0 +1,125 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -2840,6 +3580,7 @@ index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921e
 +#include <vector>
 +
 +#include "host_build_graph/graph.h"
++#include "host_build_graph/host/graph_boundary_match.h"
 +#include "host_build_graph/types.h"
 +
 +namespace simpler::hbg::prg {
@@ -2867,8 +3608,32 @@ index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921e
 +struct DefinitionEffects {
 +    uint64_t key{};
 +    std::vector<Effects> rows;
++    // Only an accepted recording is eligible for cross-bind reuse. The byte
++    // vector is private to one slot, and is never aliased by device readers.
++    std::vector<std::byte> image;
++    GraphBoundaryMatchInfo boundary;
++    uint64_t storage{};
++    uint64_t revision{};
++    bool sealed{};
++
++    bool matches(uint64_t handle, const GraphTaskArgs &args) const {
++        if (!sealed || key != handle) return false;
++        if (image.size() < sizeof(Graph)) return false;
++        const auto *body = reinterpret_cast<const Graph *>(image.data());
++        if (body->total_bytes != image.size() || body->graph_key != handle ||
++            args.tensor_count() != body->boundary_tensor_count ||
++            args.scalar_count() != body->boundary_scalar_count ||
++            boundary.tensors.size() != static_cast<size_t>(args.tensor_count())) return false;
++        for (int32_t i = 0; i < args.tensor_count(); ++i) {
++            const auto &t = args.tensor(i).ref();
++            if (t.ndims > MAX_TENSOR_DIMS ||
++                !graph_boundary_tensor_matches(boundary.tensors[i], t, args.tag(i))) return false;
++        }
++        return graph_boundary_arrangement_matches(boundary.tensors.data(), args);
++    }
 +
 +    void start(uint64_t value) {
++        sealed = false;
 +        key = value;
 +        rows.clear();
 +        if (rows.capacity() < SUB_TASK_MAX_NUM) rows.reserve(SUB_TASK_MAX_NUM);
@@ -2879,8 +3644,14 @@ index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921e
 +    std::vector<Effects> outer;
 +    std::vector<DefinitionEffects> definitions;
 +    size_t used{};
++    uint64_t generation{};
++    uint64_t revision{};
 +
-+    void reset(size_t capacity) {
++    void reset(size_t capacity, uint64_t code = 0) {
++        if (!code || generation != code) {
++            for (auto &d : definitions) d.sealed = false;
++        }
++        generation = code;
 +        definitions.resize(capacity);
 +        used = 0;
 +        outer.clear();
@@ -2890,7 +3661,14 @@ index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921e
 +        if (used >= definitions.size()) return nullptr;
 +        DefinitionEffects *body = &definitions[used++];
 +        body->start(key);
++        if (revision == UINT64_MAX) throw std::overflow_error("definition version exhausted");
++        body->revision = ++revision;
 +        return body;
++    }
++
++    const DefinitionEffects *reuse(uint64_t key, const GraphTaskArgs &args) {
++        if (!generation || used == definitions.size() || !definitions[used].matches(key, args)) return nullptr;
++        return &definitions[used++];
 +    }
 +
 +    const DefinitionEffects *find(uint64_t key) const {
@@ -2909,10 +3687,10 @@ index 0000000000000000000000000000000000000000..3a16809adf44259d7872d51b64fa921e
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/compiler.cpp b/src/common/host_build_graph/host/prg/compiler.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e0166320da0e078
+index 0000000000000000000000000000000000000000..f6e5cfe59d97acd1ea27b4963fd0ee25fd98969d
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/compiler.cpp
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,279 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3019,15 +3797,22 @@ index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e016632
 +    }
 +}
 +
-+bool Compiler::lower() {
++bool Compiler::lower(bool fragment) {
 +    const Topology &hardware = program.topology;
 +    const uint32_t owners = program.owners;
-+    if (owners == 0 || program.graphs == 0) return reject("missing partition or graph");
++    if (owners == 0 || (!fragment && program.graphs == 0)) return reject("missing partition or graph");
 +    for (auto &row : inputs) std::sort(row.begin(), row.end());
-+    if (program.level >= Level::Release) reduce_frontiers();
++    // A template pays for local reachability once. Removing redundant
++    // local predecessors is safe even when all outer barriers are retained.
++    if (fragment || program.level >= Level::Release) reduce_frontiers();
 +    const uint32_t word = sizeof(uint64_t) * 8;
 +    uint32_t cursor[static_cast<uint32_t>(Resource::Mixed) + 1]{};
 +    Row next(nodes.size(), 0, &scratch);
++    Row children(nodes.size(), 0, &scratch);
++    Row home(nodes.size(), UINT32_MAX, &scratch);
++    for (uint32_t target = 0; target < nodes.size(); ++target) {
++        if (!operations[target].join) for (auto u : inputs[target]) ++children[u];
++    }
 +    Row ids(&scratch);
 +    ids.reserve(word);
 +    std::pmr::vector<Family> families(&scratch);
@@ -3090,17 +3875,30 @@ index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e016632
 +                if (op.blocks == 1 && !op.sync) {
 +                    uint32_t &ordinal = cursor[bucket(op.resource)];
 +                    for (uint32_t i = 0; i < family.size; ++i) {
-+                        const uint32_t owner = (ordinal / lanes) % owners;
++                        // Preserve affinity only along an actual single-user
++                        // chain. A fan-out wave still stripes over all owners.
++                        const auto &row = inputs[ids[i]];
++                        uint32_t owner = (ordinal % hardware.cubes) % owners;
++                        if (family.size == 1 && row.size() == 1 && children[row[0]] == 1 &&
++                            home[row[0]] != UINT32_MAX && nodes[row[0]].shell == nodes[ids[i]].shell) {
++                            owner = home[row[0]];
++                        }
++                        home[ids[i]] = owner;
++                        if (family.size == 1) groups.back().unique_owner = owner;
 +                        Route &route = routes[start + owner];
 +                        route.mask |= uint64_t{1} << i;
 +                        route.count = 1;
 +                        ordinal = (ordinal + 1) % hardware.capacity(op.resource);
 +                    }
 +                } else {
++                    uint32_t &phase = cursor[bucket(op.resource)];
++                    const uint32_t available = hardware.capacity(op.resource);
 +                    for (uint32_t owner = 0; owner < owners; ++owner) {
-+                        const uint32_t blocks = partition.share(op.blocks, owner);
-+                        routes[start + owner] = {blocks ? uint64_t{1} : 0, partition.start(op.blocks, owner), blocks};
++                        const uint32_t begin = partition.fair_start(op.blocks, owner, phase);
++                        const uint32_t blocks = partition.fair_start(op.blocks, owner + 1, phase) - begin;
++                        routes[start + owner] = {blocks ? uint64_t{1} : 0, begin, blocks};
 +                    }
++                    phase = (phase + partition.capacity(0)) % available;
 +                }
 +            }
 +            for (uint32_t pred : inputs[family.first]) ++nodes[pred].count;
@@ -3137,8 +3935,15 @@ index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e016632
 +        return true;
 +    };
 +    if (!reserve(nodes, program.nodes) || !reserve(shells, program.shells) || !reserve(groups, program.groups) ||
-+        !reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes)) {
++        !reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes) ||
++        !reserve(instances, program.instances) || !reserve(ports, program.ports) ||
++        !reserve(destinations, program.destinations) || !reserve(extras, program.extras)) {
 +        return reject("release image exceeds offset domain");
++    }
++    if (instances.empty()) {
++        program.logical_nodes = program.nodes.length;
++        program.logical_groups = program.groups.length;
++        program.logical_edges = program.fanout.length;
 +    }
 +    Workspace work{};
 +    if (!work.layout(program, nullptr, UINT32_MAX) || cursor > UINT32_MAX - alignof(Channel)) {
@@ -3157,16 +3962,20 @@ index 0000000000000000000000000000000000000000..3eb0056b10797cb568c07fff0e016632
 +    emit(flat, program.fanout);
 +    emit(members, program.members);
 +    emit(routes, program.routes);
++    emit(instances, program.instances);
++    emit(ports, program.ports);
++    emit(destinations, program.destinations);
++    emit(extras, program.extras);
 +    return true;
 +}
 +
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/compiler.h b/src/common/host_build_graph/host/prg/compiler.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..8c20aaf7e4a11b02b04e882b568fe4bcf538ca00
+index 0000000000000000000000000000000000000000..fa73f537ce1ea0ef4459af0dac86015f85f40784
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/compiler.h
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,125 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3265,11 +4074,16 @@ index 0000000000000000000000000000000000000000..8c20aaf7e4a11b02b04e882b568fe4bc
 +    std::pmr::vector<Route> routes;
 +    Row members;
 +    Row flat;
++    std::pmr::vector<Instance> instances;
++    std::pmr::vector<Record> ports;
++    std::pmr::vector<Ticket> destinations;
++    std::pmr::vector<Extra> extras;
 +    const char *error{};
 +
 +    explicit Compiler(Scratch &s) :
 +        scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), obligations(&s), inputs(&s),
-+        elided(&s), groups(&s), routes(&s), members(&s), flat(&s) {}
++        elided(&s), groups(&s), routes(&s), members(&s), flat(&s), instances(&s), ports(&s),
++        destinations(&s), extras(&s) {}
 +
 +    bool reject(const char *reason) {
 +        error = reason;
@@ -3281,7 +4095,7 @@ index 0000000000000000000000000000000000000000..8c20aaf7e4a11b02b04e882b568fe4bc
 +    bool depend(uint32_t from, uint32_t to, bool strong = false);
 +    bool liveness();
 +    void reduce_frontiers();
-+    bool lower();
++    bool lower(bool fragment = false);
 +    bool serialize(Bytes &output);
 +    bool validate(const View &view, bool audit);
 +};
@@ -3545,10 +4359,10 @@ index 0000000000000000000000000000000000000000..c2f8199e8d5b3e6d433f28139738c301
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/memory.h b/src/common/host_build_graph/host/prg/memory.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..39cfd2ab1b67f8818587e14b862865226935943d
+index 0000000000000000000000000000000000000000..3a1ee36848b469949a1a37e66fb518dad355a729
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/memory.h
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,135 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3672,6 +4486,7 @@ index 0000000000000000000000000000000000000000..39cfd2ab1b67f8818587e14b86286522
 +    bool dense;
 +    bool initialized;
 +    bool predicate;
++    uint32_t origin{UINT32_MAX};
 +
 +    bool conflict(const Access &b) const {
 +        return node != b.node && (write || b.write) && region.intersects(b.region);
@@ -3900,12 +4715,668 @@ index 0000000000000000000000000000000000000000..83005aed9c8c2052d6b60dade4b72dd0
 +}
 +
 +}  // namespace simpler::hbg::prg
+diff --git a/src/common/host_build_graph/host/prg/templates.h b/src/common/host_build_graph/host/prg/templates.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cef822557e6cf815dad68774a0f73fb7f9c144e
+--- /dev/null
++++ b/src/common/host_build_graph/host/prg/templates.h
+@@ -0,0 +1,650 @@
++/*
++ * Copyright (c) PyPTO Contributors.
++ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
++ * CANN Open Software License Agreement Version 2.0 (the "License").
++ * Please refer to the License for details. You may not use this file except in compliance with the License.
++ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
++ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
++ * See LICENSE in the root of the software repository for the full text of the License.
++ * -----------------------------------------------------------------------------------------------------------
++ */
++
++#pragma once
++
++#include <algorithm>
++#include <memory_resource>
++#include <tuple>
++
++#include "host_build_graph/host/prg/compiler.h"
++
++namespace simpler::hbg::prg {
++
++// Translation contracts use byte coordinates. All members of one alias
++// partition translate together. A view may move on the next invocation.
++struct Parameter {
++    Region allocation;
++    uint64_t origin;
++    bool internal{};
++};
++
++struct FrontierFace {
++    uint32_t argument;
++    Region relative;
++    Record first, first_write, last_read, last_write;
++    bool writes;
++    bool live_in;
++};
++
++struct Endpoint {
++    uint64_t address;
++    uint32_t id;
++    bool opening;
++
++    bool operator<(const Endpoint &o) const {
++        return std::tie(address, opening, id) < std::tie(o.address, o.opening, o.id);
++    }
++};
++
++struct Schema {
++    uint64_t handle{};
++    uint32_t node{}, group{}, size{}, count{}, formulas{}, local_edges{}, repairs{}, strong{};
++    uint32_t ports{};
++    Rows parents;
++    std::pmr::vector<uint64_t> ancestors;
++    Row roots;
++    Row boundary_nodes;
++    std::pmr::vector<FrontierFace> faces;
++    std::pmr::vector<Ticket> waits;
++
++    explicit Schema(Scratch &pool) : parents(&pool), ancestors(&pool), roots(&pool), boundary_nodes(&pool), faces(&pool), waits(&pool) {}
++};
++
++class TemplateLink {
++    struct Slice {
++        Region bounds;
++        uint32_t shell;
++        const FrontierFace *face;
++    };
++    struct Dependency {
++        Ticket from, to;
++        bool operator<(const Dependency &o) const {
++            return std::tie(from.shell, from.index, to.shell, to.index) <
++                   std::tie(o.from.shell, o.from.index, o.to.shell, o.to.index);
++        }
++        bool operator==(const Dependency &o) const {
++            return from.shell == o.from.shell && from.index == o.from.index &&
++                   to.shell == o.to.shell && to.index == o.to.index;
++        }
++    };
++    struct Touch {
++        uint32_t task;
++        bool read{}, write{}, definite{};
++    };
++
++    Compiler &out_;
++    Scratch &pool_;
++    std::pmr::vector<Schema> schemas_;
++    Row binding_;
++    std::pmr::vector<Slice> slices_;
++    std::pmr::vector<Dependency> links_;
++    struct Relation {
++        uint32_t source;
++        uint32_t target;
++        uint32_t previous;
++        uint32_t words;
++        uint64_t *bits;
++    };
++    struct Lease {
++        uint64_t address;
++        uint32_t previous;
++        uint32_t occurrences;
++        bool live_in;
++    };
++    std::pmr::vector<Lease> leases_;
++    Row heads_;
++    std::pmr::vector<Relation> relations_;
++
++    // Obligations from the same two instances share one compact relation.
++    // Repeated byte fragments set a bit, rather than growing a list of edges.
++    void require(Ticket from, Ticket to) {
++        const auto &src = schema(from.shell);
++        const auto &dst = schema(to.shell);
++        uint32_t &head = heads_[to.shell];
++        uint32_t id = head;
++        while (id != EMPTY && relations_[id].source != from.shell) id = relations_[id].previous;
++        if (id == EMPTY) {
++            const uint32_t words = (src.size + 63) / 64;
++            const size_t n = size_t(words) * dst.count;
++            auto *bits = static_cast<uint64_t *>(pool_.allocate(n * sizeof(uint64_t), alignof(uint64_t)));
++            std::fill_n(bits, n, 0);
++            id = static_cast<uint32_t>(relations_.size());
++            relations_.push_back({from.shell, to.shell, head, words, bits});
++            head = id;
++        }
++        auto &edge = relations_[id];
++        const uint32_t u = from.index - src.node;
++        edge.bits[size_t(to.index - dst.group) * edge.words + u / 64] |= uint64_t{1} << (u % 64);
++    }
++
++    // For a target group, all its local predecessors already imply their
++    // incoming requirements. For a new requirement u -> g, u also implies
++    // every strict ancestor of u. Walk producers latest first, marking the
++    // precise closure actually covered by the retained edges.
++    void minimize() {
++        std::pmr::vector<uint64_t> covered(&pool_);
++        for (const Relation &edge : relations_) {
++            const Schema &src = schema(edge.source), &dst = schema(edge.target);
++            const uint32_t width = edge.words;
++            for (uint32_t g = 0; g < dst.count; ++g) {
++                covered.assign(width, 0);
++                for (uint32_t predecessor : dst.parents[g]) {
++                    for (uint32_t j = 0; j < width; ++j) {
++                        covered[j] |= edge.bits[size_t(predecessor) * width + j];
++                    }
++                }
++                uint64_t *row = edge.bits + size_t(g) * width;
++                for (uint32_t j = width; j-- > 0;) {
++                    while (uint64_t unmet = row[j] & ~covered[j]) {
++                        const uint32_t bit = 63u - static_cast<uint32_t>(__builtin_clzll(unmet));
++                        const uint32_t v = j * 64 + bit;
++                        links_.push_back({node(edge.source, v), {edge.target, dst.group + g}});
++                        covered[j] |= uint64_t{1} << bit;
++                        const uint64_t *prior = src.ancestors.data() + size_t(v) * width;
++                        for (uint32_t k = 0; k <= j; ++k) covered[k] |= prior[k];
++                    }
++                }
++                std::copy(covered.begin(), covered.end(), row);
++            }
++        }
++    }
++
++
++    // Compute the four antichains once, using the repaired local order.
++    // A cooperative incomparable write is never treated as a dominating
++    // definition. No read-before-write scratch lease can be renamed.
++    bool project(Schema &s, const Compiler &local, const Parameter *params, uint32_t count) {
++        const size_t width = (s.size + 63) / 64;
++        auto &ancestors = s.ancestors;
++        ancestors.resize(s.size * width, 0);
++        s.parents.resize(s.count);
++        for (uint32_t i = 0; i < s.count; ++i) {
++            const auto &f = local.groups[i].members;
++            const auto representative = f.width ? f.base : local.members[f.base];
++            for (auto p : local.inputs[representative]) {
++                uint32_t g = local.nodes[p].group;
++                if (g >= i) return false;
++                if (s.parents[i].empty() || s.parents[i].back() != g) s.parents[i].push_back(g);
++            }
++        }
++        for (uint32_t v = 0; v < s.size; ++v) {
++            auto *bits = ancestors.data() + v * width;
++            for (uint32_t u : local.inputs[v]) {
++                if (u >= v) return false;
++                for (size_t j = 0; j <= u / 64; ++j) bits[j] |= ancestors[u * width + j];
++                bits[u / 64] |= uint64_t{1} << (u % 64);
++            }
++        }
++        auto before = [&](uint32_t a, uint32_t b) {
++            return (ancestors[b * width + a / 64] >> (a % 64)) & 1;
++        };
++        std::pmr::vector<Endpoint> events(&pool_);
++        events.reserve(2 * local.accesses.size());
++        for (uint32_t i = 0; i < local.accesses.size(); ++i) {
++            const auto &a = local.accesses[i];
++            if (a.origin == UINT32_MAX || a.region.empty()) continue;
++            if (a.origin >= count || !params[a.origin].allocation.covers(a.region)) return false;
++            events.push_back({a.region.begin, i, true});
++            events.push_back({a.region.end, i, false});
++        }
++        std::sort(events.begin(), events.end());
++        Row active(&pool_);
++        std::pmr::vector<Touch> tasks(&pool_);
++        for (size_t i = 0; i < events.size();) {
++            const uint64_t begin = events[i].address;
++            do {
++                const Endpoint e = events[i++];
++                const auto it = std::lower_bound(active.begin(), active.end(), e.id);
++                if (e.opening) active.insert(it, e.id);
++                else if (it == active.end() || *it != e.id) return false;
++                else active.erase(it);
++            } while (i < events.size() && events[i].address == begin);
++            if (active.empty() || i == events.size()) continue;
++            const uint32_t rep = local.accesses[active.front()].origin;
++            const uint64_t base = params[rep].origin;
++            if (begin < base) return false;
++            FrontierFace face{rep, {begin - base, events[i].address - base}, {}, {}, {}, {}, false, false};
++            tasks.clear();
++            for (uint32_t a : active) {
++                const auto &access = local.accesses[a];
++                if (!(params[access.origin].allocation == params[rep].allocation)) return false;
++                if (tasks.empty() || tasks.back().task != access.node) tasks.push_back({access.node});
++                auto &x = tasks.back();
++                x.write |= access.write;
++                x.read |= access.read;
++                x.definite |= access.write && access.dense && !access.read && !access.cooperative;
++                face.writes |= access.write;
++            }
++            auto emit = [&](Record &r, auto select) {
++                r.offset = static_cast<uint32_t>(s.boundary_nodes.size());
++                for (const auto &a : tasks) if (select(a)) s.boundary_nodes.push_back(a.task);
++                r.length = static_cast<uint32_t>(s.boundary_nodes.size()) - r.offset;
++            };
++            emit(face.first, [&](Touch a) {
++                for (const auto &b : tasks) if (before(b.task, a.task)) return false;
++                return true;
++            });
++            emit(face.first_write, [&](Touch a) {
++                if (!a.write) return false;
++                for (const auto &b : tasks) if (b.write && before(b.task, a.task)) return false;
++                return true;
++            });
++            emit(face.last_read, [&](Touch a) {
++                if (a.write) return false;
++                for (const auto &b : tasks) if (before(a.task, b.task)) return false;
++                return true;
++            });
++            emit(face.last_write, [&](Touch a) {
++                if (!a.write) return false;
++                for (const auto &b : tasks) if (b.write && before(a.task, b.task)) return false;
++                return true;
++            });
++            for (const auto &a : tasks) {
++                if (!a.read) continue;
++                bool defined = false;
++                for (const auto &b : tasks) defined |= b.definite && before(b.task, a.task);
++                face.live_in |= !defined;
++            }
++            s.faces.push_back(face);
++        }
++        if (out_.program.level == Level::Ownership) {
++            // O1 promises whole-invocation ordering for conflicts. Coarsen
++            // the actual footprint of each alias class to its hull; widening
++            // cannot drop a conflict. Do not form member-pair relations.
++            size_t used = 0;
++            for (const auto &f : s.faces) {
++                const Parameter &operand = params[f.argument];
++                if (used) {
++                    auto &prior = s.faces[used - 1];
++                    const Parameter &first = params[prior.argument];
++                    if (first.allocation == operand.allocation) {
++                        prior.relative.end = operand.origin + f.relative.end - first.origin;
++                        prior.writes |= f.writes;
++                        prior.live_in |= f.live_in;
++                        continue;
++                    }
++                }
++                s.faces[used++] = f;
++            }
++            s.faces.resize(used);
++        }
++        return true;
++    }
++
++    const Schema &schema(uint32_t shell) const { return schemas_[binding_[shell]]; }
++    Ticket node(uint32_t shell, uint32_t task) const { return {shell, schema(shell).node + task}; }
++    Ticket group(Ticket n) const { return {n.shell, out_.nodes[n.index].group}; }
++
++    void connect(Ticket producer, Ticket consumer) {
++        if (out_.program.level == Level::Ownership) producer = terminal(producer.shell);
++        require(producer, group(consumer));
++    }
++
++    // Each interval is translated from a parameter, never an assumed stride
++    // between consecutive shells. Sweep equal endpoints in half-open order.
++    bool cross_frontiers() {
++        std::pmr::vector<Endpoint> events(&pool_);
++        events.reserve(slices_.size() * 2);
++        for (uint32_t i = 0; i < slices_.size(); ++i) {
++            events.push_back({slices_[i].bounds.begin, i, true});
++            events.push_back({slices_[i].bounds.end, i, false});
++        }
++        std::sort(events.begin(), events.end());
++        Row active(&pool_);
++        std::pmr::vector<Ticket> writers(&pool_), readers(&pool_);
++        uint32_t nwrite = 0;
++        for (size_t k = 0; k < events.size();) {
++            const uint64_t address = events[k].address;
++            do {
++                const auto &e = events[k++];
++                const auto it = std::lower_bound(active.begin(), active.end(), e.id);
++                if (e.opening) {
++                    active.insert(it, e.id);
++                    nwrite += slices_[e.id].face->writes;
++                } else {
++                    if (it == active.end() || *it != e.id) return false;
++                    active.erase(it);
++                    nwrite -= slices_[e.id].face->writes;
++                }
++            } while (k < events.size() && events[k].address == address);
++            if (!nwrite || active.size() < 2) continue;
++            ++out_.program.fragments;
++            if (out_.program.level == Level::Ownership) {
++                // Add only shell-level edges in this mode. The previous
++                // writer dominates all older writers and earlier readers.
++                uint32_t writer = EMPTY;
++                size_t read_begin = 0;
++                for (size_t j = 0; j < active.size(); ++j) {
++                    const auto &now = slices_[active[j]];
++                    if (writer != EMPTY && !barrier(writer, now.shell)) return false;
++                    if (!now.face->writes) continue;
++                    for (size_t r = read_begin; r < j; ++r) {
++                        if (!barrier(slices_[active[r]].shell, now.shell)) return false;
++                    }
++                    writer = now.shell;
++                    read_begin = j + 1;
++                }
++                continue;
++            }
++            writers.clear();
++            readers.clear();
++            uint32_t previous = UINT32_MAX;
++            for (uint32_t j : active) {
++                const Slice &x = slices_[j];
++                const uint32_t shell = x.shell;
++                if (previous == shell) return false;  // unresolved overlapping translations
++                previous = shell;
++                const auto &face = *x.face;
++                const auto &indices = schema(shell).boundary_nodes;
++                auto each = [&](Record list, auto visit) {
++                    for (uint32_t i = 0; i < list.length; ++i) visit(node(shell, indices[list.offset + i]));
++                };
++                if (!writers.empty()) each(face.first, [&](Ticket to) {
++                    for (Ticket from : writers) connect(from, to);
++                });
++                if (face.writes) {
++                    if (!readers.empty()) each(face.first_write, [&](Ticket to) {
++                        for (Ticket from : readers) connect(from, to);
++                    });
++                    writers.clear();
++                    readers.clear();
++                    each(face.last_write, [&](Ticket from) { writers.push_back(from); });
++                }
++                each(face.last_read, [&](Ticket from) { readers.push_back(from); });
++            }
++        }
++        return true;
++    }
++
++    // Each dynamic gate is allocated exactly once, regardless of fan-in.
++    // Only nodes with cross-instance consumers pay for an outgoing span.
++    bool pack() {
++        auto &p = out_.program;
++        std::sort(links_.begin(), links_.end());
++        links_.erase(std::unique(links_.begin(), links_.end()), links_.end());
++        if (links_.size() > UINT32_MAX - p.logical_edges) return false;
++        p.cross_edges = static_cast<uint32_t>(links_.size());
++        p.logical_edges += p.cross_edges;
++        for (const auto &link : links_) {
++            if (link.from.shell >= link.to.shell) return false;
++            auto &port = out_.nodes[link.from.index].port;
++            if (port == UINT32_MAX) port = schemas_[binding_[link.from.shell]].ports++;
++        }
++        for (uint32_t i = 0; i < binding_.size(); ++i) {
++            const uint32_t n = schema(i).ports;
++            if (n > UINT32_MAX - out_.ports.size()) return false;
++            out_.instances[i].outgoing = static_cast<uint32_t>(out_.ports.size());
++            out_.ports.resize(out_.ports.size() + n);
++        }
++        out_.destinations.reserve(links_.size());
++        for (const auto &link : links_) {
++            const auto &s = out_.instances[link.from.shell];
++            auto &row = out_.ports[s.outgoing + out_.nodes[link.from.index].port];
++            if (!row.length) row.offset = static_cast<uint32_t>(out_.destinations.size());
++            ++row.length;
++            out_.destinations.push_back(link.to);
++        }
++        std::sort(links_.begin(), links_.end(), [](auto a, auto b) {
++            return std::tie(a.to.shell, a.to.index) < std::tie(b.to.shell, b.to.index);
++        });
++        size_t key = 0;
++        for (uint32_t i = 0; i < binding_.size(); ++i) {
++            auto &inst = out_.instances[i];
++            inst.incoming = static_cast<uint32_t>(out_.extras.size());
++            while (key < links_.size() && links_[key].to.shell == i) {
++                const uint32_t index = links_[key].to.index;
++                size_t next = key + 1;
++                while (next < links_.size() && links_[next].to.shell == i && links_[next].to.index == index) ++next;
++                if (index < inst.group || index - inst.group >= schema(i).count ||
++                    next - key >= UINT32_MAX - out_.groups[index].predecessors) return false;
++                out_.groups[index].direct = false;
++                out_.extras.push_back({index, static_cast<uint32_t>(next - key)});
++                key = next;
++            }
++            inst.inputs = static_cast<uint32_t>(out_.extras.size()) - inst.incoming;
++            p.independent += !inst.inputs && out_.shells[i].graph;
++        }
++        p.templates = static_cast<uint32_t>(schemas_.size());
++        return key == links_.size();
++    }
++
++public:
++    explicit TemplateLink(Compiler &out, uint32_t shells) :
++        out_(out), pool_(out.scratch), schemas_(&pool_), binding_(&pool_), slices_(&pool_), links_(&pool_),
++        leases_(&pool_), heads_(shells, EMPTY, &pool_), relations_(&pool_) {
++        schemas_.reserve(shells);
++        binding_.reserve(shells);
++        out.instances.reserve(shells);
++        out.shells.reserve(shells);
++    }
++
++    const Schema &at(uint32_t shell) const { return schema(shell); }
++    Ticket terminal(uint32_t s) const { return node(s, schema(s).size - 1); }
++    uint32_t find(uint64_t handle) const {
++        for (uint32_t i = 0; i < schemas_.size(); ++i) if (schemas_[i].handle == handle) return i;
++        return UINT32_MAX;
++    }
++
++    // Install immutable local tables once, rebasing only their template indices.
++    // The physical vectors grow with the sum of distinct template sizes.
++    bool define(uint64_t handle, const Compiler &body, const Parameter *params, uint32_t count,
++                uint32_t &index) {
++        if (body.shells.size() != 1 || body.groups.empty() ||
++            out_.nodes.size() + body.nodes.size() > INT32_MAX ||
++            out_.flat.size() + body.flat.size() > UINT32_MAX) return false;
++        index = static_cast<uint32_t>(schemas_.size());
++        schemas_.emplace_back(pool_);
++        auto &s = schemas_.back();
++        s.handle = handle;
++        s.node = static_cast<uint32_t>(out_.nodes.size());
++        s.group = static_cast<uint32_t>(out_.groups.size());
++        s.size = static_cast<uint32_t>(body.nodes.size());
++        s.count = static_cast<uint32_t>(body.groups.size());
++        s.local_edges = static_cast<uint32_t>(body.flat.size());
++        s.formulas = body.program.formulas;
++        s.repairs = body.program.repaired;
++        s.strong = body.program.strong_edges;
++        for (Node n : body.nodes) {
++            n.fanout += static_cast<uint32_t>(out_.flat.size());
++            n.group += s.group;
++            out_.nodes.push_back(n);
++        }
++        for (Group g : body.groups) {
++            if (!g.predecessors) s.roots.push_back(static_cast<uint32_t>(out_.groups.size()));
++            g.members.base += g.members.width ? s.node : static_cast<uint32_t>(out_.members.size());
++            // Only a sole immutable arrival may bypass a gate. Removing
++            // eligibility below for any incidence is conservative for all
++            // invocations of this shared template.
++            g.direct = g.predecessors <= 1;
++            out_.groups.push_back(g);
++        }
++        for (auto x : body.members) out_.members.push_back(s.node + x);
++        for (auto g : body.flat) out_.flat.push_back(s.group + g);
++        out_.routes.insert(out_.routes.end(), body.routes.begin(), body.routes.end());
++        return project(s, body, params, count);
++    }
++
++    void parameter_wait(uint32_t schema_id, uint32_t argument, uint32_t member) {
++        schemas_[schema_id].waits.push_back({argument, member});
++    }
++
++    bool instantiate(uint32_t index, bool graph, const Parameter *params, uint32_t count) {
++        auto &p = out_.program;
++        const auto &s = schemas_[index];
++        if (p.logical_nodes > INT32_MAX - s.size || p.logical_edges > UINT32_MAX - s.local_edges ||
++            s.faces.size() > UINT32_MAX - slices_.size()) return false;
++        const uint32_t shell = static_cast<uint32_t>(binding_.size());
++        binding_.push_back(index);
++        out_.shells.push_back({p.logical_nodes, s.size, p.logical_groups, s.count, graph});
++        out_.instances.push_back({s.node, s.group, 0, 0, 0, shell % p.owners});
++        p.logical_nodes += s.size;
++        p.logical_groups += s.count;
++        p.logical_edges += s.local_edges;
++        p.formulas += s.formulas;
++        p.repaired += s.repairs;
++        p.strong_edges += s.strong;
++        p.graphs += graph;
++        for (const auto &f : s.faces) {
++            if (f.argument >= count) return false;
++            const auto &param = params[f.argument];
++            Region actual{};
++            if (!add_checked(param.origin, f.relative.begin, actual.begin) ||
++                !add_checked(param.origin, f.relative.end, actual.end) ||
++                !param.allocation.covers(actual)) return false;
++            if (param.internal) {
++                auto it = std::find_if(leases_.begin(), leases_.end(), [&](const Lease &lease) {
++                    return lease.address == param.allocation.begin;
++                });
++                if (it == leases_.end()) {
++                    leases_.push_back({param.allocation.begin, shell, 1, f.live_in || !graph});
++                } else {
++                    it->occurrences += it->previous != shell;
++                    it->previous = shell;
++                    it->live_in |= f.live_in || !graph;
++                }
++            }
++            slices_.push_back({actual, shell, &f});
++        }
++        return true;
++    }
++
++    bool barrier(uint32_t predecessor, uint32_t shell) {
++        if (predecessor >= shell) return false;
++        const auto &next = schema(shell);
++        if (out_.program.level == Level::Ownership) {
++            auto &head = heads_[shell];
++            for (uint32_t i = head; i != EMPTY; i = relations_[i].previous) {
++                if (relations_[i].source == predecessor) return true;
++            }
++            relations_.push_back({predecessor, shell, head, 0, nullptr});
++            head = static_cast<uint32_t>(relations_.size() - 1);
++            for (auto g : next.roots) {
++                links_.push_back({terminal(predecessor), {shell, g}});
++                ++out_.program.strong_edges;
++            }
++            return true;
++        }
++        for (auto g : next.roots) {
++            require(terminal(predecessor), {shell, g});
++            ++out_.program.strong_edges;
++        }
++        return true;
++    }
++
++    bool wait_for(uint32_t predecessor, uint32_t shell, uint32_t member) {
++        if (predecessor >= shell || member >= schema(shell).size) return false;
++        if (out_.program.level == Level::Ownership) return barrier(predecessor, shell);
++        require(terminal(predecessor), group(node(shell, member)));
++        ++out_.program.strong_edges;
++        return true;
++    }
++
++    bool finish() {
++        for (const Lease &l : leases_) {
++            if (l.occurrences > 1) {
++                ++out_.program.repeated_internal;
++                out_.program.internal_live_in += l.live_in;
++            }
++        }
++        if (!cross_frontiers()) return false;
++        if (out_.program.level != Level::Ownership) minimize();
++        return pack();
++    }
++};
++
++// Independent audit only. Re-expand the serialized device tables, traversing
++// the same ports and owner rotations as the firmware. Orders and byte effects
++// come from a second reading of the original, uncompressed submissions.
++inline bool recover_templates(Compiler &expanded, const View &packed) {
++    const Program &p = *packed.header;
++    if (!packed.instances || expanded.nodes.size() != p.logical_nodes ||
++        expanded.shells.size() != p.shells.length || expanded.program.owners != p.owners) return false;
++    auto &pool = expanded.scratch;
++    Rows reverse(&pool);
++    reverse.resize(p.logical_groups);
++    Row arity(p.logical_groups, 0, &pool);
++    expanded.groups.reserve(p.logical_groups);
++    expanded.routes.reserve(size_t(p.logical_groups) * p.owners);
++    for (uint32_t sid = 0; sid < p.shells.length; ++sid) {
++        const auto &s = packed.shells[sid];
++        const Instance &b = packed.instances[sid];
++        auto &shell = expanded.shells[sid];
++        if (s.first != shell.first || s.size != shell.size || s.graph != shell.graph ||
++            s.first_group != expanded.groups.size() || b.rotation >= p.owners ||
++            !p.nodes.contains(b.node, s.size) || !p.groups.contains(b.group, s.groups) ||
++            !p.extras.contains(b.incoming, b.inputs)) return false;
++        shell = s;
++        for (uint32_t j = 0; j < s.groups; ++j) {
++            Ticket g{sid, b.group + j};
++            auto family = packed.groups[g.index];
++            if (!family.count || family.count > 64 ||
++                (!family.members.width && !p.members.contains(family.members.base, family.count))) return false;
++            arity[s.first_group + j] = family.predecessors;
++            family.shell = sid;
++            family.unique_owner = packed.unique(g);
++            const uint32_t begin = static_cast<uint32_t>(expanded.members.size());
++            for (uint32_t i = 0; i < family.count; ++i) {
++                const uint32_t task = packed.member(family, i);
++                if (task < b.node || task - b.node >= s.size || packed.nodes[task].group != g.index) return false;
++                expanded.members.push_back(s.first + task - b.node);
++            }
++            family.members = {begin, 0, 0, 0};
++            expanded.groups.push_back(family);
++            for (uint32_t k = 0; k < p.owners; ++k) expanded.routes.push_back(packed.placed(g, k));
++        }
++        for (uint32_t j = 0; j < b.inputs; ++j) {
++            const Extra &extra = packed.extras[b.incoming + j];
++            if (extra.group < b.group || extra.group - b.group >= s.groups) return false;
++            arity[s.first_group + extra.group - b.group] += extra.count;
++        }
++        for (uint32_t j = 0; j < s.size; ++j) {
++            const Ticket source{sid, b.node + j};
++            const auto &n = packed.nodes[source.index];
++            if (!p.fanout.contains(n.fanout, n.count) || n.group < b.group || n.group - b.group >= s.groups) return false;
++            if (n.port != UINT32_MAX) {
++                if (uint64_t(n.port) + b.outgoing >= p.ports.length) return false;
++                const auto &r = packed.ports[b.outgoing + n.port];
++                if (!p.destinations.contains(r.offset, r.length)) return false;
++            }
++            uint32_t id = s.first + j;
++            Node &node = expanded.nodes[id];
++            node.group = s.first_group + n.group - b.group;
++            node.fanout = static_cast<uint32_t>(expanded.flat.size());
++            if (!packed.successors(source, [&](Ticket dst) {
++                if (dst.shell < sid || dst.shell >= p.shells.length) return false;
++                uint32_t start = packed.group_start(dst.shell);
++                if (dst.index < start || dst.index - start >= packed.shells[dst.shell].groups) return false;
++                uint32_t target = packed.group_id(dst);
++                if (target >= reverse.size()) return false;
++                reverse[target].push_back(id);
++                expanded.flat.push_back(target);
++                return true;
++            })) return false;
++            node.count = static_cast<uint32_t>(expanded.flat.size()) - node.fanout;
++        }
++    }
++    if (expanded.groups.size() != p.logical_groups || expanded.flat.size() != p.logical_edges) return false;
++    for (uint32_t g = 0; g < p.logical_groups; ++g) {
++        if (arity[g] != reverse[g].size()) return false;
++        if (expanded.groups[g].direct) {
++            const auto internal = expanded.groups[g].predecessors;
++            if (internal > 1 || internal != arity[g]) return false;
++        }
++        expanded.groups[g].predecessors = arity[g];
++    }
++    for (uint32_t id = 0; id < p.logical_nodes; ++id) {
++        expanded.inputs[id] = reverse[expanded.nodes[id].group];
++    }
++    return true;
++}
++
++}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/host/prg/verify.cpp b/src/common/host_build_graph/host/prg/verify.cpp
 new file mode 100644
-index 0000000000000000000000000000000000000000..3de9f2c01c16698a3c182afe7c8a0f875ed8fb02
+index 0000000000000000000000000000000000000000..4be54c2b526bc4c5aeac51bbe684d2908ce2a45a
 --- /dev/null
 +++ b/src/common/host_build_graph/host/prg/verify.cpp
-@@ -0,0 +1,126 @@
+@@ -0,0 +1,129 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -3950,6 +5421,9 @@ index 0000000000000000000000000000000000000000..3de9f2c01c16698a3c182afe7c8a0f87
 +            (!group.members.width && !view.header->members.contains(group.members.base, group.count))) {
 +            return reject("invalid group");
 +        }
++        if (group.unique_owner != UINT32_MAX &&
++            (group.sync || group.count != 1 || group.blocks != 1 || group.unique_owner >= owners ||
++             view.route(id, group.unique_owner).mask != 1)) return reject("wrong singleton destination");
 +        const Shell &shell = view.shells[group.shell];
 +        if (!view.header->groups.contains(shell.first_group, shell.groups) ||
 +            id < shell.first_group || id >= shell.first_group + shell.groups) return reject("group outside shell");
@@ -4064,42 +5538,44 @@ index b5ea10ca1de9f23e745f9851a8311f55534ac026..9c61ca2ce67f76878def601e5286d78a
  
 diff --git a/src/common/host_build_graph/prg/README.md b/src/common/host_build_graph/prg/README.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..6e539ad657c9007970b6f9b26b6b41cc4114388c
+index 0000000000000000000000000000000000000000..1f860d165ecbd9efbe95937fd33af021a6796475
 --- /dev/null
 +++ b/src/common/host_build_graph/prg/README.md
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,28 @@
 +# Predicated release graphs
 +
-+The existing graph submission API is unchanged. On the A2/A3 onboard HBG path the environment variable `HBG_OPT_LEVEL` selects one plan for an entire bind. Unset or 0 uses the original resolver. A submission without graphs uses the original resolver at every level. A malformed optimized recording rejects the bind. Never retry partially dispatched work as a fresh execution.
++This directory defines HBG's PRG wire format and hardware policy. Build the compiler, host runtime, AICPU runtime and orchestration library together. The InCore ABI and model kernels are unchanged. A single U build selects a plan through `HBG_OPT_LEVEL`. Leaving it unset selects the compatibility executor. A graph-free flat submission follows that path at every level.
 +
-+|Level|Added behavior|
++|Level|Semantics|
 +|---|---|
-+|1|Bounded definitions and run storage, linked reader images, singleton release groups, one physical owner per complete cluster. Graph dependents keep full joins.|
-+|2|Per-byte conflict frontiers, reduction of redundant predecessors, capacity-bounded groups, word dispatch and immediate false-predicate completion.|
-+|3|Device exposure estimator and demand-driven materialization permits for surplus workers.|
++|0|Compatibility execution and the standard graph carrier.|
++|1|A generation-owned archive, compact templates, shell barriers for conflicts and an exclusive scheduler per partition. Each group has one member.|
++|2|Exact fragment frontiers, partial release, capacity-bounded groups and immediate predicate short circuits.|
++|3|Measured service and slack may grant materialization permits within a bounded window.|
 +
 +## Caller contract
 +
-+Selecting an optimized level is an assertion by the submitting application. Use the default for unreviewed programs.
++* Keep all entry leases live and exclusive through completion. One device address space must describe each backing region consistently. Distinct virtual ranges may not be aliases through secondary mappings. An allocation's identity and its latest writer are independent facts.
++* Declare every effect within the supplied tensor ranges, including indirect indices. Manual scopes, `manual_dep` and `NO_DEP` assert that original intra-shell synchronization handles cooperative work. No such exemption crosses a shell or covers predicate reads. Private scratch never escapes its invocation.
++* A conditionally skipped store preserves existing bytes. Each later read requires initialized input, a proven definition or a stable guard implying the defining predicate. A dynamic block that may require a deferred hardware event must use the supported completion mailbox.
++* Graph bodies must be pure definitions under the registered function, exact Config type and value, validated tensor geometry, access modes and within-alias displacements. Put construction inputs in Config. Changing values that select topology through untracked globals, body side effects or raw pointer aliases violates this contract. Boundary scalars are for inheritance into a new invocation. They may not silently change its recorded graph. An explicit graph ID must uniquely name the graph in its callable.
++* A failure before launch invalidates the plan. Do not retry an execution that might already have launched. Code unload, concurrent environment mutation, driver bypass and unfenced device access are outside this contract.
 +
-+* Supply initialized live-in values and keep entry tensors allocated and exclusive until the worker completes. Device addresses are single-mapped within the run. No two distinct virtual ranges may alias through a second mapping. A writer identifier describes order and can differ from the storage creator. No graph-private storage may escape its invocation.
-+* All effects must fit the declared tensor views. Include writes through aliases and all indirect indices. A kernel may use a monotonically smaller dynamic footprint. A manual scope, `manual_dep` or `NO_DEP` asserts that the original within-shell order correctly implements any overlapping cooperative work, including atomic reductions and explicit disjoint tiles. No such exemption crosses a shell. Empty views carry no implicit effects.
-+* A conditional store either preserves initialized values on a skip, or every read is covered by an executed store with an identical, stable guard. The original orchestration must define all unconditional reads. The linker checks guarded consumption and the predicate operand itself. The device evaluates predicates after completion visibility on every invocation. Only native completion mechanisms backed by the active sink are supported. Undeclared external work and callbacks that require future, blocked releases are outside the contract.
-+* Do not change process environment or unload registered code during a bind. Cache hits require a complete comparison under the live callable generation. A digest is only an index. A change in addresses, aliases or control metadata can trigger relinking within retained capacity. First use, larger footprints and additional simultaneous live slots can grow the host pools.
++## Link and launch
 +
-+## Ownership
++[Archive](../host/prg/archive.cpp) owns an immutable record and stamped side effects for each live definition. The orchestration library assigns fresh handles only after checking exact Config equality. The host also checks the code generation, buffer extents, allocation geometry, control dependencies and address translations. A per-bind key from an old module does not authorize persistent identity. Cold growth and simultaneous extra readers may allocate. Repeated calls within a retained capacity still write state and upload current inputs.
 +
-+`host/prg/archive.cpp` links fresh boundary arguments to the definition image. `host/prg/liveness.cpp` uses element-to-byte relocation and a per-fragment antichain. `host/prg/compiler.cpp` lowers the resulting predecessors and a hardware description to a relocatable program. `host/prg/verify.cpp` checks reverse adjacency and routing and can independently recompute closure with `HBG_VERIFY_ORDER=1`. Use this for admission tests, outside timing runs.
++[TemplateLink](../host/prg/templates.h) computes local release tables and interval endpoints. Each shell refers to the local tables using its own relocation and frontier ports. Partially aliased independent bases and guarded versions take the full [interval analysis](../host/prg/liveness.cpp). The opt-in `HBG_VERIFY_ORDER=1` mode expands the actual serialized tables and checks source edges and byte conflicts using the [verifier](../host/prg/verify.cpp). This mode remains outside timing.
 +
-+The AICPU resolver owns counters, joins, visibility and commands. Each scheduler is the only writer of its cores and receives one ordered queue. Materializers own claimed invocation storage until release publication. The original ED path never publishes a PRG task. A synchronous cohort drains previous work, prepares all payloads, authorizes one epoch and waits for every scheduler to signal sent. C++ release/acquire orders the software queues. GM and MMIO still require the platform barriers.
++The frame travels in the same slot-owned publication as the immutable program. All readers make a checked view of the current image. AICPU [owners](../../../a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp) retain separate Cube, Vector and MIX queues with private L0 notifications and per-destination batches. The [terminal path](../../../a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp) folds a physical owner's completions before the inter-owner reduction. Only one witnessed arrival can bypass the atomic gate. A skipped predicate takes no hardware lane. A cohort occupies exactly its reserved lanes, masks unpublished slots during completion scans, and requires all owners to prepare before the last owner grants launch. Each S writes only its own MMIO registers. The host disables publication of a stale definition section in the separate native launch envelope.
 +
-+The binary format, temporary storage layout and counters are shared between the host and device. Build them together. Verify the discovered stream limits and actual firmware configuration before using results from another deployment.
++The coordinator can always advance preparation. It owns the visibility frontier, event integration, retirement and cohort epochs. Surplus participants help when permitted and never acquire scheduling cores. The protocol requires eventual hardware completion, scheduling of participating threads and valid memory declarations. Speedup and nonnegative scaling are empirical questions. Consult the tree's hardware admission report before deploying.
 diff --git a/src/common/host_build_graph/prg/image.h b/src/common/host_build_graph/prg/image.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228eaa36c5ab0
+index 0000000000000000000000000000000000000000..54d9b391257d0cc597e91584625db6e34451107b
 --- /dev/null
 +++ b/src/common/host_build_graph/prg/image.h
-@@ -0,0 +1,182 @@
+@@ -0,0 +1,332 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -4124,6 +5600,7 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    uint32_t fanout;
 +    uint32_t count;
 +    uint32_t group;
++    uint32_t port{UINT32_MAX};
 +};
 +
 +struct Shell {
@@ -4146,6 +5623,8 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    bool sync;
 +    bool predicated;
 +    bool join;
++    bool direct{false};
++    uint32_t unique_owner{UINT32_MAX};
 +};
 +
 +struct Route {
@@ -4154,9 +5633,32 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    uint32_t count;
 +};
 +
-+struct Message {
-+    uint64_t mask;
++// A reference carries an invocation and an index in an immutable template.
++// Only mutable state is addressed in the expanded, per-invocation domain.
++struct Ticket {
++    uint32_t shell;
++    uint32_t index;
++};
++
++struct Instance {
++    uint32_t node;
 +    uint32_t group;
++    uint32_t outgoing;
++    uint32_t incoming;
++    uint32_t inputs;
++    uint32_t rotation;
++};
++
++struct Extra {
++    uint32_t group;
++    uint32_t count;
++};
++
++struct Message {
++    Ticket ticket;
++    uint32_t next;
++    uint32_t offset;
++    uint64_t mask;
 +};
 +
 +struct Record {
@@ -4167,7 +5669,7 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +};
 +
 +struct Program {
-+    static constexpr uint32_t VERSION = 1;
++    static constexpr uint32_t VERSION = 4;
 +    uint32_t version;
 +    uint32_t bytes;
 +    uint32_t workspace;
@@ -4180,6 +5682,18 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    Record fanout;
 +    Record members;
 +    Record routes;
++    Record instances;
++    Record ports;
++    Record destinations;
++    Record extras;
++    uint32_t logical_nodes;
++    uint32_t logical_groups;
++    uint32_t logical_edges;
++    uint32_t templates;
++    uint32_t repeated_internal;
++    uint32_t internal_live_in;
++    uint32_t independent;
++    Record definitions;
 +    uint32_t graphs;
 +    uint32_t formulas;
 +    uint32_t cross_edges;
@@ -4203,12 +5717,17 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    const uint32_t *edges;
 +    const uint32_t *indices;
 +    const Route *routes;
++    const Instance *instances;
++    const Record *ports;
++    const Ticket *destinations;
++    const Extra *extras;
 +
 +    bool attach(const Program *program, size_t available) {
 +        if (!program || available < sizeof(Program) || program->version != Program::VERSION ||
 +            program->bytes < sizeof(Program) || program->bytes > available ||
 +            program->owners == 0 || !program->graphs || program->shells.length < program->graphs ||
 +            uint64_t(program->owners) * program->groups.length != program->routes.length) return false;
++        if (program->definitions.length && !program->section<unsigned char>(program->definitions)) return false;
 +        header = program;
 +        nodes = program->section<Node>(program->nodes);
 +        shells = program->section<Shell>(program->shells);
@@ -4216,11 +5735,59 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +        edges = program->section<uint32_t>(program->fanout);
 +        indices = program->section<uint32_t>(program->members);
 +        routes = program->section<Route>(program->routes);
++        instances = program->instances.length ? program->section<Instance>(program->instances) : nullptr;
++        if (program->instances.length) {
++            ports = program->section<Record>(program->ports);
++            destinations = program->section<Ticket>(program->destinations);
++            extras = program->section<Extra>(program->extras);
++            if (!instances || !ports || !destinations || !extras ||
++                program->instances.length != program->shells.length) return false;
++        } else if (program->logical_nodes != program->nodes.length ||
++                   program->logical_groups != program->groups.length) return false;
 +        return nodes && shells && groups && edges && indices && routes;
 +    }
 +
 +    uint32_t member(const Group &group, uint32_t ordinal) const {
 +        return group.members.width ? group.members.evaluate(ordinal) : indices[group.members.base + ordinal];
++    }
++
++    uint32_t node_start(uint32_t shell) const {
++        return instances ? instances[shell].node : shells[shell].first;
++    }
++    uint32_t group_start(uint32_t shell) const {
++        return instances ? instances[shell].group : shells[shell].first_group;
++    }
++    uint32_t node_id(Ticket t) const { return shells[t.shell].first + (t.index - node_start(t.shell)); }
++    uint32_t group_id(Ticket t) const { return shells[t.shell].first_group + (t.index - group_start(t.shell)); }
++    template <typename Visit>
++    bool successors(Ticket source, Visit visit) const {
++        const Node &n = nodes[source.index];
++        for (uint32_t j = 0; j < n.count; ++j) {
++            const uint32_t target = edges[n.fanout + j];
++            if (!visit(Ticket{instances ? source.shell : groups[target].shell, target})) return false;
++        }
++        if (instances && n.port != UINT32_MAX) {
++            const Record &span = ports[instances[source.shell].outgoing + n.port];
++            for (uint32_t j = 0; j < span.length; ++j) {
++                if (!visit(destinations[span.offset + j])) return false;
++            }
++        }
++        return true;
++    }
++    uint32_t unique(Ticket g) const {
++        uint32_t local = groups[g.index].unique_owner;
++        if (instances && local != UINT32_MAX) {
++            local += instances[g.shell].rotation;
++            if (local >= header->owners) local -= header->owners;
++        }
++        return local;
++    }
++    const Route &placed(Ticket g, uint32_t owner) const {
++        if (instances && groups[g.index].blocks == 1 && !groups[g.index].sync) {
++            const uint32_t rotation = instances[g.shell].rotation;
++            owner = owner < rotation ? owner + header->owners - rotation : owner - rotation;
++        }
++        return route(g.index, owner);
 +    }
 +
 +    const Route &route(uint32_t group, uint32_t owner) const { return routes[group * header->owners + owner]; }
@@ -4231,12 +5798,74 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    uint32_t visible;
 +};
 +
++// Each ready group owns one cell per recipient for this launch. A cell
++// enters a particular inbox at most once, so head indices cannot ABA.
++constexpr uint32_t EMPTY = UINT32_MAX;
++
 +struct alignas(64) Channel {
-+    uint32_t size;
++    uint32_t head{EMPTY};
++
++    void push(Message *messages, uint32_t id) { publish(messages, id, id); }
++
++    void publish(Message *messages, uint32_t first, uint32_t last) {
++        uint32_t previous = __atomic_load_n(&head, __ATOMIC_RELAXED);
++        do {
++            messages[last].next = previous;
++        } while (!__atomic_compare_exchange_n(&head, &previous, first, true, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED));
++    }
++
++    uint32_t detach() {
++        if (__atomic_load_n(&head, __ATOMIC_RELAXED) == EMPTY) return EMPTY;
++        return __atomic_exchange_n(&head, EMPTY, __ATOMIC_ACQUIRE);
++    }
++};
++
++// Private consumer cursors. An S-side release enters the L0 list directly,
++// without modifying the cross-thread publication line.
++struct L0ReadyBuf {
++    uint32_t first{EMPTY};
++    uint32_t last{EMPTY};
++
++    bool empty() const { return first == EMPTY; }
++    void push(Message *messages, uint32_t index) {
++        messages[index].next = EMPTY;
++        if (empty()) first = index;
++        else messages[last].next = index;
++        last = index;
++    }
++    void prepend(Message *messages, uint32_t index) {
++        messages[index].next = first;
++        if (empty()) last = index;
++        first = index;
++    }
++    void publish(Channel &peer, Message *messages) {
++        if (empty()) return;
++        peer.publish(messages, first, last);
++        first = last = EMPTY;
++    }
++    uint32_t pop(const Message *messages) {
++        const uint32_t current = first;
++        first = messages[current].next;
++        if (empty()) last = EMPTY;
++        return current;
++    }
++    void take(Channel &channel, Message *messages) {
++        uint32_t tail = channel.detach();
++        if (tail == EMPTY) return;
++        uint32_t back = EMPTY;
++        for (uint32_t id = tail; id != EMPTY;) {
++            uint32_t next = messages[id].next;
++            messages[id].next = back;
++            back = id;
++            id = next;
++        }
++        if (empty()) first = back;
++        else messages[last].next = back;
++        last = tail;
++    }
 +};
 +
 +struct alignas(64) Reservation {
-+    uint32_t frozen;
 +    uint32_t ready;
 +    uint32_t sent;
 +};
@@ -4244,16 +5873,14 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +// Counts are validated by the host. The device replays this layout from its
 +// own arena base, including process-local completion pointers.
 +struct Workspace {
-+    Gate *gates{};
++    uint32_t *gates{};
++    uint16_t *retired_lanes{};
 +    uint8_t *done{};
 +    uint32_t *pending{};
-+    uint32_t *ready{};
 +    uint32_t *eager{};
 +    Materialized *images{};
-+    Channel *tails{};
 +    Reservation *reservations{};
 +    Message *messages{};
-+    void **completions{};
 +    uint64_t size{};
 +
 +    template <typename T>
@@ -4267,27 +5894,26 @@ index 0000000000000000000000000000000000000000..9b76e4eb392e53497087a39a8b1228ea
 +    }
 +
 +    bool layout(const Program &program, char *base, size_t capacity) {
-+        const uint64_t groups = program.groups.length;
-+        const uint64_t nodes = program.nodes.length;
++        const uint64_t groups = program.logical_groups;
 +        const uint64_t owners = program.owners;
 +        const uint64_t shells = program.shells.length;
 +        size = 0;
-+        return place(base, capacity, gates, groups) && place(base, capacity, done, nodes) &&
-+               place(base, capacity, pending, shells) && place(base, capacity, ready, groups) &&
-+               place(base, capacity, eager, groups) && place(base, capacity, images, shells) &&
-+               place(base, capacity, tails, owners) && place(base, capacity, reservations, owners) &&
-+               place(base, capacity, messages, groups * owners) &&
-+               place(base, capacity, completions, (nodes + 1) * owners);
++        return groups && groups * (owners + 1) < EMPTY &&
++               place(base, capacity, gates, groups) && place(base, capacity, done, shells) &&
++               place(base, capacity, retired_lanes, uint64_t(program.logical_nodes) * owners) &&
++               place(base, capacity, pending, shells) && place(base, capacity, eager, groups) &&
++               place(base, capacity, images, shells) && place(base, capacity, reservations, owners) &&
++               place(base, capacity, messages, groups * (owners + 1));
 +    }
 +};
 +
 +}  // namespace simpler::hbg::prg
 diff --git a/src/common/host_build_graph/prg/protocol.h b/src/common/host_build_graph/prg/protocol.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..f380c9a791ffde691e9b22ae54dddfa522df8690
+index 0000000000000000000000000000000000000000..e7942bfcab3805e7e259a404ed1e05a96a37ae4a
 --- /dev/null
 +++ b/src/common/host_build_graph/prg/protocol.h
-@@ -0,0 +1,193 @@
+@@ -0,0 +1,208 @@
 +/*
 + * Copyright (c) PyPTO Contributors.
 + * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
@@ -4349,6 +5975,14 @@ index 0000000000000000000000000000000000000000..f380c9a791ffde691e9b22ae54dddfa5
 +
 +    uint32_t count(uint32_t owner) const { return (clusters - 1 - owner) / owners + 1; }
 +    uint32_t capacity(uint32_t owner) const { return count(owner) * lanes; }
++    // Allocate contiguous block IDs proportional to the actual slot count.
++    // A shared rounding origin rotates the fractional remainders; the two
++    // endpoints stay exactly 0 and blocks. A fitting cohort cannot overflow.
++    uint32_t fair_start(uint32_t blocks, uint32_t owner, uint32_t phase) const {
++        const uint32_t remainder = clusters % owners;
++        const uint64_t prefix = uint64_t(clusters / owners) * owner + (owner < remainder ? owner : remainder);
++        return (uint64_t(blocks) * prefix * lanes + phase) / (uint64_t(clusters) * lanes);
++    }
 +    uint32_t share(uint32_t blocks, uint32_t owner) const {
 +        const uint32_t width = clusters * lanes;
 +        const uint32_t waves = blocks / width;
@@ -4459,7 +6093,14 @@ index 0000000000000000000000000000000000000000..f380c9a791ffde691e9b22ae54dddfa5
 +    }
 +};
 +
-+enum class Phase : uint8_t { Open, Drain, Go, Failed };
++// Every predecessor publishes its full terminal effects. For a local
++// template root one additional arrival publishes the materialized shell.
++// The acquire half of each RMW folds the complete release sequence.
++inline uint32_t arrive(uint32_t &debt) {
++    return __atomic_fetch_sub(&debt, 1u, __ATOMIC_ACQ_REL);
++}
++
++enum class Phase : uint8_t { Open, Reserve, Go, Failed };
 +struct Cohort {
 +    uint32_t epoch{};
 +    Phase phase{Phase::Open};
@@ -4467,12 +6108,12 @@ index 0000000000000000000000000000000000000000..f380c9a791ffde691e9b22ae54dddfa5
 +    bool begin() {
 +        if (phase != Phase::Open || epoch == UINT32_MAX) return false;
 +        ++epoch;
-+        phase = Phase::Drain;
++        phase = Phase::Reserve;
 +        return true;
 +    }
 +    bool advance(uint32_t least_ack) {
 +        if (least_ack != epoch) return false;
-+        if (phase == Phase::Drain) phase = Phase::Go;
++        if (phase == Phase::Reserve) phase = Phase::Go;
 +        else if (phase == Phase::Go) phase = Phase::Open;
 +        else return false;
 +        return true;

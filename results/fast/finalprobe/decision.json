@@ -1,0 +1,15 @@
+{
+  "checks": 34,
+  "design": "1bc079f6df3afe1cd0d056f066cd7f56ca1a1cfbd34ab3b0977f325be3dd1780",
+  "dropped": 0,
+  "elapsed_s": 166.26057777,
+  "hbg_count": 0,
+  "hot": 40,
+  "invocations": 48,
+  "passed": true,
+  "phase": "probe",
+  "rtFree": 0,
+  "rtMalloc": 0,
+  "tag": "finalprobe",
+  "workers": 1
+}

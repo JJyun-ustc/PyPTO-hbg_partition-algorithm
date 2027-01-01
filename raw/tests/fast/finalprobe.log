@@ -1,0 +1,6 @@
+Fri Jan  1 08:21:41 UTC 2027
+Verifying input and binary identity
+BEGIN 001 U alloc 48 2027-01-01T08:21:56.558+00:00
+PASS 001 48 34 166.261 s
+COMPLETE finalprobe 2027-01-01T08:24:43.363+00:00
+Fri Jan  1 08:24:43 UTC 2027
