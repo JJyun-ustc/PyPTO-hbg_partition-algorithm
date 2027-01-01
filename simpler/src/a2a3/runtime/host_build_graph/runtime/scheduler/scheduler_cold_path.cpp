@@ -1195,6 +1195,15 @@ void SchedulerContext::on_graph_attached(RuntimeContext *rt, [[maybe_unused]] in
     }
     if (release_.active()) {
         release_.boot();
+#if SIMPLER_DFX
+        if (chip_swimlane_level_ >= ChipSwimlaneLevel::SCHED_PHASES) {
+            chip_swimlane_aicpu_init_core_assignments(cores_total_num_);
+            for (int32_t t = 0; t < active_sched_threads_; ++t) {
+                chip_swimlane_aicpu_write_core_assignments_for_thread(
+                    t, core_trackers_[t].core_ids(), core_trackers_[t].core_num());
+            }
+        }
+#endif
         return;
     }
 

@@ -11,6 +11,9 @@
 
 #include "scheduler_context.h"
 #include "lane_reservation.h"
+#if SIMPLER_DFX
+#include "aicpu/pmu_collector_aicpu.h"
+#endif
 
 #include <algorithm>
 #include <cstdint>
@@ -41,6 +44,11 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
     bool acknowledged = false;
     LaneReservation lanes{};
     int32_t completions = 0;
+#if SIMPLER_DFX
+    const bool single_issue = is_pmu_enabled();
+#else
+    constexpr bool single_issue = false;
+#endif
 
     auto publish = [&](int size) {
         if (!size) return;
@@ -142,8 +150,10 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
         progress |= dispatch(Resource::Mixed, false);
         progress |= dispatch(Resource::Cube, false);
         progress |= dispatch(Resource::Vector, false);
-        progress |= dispatch(Resource::Cube, true);
-        progress |= dispatch(Resource::Vector, true);
+        if (!single_issue) {
+            progress |= dispatch(Resource::Cube, true);
+            progress |= dispatch(Resource::Vector, true);
+        }
         if (progress) continue;
         // A small, independent graph is useful work for an otherwise idle S.
         // A polling owner never leaves active cores unattended for a long copy.

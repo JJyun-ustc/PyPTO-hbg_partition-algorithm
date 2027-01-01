@@ -63,8 +63,66 @@ struct Ranges {
     ~Ranges() { for (auto r : entries) munmap(r.ptr, r.bytes); }
 };
 
+// Export the instantiated PRG of the real host entry for the independent
+// clock analysis. Each row denotes an actual member or a terminal join.
+static void emit_topology(const std::string &path, const GraphHostState &state,
+                          const Program &program, SharedMemoryHeader &sm) {
+    View view{};
+    assert(view.attach(&program, program.bytes));
+    std::ofstream out(path);
+    assert(out);
+    std::vector<std::vector<uint32_t>> inputs(program.logical_nodes);
+    for (uint32_t sid = 0; sid < program.shells.length; ++sid) {
+        const auto &s = view.shells[sid];
+        for (uint32_t i = 0; i < s.size; ++i) {
+            auto edge = [&](Ticket g) {
+                const auto &family = view.groups[g.index];
+                for (uint32_t b = 0; b < family.count; ++b) {
+                    const uint32_t member = view.node_id({g.shell, view.member(family, b)});
+                    assert(s.first + i < member && member < inputs.size());
+                    inputs[member].push_back(s.first + i);
+                }
+                return true;
+            };
+            assert(view.successors({sid, view.node_start(sid) + i}, edge));
+        }
+    }
+    out << "shell,first,local,graph,node,group,members,blocks,kind,sync,lanes,fn,parents\n";
+    uint32_t next = 0;
+    for (uint32_t sid = 0; sid < program.shells.length; ++sid) {
+        const auto &s = view.shells[sid];
+        const SubTaskDefinition *tasks = nullptr;
+        if (s.graph) {
+            const auto &u = state.pending_uploads[next++];
+            const auto *g = graph_record_definition(state, state.definitions.find(u.graph_key)->second);
+            tasks = graph_definition_array<SubTaskDefinition>(*g, g->off_sub_tasks, g->task_count);
+            assert(tasks);
+        }
+        auto &outer = sm.tasks.get_slot_state_by_task_id(sid);
+        for (uint32_t i = 0; i < s.size; ++i) {
+            const auto &n = view.nodes[view.node_start(sid) + i];
+            const auto &g = view.groups[n.group];
+            int lanes = 0, fn = -1;
+            if (g.resource != Resource::Control) {
+                const auto mask = s.graph ? tasks[i].active_mask : outer.active_mask;
+                lanes = mask.count();
+                for (int l = 0; l < SUBTASK_SLOT_COUNT; ++l) {
+                    if (!mask.has(static_cast<SubtaskSlot>(l))) continue;
+                    fn = s.graph ? tasks[i].kernel_id[l] : outer.to_descriptor().kernel_id[l];
+                    break;
+                }
+            }
+            out << sid << ',' << s.first << ',' << i << ',' << s.graph << ',' << s.first + i << ','
+                << view.group_id({sid, n.group}) << ',' << g.count << ',' << g.blocks << ','
+                << int(g.resource) << ',' << g.sync << ',' << lanes << ',' << fn << ',';
+            for (auto p : inputs[s.first + i]) out << p << ' ';
+            out << '\n';
+        }
+    }
+}
+
 int main(int argc, char **argv) {
-    assert(argc == 5);
+    assert(argc == 5 || argc == 6);
     const uint32_t capacity = CHIP_DEFAULT_GRAPH_TASKS;
     Ranges memory;
     std::ifstream file(argv[1], std::ios::binary | std::ios::ate);
@@ -194,6 +252,9 @@ int main(int argc, char **argv) {
                     p.logical_nodes, p.groups.length, p.logical_groups, p.fanout.length, p.logical_edges,
                     p.cross_edges, p.bytes, p.repeated_internal, p.internal_live_in, p.independent, p.definitions.length, archive->capture.revision);
         std::fflush(stdout);
+        if (argc == 6 && pass == 2) {
+            emit_topology(argv[5], *state, p, *static_cast<SharedMemoryHeader *>(sm));
+        }
         storage->swap_storage(*orch);
         orch->graph_host_state = nullptr;
         finish();

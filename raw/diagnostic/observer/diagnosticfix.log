@@ -1,0 +1,8 @@
+Fri Jan  1 08:00:17 UTC 2027
+ninja: Entering directory `build/cache/a2a3/onboard/host_build_graph/aicpu'
+[0/2] Re-checking globbed directories...
+[1/5] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp.o
+[2/5] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp.o
+[3/5] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp.o
+[4/5] Linking CXX shared library libaicpu_kernel.so
+Fri Jan  1 08:00:20 UTC 2027

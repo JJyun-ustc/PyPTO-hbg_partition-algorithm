@@ -25,6 +25,11 @@
 #include "host_build_graph/runtime_status.h"
 #include "runtime.h"
 #include "spin_hint.h"
+#if SIMPLER_DFX
+#include "aicpu/chip_swimlane_collector_aicpu.h"
+#include "aicpu/pmu_collector_aicpu.h"
+#include "aicpu/args_dump_aicpu.h"
+#endif
 
 namespace simpler::hbg::prg {
 
@@ -192,10 +197,33 @@ int32_t Executor::materialize(Runtime &runtime, uint32_t thread) {
 }
 
 int32_t Executor::run(Runtime &runtime, uint32_t thread) {
+#if SIMPLER_DFX
+    auto &tracing = ctx_->sched_chip_swimlane_[thread];
+    tracing.reset();
+    tracing.chip_swimlane_enabled = ctx_->chip_swimlane_level_ != ChipSwimlaneLevel::DISABLED;
+#endif
     LOG_INFO("[PRG-enter] tid=%u cpu=%d role=%s", thread, runtime.get_aicpu_allowed_cpus()[thread],
              thread < owners() ? "S" : thread == budget_ - 1 ? "P" : "M");
     const int32_t rc = thread < owners() ? schedule(runtime, thread) :
                        thread == budget_ - 1 ? resolve(runtime, thread) : materialize(runtime, thread);
+#if SIMPLER_DFX
+    // Finish publication of each owned core's diagnostic buffer before
+    // returning the reader lease. This is also required at task level 1.
+    if (thread < owners()) {
+        auto &tracker = ctx_->core_trackers_[thread];
+        if (tracing.chip_swimlane_enabled) {
+            chip_swimlane_aicpu_flush(thread, tracker.core_ids(), tracker.core_num());
+            if (ctx_->chip_swimlane_level_ >= ChipSwimlaneLevel::SCHED_PHASES) {
+                chip_swimlane_aicpu_flush_sched_phase_buffer(thread);
+            }
+        }
+        if (is_dump_args_enabled()) {
+            dump_args_flush(thread);
+            dump_args_close_run(thread);
+        }
+        if (is_pmu_enabled()) pmu_aicpu_flush_buffers(thread, tracker.core_ids(), tracker.core_num());
+    }
+#endif
     const auto &w = workers_[thread];
     LOG_INFO("[PRG-batch] tid=%u publishes=%u", thread, w.publications);
     LOG_INFO("[PRG-local] tid=%u direct=%u remote=%u admitted=%u sync_blocks=%u complete=%u groups=%u",
