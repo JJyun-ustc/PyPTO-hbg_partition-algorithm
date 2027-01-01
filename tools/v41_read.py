@@ -116,6 +116,7 @@ def logs(path,j):
     lines=list(rows(path/"stderr.log"))
     schema=iter(positive(s.split("[PRG-schema]",1)[1]) for s in lines if "[PRG-schema]" in s)
     modulo=iter(positive(s.split("[PRG-modulo]",1)[1]) for s in lines if "[PRG-modulo]" in s)
+    audit=iter(positive(s.split("[PRG-audit]",1)[1]) for s in lines if "[PRG-audit]" in s)
     for c,s in zip(calls,spans,strict=True):
         c.update(s)
         level=c["level"]
@@ -148,6 +149,12 @@ def logs(path,j):
             if base=="local":
                 predicates=(ROOT/"workloads/local.cpp").read_text().count(".set_predicate(")
                 assert c["observed_skipped"]==predicates*c["inactive"]*c["steps"]
+            if phase=="matrix" and not c["hit"]:
+                a=next(audit)
+                c.update(actual_cross=a["cross_csr"],elided=a["redundant"],lanes=a["lanes"])
+                assert a["encoded"]==c["edges"] and 0<=c["cross"]-c["actual_cross"]<=a["redundant"]
+                if c["templates"]:
+                    assert c["cross"]==c["actual_cross"]
             if phase=="matrix" and c["templates"] and not c["hit"]:
                 m=next(modulo)
                 assert m["after"]==c["cross"]
@@ -157,7 +164,36 @@ def logs(path,j):
             assert not c["observed_prepared_m"] and not c["observed_changes"]
     assert next(links,None) is None and next(schema,None) is None and next(modulo,None) is None
     if phase=="matrix":
+        assert next(audit,None) is None
         device_evidence(path,calls,adaptive_level=4)
+        owners=[]
+        batched=[]
+        stamp=re.compile(r"\d{4}-\d\d-\d\d-\d\d:\d\d:\d\d\.\d+\.\d+")
+        for line in sorted(rows(path/"events.log"),key=lambda x:stamp.search(x)[0] if stamp.search(x) else ""):
+            for tag,bucket in (("local",owners),("batch",batched)):
+                marker=f"[PRG-{tag}]"
+                if marker in line:
+                    bucket.append(positive(line.split(marker)[1]))
+        cursor=0
+        for c in calls:
+            if c["level"]<2:
+                continue
+            n=c["threads"]
+            group=owners[cursor:cursor+n]
+            pubs=batched[cursor:cursor+n]
+            cursor+=n
+            for g in (group,pubs):
+                assert sorted(r["tid"] for r in g)==list(range(n))
+            for col in ("direct","remote","admitted","sync_blocks","complete","groups"):
+                total=sum(r[col] for r in group)
+                if col in c:
+                    assert total==c[col]
+                c[col]=total
+            assert c["complete"]==c["nodes"] and c["direct"]+c["remote"]==c["admitted"]
+            c["single_arrivals"]=sum(r["single"] for r in pubs)
+            c["publishes"]=sum(r["publishes"] for r in pubs)
+            assert c["single_arrivals"]<=c["groups"] and c["publishes"]<=c["remote"]
+        assert cursor==len(owners)==len(batched)
     if phase=="alloc":
         for c,h,d in zip(calls,origins(path),device(path),strict=True):
             assert c["index"]==h["index"]==d["index"]

@@ -5,7 +5,7 @@ from evidence import ROOT,csvin,csvout,rows,positive
 from fast_protocol import SHORT
 
 
-def check(base,suite,shape,level,observations):
+def check(base,suite,shape,level,observations,ownership=1):
     name="U" if suite=="qwen" else suite
     field=base/f"{name}-{shape}-o{level}.csv.gz"
     nodes=csvin(field)
@@ -57,7 +57,7 @@ def check(base,suite,shape,level,observations):
     if suite=="bgemm_graph":
         tile,k,n,loop=map(int,shape.split("x"))
         assert k==2 and joins==n*k
-        wanted=(0,1) if level==1 else (2,2)
+        wanted=(0,1) if level==ownership else (2,2)
         assert cross=={wanted:n*(k-1)}
         for i,g in external:
             a,b=nodes[i],nodes[groups[g][0]]
@@ -67,7 +67,7 @@ def check(base,suite,shape,level,observations):
             assert nodes[first]["kind"]==nodes[second]["kind"]=="1"
             assert nodes[first+1]["kind"]==nodes[second+1]["kind"]=="2"
             assert closures[second+1] & 1<<(first+1)
-            assert bool(closures[second] & 1<<(first+1))==(level==1)
+            assert bool(closures[second] & 1<<(first+1))==(level==ownership)
     return dict(suite=suite,shape=shape,level=level,logical_nodes=len(nodes),groups=len(groups),joins=joins,
                 edges=total,reported_cross=facts["cross"],cross_csr=len(external),single_input=single,eligible_direct=facts["single_arrivals"],
                 hardware_slots_before_predicates=blocks,stored_nodes=observations["stored_nodes"],

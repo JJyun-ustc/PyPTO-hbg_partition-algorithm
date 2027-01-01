@@ -1,0 +1,25 @@
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 2     910B2               | OK            | 93.7                 42                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                3423 / 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| No running processes found in NPU 2                                                                              |
++===========================+===============+======================================================================+
+2027-01-01T10:18:47Z
+2027-01-01T10:18:47Z
+2027-01-01T10:19:26Z
+  File "/data/hbg/unified-v4/delivery/tools/v41_burst.py", line 29, in operator
+    builder = TaskArgsBuilder(*test.specs, *more)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/hbg/unified-v4/delivery/simpler/simpler_setup/scene_test.py", line 414, in __init__
+    self._add_tensor(spec)
+  File "/data/hbg/unified-v4/delivery/simpler/simpler_setup/scene_test.py", line 431, in _add_tensor
+    raise ValueError("Cannot add tensor after scalar (tensor-before-scalar ordering required)")
+ValueError: Cannot add tensor after scalar (tensor-before-scalar ordering required)

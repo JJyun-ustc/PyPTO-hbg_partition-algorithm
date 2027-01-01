@@ -1,0 +1,127 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/stream1/001",
+    "U",
+    "matrix",
+    "attention_burst.sha256",
+    "bgemm_burst.sha256",
+    "local_burst.sha256"
+  ],
+  "elapsed_s": 39.3361522,
+  "end": 96134794413770,
+  "job": {
+    "block": 0,
+    "label": "U",
+    "mode": "matrix",
+    "protocol": "v41",
+    "rounds": 1,
+    "segments": [
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide"
+        ],
+        "suite": "attention_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "32"
+        ],
+        "suite": "local_burst"
+      }
+    ]
+  },
+  "parent": "8a354288666c762a83a17a0b2e5f579e3414c5a1ab17cacc0a81888f97c98f92",
+  "rc": 1,
+  "start": 96095458261570,
+  "utc_end": "2027-01-01T10:19:26.228+00:00",
+  "utc_start": "2027-01-01T10:18:46.892+00:00"
+}
