@@ -1,0 +1,320 @@
+{
+  "identity": {
+    "builds": {
+      "U.qwen.sha256": "990fe3264d9ebe853156f1d0e9abb7800801c9e62701640c1bb26dcdff051e6b",
+      "U.runtime.sha256": "eaf5c0f13f1f1145288dd937ed48f250ca9472b58f29ea0a75234a6532ea7a83",
+      "attention_flat.sha256": "0cd7faa2f46b247595061f7b8c01ef6066b9d4f145a52d524189d72f295f9184",
+      "attention_graph.sha256": "72a01a15d725f5632431c95bea731e519c14a927119d1534cae4eceed301b659",
+      "bgemm_flat.sha256": "f3a12baff7a959c076cd4ddc71aefa8987604d573e0c1d0f768b1ce7433644f6",
+      "bgemm_graph.sha256": "7b17e11d3396af9e1be404902fee76e910c2ee80c244fe3892562e102867367d",
+      "local.sha256": "1a7fb5d719648e1b629dd1f84f02e5d5bd3ba7cc2dc569ee8c603072ff4553a1",
+      "stack.sha256": "c33ef0f4d907b6c21847dd7dda57516b28ba1f88189b7f014f62c3ab6771aa3a"
+    },
+    "examples": "3fa3ef57cb54132606ed44878775f43c165fafe0",
+    "gate": null,
+    "head": "b529273a3ed918f61ee82014cd73d1db88be0a9f",
+    "inputs": "b269f68225f92da05c0c6055d70862361fdb1d3d64a0a049f9ffde5ac1acd64f",
+    "src": "e442a30ed5b1673c858b9791b6e4ff3f267587d3",
+    "workloads": "38201b49210b880ecc7e7ba902171f65bd1b1487"
+  },
+  "jobs": [
+    {
+      "block": 0,
+      "label": "U",
+      "mode": "matrix",
+      "protocol": "v41",
+      "rounds": 1,
+      "segments": [
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "m"
+          ],
+          "suite": "qwen"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "all"
+          ],
+          "suite": "stack"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "0",
+            "4",
+            "32",
+            "native"
+          ],
+          "suite": "local"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "short",
+            "wide",
+            "ragged",
+            "many"
+          ],
+          "suite": "attention_graph"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "shapes": [
+            "short",
+            "wide",
+            "ragged",
+            "many"
+          ],
+          "suite": "attention_flat"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "128x2x250x1",
+            "128x2x250x2",
+            "128x2x250x4",
+            "128x2x32x32"
+          ],
+          "suite": "bgemm_graph"
+        },
+        {
+          "sequence": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "shapes": [
+            "128x2x250x1",
+            "128x2x250x2",
+            "128x2x250x4",
+            "128x2x32x32"
+          ],
+          "suite": "bgemm_flat"
+        }
+      ]
+    }
+  ],
+  "phase": "verify",
+  "utc": "2027-01-01T10:10:31.027+00:00"
+}

@@ -26,7 +26,8 @@ def operator(worker, handle, key, shape, threads, mode, rounds):
     writes, combined = packed(spec["orchestration"]["signature"])
     output, = [fields[i] for i in writes]
     more = [output._replace(name=private(output.name, t), value=output.value.clone()) for t in range(1, K)]
-    builder = TaskArgsBuilder(*test.specs, *more)
+    scalars = [s for s in test.specs if not isinstance(s, TensorArg)]
+    builder = TaskArgsBuilder(*fields, *more, *scalars)
     event("case", workload=family, shape=shape, form="burst", steps=K, rounds=rounds,
           rtol=case.RTOL, atol=case.ATOL, label="U", mode=mode, threads=threads)
     config = case._build_config({"aicpu_thread_num": threads})

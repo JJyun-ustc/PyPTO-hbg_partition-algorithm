@@ -27,23 +27,31 @@ PAIRS = [
 def check(tag,record):
     base=ROOT/"raw/fast-elf"/tag
     out=ROOT/"results/fast-elf"/tag
-    location=ROOT/"raw/fast"/tag/"001/U.runtime.sha256"
+    newer = tag.startswith("v41-")
+    trial = (ROOT/"raw/v41"/tag[4:]) if newer else (ROOT/"raw/fast"/tag)
+    location=trial/"001/U.runtime.sha256"
     expected,=[s.split()[0] for s in rows(location) if s.split()[1]==arm_order.KERNEL]
     if record:
         insist(expected==sha(ROOT/"simpler"/arm_order.KERNEL),"installation changed")
         arm_order.capture(base)
         device_static.audit(base)
-    design=json.loads((ROOT/"raw/fast"/tag/"design.json").read_text())
-    revision=design["base"]
+    design=json.loads((trial/"design.json").read_text())
+    revision=design["identity"]["head"] if newer else design["base"]
     tree=subprocess.check_output(["git","rev-parse",revision+":simpler/src"],cwd=ROOT,text=True).strip()
-    insist(tree==design["identity"]["source"],"source revision mismatch")
+    insist(tree==design["identity"]["src" if newer else "source"],"source revision mismatch")
     version=subprocess.check_output(["git","show",revision+":simpler/src/common/host_build_graph/prg/image.h"],
                                     cwd=ROOT,text=True)
-    collective="VERSION = 4;" in version
+    collective="VERSION = 4;" in version or "VERSION = 5;" in version
     obligations=PAIRS
     if collective:
         obligations=[(k,("schedule","go_.store(") if k=="grant" else u,v) for k,u,v in PAIRS]
         obligations.append(("observe_grant",("schedule","go_.store("),("advance","go_.load(")))
+    if newer:
+        obligations=[v for v in obligations if v[0]!="retire"]+[
+            ("join",("finish","uint8_t{1}"),("issue","&space_.done[")),
+            ("retire",("finish","uint8_t{2}"),("observe","&space_.done[p.retired]")),
+            ("standby_exit",("observe","covered_.store("),("materialize","covered_.load(")),
+        ]
     sites=arm_order.derive(base,out,False,pairs=obligations,reference=expected,source_rev=revision)
     checks=[]
     required=[
