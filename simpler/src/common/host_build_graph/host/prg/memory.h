@@ -122,6 +122,9 @@ struct Access {
     bool initialized;
     bool predicate;
     uint32_t origin{UINT32_MAX};
+    uint32_t tensor{UINT32_MAX};
+    bool pure_output{};
+    bool opaque{};
 
     bool conflict(const Access &b) const {
         return node != b.node && (write || b.write) && region.intersects(b.region);

@@ -80,6 +80,7 @@ private:
     alignas(64) std::atomic<uint32_t> claim_{0};
     alignas(64) std::atomic<uint32_t> limit_{0};
     alignas(64) std::atomic<uint32_t> grants_{0};
+    std::atomic<bool> covered_{false};
     alignas(64) std::atomic<uint32_t> request_{0};
     std::atomic<uint32_t> go_{0};
     std::atomic<uint32_t> arrived_{0};

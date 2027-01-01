@@ -91,14 +91,14 @@ class Comparison:
             assert not flat or not level
             assert label != "O" or budget == 4
             event("condition", label=label, level=level, threads=budget, rounds=rounds,
-                  order_check=False, registration="fresh")
+                  order_check=bool(os.getenv("HBG_VERIFY_ORDER")) and level >= 2, registration="fresh")
             yield from range(rounds)
 
 
 def series(mode, rounds, label, threads, config, flat=False, registration=None):
     """A registration has a fixed profile for its entire measured series."""
     if isinstance(registration, Comparison):
-        assert mode == "timing"
+        assert mode in ("timing", "matrix", "alloc")
         yield from registration.select(rounds, label, config, flat)
         return
     if mode != "matrix":

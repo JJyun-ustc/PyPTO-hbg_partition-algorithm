@@ -69,13 +69,17 @@ bool Executor::complete(uint32_t thread, ChipTaskSlotState &slot_state) {
 bool Executor::finish(uint32_t thread, Ticket node) {
     auto &work = workers_[thread];
     ++work.complete;
-    if (!view_.successors(node, [&](Ticket g) { return wake(thread, g); })) return false;
     const uint32_t sid = node.shell;
     const auto &s = view_.shells[sid];
-    if (node.index + 1 == view_.node_start(sid) + s.size) {
+    const bool terminal = node.index + 1 == view_.node_start(sid) + s.size;
+    // Distinguish entry into the join from publication of its outgoing
+    // messages. A wake emitted by this join cannot count as early.
+    if (terminal) __atomic_store_n(&space_.done[sid], uint8_t{1}, __ATOMIC_RELEASE);
+    if (!view_.successors(node, [&](Ticket g) { return wake(thread, g); })) return false;
+    if (terminal) {
         // The join was proved reachable from every member at compile time.
         // Publish only after the terminal's outgoing messages are complete.
-        __atomic_store_n(&space_.done[sid], uint8_t{1}, __ATOMIC_RELEASE);
+        __atomic_store_n(&space_.done[sid], uint8_t{2}, __ATOMIC_RELEASE);
     }
     return true;
 }
@@ -269,7 +273,7 @@ bool Executor::observe(uint64_t now) {
     if (workers_[thread].dirty) flush(thread);
 
     const uint32_t retired = p.retired;
-    while (p.retired < p.visible && __atomic_load_n(&space_.done[p.retired], __ATOMIC_ACQUIRE)) {
+    while (p.retired < p.visible && __atomic_load_n(&space_.done[p.retired], __ATOMIC_ACQUIRE) == 2) {
         const uint32_t sid = p.retired++;
         if (view_.shells[sid].graph) {
             auto *body = graph_execution_from_outer_slot(outer(sid));
@@ -284,7 +288,7 @@ bool Executor::observe(uint64_t now) {
         limit_.store(std::min(length, p.retired + window_), std::memory_order_release);
     }
 
-    if (batch && candidates_ && view_.header->graphs > budget_) {
+    if (batch && candidates_ && !covered_.load(std::memory_order_relaxed)) {
         const uint32_t limit = limit_.load(std::memory_order_relaxed);
         const bool demand = claim_.load(std::memory_order_relaxed) < limit;
         const bool covered = p.visible >= limit;
@@ -295,7 +299,11 @@ bool Executor::observe(uint64_t now) {
         const uint64_t slack = p.visible - p.retired >= width_ ? busy : busy - std::min(busy, service);
         p.adaptive.observe(service, slack, candidates_, demand, covered);
         p.busy_ticks = 0;
-        const uint32_t grant = p.visible == length ? 0 : p.adaptive.enabled;
+        // P reached the window and has no uncovered service to delegate.
+        // This generation can finish on P and idle owners, without polling.
+        const bool retire = p.visible == length || (covered && !p.adaptive.enabled && slack >= service);
+        const uint32_t grant = retire ? 0 : p.adaptive.enabled;
+        if (retire) covered_.store(true, std::memory_order_release);
         if (grants_.load(std::memory_order_relaxed) != grant) grants_.store(grant, std::memory_order_release);
     }
     return true;

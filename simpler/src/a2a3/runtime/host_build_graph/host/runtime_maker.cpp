@@ -510,7 +510,7 @@ namespace prg = simpler::hbg::prg;
 prg::Level optimization_level() {
     const char *selection = std::getenv("HBG_OPT_LEVEL");
     if (!selection || !*selection) return prg::Level::Native;
-    if (selection[1] || *selection < '0' || *selection > '3') {
+    if (selection[1] || *selection < '0' || *selection > '4') {
         LOG_ERROR("host-orch: invalid HBG_OPT_LEVEL");
         return prg::Level::Native;
     }
@@ -1125,9 +1125,7 @@ int32_t run_host_orchestration(
     }
     DefinitionUploads definition_uploads{};
     if (plan.release) {
-        // PRG readers resolve checked offsets inside the immutable run image.
-        // Disable only the separate launch-envelope transport for this run.
-        runtime->publish_graph_section(GraphSectionSource::None, 0, 0);
+        // Both consumers share the same immutable definition frames.
         ready_queue_populations.add(archive->queues);
         // Keep recording capacity across shape switches. The archive already
         // owns all sealed bytes, so a growth here cannot invalidate a reader.
@@ -1135,6 +1133,19 @@ int32_t run_host_orchestration(
             void *retained = nullptr;
             if (api->acquire_graph_staging(plan.release->definitions.length, GRAPH_DEFINITION_OBJECT_ALIGN,
                                            &retained) != 0 || !retained) return PTO_RUNTIME_ERR_INTERNAL;
+        }
+        if (level == prg::Level::Image) {
+            const auto section = plan.release->definitions;
+            uint32_t source = static_cast<uint32_t>(GraphSectionSource::None);
+            uint64_t base = 0;
+            if (api->publish_graph_section(archive->image.data() + section.offset, section.length, &source, &base))
+                return PTO_RUNTIME_ERR_INTERNAL;
+            runtime->publish_graph_section(static_cast<GraphSectionSource>(source), base, section.length);
+            definition_uploads.count = graph_state->definitions.size();
+            definition_uploads.bytes = section.length;
+            plan.release = nullptr;  // native scheduler, owners and completion path
+        } else {
+            runtime->publish_graph_section(GraphSectionSource::None, 0, 0);
         }
     } else if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
         return PTO_RUNTIME_ERR_INTERNAL;

@@ -15,7 +15,7 @@
 #include <memory_resource>
 #include <tuple>
 
-#include "host_build_graph/host/prg/compiler.h"
+#include "host_build_graph/host/prg/modulo.h"
 
 namespace simpler::hbg::prg {
 
@@ -55,8 +55,9 @@ struct Schema {
     Row boundary_nodes;
     std::pmr::vector<FrontierFace> faces;
     std::pmr::vector<Ticket> waits;
+    std::pmr::vector<Operand> operands;
 
-    explicit Schema(Scratch &pool) : parents(&pool), ancestors(&pool), roots(&pool), boundary_nodes(&pool), faces(&pool), waits(&pool) {}
+    explicit Schema(Scratch &pool) : parents(&pool), ancestors(&pool), roots(&pool), boundary_nodes(&pool), faces(&pool), waits(&pool), operands(&pool) {}
 };
 
 class TemplateLink {
@@ -94,13 +95,7 @@ class TemplateLink {
         uint32_t words;
         uint64_t *bits;
     };
-    struct Lease {
-        uint64_t address;
-        uint32_t previous;
-        uint32_t occurrences;
-        bool live_in;
-    };
-    std::pmr::vector<Lease> leases_;
+    Modulo modulo_;
     Row heads_;
     std::pmr::vector<Relation> relations_;
 
@@ -193,6 +188,10 @@ class TemplateLink {
             const auto &a = local.accesses[i];
             if (a.origin == UINT32_MAX || a.region.empty()) continue;
             if (a.origin >= count || !params[a.origin].allocation.covers(a.region)) return false;
+            const uint64_t origin = params[a.origin].origin;
+            if (a.region.begin < origin) return false;
+            s.operands.push_back({{a.region.begin - origin, a.region.end - origin}, a.origin, a.tensor,
+                                  a.opaque || a.predicate || local.operations[a.node].guard.present()});
             events.push_back({a.region.begin, i, true});
             events.push_back({a.region.end, i, false});
         }
@@ -221,7 +220,8 @@ class TemplateLink {
                 auto &x = tasks.back();
                 x.write |= access.write;
                 x.read |= access.read;
-                x.definite |= access.write && access.dense && !access.read && !access.cooperative;
+                x.definite |= access.pure_output && access.write && access.dense && !access.read &&
+                              !access.opaque && !local.operations[access.node].guard.present();
                 face.writes |= access.write;
             }
             auto emit = [&](Record &r, auto select) {
@@ -248,16 +248,26 @@ class TemplateLink {
                 for (const auto &b : tasks) if (b.write && before(a.task, b.task)) return false;
                 return true;
             });
-            for (const auto &a : tasks) {
-                if (!a.read) continue;
-                bool defined = false;
-                for (const auto &b : tasks) defined |= b.definite && before(b.task, a.task);
-                face.live_in |= !defined;
+            // Kill-before-use on this elementary interval. A manual scope
+            // changes ordering obligations, never the pure-output contract.
+            // The sole minimal writer must strictly precede every other
+            // overlapping effect, including all cooperative accumulations.
+            face.live_in = true;
+            for (const auto &w : tasks) {
+                if (!w.definite || w.read) continue;
+                bool dominates = true;
+                for (const auto &x : tasks) {
+                    if (x.task != w.task && !before(w.task, x.task)) dominates = false;
+                }
+                if (dominates) {
+                    face.live_in = false;
+                    break;
+                }
             }
             s.faces.push_back(face);
         }
         if (out_.program.level == Level::Ownership) {
-            // O1 promises whole-invocation ordering for conflicts. Coarsen
+            // O2 promises whole-invocation ordering for conflicts. Coarsen
             // the actual footprint of each alias class to its hull; widening
             // cannot drop a conflict. Do not form member-pair relations.
             size_t used = 0;
@@ -418,9 +428,9 @@ class TemplateLink {
     }
 
 public:
-    explicit TemplateLink(Compiler &out, uint32_t shells) :
+    explicit TemplateLink(Compiler &out, uint32_t shells, bool rename = true) :
         out_(out), pool_(out.scratch), schemas_(&pool_), binding_(&pool_), slices_(&pool_), links_(&pool_),
-        leases_(&pool_), heads_(shells, EMPTY, &pool_), relations_(&pool_) {
+        modulo_(out, rename), heads_(shells, EMPTY, &pool_), relations_(&pool_) {
         schemas_.reserve(shells);
         binding_.reserve(shells);
         out.instances.reserve(shells);
@@ -493,6 +503,17 @@ public:
         p.repaired += s.repairs;
         p.strong_edges += s.strong;
         p.graphs += graph;
+        for (const auto &a : s.operands) {
+            if (a.argument >= count) return false;
+            const auto &param = params[a.argument];
+            if (!param.internal) continue;
+            Region bounds{};
+            if (!add_checked(param.origin, a.relative.begin, bounds.begin) ||
+                !add_checked(param.origin, a.relative.end, bounds.end) ||
+                !param.allocation.covers(bounds)) return false;
+            modulo_.add(bounds, param.allocation, shell, a.tensor, true, false,
+                        !graph || a.opaque || a.tensor == UINT32_MAX);
+        }
         for (const auto &f : s.faces) {
             if (f.argument >= count) return false;
             const auto &param = params[f.argument];
@@ -501,16 +522,8 @@ public:
                 !add_checked(param.origin, f.relative.end, actual.end) ||
                 !param.allocation.covers(actual)) return false;
             if (param.internal) {
-                auto it = std::find_if(leases_.begin(), leases_.end(), [&](const Lease &lease) {
-                    return lease.address == param.allocation.begin;
-                });
-                if (it == leases_.end()) {
-                    leases_.push_back({param.allocation.begin, shell, 1, f.live_in || !graph});
-                } else {
-                    it->occurrences += it->previous != shell;
-                    it->previous = shell;
-                    it->live_in |= f.live_in || !graph;
-                }
+                modulo_.add(actual, param.allocation, shell, static_cast<uint32_t>(slices_.size()), false,
+                            f.live_in, !graph);
             }
             slices_.push_back({actual, shell, &f});
         }
@@ -549,12 +562,7 @@ public:
     }
 
     bool finish() {
-        for (const Lease &l : leases_) {
-            if (l.occurrences > 1) {
-                ++out_.program.repeated_internal;
-                out_.program.internal_live_in += l.live_in;
-            }
-        }
+        if (!modulo_.run(slices_)) return false;
         if (!cross_frontiers()) return false;
         if (out_.program.level != Level::Ownership) minimize();
         return pack();

@@ -33,12 +33,15 @@ def run(path):
             name, shapes = seg["suite"], seg["shapes"]
             sequence = seg["sequence"]
             event("start_segment", **seg, time_ns=time.monotonic_ns())
-            if mode == "timing":
+            if mode == "timing" or spec.get("protocol") == "v41":
                 handle = Comparison(worker, binary, handle, sequence)
             first, budget = sequence[0]
             if label == "U":
                 os.environ["HBG_OPT_LEVEL"] = str(first)
-            if name == "qwen":
+            if name.endswith("_burst"):
+                from v41_burst import exercise
+                exercise(worker, handle, name, shapes, budget, mode, dose)
+            elif name == "qwen":
                 from qwen import exercise
                 entry = load_module("official_qwen", EXAMPLES / "qwen3_14b_decode/main.py")
                 driver = entry._load_tmr_driver()

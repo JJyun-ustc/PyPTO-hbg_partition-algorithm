@@ -83,6 +83,10 @@ void Executor::boot() {
     claim_.store(0, std::memory_order_relaxed);
     limit_.store(std::min(window_, p.shells.length), std::memory_order_relaxed);
     grants_.store(0, std::memory_order_relaxed);
+    // One shell already fills the exposed lane wave or the entire workload
+    // fits the initial participants. No need to keep spare pollers alive.
+    if (width_ <= 1 || p.graphs <= budget_) candidates_ = 0;
+    covered_.store(false, std::memory_order_relaxed);
     request_.store(0, std::memory_order_relaxed);
     go_.store(0, std::memory_order_relaxed);
     arrived_.store(0, std::memory_order_relaxed);
@@ -163,6 +167,12 @@ bool Executor::prepare(Runtime &runtime, const GraphImageView &image, uint32_t t
             ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
             return false;
         }
+        if (view_.header->patches.length &&
+            !view_.relocate(cursor, body->task_tensor_pool, body->consumed_tensor_args, space_.backing)) {
+            LOG_ERROR("PRG: invalid scratch relocation at invocation %u", cursor);
+            ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
+            return false;
+        }
         auto &published = space_.images[cursor];
         const uint64_t elapsed = get_sys_cnt_aicpu() - start;
         workers_[thread].ticks += elapsed;
@@ -183,6 +193,7 @@ int32_t Executor::materialize(Runtime &runtime, uint32_t thread) {
     const uint32_t rank = thread - owners();
     uint64_t polls = 0;
     while (!ctx_->is_completed()) {
+        if (covered_.load(std::memory_order_acquire)) break;
         if (rank < grants_.load(std::memory_order_acquire) && prepare(runtime, image, thread)) continue;
         if (claim_.load(std::memory_order_relaxed) >= view_.header->shells.length) break;
         ++polls;

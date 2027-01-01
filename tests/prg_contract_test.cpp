@@ -9,7 +9,7 @@
  * -----------------------------------------------------------------------------------------------------------
  */
 
-#include "host_build_graph/host/prg/compiler.h"
+#include "host_build_graph/host/prg/templates.h"
 
 #include "utils/run_storage.h"
 #include "platform/include/host/scheduler_affinity.h"
@@ -431,6 +431,84 @@ void measured_admission() {
     }
 }
 
+enum class Proof { Kill, State, Tail, Concurrent, Masked, Sparse, External, Opaque, Mixed, Bridge, Alias, Hole };
+
+void modulo_test() {
+    for (auto kind : {Proof::Kill, Proof::State, Proof::Tail, Proof::Concurrent, Proof::Masked,
+                      Proof::Sparse, Proof::External, Proof::Opaque, Proof::Mixed, Proof::Bridge, Proof::Alias,
+                      Proof::Hole}) {
+        Scratch arena;
+        Compiler local(arena);
+        assert(local.configure({20, 40, 4}, 128, Level::Release));
+        assert(local.shell(3, true));
+        const Parameter args[] = {{{4096, 4352}, 4096, kind != Proof::External},
+                                  {{4096, 4352}, 4128, kind != Proof::External}};
+        for (uint32_t i = 0; i < 3; ++i) local.operations[i].resource = Resource::Vector;
+        auto access = [&](uint32_t n, Region r, bool read, bool write, uint32_t index, uint32_t origin) {
+            local.accesses.push_back({r, n, read, write, true, true, false, false, origin, index, write && !read});
+        };
+        access(0, {4096, kind == Proof::Hole ? 4128u : 4160u}, kind == Proof::State, true, 0, 0);
+        if (kind == Proof::Sparse) local.accesses.back().dense = false;
+        if (kind == Proof::Masked) local.operations[0].guard = {{64, 68}, 1, 1};
+        if (kind == Proof::Alias) access(0, {4100, 4112}, true, false, 1, 0);
+        access(1, {4128, kind == Proof::Bridge ? 4224u : 4160u}, true, true, 2, 1);
+        if (kind == Proof::Opaque) local.accesses.back().opaque = true;
+        if (kind == Proof::Concurrent) access(1, {4130, 4136}, false, true, 3, 1);
+        else assert(local.depend(0, 1, true));
+        access(2, {4096, 4160}, true, false, 4, 0);
+        const bool extra = kind == Proof::Mixed || kind == Proof::Bridge;
+        if (extra) access(2, {4160, 4224}, true, true, 5, 0);
+        assert(local.depend(1, 2, true));
+        assert(local.liveness() && local.lower(true));
+        uint32_t baseline = 0;
+        for (bool enable : {false, true}) {
+            Compiler out(arena);
+            assert(out.configure({20, 40, 4}, 128, Level::Release));
+            TemplateLink link(out, 4, enable);
+            uint32_t id;
+            assert(link.define(1, local, args, 2, id));
+            for (unsigned i = 0; i < 3; ++i) assert(link.instantiate(id, true, args, 2));
+            if (kind == Proof::Tail) {
+                Compiler tail(arena);
+                assert(tail.configure({20, 40, 4}, 128, Level::Release) && tail.shell(1, false));
+                tail.operations[0].resource = Resource::Vector;
+                tail.accesses.push_back({{4096, 4100}, 0, true, false, false, true, false, false, 0});
+                assert(tail.liveness() && tail.lower(true) && link.define(0, tail, args, 2, id));
+                assert(link.instantiate(id, false, args, 2));
+            }
+            assert(link.finish());
+            Bytes bytes;
+            assert(out.serialize(bytes));
+            View v{};
+            assert(v.attach(reinterpret_cast<const Program *>(bytes.data()), bytes.size()));
+            const auto &p = *v.header;
+            if (!enable) baseline = p.cross_edges;
+            assert(baseline >= 2);
+            if (enable && (kind == Proof::Kill || kind == Proof::Mixed)) {
+                assert(p.renamed == 1 && p.renamed_bytes == 64 && p.patches.length == 3);
+                assert(v.instances[1].patch_count == 3 && v.instances[2].patch_count == 0);
+                struct MockTensor { struct Buffer { uint64_t addr{4096}, size{256}; } buffer; };
+                MockTensor mock[6];
+                std::vector<uint8_t> memory(p.workspace);
+                Workspace workspace{};
+                assert(workspace.layout(p, reinterpret_cast<char *>(memory.data()), memory.size()));
+                assert(!v.relocate(1, mock, 4, workspace.backing));
+                assert(v.relocate(1, mock, 6, workspace.backing));
+                assert(mock[0].buffer.addr != 4096 && mock[0].buffer.addr == mock[2].buffer.addr &&
+                       mock[4].buffer.addr == mock[0].buffer.addr && mock[5].buffer.addr == 4096);
+                if (kind == Proof::Kill) {
+                    assert(p.cross_edges < baseline);
+                    for (auto dest : out.destinations) assert(dest.shell == 2);
+                    assert(p.cross_edges > 0);  // the first colour is reused
+                } else assert(p.internal_live_in == 1 && p.repeated_internal == 2);
+            } else {
+                assert(!p.renamed && !p.patches.length && !p.backing && p.cross_edges == baseline);
+            }
+        }
+    }
+    std::puts("PASS modulo: manual kill + accumulation, suballocation, D2 reuse, guarded/state/tail/alias vetoes");
+}
+
 void adaptive() {
     Adaptive inactive{};
     inactive.start(2, false);
@@ -472,6 +550,7 @@ void adaptive() {
 }  // namespace
 
 int main() {
+    modulo_test();
     geometry();
     allocation_ledger();
     anchor();

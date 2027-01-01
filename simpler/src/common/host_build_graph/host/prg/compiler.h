@@ -100,12 +100,13 @@ struct Compiler {
     std::pmr::vector<Record> ports;
     std::pmr::vector<Ticket> destinations;
     std::pmr::vector<Extra> extras;
+    std::pmr::vector<Rebase> patches;
     const char *error{};
 
     explicit Compiler(Scratch &s) :
         scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), obligations(&s), inputs(&s),
         elided(&s), groups(&s), routes(&s), members(&s), flat(&s), instances(&s), ports(&s),
-        destinations(&s), extras(&s) {}
+        destinations(&s), extras(&s), patches(&s) {}
 
     bool reject(const char *reason) {
         error = reason;

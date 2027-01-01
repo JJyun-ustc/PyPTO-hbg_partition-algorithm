@@ -239,7 +239,7 @@ struct Binding {
 };
 
 bool record_access(Compiler &c, const Binding &binding, const TensorData &t, uint32_t node, TensorArgType tag,
-                   bool manual, uint32_t argument = UINT32_MAX) {
+                   bool manual, uint32_t argument = UINT32_MAX, uint32_t tensor = UINT32_MAX) {
     Geometry geometry{};
     bool external, writable, dense;
     Region region{};
@@ -252,7 +252,9 @@ bool record_access(Compiler &c, const Binding &binding, const TensorData &t, uin
     const bool read = tag != TensorArgType::OUTPUT && tag != TensorArgType::OUTPUT_EXISTING;
     const bool initialized = external && read;
     if (binding.body && t.owner_task_id.space() == TaskId::Space::PARAM) argument = t.owner_task_id.local_id();
-    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false, argument});
+    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false, argument, tensor,
+                          tag == TensorArgType::OUTPUT || tag == TensorArgType::OUTPUT_EXISTING,
+                          tag == TensorArgType::NO_DEP});
     return true;
 }
 
@@ -323,7 +325,8 @@ bool record_body(Compiler &c, const Binding &binding, uint32_t shell, bool templ
             if (!add_predicate(c, node, address, pred.elem_size, pred.op, pred.target, external)) return false;
         }
         for (int32_t j = 0; j < t.tensor_count; ++j) {
-            if (!record_access(c, binding, tensors[t.tensor_offset + j], node, effects.tags[j], effects.manual)) {
+            if (!record_access(c, binding, tensors[t.tensor_offset + j], node, effects.tags[j], effects.manual,
+                               UINT32_MAX, static_cast<uint32_t>(t.tensor_offset + j))) {
                 return false;
             }
         }
@@ -428,6 +431,7 @@ bool record(Compiler &c, const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint
         const auto base = reinterpret_cast<uintptr_t>(descriptor.packed_buffer_base);
         const auto end = reinterpret_cast<uintptr_t>(descriptor.packed_buffer_end);
         if (end < base) return c.reject("invalid allocation");
+        if (link) c.program.symbol_base = std::max(c.program.symbol_base, uint64_t(end));
         const bool graph = slot.task_kind == TaskKind::GRAPH;
         if (!graph && args.tensor_count > MAX_TENSOR_ARGS) return c.reject("invalid outer argument count");
         for (int32_t j = 0; j < args.tensor_count; ++j) {
@@ -655,7 +659,17 @@ bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t c
                 return false;
             }
         }
-        bool compact = capture.generation != 0;
+        const bool image_only = level == Level::Image;
+        if (image_only) {
+            // The compatibility scheduler consumes the original recorded CSR.
+            // Do not build release groups, routes, gates or owner tables.
+            image.assign(sizeof(Program), 0);
+            auto &header = *reinterpret_cast<Program *>(image.data());
+            header.version = Program::VERSION;
+            header.level = level;
+            header.graphs = static_cast<uint32_t>(state.pending_uploads.size());
+        }
+        bool compact = !image_only && capture.generation != 0;
         for (size_t i = 0; i < capture.used; ++i) compact &= bodies[i].graph->predicate_count == 0;
         if (compact) {
             scratch.reset();
@@ -677,18 +691,33 @@ bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t c
                     View witness{};
                     if (!proof.configure(topology, tracker_bits, level) ||
                         !record(proof, entry, sm, count, state, bodies) ||
-                        !recover_templates(proof, packed) || !proof.serialize(audit_image) ||
+                        !replay_relocation(proof, packed) || !recover_templates(proof, packed) || !proof.serialize(audit_image) ||
                         !witness.attach(reinterpret_cast<const Program *>(audit_image.data()), audit_image.size()) ||
                         !capture_order(proof, witness, sm, count, state, level) || !proof.validate(witness, true)) {
                         error = proof.error ? proof.error : "expanded template mismatch";
                         return false;
                     }
+                    uint32_t before = shared.program.cross_edges;
+                    if (shared.program.renamed) {
+                        Compiler baseline(scratch);
+                        TemplateLink identical(baseline, count, false);
+                        if (!baseline.configure(topology, tracker_bits, level) ||
+                            !record(baseline, entry, sm, count, state, bodies, &identical) || !identical.finish()) {
+                            error = "invalid unrenamed witness";
+                            return false;
+                        }
+                        before = baseline.program.cross_edges;
+                    }
+                    LOG_INFO("[PRG-modulo] before=%u after=%u components=%u bytes=%llu backing=%u patches=%u escaped=%u",
+                             before, shared.program.cross_edges, shared.program.renamed,
+                             static_cast<unsigned long long>(shared.program.renamed_bytes), shared.program.backing,
+                             static_cast<uint32_t>(shared.patches.size()), shared.program.escapes);
                     LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", proof.obligations.size(), proof.program.graphs);
                     inventory(proof, sm, state, bodies);
                 }
             }
         }
-        if (!compact) {
+        if (!image_only && !compact) {
             scratch.reset();
             Compiler compiler(scratch);
             View view{};

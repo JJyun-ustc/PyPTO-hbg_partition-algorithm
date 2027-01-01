@@ -15,7 +15,7 @@
 
 namespace simpler::hbg::prg {
 
-enum class Level : uint8_t { Native, Ownership, Release, Adaptive };
+enum class Level : uint8_t { Native, Image, Ownership, Release, Adaptive };
 enum class Resource : uint8_t { Control, Cube, Vector, Mixed };
 
 struct Topology {

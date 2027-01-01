@@ -244,7 +244,8 @@ bool Compiler::serialize(Bytes &output) {
     if (!reserve(nodes, program.nodes) || !reserve(shells, program.shells) || !reserve(groups, program.groups) ||
         !reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes) ||
         !reserve(instances, program.instances) || !reserve(ports, program.ports) ||
-        !reserve(destinations, program.destinations) || !reserve(extras, program.extras)) {
+        !reserve(destinations, program.destinations) || !reserve(extras, program.extras) ||
+        !reserve(patches, program.patches)) {
         return reject("release image exceeds offset domain");
     }
     if (instances.empty()) {
@@ -273,6 +274,7 @@ bool Compiler::serialize(Bytes &output) {
     emit(ports, program.ports);
     emit(destinations, program.destinations);
     emit(extras, program.extras);
+    emit(patches, program.patches);
     return true;
 }
 

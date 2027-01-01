@@ -69,6 +69,18 @@ struct Instance {
     uint32_t incoming;
     uint32_t inputs;
     uint32_t rotation;
+    uint32_t patch_begin{};
+    uint32_t patch_count{};
+};
+
+// The tensor index names an operand in the immutable, validated definition
+// pool. Rebase only the buffer, retaining all strides and view offsets.
+struct Rebase {
+    uint32_t shell;
+    uint32_t tensor;
+    uint32_t offset;
+    uint32_t extent;
+    uint64_t source;
 };
 
 struct Extra {
@@ -91,7 +103,7 @@ struct Record {
 };
 
 struct Program {
-    static constexpr uint32_t VERSION = 4;
+    static constexpr uint32_t VERSION = 5;
     uint32_t version;
     uint32_t bytes;
     uint32_t workspace;
@@ -108,6 +120,13 @@ struct Program {
     Record ports;
     Record destinations;
     Record extras;
+    Record patches;
+    uint64_t symbol_base;
+    uint64_t renamed_bytes;
+    uint32_t backing;
+    uint32_t alignment;
+    uint32_t renamed;
+    uint32_t escapes;
     uint32_t logical_nodes;
     uint32_t logical_groups;
     uint32_t logical_edges;
@@ -143,6 +162,24 @@ struct View {
     const Record *ports;
     const Ticket *destinations;
     const Extra *extras;
+    const Rebase *patches;
+
+    template <class Tensor>
+    bool relocate(uint32_t sid, Tensor *pool, uint32_t count, uint8_t *storage) const {
+        if (!header->patches.length) return true;
+        if (sid >= header->instances.length || !storage) return false;
+        const auto &inst = instances[sid];
+        if (!header->patches.contains(inst.patch_begin, inst.patch_count)) return false;
+        const uintptr_t mask = header->alignment - 1;
+        const uintptr_t dest = (reinterpret_cast<uintptr_t>(storage) + mask) & ~mask;
+        for (uint32_t i = 0; i < inst.patch_count; ++i) {
+            const auto &p = patches[inst.patch_begin + i];
+            if (!pool || p.shell != sid || p.tensor >= count || p.offset > header->backing ||
+                p.extent > header->backing - p.offset || pool[p.tensor].buffer.size != p.extent) return false;
+            pool[p.tensor].buffer.addr = dest + p.offset;
+        }
+        return true;
+    }
 
     bool attach(const Program *program, size_t available) {
         if (!program || available < sizeof(Program) || program->version != Program::VERSION ||
@@ -151,6 +188,10 @@ struct View {
             uint64_t(program->owners) * program->groups.length != program->routes.length) return false;
         if (program->definitions.length && !program->section<unsigned char>(program->definitions)) return false;
         header = program;
+        patches = program->section<Rebase>(program->patches);
+        if (program->patches.length && (!patches || !program->instances.length || !program->backing ||
+            !program->alignment || (program->alignment & (program->alignment - 1)) ||
+            program->level < Level::Release)) return false;
         nodes = program->section<Node>(program->nodes);
         shells = program->section<Shell>(program->shells);
         groups = program->section<Group>(program->groups);
@@ -303,6 +344,7 @@ struct Workspace {
     Materialized *images{};
     Reservation *reservations{};
     Message *messages{};
+    uint8_t *backing{};
     uint64_t size{};
 
     template <typename T>
@@ -325,7 +367,8 @@ struct Workspace {
                place(base, capacity, retired_lanes, uint64_t(program.logical_nodes) * owners) &&
                place(base, capacity, pending, shells) && place(base, capacity, eager, groups) &&
                place(base, capacity, images, shells) && place(base, capacity, reservations, owners) &&
-               place(base, capacity, messages, groups * (owners + 1));
+               place(base, capacity, messages, groups * (owners + 1)) &&
+               (!program.backing || place(base, capacity, backing, uint64_t(program.backing) + program.alignment - 1));
     }
 };
 
