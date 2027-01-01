@@ -1,0 +1,111 @@
+Fri Jan  1 07:42:04 UTC 2027
+qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
+deepseek 368 full payload matching reference [368, 368, 368]
+attention 4 full payload matching reference [4, 4]
+bgemm 2 full payload matching reference [2, 2]
+HOST-LINK U m 1
+iteration=0 audit=0 record_ms=2.603 link_ms=5.239 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=158080 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.151 link_ms=0.017 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=158080 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.119 link_ms=2150.056 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=158080 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=0.239 link_ms=0.025 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=158080 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+HOST-LINK U m 2
+iteration=0 audit=0 record_ms=2.672 link_ms=3.643 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.156 link_ms=0.017 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.124 link_ms=1938.639 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=0.235 link_ms=0.025 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+HOST-LINK U m 3
+iteration=0 audit=0 record_ms=2.586 link_ms=3.599 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.147 link_ms=0.016 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.121 link_ms=2034.910 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=0.219 link_ms=0.023 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=156352 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+HOST-LINK stack all 1
+iteration=0 audit=0 record_ms=2.807 link_ms=2.316 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=162816 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.232 link_ms=0.023 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=162816 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.204 link_ms=173.146 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=162816 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.235 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=162816 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK stack all 2
+iteration=0 audit=0 record_ms=2.499 link_ms=2.229 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.323 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.202 link_ms=168.617 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.239 link_ms=0.025 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK stack all 3
+iteration=0 audit=0 record_ms=2.780 link_ms=2.210 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.230 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.202 link_ms=161.942 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.231 link_ms=0.025 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=158464 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK local native 1
+iteration=0 audit=0 record_ms=2.898 link_ms=1.411 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=284480 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.102 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=284480 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.046 link_ms=4.391 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=284480 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.054 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=284480 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK local native 2
+iteration=0 audit=0 record_ms=2.932 link_ms=1.525 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.106 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.047 link_ms=4.461 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.054 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK local native 3
+iteration=0 audit=0 record_ms=2.957 link_ms=1.545 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.104 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.048 link_ms=4.504 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.059 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=280128 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK attention_graph wide 1
+iteration=0 audit=0 record_ms=2.561 link_ms=0.283 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9344 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.087 link_ms=0.010 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9344 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.065 link_ms=6.557 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9344 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.077 link_ms=0.010 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9344 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph wide 2
+iteration=0 audit=0 record_ms=2.530 link_ms=0.295 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.095 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.069 link_ms=6.517 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.081 link_ms=0.010 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph wide 3
+iteration=0 audit=0 record_ms=2.540 link_ms=0.288 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.087 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.066 link_ms=6.565 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.076 link_ms=0.010 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9280 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph ragged 1
+iteration=0 audit=0 record_ms=2.513 link_ms=0.440 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.083 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.052 link_ms=1.558 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.060 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK attention_graph ragged 2
+iteration=0 audit=0 record_ms=2.483 link_ms=0.447 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.076 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.053 link_ms=1.550 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.059 link_ms=0.005 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK attention_graph ragged 3
+iteration=0 audit=0 record_ms=2.493 link_ms=0.450 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.084 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.052 link_ms=1.529 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.062 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=56384 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK bgemm_graph 128x2x250x1 1
+iteration=0 audit=0 record_ms=2.818 link_ms=1.029 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.635 link_ms=0.074 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.611 link_ms=13.842 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.621 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x1 2
+iteration=0 audit=0 record_ms=3.149 link_ms=1.048 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.644 link_ms=0.074 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.619 link_ms=13.654 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.627 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x1 3
+iteration=0 audit=0 record_ms=3.097 link_ms=1.037 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.644 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.617 link_ms=13.518 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.623 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 1
+iteration=0 audit=0 record_ms=2.779 link_ms=1.039 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.638 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.614 link_ms=13.441 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.623 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 2
+iteration=0 audit=0 record_ms=3.162 link_ms=1.035 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.647 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.618 link_ms=13.649 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.627 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 3
+iteration=0 audit=0 record_ms=2.825 link_ms=1.023 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.636 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.624 link_ms=13.348 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.622 link_ms=0.073 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=31552 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+Fri Jan  1 07:42:32 UTC 2027

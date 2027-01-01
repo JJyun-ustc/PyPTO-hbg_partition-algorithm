@@ -25,6 +25,9 @@ struct alignas(64) WorkerState {
     L0ReadyBuf local[3];
     L0ReadyBuf remote[3];
     L0ReadyBuf software;
+    L0ReadyBuf outgoing[PLATFORM_MAX_AICPU_THREADS][3];
+    uint64_t dirty{};
+    uint32_t publications{};
     uint64_t ticks{};
     uint64_t polls{};
     uint32_t count{};
@@ -60,6 +63,7 @@ public:
     void boot();
     void initialize(uint32_t thread);
     int32_t run(Runtime &runtime, uint32_t thread);
+    bool credit(uint32_t thread, ChipTaskSlotState &slot);
     bool complete(uint32_t thread, ChipTaskSlotState &slot);
 
 private:
@@ -85,6 +89,7 @@ private:
 
     uint32_t coordinator() const { return budget_ - 1; }
     uint32_t slot(uint32_t owner, Ticket g) const { return stride_ * owner + view_.group_id(g); }
+    GraphImageView reader() const;
     ChipTaskSlotState &outer(uint32_t shell);
     ChipTaskSlotState &task(Ticket node);
     bool prepare(Runtime &runtime, const GraphImageView &image, uint32_t thread);
@@ -96,6 +101,7 @@ private:
     bool finish(uint32_t thread, Ticket node);
     bool software(uint32_t thread);
     void issue(uint32_t thread, Ticket group, uint64_t mask);
+    void flush(uint32_t thread);
     bool advance();
     bool harvest(Runtime &runtime, uint32_t thread);
     bool reconcile();

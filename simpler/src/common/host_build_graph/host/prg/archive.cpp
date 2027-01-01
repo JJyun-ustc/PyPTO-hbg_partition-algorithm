@@ -575,6 +575,71 @@ void inventory(Compiler &compiler, SharedMemoryHeader &sm, const GraphHostState 
 
 }  // namespace
 
+// The immutable Definition carrier travels once in the same slot-owned
+// upload as the release program. The mutable workspace starts after the
+// aligned end of both. No pointer into a host slot or an AICPU launch
+// argument is stored in the image.
+bool Archive::frame(const GraphHostState &state) {
+    const size_t base = image.size();
+    constexpr size_t alignment = GRAPH_DEFINITION_OBJECT_ALIGN;
+    static_assert(alignof(Channel) % alignment == 0);
+    uint64_t total = 0;
+    ReadyQueuePopulations per_definition[GRAPH_MAX_DEFINITIONS]{};
+    for (size_t k = 0; k < capture.used; ++k) {
+        const auto found = state.definitions.find(capture.definitions[k].key);
+        if (found == state.definitions.end()) return false;
+        const auto &record = found->second;
+        const Graph *g = graph_record_definition(state, record);
+        if (!g || g->total_bytes != record.bytes) return false;
+        const uint64_t object = sizeof(GraphImageHeader) + uint64_t(g->total_bytes);
+        total += (object + alignment - 1) / alignment * alignment;
+        if (total + base + alignof(Channel) > UINT32_MAX) return false;
+        const auto *tasks = graph_definition_array<SubTaskDefinition>(*g, g->off_sub_tasks, g->task_count);
+        if (!tasks) return false;
+        for (int32_t i = 0; i < g->task_count; ++i) {
+            const LaneMask mask = tasks[i].active_mask;
+            per_definition[k].add_task(mask, TaskAttrs(tasks[i].task_attrs),
+                                       mask.is_empty() ? TaskKind::DUMMY : TaskKind::KERNEL);
+        }
+    }
+    queues = {};
+    for (const auto &u : state.pending_uploads) {
+        const auto *effect = capture.find(u.graph_key);
+        if (!effect) return false;
+        queues.add(per_definition[effect - capture.definitions.data()]);
+    }
+    const uint64_t rounded = (total + alignof(Channel) - 1) / alignof(Channel) * alignof(Channel);
+    image.resize(base + rounded, 0);
+    auto *program = reinterpret_cast<Program *>(image.data());
+    program->definitions = {static_cast<uint32_t>(base), static_cast<uint32_t>(total)};
+    program->bytes = static_cast<uint32_t>(image.size());
+    uint32_t cursor = 0;
+    for (size_t k = 0; k < capture.used; ++k) {
+        const auto &entry = capture.definitions[k];
+        const auto &record = state.definitions.find(entry.key)->second;
+        GraphImageHeader header{GRAPH_DEFINITION_OBJECT_MAGIC, entry.key, static_cast<uint32_t>(record.bytes)};
+        std::memcpy(image.data() + base + cursor, &header, sizeof(header));
+        cursor += sizeof(header);
+        offsets[k] = cursor;
+        std::memcpy(image.data() + base + cursor, graph_record_definition(state, record), record.bytes);
+        cursor += record.bytes;
+        cursor = (cursor + alignment - 1) / alignment * alignment;
+    }
+    return total && cursor == total;
+}
+
+bool Archive::relocate(const GraphHostState &state) {
+    for (const auto &u : state.pending_uploads) {
+        const auto *entry = capture.find(u.graph_key);
+        if (!entry || !u.outer_slot) return false;
+        auto &desc = u.outer_slot->to_descriptor();
+        if (reinterpret_cast<uintptr_t>(desc.packed_buffer_base) % alignof(ChipTaskStorage)) return false;
+        desc.graph_definition_offset = offsets[entry - capture.definitions.data()];
+        u.outer_slot->graph_context = nullptr;
+    }
+    return true;
+}
+
 bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t count, const GraphHostState &state, Topology topology,
                    uint32_t tracker_bits, Level level, uint64_t generation, bool audit) {
     error = "invalid recording";
@@ -651,8 +716,16 @@ bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t c
                 entry.sealed = true;
             }
         }
+        if (!frame(state)) {
+            error = "invalid definition frame";
+            return false;
+        }
         fingerprint = signature.digest();
         audited = audit;
+    }
+    if (!relocate(state)) {
+        error = "invalid slot relocation";
+        return false;
     }
     valid = true;
     error = nullptr;

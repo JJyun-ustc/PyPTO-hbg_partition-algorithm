@@ -13,6 +13,7 @@
 
 #include "host_build_graph/host/graph_host_state.h"
 #include "host_build_graph/host/prg/compiler.h"
+#include "host_build_graph/host/ready_queue_sizing.h"
 #include "host_build_graph/shared_memory.h"
 
 namespace simpler::hbg::prg {
@@ -48,6 +49,11 @@ struct Archive {
     Scratch scratch;
     Bytes image;
     Bytes audit_image;
+    ReadyQueuePopulations queues{};
+    std::array<uint32_t, GRAPH_MAX_DEFINITIONS> offsets{};
+
+    bool frame(const GraphHostState &state);
+    bool relocate(const GraphHostState &state);
     bool valid{};
     bool hit{};
     bool audited{};

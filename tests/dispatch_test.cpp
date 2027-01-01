@@ -134,6 +134,38 @@ TEST(ReleaseProtocol, ConcurrentShapePublicationAndLocalBypass) {
     }
 }
 
+TEST(ReleaseProtocol, MultipleRetirementsOnePublishPerTarget) {
+    constexpr unsigned senders = 4, bundles = 48, width = 17;
+    std::vector<Message> words(senders * bundles * width);
+    Channel rx;
+    std::vector<std::thread> producers;
+    for (unsigned t = 0; t < senders; ++t) producers.emplace_back([&,t] {
+        L0ReadyBuf queue;
+        for (unsigned b = 0; b < bundles; ++b) {
+            for (unsigned i = 0; i < width; ++i) {
+                const auto slot = (t * bundles + b) * width + i;
+                words[slot].ticket = {t, b * width + i};
+                queue.prepend(words.data(), slot);
+            }
+            queue.publish(rx, words.data());
+            EXPECT_TRUE(queue.empty());
+        }
+    });
+    uint32_t per_sender[senders]{};
+    L0ReadyBuf consumer;
+    for (size_t n = 0; n < words.size();) {
+        consumer.take(rx, words.data());
+        while (!consumer.empty()) {
+            auto ticket = words[consumer.pop(words.data())].ticket;
+            EXPECT_EQ(ticket.index, per_sender[ticket.shell]++);
+            ++n;
+        }
+    }
+    for (auto &p : producers) p.join();
+    for (auto count : per_sender) ASSERT_EQ(count, bundles * width);
+    ASSERT_EQ(rx.detach(), EMPTY);
+}
+
 TEST(ReleaseProtocol, LastArrivalAcquiresAllWritersAndVisibility) {
     for (unsigned trial = 0; trial < 64; ++trial) {
         uint32_t debt = 5;

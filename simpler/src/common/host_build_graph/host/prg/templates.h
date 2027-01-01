@@ -372,6 +372,7 @@ class TemplateLink {
                 key = next;
             }
             inst.inputs = static_cast<uint32_t>(out_.extras.size()) - inst.incoming;
+            p.independent += !inst.inputs && out_.shells[i].graph;
         }
         p.templates = static_cast<uint32_t>(schemas_.size());
         return key == links_.size();

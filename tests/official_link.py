@@ -22,6 +22,8 @@ def build():
     config=json.loads((host/"compile_commands.json").read_text())
     cmd=next(row["command"] for row in config if row["file"].endswith("runtime_maker.cpp"))
     flags=[x for x in shlex.split(cmd) if x.startswith(("-I","-D","-std=")) and x!="-DNDEBUG"]
+    host=SOURCE/"build/lib/a2a3/onboard/host_build_graph"
+    assert (host/"libhost_runtime.so").is_file()
     binary=LAB/"build/official-link"
     subprocess.run(["g++",*flags,"-UNDEBUG","-pthread","-O2","../tests/official_link.cpp",
                     "-L"+str(host),"-Wl,-rpath,"+str(host),"-lhost_runtime","-ldl","-o",binary],check=True)

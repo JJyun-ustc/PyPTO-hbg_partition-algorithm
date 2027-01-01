@@ -151,7 +151,8 @@ void SchedulerContext::complete_slot_task(
         }
     }
 
-    bool task_complete = sched_->on_subtask_complete(slot_state);
+    bool task_complete = release_.active() ? release_.credit(thread_idx, slot_state) :
+                                          sched_->on_subtask_complete(slot_state);
 
 #if SIMPLER_DFX
     // Sub-block retire that did not finish the slot: record it so the poll

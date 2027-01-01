@@ -28,6 +28,29 @@
 
 namespace simpler::hbg::prg {
 
+// Fold FIN credits within the exclusive owner. A multi-owner block wave
+// performs one acq_rel publication per involved owner, irrespective of its
+// number of blocks or lanes. Deferred registrations precede this reduction.
+bool Executor::credit(uint32_t thread, ChipTaskSlotState &slot_state) {
+    const uint32_t total = slot_state.total_required_subtasks;
+    if (total == 1) {
+        slot_state.completed_subtasks.store(1, std::memory_order_release);
+        return true;
+    }
+    const auto raw = slot_state.to_descriptor().task_id;
+    const uint32_t sid = raw.is_global() ? raw.local_id() : raw.parent_id();
+    const uint32_t local = raw.is_global() ? 0 : raw.local_id();
+    const auto &n = view_.nodes[view_.node_start(sid) + local];
+    const auto &r = view_.placed({sid, n.group}, thread);
+    const uint32_t share = r.count * slot_state.active_mask.count();
+    const uint32_t offset = view_.shells[sid].first + local;
+    uint16_t &done = space_.retired_lanes[size_t(thread) * view_.header->logical_nodes + offset];
+    if (++done != share) return false;
+    const uint32_t before = slot_state.completed_subtasks.fetch_add(static_cast<int16_t>(share),
+                                                                  std::memory_order_acq_rel);
+    return before + share == total;
+}
+
 // FIN reduces all participating blocks/lanes before entering here. A ready
 // word goes straight to the local scheduler or to the remote shape inbox.
 // No ordinary completion is copied into a P-thread queue.
@@ -127,10 +150,24 @@ void Executor::issue(uint32_t thread, Ticket id, uint64_t word) {
             work.local[lane].push(space_.messages, cell);
             ++work.direct;
         } else {
-            inbox_[k][lane].push(space_.messages, cell);
+            // Preserve per-sender order while amortizing the remote CAS
+            // over all lanes harvested in this scheduling turn.
+            work.outgoing[k][lane].prepend(space_.messages, cell);
+            work.dirty |= uint64_t{1} << (3 * k + lane);
             ++work.sent;
         }
     }
+}
+
+void Executor::flush(uint32_t thread) {
+    static_assert(3 * PLATFORM_MAX_AICPU_THREADS <= 64);
+    auto &sender = workers_[thread];
+    for (uint64_t active = sender.dirty; active; active &= active - 1) {
+        unsigned bit = __builtin_ctzll(active);
+        sender.outgoing[bit / 3][bit % 3].publish(inbox_[bit / 3][bit % 3], space_.messages);
+        ++sender.publications;
+    }
+    sender.dirty = 0;
 }
 
 bool Executor::advance() {
@@ -209,6 +246,7 @@ bool Executor::observe(uint64_t now) {
     }
     if (view_.header->level == Level::Ownership) workers_[thread].software.take(guarded_, space_.messages);
     if (!workers_[thread].software.empty() && !software(thread)) return false;
+    if (workers_[thread].dirty) flush(thread);
 
     const uint32_t retired = p.retired;
     while (p.retired < p.visible && __atomic_load_n(&space_.done[p.retired], __ATOMIC_ACQUIRE)) {
@@ -273,7 +311,7 @@ bool Executor::reconcile() {
 }
 
 int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
-    const auto image = graph_image_view_for_reader(runtime);
+    const auto image = reader();
     auto &p = state_;
     uint64_t timeout = SCHEDULER_TIMEOUT_CYCLES;
     const int32_t override_ms = get_scheduler_timeout_ms();

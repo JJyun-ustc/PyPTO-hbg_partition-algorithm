@@ -1124,7 +1124,19 @@ int32_t run_host_orchestration(
                  archive->signature.change(), archive->signature.difference());
     }
     DefinitionUploads definition_uploads{};
-    if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
+    if (plan.release) {
+        // PRG readers resolve checked offsets inside the immutable run image.
+        // Disable only the separate launch-envelope transport for this run.
+        runtime->publish_graph_section(GraphSectionSource::None, 0, 0);
+        ready_queue_populations.add(archive->queues);
+        // Keep recording capacity across shape switches. The archive already
+        // owns all sealed bytes, so a growth here cannot invalidate a reader.
+        if (!archive->hit) {
+            void *retained = nullptr;
+            if (api->acquire_graph_staging(plan.release->definitions.length, GRAPH_DEFINITION_OBJECT_ALIGN,
+                                           &retained) != 0 || !retained) return PTO_RUNTIME_ERR_INTERNAL;
+        }
+    } else if (!bind_graph_definitions(runtime, api, *graph_state, &definition_uploads, &ready_queue_populations)) {
         return PTO_RUNTIME_ERR_INTERNAL;
     }
 

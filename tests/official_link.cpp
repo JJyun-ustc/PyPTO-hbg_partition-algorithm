@@ -25,6 +25,7 @@
 #include <vector>
 
 #include "host_build_graph/host/graph_recorder_pool.h"
+#include "host_build_graph/graph_image_view.h"
 #include "host_build_graph/host/host_tensor_access.h"
 #include "host_build_graph/host/orchestrator.h"
 #include "host_build_graph/host/orch_ops.h"
@@ -174,11 +175,24 @@ int main(int argc, char **argv) {
         assert(ok && (archive->hit == (pass % 2 == 1)));
         const auto &p = *reinterpret_cast<const Program *>(archive->image.data());
         const auto link_ms = ms(start);
+        assert(p.bytes == archive->image.size() && p.definitions.length &&
+               p.definitions.length <= p.bytes && p.definitions.offset <= p.bytes - p.definitions.length);
+        const auto *frames = reinterpret_cast<const std::byte *>(archive->image.data()) + p.definitions.offset;
+        const GraphImageView reader{frames, p.definitions.length};
+        for (const auto &u : state->pending_uploads) {
+            GraphImageValue object{};
+            const auto offset = u.outer_slot->to_descriptor().graph_definition_offset;
+            assert(graph_definition_decode_framed(reader, offset, &object));
+            const auto *original = graph_record_definition(*state, state->definitions.find(u.graph_key)->second);
+            assert(object.definition.graph_key == u.graph_key && original->total_bytes == object.definition.total_bytes);
+            assert(std::memcmp(frames + offset, original, original->total_bytes) == 0);
+            assert(!graph_definition_decode_framed({frames, offset + original->total_bytes - 1}, offset, &object));
+        }
         std::printf("iteration=%u audit=%d record_ms=%.3f link_ms=%.3f hit=%d defs=%zu shells=%d templates=%u "
-                    "nodes=%u/%u groups=%u/%u edges=%u/%u cross=%u bytes=%u internal=%u live_in=%u rev=%lu\n", pass, int(audit), record_ms,
+                    "nodes=%u/%u groups=%u/%u edges=%u/%u cross=%u bytes=%u internal=%u live_in=%u independent=%u definition_bytes=%u rev=%lu\n", pass, int(audit), record_ms,
                     link_ms, int(archive->hit), archive->capture.used, shells, p.templates, p.nodes.length,
                     p.logical_nodes, p.groups.length, p.logical_groups, p.fanout.length, p.logical_edges,
-                    p.cross_edges, p.bytes, p.repeated_internal, p.internal_live_in, archive->capture.revision);
+                    p.cross_edges, p.bytes, p.repeated_internal, p.internal_live_in, p.independent, p.definitions.length, archive->capture.revision);
         std::fflush(stdout);
         storage->swap_storage(*orch);
         orch->graph_host_state = nullptr;

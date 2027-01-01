@@ -56,10 +56,14 @@ bool Executor::attach(SchedulerContext &ctx, Runtime &runtime) {
     if (!bodies) return false;
     width_ = static_cast<uint32_t>(std::min<uint64_t>(
         program->graphs, (lanes * program->graphs + bodies - 1) / bodies));
+    // A serial chain with several steps can expose only one ready block.
+    // Independent root invocations must be able to fill a complete wave,
+    // irrespective of the number of sequential operations in each chain.
+    width_ = std::max(width_, std::min(program->independent, std::max(actual.cubes, actual.vectors)));
     window_ = static_cast<uint32_t>(std::min<uint64_t>(program->shells.length,
         std::max<uint64_t>(budget_, uint64_t(width_) * 2 + owners())));
     char *storage = reinterpret_cast<char *>(runtime.dev.release_address) + program->bytes;
-    return space_.layout(*program, storage, program->workspace) && space_.size == program->workspace;
+    return reader().valid() && space_.layout(*program, storage, program->workspace) && space_.size == program->workspace;
 }
 
 void Executor::boot() {
@@ -82,6 +86,10 @@ void Executor::boot() {
 
 void Executor::initialize(uint32_t thread) {
     workers_[thread] = {};
+    if (thread < owners()) {
+        std::fill_n(space_.retired_lanes + size_t(thread) * view_.header->logical_nodes,
+                    view_.header->logical_nodes, uint16_t{0});
+    }
     const uint32_t length = view_.header->shells.length;
     const uint32_t begin = uint64_t(length) * thread / budget_;
     const uint32_t end = uint64_t(length) * (thread + 1) / budget_;
@@ -111,6 +119,12 @@ void Executor::initialize(uint32_t thread) {
         }
         space_.pending[i] = list;
     }
+}
+
+GraphImageView Executor::reader() const {
+    const auto *program = view_.header;
+    const auto slice = program->definitions;
+    return {reinterpret_cast<const std::byte *>(program) + slice.offset, slice.length};
 }
 
 ChipTaskSlotState &Executor::outer(uint32_t shell) {
@@ -159,7 +173,7 @@ int32_t Executor::materialize(Runtime &runtime, uint32_t thread) {
     // metadata slice. They own no cores. Retire through the usual terminal
     // latch, leaving cleanup to the last participant.
     if (!candidates_ || view_.header->graphs <= budget_) return 0;
-    const auto image = graph_image_view_for_reader(runtime);
+    const auto image = reader();
     const uint32_t rank = thread - owners();
     uint64_t polls = 0;
     while (!ctx_->is_completed()) {
@@ -183,6 +197,7 @@ int32_t Executor::run(Runtime &runtime, uint32_t thread) {
     const int32_t rc = thread < owners() ? schedule(runtime, thread) :
                        thread == budget_ - 1 ? resolve(runtime, thread) : materialize(runtime, thread);
     const auto &w = workers_[thread];
+    LOG_INFO("[PRG-batch] tid=%u publishes=%u", thread, w.publications);
     LOG_INFO("[PRG-local] tid=%u direct=%u remote=%u admitted=%u sync_blocks=%u complete=%u groups=%u",
              thread, w.direct, w.sent, w.admitted, w.synchronous, w.complete, w.issued);
     LOG_INFO("[PRG-worker] tid=%u tasks=%d prepared=%u ticks=%llu polls=%llu", thread, rc, workers_[thread].count,

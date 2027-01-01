@@ -31,7 +31,7 @@ namespace simpler::hbg::prg {
 
 int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
     using Bits = CoreTracker::BitStates;
-    const auto image = graph_image_view_for_reader(runtime);
+    const auto image = reader();
     auto &tracker = ctx_->core_trackers_[owner];
     auto &reservation = space_.reservations[owner];
     WorkerState &worker = workers_[owner];
@@ -130,6 +130,7 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
             int32_t local = 0;
             ctx_->check_running_cores_for_completion(owner, runtime.get_workers(), local, completions, progress);
             if (ctx_->is_completed()) break;
+            if (worker.dirty) flush(owner);
         }
         const uint32_t request = request_.load(std::memory_order_acquire);
         if (request != epoch && !coordinate(request)) {

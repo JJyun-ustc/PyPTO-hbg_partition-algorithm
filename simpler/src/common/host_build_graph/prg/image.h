@@ -89,7 +89,7 @@ struct Record {
 };
 
 struct Program {
-    static constexpr uint32_t VERSION = 2;
+    static constexpr uint32_t VERSION = 3;
     uint32_t version;
     uint32_t bytes;
     uint32_t workspace;
@@ -112,6 +112,8 @@ struct Program {
     uint32_t templates;
     uint32_t repeated_internal;
     uint32_t internal_live_in;
+    uint32_t independent;
+    Record definitions;
     uint32_t graphs;
     uint32_t formulas;
     uint32_t cross_edges;
@@ -145,6 +147,7 @@ struct View {
             program->bytes < sizeof(Program) || program->bytes > available ||
             program->owners == 0 || !program->graphs || program->shells.length < program->graphs ||
             uint64_t(program->owners) * program->groups.length != program->routes.length) return false;
+        if (program->definitions.length && !program->section<unsigned char>(program->definitions)) return false;
         header = program;
         nodes = program->section<Node>(program->nodes);
         shells = program->section<Shell>(program->shells);
@@ -214,11 +217,13 @@ constexpr uint32_t EMPTY = UINT32_MAX;
 struct alignas(64) Channel {
     uint32_t head{EMPTY};
 
-    void push(Message *messages, uint32_t id) {
+    void push(Message *messages, uint32_t id) { publish(messages, id, id); }
+
+    void publish(Message *messages, uint32_t first, uint32_t last) {
         uint32_t previous = __atomic_load_n(&head, __ATOMIC_RELAXED);
         do {
-            messages[id].next = previous;
-        } while (!__atomic_compare_exchange_n(&head, &previous, id, true, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED));
+            messages[last].next = previous;
+        } while (!__atomic_compare_exchange_n(&head, &previous, first, true, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED));
     }
 
     uint32_t detach() {
@@ -239,6 +244,16 @@ struct L0ReadyBuf {
         if (empty()) first = index;
         else messages[last].next = index;
         last = index;
+    }
+    void prepend(Message *messages, uint32_t index) {
+        messages[index].next = first;
+        if (empty()) last = index;
+        first = index;
+    }
+    void publish(Channel &peer, Message *messages) {
+        if (empty()) return;
+        peer.publish(messages, first, last);
+        first = last = EMPTY;
     }
     uint32_t pop(const Message *messages) {
         const uint32_t current = first;
@@ -271,6 +286,7 @@ struct alignas(64) Reservation {
 // own arena base, including process-local completion pointers.
 struct Workspace {
     uint32_t *gates{};
+    uint16_t *retired_lanes{};
     uint8_t *done{};
     uint32_t *pending{};
     uint32_t *eager{};
@@ -296,6 +312,7 @@ struct Workspace {
         size = 0;
         return groups && groups * (owners + 1) < EMPTY &&
                place(base, capacity, gates, groups) && place(base, capacity, done, shells) &&
+               place(base, capacity, retired_lanes, uint64_t(program.logical_nodes) * owners) &&
                place(base, capacity, pending, shells) && place(base, capacity, eager, groups) &&
                place(base, capacity, images, shells) && place(base, capacity, reservations, owners) &&
                place(base, capacity, messages, groups * (owners + 1));
