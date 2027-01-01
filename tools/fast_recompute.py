@@ -1,5 +1,4 @@
 """Recompute all fast-study artifacts in a clone after removing the original results."""
-import os
 import sys
 import json
 import subprocess
@@ -9,7 +8,7 @@ from evidence import ROOT,LAB,insist
 from compare_replay import digest
 
 published=Path(sys.argv[1]).resolve()
-insist(ROOT.is_relative_to(published.parent/"replays") and published!=ROOT,"private copy required")
+insist(ROOT.is_relative_to(Path("/data/hbg/unified-v4/replays")) and published!=ROOT,"private copy required")
 assert (ROOT/"raw/fast").is_dir()
 
 

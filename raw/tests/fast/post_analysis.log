@@ -1,0 +1,45 @@
+Fri Jan  1 08:38:59 UTC 2027
+verified 2780 files excluding SHA256SUMS
+7 original reviewer responses in 04
+checked 490 local references including 12 source line references
+passed constraints in chronological order [65, 64, 76]
+verified 12 measured tables, 62 integration files and 17 worker intervals
+Published evidence verified
+Private reproduction in /data/hbg/unified-v4/replays/short-wZWDn6Xy
+Historical and interrupted data 86 results and 5 audit tables matched
+complete diagnostic arms 4 physical records 76832 all probe seconds 199.70794373
+final 144 windows 141 warm 96 warm hits 0 HBG allocations in warm cases
+baseverify check 64 calls 112 verified outputs 168 state matches 263061504 elements
+decision True worker seconds 200.2 {}
+observed static ARM sites 73 {'ldar': 12, 'ldxr': 1, 'stxr': 9, 'stlr': 13, 'ldarb': 8, 'yield': 1, 'ldaxr': 12, 'stlxr': 4, 'stlrb': 3, 'dsb': 8, 'ldxrb': 1, 'stlxrb': 1}
+11 handoffs and 12 RMW instruction pairs
+basegate gate 1914 calls 118 verified outputs 0 state matches 265846784 elements
+decision False worker seconds 436.3 {'W1_F_reference': 3, 'W1_F_paired': 3, 'W1_absolute': 1, 'W1_6T': 1, 'W2B_compatibility': 1, 'W2B_absolute': 1, 'W2B_6T': 2, 'others_compatibility': 5}
+basegate 66 arms 1650 steady 196 runner minus firmware >1 ms, 127 >5 ms
+r1verify check 64 calls 112 verified outputs 168 state matches 263061504 elements
+decision True worker seconds 193.7 {}
+observed static ARM sites 76 {'ldar': 12, 'ldxr': 1, 'stxr': 9, 'stlr': 13, 'ldarb': 8, 'yield': 1, 'ldaxrh': 1, 'stlxrh': 1, 'stlrh': 1, 'ldaxr': 12, 'stlxr': 4, 'stlrb': 3, 'dsb': 8, 'ldxrb': 1, 'stlxrb': 1}
+11 handoffs and 13 RMW instruction pairs
+r1gate gate 1914 calls 118 verified outputs 0 state matches 265846784 elements
+decision False worker seconds 434.8 {'W1_absolute': 2, 'W1_F_reference': 6, 'W1_F_paired': 6, 'W1_cold': 1, 'W1_6T': 1, 'W2B_6T': 1, 'others_compatibility': 1}
+r1gate 66 arms 1650 steady 187 runner minus firmware >1 ms, 166 >5 ms
+r2verify check 64 calls 112 verified outputs 168 state matches 263061504 elements
+decision True worker seconds 307.7 {}
+observed static ARM sites 79 {'ldar': 13, 'ldxr': 1, 'stxr': 9, 'stlr': 13, 'ldarb': 8, 'yield': 1, 'ldaxrh': 1, 'stlxrh': 1, 'stlrh': 1, 'ldaxr': 13, 'stlxr': 5, 'stlrb': 3, 'dsb': 8, 'ldxrb': 1, 'stlxrb': 1}
+12 handoffs and 14 RMW instruction pairs
+r2gate gate 1914 calls 118 verified outputs 0 state matches 265846784 elements
+decision False worker seconds 313.7 {'W1_F_paired': 1, 'W1_6T': 1, 'W2B_6T': 2, 'others_compatibility': 2}
+r2gate 66 arms 1650 steady 316 runner minus firmware >1 ms, 243 >5 ms
+finalprobe probe 48 calls 34 verified outputs 0 state matches 138887168 elements
+decision True worker seconds 166.3 {}
+matched 7 campaigns to Git sources, preflight, input and installation manifests
+7 admission batches 17 disjoint workers 2270.61 seconds 6140 invocations 879 output checks
+recovered 21 instantiated graphs; 57003 nodes across the CPU cases; 3525 checked joins
+verified 12 embedded screening tables
+basegate 1914 call enclosures 127 steady gaps above 5ms of which 124 have more than 5ms before firmware and 0 more than 5ms after firmware
+r1gate 1914 call enclosures 166 steady gaps above 5ms of which 166 have more than 5ms before firmware and 0 more than 5ms after firmware
+r2gate 1914 call enclosures 243 steady gaps above 5ms of which 236 have more than 5ms before firmware and 1 more than 5ms after firmware
+192 interactive cells 9 tables 225 local links
+62 files {'allocation-review': 163, 'switch-review': 10}
+All 175 result files match after decompression, plus 2 final runtime audits
+Fri Jan  1 08:40:29 UTC 2027

@@ -146,7 +146,8 @@ def section(tag,number):
          '　<span class="muted">同预算较 O0 的耗时变化，负数更快。颜色不代表门槛是否通过。</span></div>',
          table,'<div class="links">']
     for k,file in [("全表","tables.md"),("逐格","cells.csv"),("跨级与扩展","ratios.csv"),
-                   ("嵌套时钟","spans.csv"),("每次调用","calls.csv"),("输出","checks.csv"),
+                   ("嵌套时钟","spans.csv"),("逐次时长","gaps.svg"),("跨钟区间","clock-localization.csv"),
+                   ("每次调用","calls.csv"),("输出","checks.csv"),
                    ("判据","thresholds.csv"),("运行清单","processes.csv")]:
         out.append(f'<a href="{tag}/{file}">{k}</a>')
     out.extend(['</div></div>',f'<details open><summary>{title}的未过线项</summary>{misses}</details>',

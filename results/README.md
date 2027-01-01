@@ -8,7 +8,7 @@
 |---|---|
 |当前调用链、版本与设备|[源码与安装指纹](fast/sources.csv)、[互斥进程时间账](fast/ledger.csv)、[结束时空卡记录](../raw/tests/fast/final-idle.txt)|
 |最终 64 项逐次验证|[逐调用矩阵](fast/r2verify/calls.csv)、[112 项输出及状态核验](fast/r2verify/checks.csv)、[配置、指纹与原始回执](../raw/fast/r2verify)|
-|最终快速判定|[结论](fast/r2gate/decision.json)、[未舍入判据](fast/r2gate/thresholds.csv)、[全部 66 格](fast/r2gate/tables.md)、[中位数概览](fast/r2gate/overview.svg)|
+|最终快速判定|[结论](fast/r2gate/decision.json)、[逐项判据](fast/r2gate/thresholds.csv)、[全部 66 格](fast/r2gate/tables.md)、[中位数概览](fast/r2gate/overview.svg)|
 |重写首版|[正确性](fast/baseverify/decision.json)、[摸底全表](fast/basegate/tables.md)、[嵌套时间](fast/basegate/spans.csv)|
 |第 1 轮修正|[正确性](fast/r1verify/decision.json)、[摸底全表](fast/r1gate/tables.md)、[嵌套时间](fast/r1gate/spans.csv)|
 |冷热与尾部|[逐格首次及稳态](fast/r2gate/cells.csv)、[逐调用计时](fast/r2gate/calls.csv)、[每臂末次比较](fast/r2gate/checks.csv)、[明细时钟](fast/r2gate/spans.csv)|
@@ -33,4 +33,4 @@
 
 [首次代码审查前](gate2_initial)、[部署 A 的复审](verified)、[部署 B 的复测](placement_b)、[硬件切换证据](identity/placements.csv)、[位模式检查](precision_b/summary.csv)和[独立带宽剖析](profile_b/coverage.csv)对应旧版运行库。尤其不能把旧版带宽换算为新程序的硬件峰值。[历史重放器](../tools/legacy_replay.sh)在独立副本中恢复原代码，只执行 CPU 解析。旧版的采集异常、未覆盖场景和审稿原文见 [04](../04_Adversarial_Review_Log.md)。
 
-完整复算使用 [reproduce.sh](../reproduce.sh)。一般读者无需安装额外网页运行环境。可选的 [QuickJS 筛选测试](../tests/fast_ui_test.py)只验收页面控件逻辑和实际输出数字。它不验证浏览器字体、排版与设备渲染。
+完整复算使用 [reproduce.sh](../reproduce.sh)。[独立原始计时核验](../tools/direct_check.py)不调用主解析器，逐次提取时长并使用整数纳秒重算全部硬阈值。另以有理数检查时钟斜率上下边界的内点与外点，及每次调用的区间覆盖。一般读者无需安装额外网页运行环境。可选的 [QuickJS 筛选测试](../tests/fast_ui_test.py)只验收页面控件逻辑和实际输出数字。它不验证浏览器字体、排版与设备渲染。

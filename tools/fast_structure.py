@@ -1,8 +1,7 @@
 """Expand final host topology evidence independently of the lowering implementation."""
 from collections import Counter,defaultdict
-from pathlib import Path
 
-from evidence import ROOT,csvin,csvout,insist,rows,positive
+from evidence import ROOT,csvin,csvout,rows,positive
 from fast_protocol import SHORT
 
 
@@ -104,8 +103,8 @@ def run():
                 entries.append(check(base,suite,shape,l,a))
     assert len(entries)==len(list(base.glob("*.csv.gz")))==21
     csvout(target/"compiled.csv",entries)
-    print("recovered",len(entries),"instantiated graphs;",sum(x["logical_nodes"] for x in entries),
-          "nodes across the CPU cases;",sum(x["joins"] for x in entries),"checked joins")
+    print("recovered",len(entries),"real instance tables,",sum(x["logical_nodes"] for x in entries),
+          "nodes across the CPU cases,",sum(x["joins"] for x in entries),"checked joins")
 
 
 if __name__=="__main__":

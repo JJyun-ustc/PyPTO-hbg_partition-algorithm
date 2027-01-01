@@ -3,8 +3,13 @@
 set -eo pipefail
 here=$(cd "$(dirname "$0")" && pwd -P)
 cd "$here"
-[[ "$here" == /data/hbg/unified-v4/delivery ]] || { echo "Use the published jin_ver tree." >&2; exit 2; }
 mode=${1:-verify}
+if [[ "$here" != /data/hbg/unified-v4/delivery ]]; then
+    [[ "$here" == /data/hbg/unified-v4/replays/*/delivery && "$mode" =~ ^(verify|analyze)$ ]] || {
+        echo "Build or launch only from the published jin_ver tree." >&2
+        exit 2
+    }
+fi
 case "$mode" in
     verify|analyze|build|check|gate|probe) ;;
     *) echo "verify | analyze | build | check | gate | probe" >&2; exit 2 ;;
@@ -17,6 +22,7 @@ python3 -B tools/seal.py --verify
 python3 -B tools/reviews.py
 python3 -B tools/doc_links.py
 python3 -B tools/fast_validate.py
+python3 -B tools/direct_check.py
 echo "Published evidence verified"
 if [[ "$mode" == verify ]]; then exit 0; fi
 dir=/data/hbg/unified-v4/replays

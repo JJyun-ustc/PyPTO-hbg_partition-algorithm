@@ -1,13 +1,15 @@
 """Read-only audit of the published short screens, each denominator and break point."""
-from collections import Counter,defaultdict
+from collections import defaultdict
 import json
 import math
 import re
-import statistics as st
 import subprocess
-from pathlib import Path
+import sys
 
-from evidence import ROOT, csvin, insist, sha
+if not __debug__:
+    sys.exit("Evidence validation requires assertions.")
+
+from evidence import ROOT, csvin, sha
 from fast_tables import embed
 
 F=ROOT/"results/fast"

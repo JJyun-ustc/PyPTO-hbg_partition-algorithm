@@ -54,3 +54,20 @@ bash reproduce.sh analyze
 * 本次实测拓扑为 24 AIC、48 AIV、6 AICPU，20/40 为 CPU 覆盖。本版不能让要求 24 个完整 MIX block 同时启动的原始 Qwen 在 20 个簇上保持相同语义。
 
 历史封存点为 `prg-stopped`，测量前代码状态可按 [Git 与进程索引](results/fast/sources.csv)回查。数据清单排除 Git 元数据、可再生的虚拟环境、构建缓存、外部输入和校验表自身。本机哈希支持一致性和来源追查，不提供独立的第三方签名。
+
+## 无权重的归档副本
+
+在同一服务器另存 `/data/hbg/unified-v4/exports/HBG-Unified-60339ea.bundle`，旁边的 `.bundle.sha256` 用于核对整个包。Git bundle 包含完整项目历史、发布清单和 `prg-stopped` 标签。文件名中的 `60339ea` 指实测的最终候选，包内 HEAD 还包含其后的说明、复核和重建记录。
+
+可在同一容器创建只读验证副本。下面的命令不会替换交付目录，也不会启动设备试验。
+
+```bash
+cd /data/hbg/unified-v4/exports
+sha256sum -c HBG-Unified-60339ea.bundle.sha256
+out=$(mktemp -d /data/hbg/unified-v4/replays/view-XXXXXXXX)
+git clone HBG-Unified-60339ea.bundle "$out/delivery"
+cd "$out/delivery"
+bash reproduce.sh verify
+```
+
+如需检查结论来源，`bash reproduce.sh analyze` 会从这个副本再创建独立解析目录。安装与上卡操作仍由原发布树发起。

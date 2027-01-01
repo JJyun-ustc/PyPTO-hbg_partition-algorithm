@@ -3,9 +3,8 @@
 Secondary description only. One affine mapping per process, unknown positive
 rate and unknown origin. Infeasibility must be reported rather than repaired.
 """
-from collections import defaultdict, Counter
+from collections import defaultdict
 import sys
-from pathlib import Path
 import statistics as st
 
 from evidence import ROOT, rows, pairs, csvout, csvin, insist
@@ -63,8 +62,7 @@ def envelope(xs,lo,hi):
     # For every possible slope use the fastest and slowest admissible
     # conversion for each anchor. Taking their intersection gives outer
     # bounds. All subtractions are made on integers before scaling.
-    slow,fast=lo[0]/lo[1],hi[0]/hi[1]
-    assert 0<slow<=fast
+    assert 0<lo[0]*hi[1]<=hi[0]*lo[1]
     # Monotonically ordered, non-overlapping windows put the sign switch
     # for both queries at this row. The envelopes below are exact extrema
     # of the per-anchor relaxations, with outward rounding in integer ns.

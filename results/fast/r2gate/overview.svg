@@ -184,5 +184,5 @@
 <text x="1340" y="668" font-family="Helvetica,Arial,sans-serif" font-size="18" font-weight="700" fill="#b74721" text-anchor="middle">+35.6%</text>
 <path d="M44 699 L1392 699" fill="none" stroke="#c7d5dc" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="44" y="734" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">Each cell is compared with O0 in its own row and budget. Negative time changes are improvements.</text>
-<text x="44" y="765" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">This screen is not a replicated study. A faster cell may still miss an absolute target or a 6-thread constraint.</text>
+<text x="44" y="765" font-family="Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#476071" text-anchor="start">A single screen cannot establish repeatability. Faster cells may still miss an absolute or a 6-thread target.</text>
 </svg>

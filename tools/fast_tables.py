@@ -143,7 +143,7 @@ def overview(tag,index):
                        TEAL if cells[-1]<cells[0] else ORANGE,700,"middle")
     sheet.line(44,699,1392,699)
     sheet.text(44,734,"Each cell is compared with O0 in its own row and budget. Negative time changes are improvements.",17,MUTED)
-    sheet.text(44,765,"This screen is not a replicated study. A faster cell may still miss an absolute target or a 6-thread constraint.",17,MUTED)
+    sheet.text(44,765,"A single screen cannot establish repeatability. Faster cells may still miss an absolute or a 6-thread target.",17,MUTED)
     sheet.save(OUT/tag/"overview.svg")
 
 
