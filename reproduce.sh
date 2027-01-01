@@ -10,6 +10,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 -B tools/seal.py --verify
 python3 -B tools/reviews.py
 python3 -B tools/doc_links.py
+python3 -B tools/rebuild_record.py --verify
 python3 -B tools/paper.py study1 --verify
 echo "Published file checks passed"
 if [[ "$mode" == verify ]]; then exit 0; fi
