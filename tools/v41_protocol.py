@@ -1,5 +1,4 @@
 """Fixed protocol. The two blocks traverse exactly opposite lists of conditions."""
-import copy
 
 LEVELS = [[l,t] for l in range(5) for t in (4,6)]
 INTERLEAVE = [[1,4],[3,6],[4,4],[2,6],[0,4],[0,6],[2,4],[4,6],[3,4],[1,6]]
@@ -41,13 +40,17 @@ def plan(phase):
     assert phase == "study_v41" and sorted(INTERLEAVE)==LEVELS
     forward=[job(k,"timing",[("qwen",["m"])],1) for k in ("O","F","ZW2")]
     forward.append(job("U","timing",[*BASE.items(),("qwen",["s","d","w"]),*BURST.items()],1))
-    reverse=copy.deepcopy(forward[::-1])
-    for row in reverse:
-        row["block"]=2
-        row["segments"].reverse()
-        for s in row["segments"]:
-            s["sequence"].reverse()
-            s["shapes"].reverse()
+    # Several segments intentionally share an input grid. Never reverse
+    # those lists in place, even in a deep copy that preserves aliasing.
+    reverse=[]
+    for row in reversed(forward):
+        segments=[dict(s, sequence=s["sequence"][::-1], shapes=s["shapes"][::-1])
+                  for s in reversed(row["segments"])]
+        reverse.append(dict(row, block=2, segments=segments))
+    before=[x for j in forward for x in conditions(j)]
+    after=[x for j in reverse for x in conditions(j)]
+    if len(set(before)) != len(before) or len(before) != 209 or after != before[::-1]:
+        raise ValueError("study_v41 requires 209 unique cells and their exact reverse")
     return forward+reverse
 
 
