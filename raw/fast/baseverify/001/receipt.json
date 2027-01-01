@@ -1,0 +1,250 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/fast/baseverify/001",
+    "U",
+    "matrix",
+    "U.qwen.sha256",
+    "stack.sha256",
+    "local.sha256",
+    "attention_graph.sha256",
+    "bgemm_graph.sha256"
+  ],
+  "checks": 112,
+  "elapsed_s": 200.16851193,
+  "end": 85916080452340,
+  "files": {
+    "U.qwen.sha256": "990fe3264d9ebe853156f1d0e9abb7800801c9e62701640c1bb26dcdff051e6b",
+    "U.runtime.sha256": "c40656bdffb471c510ff68203c74289369d501a7206de7622b907ad072788e28",
+    "attention_graph.sha256": "72a01a15d725f5632431c95bea731e519c14a927119d1534cae4eceed301b659",
+    "bgemm_graph.sha256": "7b17e11d3396af9e1be404902fee76e910c2ee80c244fe3892562e102867367d",
+    "card.log": "64498969a017ddee319cab8a4fcc0c3ec06cde997a722812288c30414df8bd63",
+    "events.log.gz": "fa7056d6f211908c1a98f3b428fb884868bd0d6f6bdcf9e7daeeaf8f989cc1bd",
+    "initialization.log": "f69f43b5edccad3dc9e9d3a9a18f2074bc4827a79d1cc4c60bb8cbb7aa7a8c5a",
+    "local.sha256": "1a7fb5d719648e1b629dd1f84f02e5d5bd3ba7cc2dc569ee8c603072ff4553a1",
+    "stack.sha256": "c33ef0f4d907b6c21847dd7dda57516b28ba1f88189b7f014f62c3ab6771aa3a",
+    "stderr.log.gz": "5addb7b8c6ae78b760917391ef5c51bd2723a7bedce562c5d71ab6ee6b43887a",
+    "stdout.log.gz": "f15eece9b40a1fa8fc34b1e1892c4ac3782e80394416633bba3f4e1e5c76e98a"
+  },
+  "index": 1,
+  "invocations": 64,
+  "job": {
+    "block": 0,
+    "label": "U",
+    "mode": "matrix",
+    "rounds": 1,
+    "segments": [
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "all"
+        ],
+        "suite": "stack"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "native",
+          "32"
+        ],
+        "suite": "local"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide",
+          "ragged"
+        ],
+        "suite": "attention_graph"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x250x4"
+        ],
+        "suite": "bgemm_graph"
+      }
+    ]
+  },
+  "parent": "501bad884b7fd41f22f0f87bd863dc628c7c88d7b0e8940c7bb83dd32bfb455c",
+  "rc": 0,
+  "start": 85715911940410,
+  "utc_end": "2027-01-01T07:29:07.515+00:00",
+  "utc_start": "2027-01-01T07:25:47.346+00:00"
+}

@@ -79,8 +79,8 @@ PAIRS = [
 ]
 
 
-def obligations(sites):
-    for key,writer,reader in PAIRS:
+def obligations(sites,pairs=PAIRS):
+    for key,writer,reader in pairs:
         row=dict(handoff=key)
         for (method,marker),prefix,role in [(writer,"stlr","publisher"),(reader,"ldar","observer")]:
             found=[s for s in sites if s["method"]==method and marker in s["source"] and
@@ -94,10 +94,12 @@ def obligations(sites):
         yield row
 
 
-def derive(folder,report,live):
+def derive(folder,report,live,*,pairs=PAIRS,reference=None):
     data=json.loads((folder/"evidence.json").read_text())
     listing,locations=folder/"executor.asm",folder/"source-lines.txt"
-    if live:
+    if reference:
+        expected=reference
+    elif live:
         expected=sha(ROOT/"simpler"/KERNEL)
     else:
         digest=ROOT/"raw/verified/matrix/U/U.runtime.sha256"
@@ -123,7 +125,7 @@ def derive(folder,report,live):
         site.update(path=path,line=line,source=files[path][line-1].strip(),
                     outer=locs[-1][0]+":"+str(locs[-1][1]))
     csvout(report/"arm-sites.csv",sites)
-    csvout(report/"arm-handoffs.csv",list(obligations(sites)))
+    csvout(report/"arm-handoffs.csv",list(obligations(sites,pairs)))
     totals=Counter((r["method"],r["mnemonic"]) for r in sites)
     csvout(report/"arm-ops.csv",[dict(method=fn,op=op,sites=n) for (fn,op),n in sorted(totals.items())])
     print("observed static ARM sites",len(sites),dict(Counter(r["mnemonic"] for r in sites)))

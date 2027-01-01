@@ -1,0 +1,22 @@
+{
+  "checks": 118,
+  "design": "28cc35ecd4a2f31ccd46c90975b4fdc5907579fb28f9d0df2313c89f947b7316",
+  "elapsed_s": 436.2695291,
+  "failed": 17,
+  "failures": {
+    "W1_6T": 1,
+    "W1_F_paired": 3,
+    "W1_F_reference": 3,
+    "W1_absolute": 1,
+    "W2B_6T": 2,
+    "W2B_absolute": 1,
+    "W2B_compatibility": 1,
+    "others_compatibility": 5
+  },
+  "invocations": 1914,
+  "passed": false,
+  "phase": "gate",
+  "tag": "basegate",
+  "thresholds": 82,
+  "workers": 3
+}

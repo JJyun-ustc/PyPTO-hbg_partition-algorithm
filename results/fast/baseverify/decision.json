@@ -1,0 +1,15 @@
+{
+  "checks": 112,
+  "cross_thread_words": 70895,
+  "design": "501bad884b7fd41f22f0f87bd863dc628c7c88d7b0e8940c7bb83dd32bfb455c",
+  "elapsed_s": 200.16851193,
+  "invocations": 64,
+  "local_words": 36133,
+  "passed": true,
+  "phase": "check",
+  "prg": 48,
+  "state_checks": 168,
+  "sync_blocks": 5760,
+  "tag": "baseverify",
+  "workers": 1
+}

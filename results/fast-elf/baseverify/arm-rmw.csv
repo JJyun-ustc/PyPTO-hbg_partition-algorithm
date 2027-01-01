@@ -1,0 +1,8 @@
+function,operation,load,store,pairs,pc
+wake,__atomic_fetch_sub(&debt,ldaxr,stlxr,1,1b548 1b550
+issue,__atomic_compare_exchange_n(&head,ldaxr,stlxr,2,1b2c0 1b2cc 1b4a0 1b4ac
+wake,__atomic_compare_exchange_n(&head,ldaxr,stlxr,1,1b69c 1b6a8
+schedule,__atomic_exchange_n(&head,ldaxr,stxr,5,1fa1c 1fa20 1fae0 1fae4 1fba4 1fba8 20ca4 20ca8 2100c 21010
+advance,__atomic_exchange_n(&head,ldaxr,stxr,1,1be90 1be94
+observe,__atomic_exchange_n(&head,ldaxr,stxr,1,1c7d4 1c7d8
+prepare,claim_.compare_exchange_weak(,ldxr,stxr,1,1abac 1abb8
