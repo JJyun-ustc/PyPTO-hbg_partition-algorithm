@@ -23,6 +23,7 @@ python3 -B tools/v41_validate.py
 python3 -B tools/v41_dashboard.py --check
 python3 -B tools/v41_figures.py --check
 python3 -B tools/v41_tables.py --check
+python3 -B tools/v41_textcheck.py
 echo "HBG-Unified v4.1 evidence verified"
 case "$mode" in
     verify) exit 0 ;;
