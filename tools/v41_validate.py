@@ -206,8 +206,7 @@ def records():
             b=pooled[suite,r["shape"],r["b"],int(r["b_threads"]),block]
             for metric in ["wall","device","bind"]:
                 ratio=float(a[metric+"_ms"])/float(b[metric+"_ms"])
-                if metric!="bind":
-                    ratio*=int(b["steps"])/int(a["steps"])
+                ratio*=int(b["steps"])/int(a["steps"])
                 if block=="both":
                     assert close(r[metric+"_speedup"],ratio)
                     assert close(r[metric+"_reduction_pct"],100*(1-1/ratio))

@@ -103,6 +103,7 @@ def estimate(series):
     gaps=[r["runner_ns"]-r["device_ns"] for r in hot]
     base.update(runner_gap_ms=median(gaps)/1e6,gap_over_5ms=sum(x>5000000 for x in gaps),
                 wall_per_step_ms=base["wall_ms"]/a["steps"],device_per_step_ms=base["device_ms"]/a["steps"],
+                bind_per_step_ms=base["bind_ms"]/a["steps"],
                 requests_s=a["steps"]*1000/base["wall_ms"],hits=sum(x.get("hit",0) for x in hot),
                 m_prepared=median(x.get("observed_prepared_m",0) for x in hot),
                 m_nonzero=sum(x.get("observed_prepared_m",0)>0 for x in hot),
@@ -123,7 +124,7 @@ def comparisons(cells,blocks):
         rec=dict(kind=kind,suite=b["suite"],shape=b["shape"],a=a["arm"],a_threads=a["threads"],
                  b=b["arm"],b_threads=b["threads"],steps=b["steps"])
         for f in ("device","bind","wall"):
-            field=f+"_per_step_ms" if f!="bind" else "bind_ms"
+            field=f+"_per_step_ms"
             def ratio(x,y):
                 return x[field]/y[field]
             speed=ratio(a,b)
