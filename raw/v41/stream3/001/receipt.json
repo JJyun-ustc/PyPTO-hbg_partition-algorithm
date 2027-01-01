@@ -1,0 +1,140 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/stream3/001",
+    "U",
+    "matrix",
+    "attention_burst.sha256",
+    "bgemm_burst.sha256",
+    "local_burst.sha256"
+  ],
+  "checks": 288,
+  "elapsed_s": 212.81361772,
+  "end": 98230529203170,
+  "files": {
+    "U.runtime.sha256": "e8b245a5ce11dde3fac404169e389c6abcbc8b162c38c7f2a6af6149f13600e2",
+    "attention_burst.sha256": "766d1e87d757a08dcc5511168819cd49aea109132562a882a2d1de2222d11590",
+    "bgemm_burst.sha256": "6a449f60f87c7b25eb666d2134ec3d560f770a3f61adb45cd92acf61094ae04d",
+    "card.log": "8c69c28113df9b65d2e8acbde7cf3664f7a2335f0116098170d0ab87f246e890",
+    "events.log.gz": "f25e3c0d8de77e3da1281bec6a9daeae2fa326dfc2a852ce3a6308f5d44e7ee8",
+    "initialization.log": "c53bd1ce858d8708c1fbe8dcc9cc735c34f52baeefd41cb746af5da9bfc70e43",
+    "local_burst.sha256": "03fda72d1fc4be7aa3258443cd1a5fce0569f76bc0263f91dbe40c6e43ca3d73",
+    "stderr.log.gz": "e1a5191b56cc34fc2cfefaebb2635adbf62a632420eb2a3ca160921ec96de67b",
+    "stdout.log.gz": "4ae98f46edf95dab97e5a404cc534636bd0e37cc1bb9a0fae3fcaf60a378f55b"
+  },
+  "invocations": 24,
+  "job": {
+    "block": 0,
+    "label": "U",
+    "mode": "matrix",
+    "protocol": "v41",
+    "rounds": 1,
+    "segments": [
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide"
+        ],
+        "suite": "attention_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "32"
+        ],
+        "suite": "local_burst"
+      }
+    ]
+  },
+  "parent": "e36742ff655a2c6ab117f81b98f7ab01621123d8c8a07cc2f028b42ec597146d",
+  "rc": 0,
+  "start": 98017715585450,
+  "utc_end": "2027-01-01T10:54:21.963+00:00",
+  "utc_start": "2027-01-01T10:50:49.150+00:00"
+}
