@@ -1,0 +1,10 @@
+Fri Jan  1 10:16:02 UTC 2027
+optimized
+modulo_D2 baseline=2 renamed=1 bytes=64 backing=256 patches=3
+PASS modulo: manual kill + accumulation, suballocation, D2 reuse, guarded/state/tail/alias vetoes
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive strong_order measured_admission
+sanitized
+modulo_D2 baseline=2 renamed=1 bytes=64 backing=256 patches=3
+PASS modulo: manual kill + accumulation, suballocation, D2 reuse, guarded/state/tail/alias vetoes
+PASS geometry anchored_affinity topology frontier local_hazards predicates live_ins leases relocation gates publication adaptive strong_order measured_admission
+Fri Jan  1 10:16:58 UTC 2027

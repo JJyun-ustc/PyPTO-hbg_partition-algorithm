@@ -1,0 +1,167 @@
+Fri Jan  1 10:07:44 UTC 2027
+ninja: Entering directory `build/cache/a2a3/onboard/host_build_graph/host'
+[1/6] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/host/prg/verify.cpp.o
+[2/6] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/host/prg/liveness.cpp.o
+[3/6] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/host/prg/compiler.cpp.o
+[4/6] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/dep_gen_host_graph.h:68,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:64:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h: In member function 'void ChipTensorMapEntry::copy_from_tensor(const simpler::hbg::Tensor&)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:170:15: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct ChipTensorMapEntry' from an array of 'const struct simpler::hbg::Tensor' [-Wclass-memaccess]
+  170 |         memcpy(this, &tensor, 64);
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:129:20: note: 'struct ChipTensorMapEntry' declared here
+  129 | struct alignas(64) ChipTensorMapEntry {
+      |                    ^~~~~~~~~~~~~~~~~~
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_log.h:38,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:79:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_names.h: In function 'const char* latched_error_field(int32_t, int32_t)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/../../../../common/runtime_status/error_names.h:233:80: warning: unused parameter 'sched_error_code' [-Wunused-parameter]
+  233 | static inline const char *latched_error_field(int32_t orch_error_code, int32_t sched_error_code) {
+      |                                                                        ~~~~~~~~^~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp: In function 'int32_t {anonymous}::run_host_orchestration(Runtime*, const HostApi*, HostTensorAccessor&, RuntimeContext*, DeviceArena&, const RuntimeArenaLayout&, uint64_t, uint64_t, void*, const ChipTaskArgs&, HostPreparePlan&)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:882:18: warning: unused parameter 'host_arena' [-Wunused-parameter]
+  882 |     DeviceArena &host_arena, const RuntimeArenaLayout &layout, uint64_t sm_size, uint64_t task_capacity,
+      |     ~~~~~~~~~~~~~^~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:882:56: warning: unused parameter 'layout' [-Wunused-parameter]
+  882 |     DeviceArena &host_arena, const RuntimeArenaLayout &layout, uint64_t sm_size, uint64_t task_capacity,
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp: In function 'int copy_back_run_outputs_impl(const Runtime*, const HostApi*, int, int)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:1897:11: warning: 'void* memset(void*, int, size_t)' clearing an object of type 'struct SharedMemoryHeader' with no trivial copy-assignment; use value-initialization instead [-Wclass-memaccess]
+ 1897 |     memset(&host_header, 0, sizeof(host_header));
+      |     ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/retained_prepare_plan.h:20,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/host/runtime_maker.cpp:67:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/shared_memory.h:163:33: note: 'struct SharedMemoryHeader' declared here
+  163 | struct alignas(CHIP_ALIGN_SIZE) SharedMemoryHeader {
+      |                                 ^~~~~~~~~~~~~~~~~~
+[5/6] Building CXX object CMakeFiles/host_runtime.dir/data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/host/prg/archive.cpp.o
+In file included from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/graph_boundary_match.h:21,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/graph_recording.h:24,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/graph_host_state.h:24,
+                 from /data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/prg/archive.h:14,
+                 from /data/hbg/unified-v4/delivery/simpler/src/common/host_build_graph/host/prg/archive.cpp:12:
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h: In member function 'void ChipTensorMapEntry::copy_from_tensor(const simpler::hbg::Tensor&)':
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:170:15: warning: 'void* memcpy(void*, const void*, size_t)' copying an object of non-trivial type 'struct ChipTensorMapEntry' from an array of 'const struct simpler::hbg::Tensor' [-Wclass-memaccess]
+  170 |         memcpy(this, &tensor, 64);
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~~
+/data/hbg/unified-v4/delivery/simpler/src/a2a3/platform/onboard/host/../../../../common/host_build_graph/host/tensormap.h:129:20: note: 'struct ChipTensorMapEntry' declared here
+  129 | struct alignas(64) ChipTensorMapEntry {
+      |                    ^~~~~~~~~~~~~~~~~~
+[6/6] Linking CXX shared library libhost_runtime.so
+ninja: Entering directory `build/cache/a2a3/onboard/host_build_graph/aicpu'
+[0/2] Re-checking globbed directories...
+[1/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/aicpu/aicpu_executor.cpp.o
+[2/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp.o
+[3/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp.o
+[4/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp.o
+[5/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp.o
+[6/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_cold_path.cpp.o
+[7/9] Building CXX object CMakeFiles/aicpu_kernel.dir/data/hbg/unified-v4/delivery/simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_dispatch.cpp.o
+[8/9] Linking CXX shared library libaicpu_kernel.so
+HOST-LINK U m 2
+iteration=0 audit=0 record_ms=2.492 link_ms=4.143 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=160832 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.162 link_ms=0.017 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=160832 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.124 link_ms=2355.047 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=160832 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=2.552 link_ms=0.063 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=285/11127 edges=584/23962 cross=602 bytes=160832 internal=10 live_in=10 independent=0 definition_bytes=117664 rev=1
+HOST-LINK U m 3
+iteration=0 audit=0 record_ms=2.742 link_ms=6.121 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.164 link_ms=0.017 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.126 link_ms=2456.743 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=0.237 link_ms=0.027 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+HOST-LINK U m 4
+iteration=0 audit=0 record_ms=2.644 link_ms=6.293 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=1 audit=0 record_ms=0.172 link_ms=0.017 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=2 audit=1 record_ms=0.125 link_ms=2402.371 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+iteration=3 audit=1 record_ms=2.566 link_ms=0.059 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=157440 internal=22 live_in=22 independent=0 definition_bytes=117664 rev=1
+HOST-LINK stack all 2
+iteration=0 audit=0 record_ms=2.593 link_ms=1.916 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=165120 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.233 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=165120 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.203 link_ms=187.519 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=165120 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.239 link_ms=0.026 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=232/3464 edges=293/7384 cross=2831 bytes=165120 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK stack all 3
+iteration=0 audit=0 record_ms=2.592 link_ms=2.242 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.234 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.206 link_ms=186.762 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.234 link_ms=0.026 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK stack all 4
+iteration=0 audit=0 record_ms=2.730 link_ms=2.322 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=1 audit=0 record_ms=0.245 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=2 audit=1 record_ms=0.205 link_ms=183.072 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+iteration=3 audit=1 record_ms=0.262 link_ms=0.027 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=160704 internal=10 live_in=10 independent=0 definition_bytes=106496 rev=3
+HOST-LINK local native 2
+iteration=0 audit=0 record_ms=2.958 link_ms=1.483 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=288576 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.105 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=288576 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.047 link_ms=4.507 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=288576 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.056 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=506/506 edges=1864/1864 cross=282 bytes=288576 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK local native 3
+iteration=0 audit=0 record_ms=2.909 link_ms=1.538 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.099 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.046 link_ms=4.587 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.054 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK local native 4
+iteration=0 audit=0 record_ms=2.629 link_ms=1.548 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=1 audit=0 record_ms=0.100 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=2 audit=1 record_ms=0.044 link_ms=4.348 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+iteration=3 audit=1 record_ms=0.053 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=284224 internal=0 live_in=0 independent=0 definition_bytes=223968 rev=3
+HOST-LINK attention_graph wide 2
+iteration=0 audit=0 record_ms=2.512 link_ms=0.308 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9984 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.086 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9984 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.064 link_ms=7.102 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9984 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.076 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=10/640 edges=9/576 cross=0 bytes=9984 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph wide 3
+iteration=0 audit=0 record_ms=2.482 link_ms=0.305 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.087 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.066 link_ms=7.006 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.078 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph wide 4
+iteration=0 audit=0 record_ms=2.545 link_ms=0.316 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=1 audit=0 record_ms=0.087 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=2 audit=1 record_ms=0.066 link_ms=7.085 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+iteration=3 audit=1 record_ms=0.079 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=9856 internal=0 live_in=0 independent=64 definition_bytes=5216 rev=1
+HOST-LINK attention_graph ragged 2
+iteration=0 audit=0 record_ms=2.092 link_ms=0.469 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=58112 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.077 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=58112 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.051 link_ms=1.634 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=58112 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.062 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=88/264 edges=80/240 cross=0 bytes=58112 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK attention_graph ragged 3
+iteration=0 audit=0 record_ms=2.552 link_ms=0.481 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.080 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.051 link_ms=1.636 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.064 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK attention_graph ragged 4
+iteration=0 audit=0 record_ms=2.453 link_ms=0.479 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=1 audit=0 record_ms=0.082 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=2 audit=1 record_ms=0.054 link_ms=1.647 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+iteration=3 audit=1 record_ms=0.066 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=57216 internal=0 live_in=0 independent=24 definition_bytes=46448 rev=8
+HOST-LINK bgemm_graph 128x2x250x1 2
+iteration=0 audit=0 record_ms=2.899 link_ms=1.047 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.638 link_ms=0.076 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.614 link_ms=13.952 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.626 link_ms=0.076 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x1 3
+iteration=0 audit=0 record_ms=2.688 link_ms=1.069 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.642 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.612 link_ms=13.811 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.624 link_ms=0.076 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x1 4
+iteration=0 audit=0 record_ms=2.764 link_ms=1.076 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.640 link_ms=0.076 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.618 link_ms=14.071 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.631 link_ms=0.077 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 2
+iteration=0 audit=0 record_ms=3.101 link_ms=1.024 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.633 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.608 link_ms=14.053 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.618 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 3
+iteration=0 audit=0 record_ms=2.894 link_ms=1.084 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.631 link_ms=0.077 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.608 link_ms=13.781 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.619 link_ms=0.077 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 4
+iteration=0 audit=0 record_ms=3.092 link_ms=1.066 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=1 audit=0 record_ms=0.629 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=2 audit=1 record_ms=0.617 link_ms=14.052 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+iteration=3 audit=1 record_ms=0.632 link_ms=0.076 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=35584 internal=0 live_in=0 independent=250 definition_bytes=1024 rev=1
+Fri Jan  1 10:08:33 UTC 2027

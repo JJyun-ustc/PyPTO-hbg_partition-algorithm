@@ -1,0 +1,11 @@
+Fri Jan  1 10:11:36 UTC 2027
+Compiling attention_burst 4
+Compiled attention_burst 0b7cc36c2c
+SAME CHILDREN attention_burst 4 K 8 tensors 14 private 1
+Compiling bgemm_burst 2
+Compiled bgemm_burst 10cc1560b0
+SAME CHILDREN bgemm_burst 2 K 8 tensors 12 private 1
+Compiling local_burst 368
+Compiled local_burst 8637cd6b9e
+SAME CHILDREN local_burst 368 K 8 tensors 142 private 10
+Fri Jan  1 10:13:24 UTC 2027

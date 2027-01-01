@@ -238,7 +238,7 @@ def join_spans(directory, calls, phase):
     insist(next(links, None) is None, directory, "extra PRG links")
 
 
-def device_evidence(directory, calls):
+def device_evidence(directory, calls, adaptive_level=3):
     """Info mode only. Firmware records are emitted outside timed campaigns."""
     configs, discovered, boots, done, workers, entries = [], [], [], [], [], []
     # A long driver may rotate files. Reassemble firmware records by
@@ -261,7 +261,7 @@ def device_evidence(directory, calls):
         insist("[FATAL]" not in line and "PRG: " not in line, directory, line[:130])
     insist(len(configs) == len(calls) == len(discovered), directory, "device configurations",
            len(configs), len(calls), len(discovered))
-    jit = [r for r in calls if r["level"]]
+    jit = [r for r in calls if r["level"] >= adaptive_level - 2]
     insist(len(boots) == len(done) == len(jit), directory, "incomplete PRG trace", len(boots), len(done), len(jit))
     for r, (cubes,vectors), config in zip(calls,discovered,configs):
         insist(config["threads"] == r["threads"] and config["cores"] == cubes+vectors,
@@ -278,7 +278,12 @@ def device_evidence(directory, calls):
                [int(x["tid"]) for x in roles] == list(range(n)), directory, r["inv"], "worker coverage")
         insist(len(set(x["cpu"] for x in roles)) == n, directory, r["inv"], "duplicate CPU admission")
         owners = boot["owners"]
-        candidates = n - 1 - owners if boot["level"] == 3 else 0
+        candidates = n - 1 - owners if boot["level"] == adaptive_level else 0
+        if adaptive_level == 4:
+            assert boot["candidates"] in (0, candidates)
+            candidates = boot["candidates"]
+            r["m_polls"] = sum(x["polls"] for x in group[owners:-1])
+            insist(candidates or not r["m_polls"], directory, "polling after static retirement")
         insist(boot["candidates"] == candidates and
                [x["role"] for x in roles] == ["S"]*owners+["M"]*(n-owners-1)+["P"], directory, "wrong role")
         prepared = sum(x["prepared"] for x in group)
