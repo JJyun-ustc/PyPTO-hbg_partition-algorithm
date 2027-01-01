@@ -1,0 +1,215 @@
+{
+  "identity": {
+    "builds": {
+      "U.qwen.sha256": "990fe3264d9ebe853156f1d0e9abb7800801c9e62701640c1bb26dcdff051e6b",
+      "U.runtime.sha256": "eaf5c0f13f1f1145288dd937ed48f250ca9472b58f29ea0a75234a6532ea7a83",
+      "attention_burst.sha256": "766d1e87d757a08dcc5511168819cd49aea109132562a882a2d1de2222d11590",
+      "attention_graph.sha256": "72a01a15d725f5632431c95bea731e519c14a927119d1534cae4eceed301b659",
+      "bgemm_burst.sha256": "6a449f60f87c7b25eb666d2134ec3d560f770a3f61adb45cd92acf61094ae04d",
+      "bgemm_graph.sha256": "7b17e11d3396af9e1be404902fee76e910c2ee80c244fe3892562e102867367d",
+      "local.sha256": "1a7fb5d719648e1b629dd1f84f02e5d5bd3ba7cc2dc569ee8c603072ff4553a1",
+      "local_burst.sha256": "03fda72d1fc4be7aa3258443cd1a5fce0569f76bc0263f91dbe40c6e43ca3d73",
+      "stack.sha256": "c33ef0f4d907b6c21847dd7dda57516b28ba1f88189b7f014f62c3ab6771aa3a"
+    },
+    "examples": "3fa3ef57cb54132606ed44878775f43c165fafe0",
+    "gate": null,
+    "head": "e296144b1d6270f1503e631d21871a97bda9b064",
+    "inputs": "b269f68225f92da05c0c6055d70862361fdb1d3d64a0a049f9ffde5ac1acd64f",
+    "src": "e442a30ed5b1673c858b9791b6e4ff3f267587d3",
+    "workloads": "38201b49210b880ecc7e7ba902171f65bd1b1487"
+  },
+  "jobs": [
+    {
+      "block": 0,
+      "label": "U",
+      "mode": "alloc",
+      "protocol": "v41",
+      "rounds": 6,
+      "segments": [
+        {
+          "sequence": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "m"
+          ],
+          "suite": "qwen"
+        },
+        {
+          "sequence": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "all"
+          ],
+          "suite": "stack"
+        },
+        {
+          "sequence": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "32"
+          ],
+          "suite": "local"
+        },
+        {
+          "sequence": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "wide"
+          ],
+          "suite": "attention_graph"
+        },
+        {
+          "sequence": [
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "128x2x250x1"
+          ],
+          "suite": "bgemm_graph"
+        },
+        {
+          "sequence": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "128x2x250x1",
+            "128x2x32x32"
+          ],
+          "suite": "bgemm_burst"
+        },
+        {
+          "sequence": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "wide"
+          ],
+          "suite": "attention_burst"
+        },
+        {
+          "sequence": [
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "shapes": [
+            "32"
+          ],
+          "suite": "local_burst"
+        }
+      ]
+    }
+  ],
+  "phase": "probe",
+  "utc": "2027-01-01T10:25:36.462+00:00"
+}

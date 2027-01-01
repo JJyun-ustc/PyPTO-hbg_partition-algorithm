@@ -1,0 +1,235 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/probe1/001",
+    "U",
+    "alloc",
+    "U.qwen.sha256",
+    "attention_burst.sha256",
+    "attention_graph.sha256",
+    "bgemm_burst.sha256",
+    "bgemm_graph.sha256",
+    "local.sha256",
+    "local_burst.sha256",
+    "stack.sha256"
+  ],
+  "checks": 580,
+  "elapsed_s": 129.95531998,
+  "end": 96634986157190,
+  "files": {
+    "U.qwen.sha256": "990fe3264d9ebe853156f1d0e9abb7800801c9e62701640c1bb26dcdff051e6b",
+    "U.runtime.sha256": "eaf5c0f13f1f1145288dd937ed48f250ca9472b58f29ea0a75234a6532ea7a83",
+    "attention_burst.sha256": "766d1e87d757a08dcc5511168819cd49aea109132562a882a2d1de2222d11590",
+    "attention_graph.sha256": "72a01a15d725f5632431c95bea731e519c14a927119d1534cae4eceed301b659",
+    "bgemm_burst.sha256": "6a449f60f87c7b25eb666d2134ec3d560f770a3f61adb45cd92acf61094ae04d",
+    "bgemm_graph.sha256": "7b17e11d3396af9e1be404902fee76e910c2ee80c244fe3892562e102867367d",
+    "card.log": "eec7471a0e38bde2a912cd5742463ec90b66e8a56ef811e860b95e372d9b1779",
+    "events.log.gz": "ca222100aeb2f04ab80b7dff5982c5b438d978d8f2802e34792651759bebc92b",
+    "heap.log.gz": "0aee8a27aecb7d697a418af5790c479381f80bec4444fa18e3cf7d8380bd76f4",
+    "initialization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local.sha256": "1a7fb5d719648e1b629dd1f84f02e5d5bd3ba7cc2dc569ee8c603072ff4553a1",
+    "local_burst.sha256": "03fda72d1fc4be7aa3258443cd1a5fce0569f76bc0263f91dbe40c6e43ca3d73",
+    "stack.sha256": "c33ef0f4d907b6c21847dd7dda57516b28ba1f88189b7f014f62c3ab6771aa3a",
+    "stderr.log.gz": "947e749c242f6324dddb7583fc1e6b6af2bfe387a41fff04db8ee6439e8314bb",
+    "stdout.log.gz": "c91183b06678678e8c5e76ac84ddfded598402121c42afa3355fe887329e8842"
+  },
+  "invocations": 192,
+  "job": {
+    "block": 0,
+    "label": "U",
+    "mode": "alloc",
+    "protocol": "v41",
+    "rounds": 6,
+    "segments": [
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "all"
+        ],
+        "suite": "stack"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "32"
+        ],
+        "suite": "local"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide"
+        ],
+        "suite": "attention_graph"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1"
+        ],
+        "suite": "bgemm_graph"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide"
+        ],
+        "suite": "attention_burst"
+      },
+      {
+        "sequence": [
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "shapes": [
+          "32"
+        ],
+        "suite": "local_burst"
+      }
+    ]
+  },
+  "parent": "91b6e95566f6353494b6060a8a3ecebb5823e8793880b05e5a733dec3e586902",
+  "rc": 0,
+  "start": 96505030837210,
+  "utc_end": "2027-01-01T10:27:46.420+00:00",
+  "utc_start": "2027-01-01T10:25:36.465+00:00"
+}
