@@ -1,0 +1,21 @@
+{
+  "checks": 118,
+  "design": "10e20bd8f94c25ce520abd6e4be07d1521331e896ba423f7c36201d269323514",
+  "elapsed_s": 434.7739089,
+  "failed": 18,
+  "failures": {
+    "W1_6T": 1,
+    "W1_F_paired": 6,
+    "W1_F_reference": 6,
+    "W1_absolute": 2,
+    "W1_cold": 1,
+    "W2B_6T": 1,
+    "others_compatibility": 1
+  },
+  "invocations": 1914,
+  "passed": false,
+  "phase": "gate",
+  "tag": "r1gate",
+  "thresholds": 82,
+  "workers": 3
+}

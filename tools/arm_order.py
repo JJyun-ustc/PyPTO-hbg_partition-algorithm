@@ -94,7 +94,7 @@ def obligations(sites,pairs=PAIRS):
         yield row
 
 
-def derive(folder,report,live,*,pairs=PAIRS,reference=None):
+def derive(folder,report,live,*,pairs=PAIRS,reference=None,source_rev=None):
     data=json.loads((folder/"evidence.json").read_text())
     listing,locations=folder/"executor.asm",folder/"source-lines.txt"
     if reference:
@@ -121,7 +121,15 @@ def derive(folder,report,live,*,pairs=PAIRS,reference=None):
         insist(locs,pc,"no source location")
         path,line=locs[0]
         if path not in files:
-            files[path]=(ROOT/"simpler"/path).read_text().splitlines()
+            if source_rev is not None:
+                from posixpath import normpath
+                canonical=normpath(path)
+                insist(re.fullmatch(r"[a-f0-9]{40}",source_rev) and canonical.startswith("src/"),
+                       "invalid immutable source path")
+                files[path]=subprocess.check_output(["git","show",source_rev+":simpler/"+canonical],
+                                                    cwd=ROOT,text=True).splitlines()
+            else:
+                files[path]=(ROOT/"simpler"/path).read_text().splitlines()
         site.update(path=path,line=line,source=files[path][line-1].strip(),
                     outer=locs[-1][0]+":"+str(locs[-1][1]))
     csvout(report/"arm-sites.csv",sites)

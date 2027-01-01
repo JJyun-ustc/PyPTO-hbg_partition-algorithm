@@ -1,5 +1,6 @@
 """Check the autonomous dispatch build against the actual installation and its ARM sites."""
 import argparse
+import json
 import collections
 from pathlib import Path
 import subprocess
@@ -32,9 +33,13 @@ def check(tag,record):
         insist(expected==sha(ROOT/"simpler"/arm_order.KERNEL),"installation changed")
         arm_order.capture(base)
         device_static.audit(base)
-    sites=arm_order.derive(base,out,False,pairs=PAIRS,reference=expected)
+    design=json.loads((ROOT/"raw/fast"/tag/"design.json").read_text())
+    revision=design["base"]
+    tree=subprocess.check_output(["git","rev-parse",revision+":simpler/src"],cwd=ROOT,text=True).strip()
+    insist(tree==design["identity"]["source"],"source revision mismatch")
+    sites=arm_order.derive(base,out,False,pairs=PAIRS,reference=expected,source_rev=revision)
     checks=[]
-    for method,source,ops in [
+    required=[
         ("wake","__atomic_fetch_sub(&debt",("ldaxr","stlxr")),
         ("issue","__atomic_compare_exchange_n(&head",("ldaxr","stlxr")),
         ("wake","__atomic_compare_exchange_n(&head",("ldaxr","stlxr")),
@@ -42,7 +47,11 @@ def check(tag,record):
         ("advance","__atomic_exchange_n(&head",("ldaxr","stxr")),
         ("observe","__atomic_exchange_n(&head",("ldaxr","stxr")),
         ("prepare","claim_.compare_exchange_weak(",("ldxr","stxr")),
-    ]:
+    ]
+    if any(s["method"]=="credit" for s in sites):
+        required.extend([("flush","__atomic_compare_exchange_n(&head",("ldaxr","stlxr")),
+                         ("credit","completed_subtasks.fetch_add(",("ldaxrh","stlxrh"))])
+    for method,source,ops in required:
         results=[s for s in sites if s["method"]==method and source in s["source"]]
         seq=collections.Counter(s["mnemonic"] for s in results)
         insist(set(seq)==set(ops) and len(set(seq.values()))==1,"missing RMW pair",method,source,dict(seq))

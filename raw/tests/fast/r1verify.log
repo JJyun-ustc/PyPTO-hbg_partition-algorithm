@@ -1,0 +1,6 @@
+Fri Jan  1 07:42:43 UTC 2027
+Verifying input and binary identity
+BEGIN 001 U matrix 64 2027-01-01T07:42:58.265+00:00
+PASS 001 64 112 193.657 s
+COMPLETE r1verify 2027-01-01T07:46:12.472+00:00
+Fri Jan  1 07:46:12 UTC 2027

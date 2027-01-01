@@ -1,0 +1,12 @@
+handoff,publisher,publisher_code,publisher_pc,observer,observer_code,observer_pc
+visibility,prepare,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:165,1ae88,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:234,1c9c0
+retire,finish,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:78,1bb9c,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:252,1cb50
+budget,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:279,1cdcc,materialize,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:180,1afa4
+assist,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:279,1cdcc,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:151,200f4
+window,observe,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:264,1ccd4,prepare,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_executor.cpp:143,1ad48
+request,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:179,1c340,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:135,1eb54
+ready,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:63,214fc,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:185,1c1f0 1c22c
+grant,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:189,1c268,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:66,1ed84
+sent,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp:78,1ee8c,advance,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:185,1c1f0 1c22c
+stop_S,resolve,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:333,1d3d4,schedule,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193,1ead0 1eb38 1fbbc
+stop_M,resolve,src/a2a3/runtime/host_build_graph/runtime/scheduler/release_resolver.cpp:333,1d3d4,materialize,src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_context.h:193,1af98 1aff4

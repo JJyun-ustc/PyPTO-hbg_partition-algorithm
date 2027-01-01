@@ -86,15 +86,27 @@ def unpack(path,spec):
         row.update(extra)
     if verify:
         local=[]
+        batches=[]
         for line in rows(path/"events.log"):
+            if "[PRG-batch]" in line:
+                a,b=line.split("[PRG-batch]",1)
+                batches.append((a,positive(b)))
             if "[PRG-local]" in line:
                 local.append((line.split("[PRG-local]")[0],positive(line.split("[PRG-local]",1)[1])))
         stamp=re.compile(r"\d{4}-\d\d-\d\d-\d\d:\d\d:\d\d\.\d+\.\d+")
         ordered=[q[1] for q in sorted(local,key=lambda x:stamp.search(x[0])[0])]
+        pub=[q[1] for q in sorted(batches,key=lambda x:stamp.search(x[0])[0])]
+        if pub:insist(len(pub)==len(ordered),path,"truncated batch records")
         at=0
         for row in optimized:
             n=row["threads"]
             group=ordered[at:at+n]
+            if pub:
+                parties=pub[at:at+n]
+                insist(sorted(x["tid"] for x in parties)==list(range(n)),path,"missing senders")
+                remote={r["tid"]:r["remote"] for r in group}
+                insist(all(x["publishes"]<=remote[x["tid"]] for x in parties),path,"more batches than words")
+                row["publishes"]=sum(x["publishes"] for x in parties)
             at+=n
             insist(sorted(x["tid"] for x in group)==list(range(n)),path,"partial worker group")
             totals={key:sum(x[key] for x in group) for key in ("direct","remote","admitted","sync_blocks","complete","groups")}

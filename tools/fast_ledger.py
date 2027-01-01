@@ -1,0 +1,48 @@
+"""Reconstruct disjoint worker intervals. No inferred times for missing driver events."""
+import argparse
+import json
+from pathlib import Path
+
+from evidence import ROOT,csvin,csvout,insist,sha
+
+
+def ledger(tags):
+    running=[]
+    for tag in tags:
+        raw=ROOT/"raw/fast"/tag
+        results=ROOT/"results/fast"/tag
+        design=json.loads((raw/"design.json").read_text())
+        verdict=json.loads((results/"decision.json").read_text())
+        insist(verdict["design"]==sha(raw/"design.json"),tag,"decision detached")
+        calls=csvin(results/"calls.csv")
+        for j,worker in enumerate(design["plan"],1):
+            receipt=raw/f"{j:03d}"/"receipt.json"
+            header=json.loads(receipt.read_text())
+            rows=[x for x in calls if int(x["job"])==j]
+            begin,end=header["start"],header["end"]
+            lead=int(rows[0]["begin_ns"])-begin
+            tail=end-int(rows[-1]["begin_ns"])-int(rows[-1]["chip_ns"])
+            internal=sum(int(x["chip_ns"]) for x in rows)
+            gaps=end-begin-lead-internal-tail
+            insist(min(lead,tail,gaps)>=0 and header["job"]==worker and header["rc"]==0,tag,j,"overlap")
+            running.append(dict(tag=tag,worker=j,phase=design["phase"],version=worker["label"],
+                        revision=design["base"],started=header["utc_start"],ended=header["utc_end"],
+                        start_ns=begin,end_ns=end,calls=len(rows),oracle_calls=sum(int(x["verified"]) for x in rows),
+                        checks=header["checks"],seconds=(end-begin)/1e9,lead_s=lead/1e9,tail_s=tail/1e9,
+                        chip_s=internal/1e9,other_between_calls_s=gaps/1e9,receipt=sha(receipt)))
+    ordered=sorted(running,key=lambda x:x["start_ns"])
+    running_seconds=0
+    for i,d in enumerate(ordered):
+        insist(i==0 or ordered[i-1]["end_ns"]<d["start_ns"],d["tag"],i,"overlapping jobs")
+        running_seconds+=d["seconds"]
+        d["cumulative_s"]=running_seconds
+    csvout(ROOT/"results/fast/ledger.csv",ordered)
+    print(len(tags),"campaigns",len(ordered),"disjoint workers",round(running_seconds,2),"seconds",
+          sum(d["calls"] for d in ordered),"invocations",sum(d["checks"] for d in ordered),"output checks")
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("tags",nargs="+")
+    args=p.parse_args()
+    ledger(args.tags)

@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/fast/r1gate/001",
+    "O",
+    "timing",
+    "O.qwen.sha256"
+  ],
+  "checks": 3,
+  "elapsed_s": 148.87282825,
+  "end": 87115574396000,
+  "files": {
+    "O.qwen.sha256": "2ce637d2de4ccef1321b7c05ae6ed8c02ec16fa5f59cff4bf91a9101b72985f9",
+    "O.runtime.sha256": "c05cf3aa8163eca7c9f6205170edaf0fb92cb1c4c7bb76fcbcf0bae7e413461b",
+    "card.log": "38b04c2b948a8199d728986fc2186ee88c2a5206995a9693c431066b526bff03",
+    "events.log.gz": "90119017bfabcc582ab5616b2af3acd1879a736ae52db6f5b7fc588b0a78cf27",
+    "initialization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log.gz": "e144d018f95c09f1194b478da5e980f603da62d0dcb43a89fde222bba51fdfb5",
+    "stdout.log.gz": "8f3f58c7cab4c12e1be6ec5a3421b481e99e040e52744df8ff43268c614e5dac"
+  },
+  "index": 1,
+  "invocations": 29,
+  "job": {
+    "block": 0,
+    "label": "O",
+    "mode": "timing",
+    "rounds": 29,
+    "segments": [
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      }
+    ]
+  },
+  "parent": "10e20bd8f94c25ce520abd6e4be07d1521331e896ba423f7c36201d269323514",
+  "rc": 0,
+  "start": 86966701567750,
+  "utc_end": "2027-01-01T07:49:07.008+00:00",
+  "utc_start": "2027-01-01T07:46:38.136+00:00"
+}
