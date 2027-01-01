@@ -121,6 +121,7 @@ struct Access {
     bool dense;
     bool initialized;
     bool predicate;
+    uint32_t origin{UINT32_MAX};
 
     bool conflict(const Access &b) const {
         return node != b.node && (write || b.write) && region.intersects(b.region);

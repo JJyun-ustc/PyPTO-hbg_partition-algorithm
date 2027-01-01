@@ -31,6 +31,12 @@ for suite in ("graph_cache","stall_dump_level"):
     subprocess.run(["g++",*flags,*files,"-L"+str(library),"-Wl,-rpath,"+str(library),
                     "-lgtest_main","-lgtest","-o",binary], check=True)
     subprocess.run([binary,"--gtest_color=no"], check=True)
+    if cpu:
+        dispatch = prefix / "test_dispatch"
+        subprocess.run(["g++", *flags, "-I"+str(sched), "../tests/dispatch_test.cpp", *stubs,
+                        "-L"+str(library), "-Wl,-rpath,"+str(library),
+                        "-lgtest_main","-lgtest","-o",dispatch], check=True)
+        subprocess.run([dispatch,"--gtest_color=no"],check=True)
     if not cpu:
         wire = prefix / "test_prg_wire"
         subprocess.run(["g++", *flags, "../tests/prg_wire_test.cpp", hbg/"host/prg/archive.cpp",

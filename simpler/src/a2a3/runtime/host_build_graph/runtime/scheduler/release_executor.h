@@ -21,27 +21,31 @@ struct GraphImageView;
 
 namespace simpler::hbg::prg {
 
-struct alignas(64) MaterializerStats {
+struct alignas(64) WorkerState {
+    L0ReadyBuf local[3];
+    L0ReadyBuf remote[3];
+    L0ReadyBuf software;
     uint64_t ticks{};
     uint64_t polls{};
     uint32_t count{};
+    uint32_t complete{};
+    uint32_t issued{};
+    uint32_t skipped{};
+    uint32_t predicates{};
+    uint32_t overlapping{};
+    uint32_t direct{};
+    uint32_t sent{};
+    uint32_t admitted{};
+    uint32_t synchronous{};
 };
 
 struct Resolver {
     Adaptive adaptive;
     Cohort cohort;
+    L0ReadyBuf sync;
     uint32_t visible{};
     uint32_t retired{};
-    uint32_t queued{};
-    uint32_t consumed{};
-    uint32_t completed{};
-    uint32_t hardware{};
-    uint32_t skipped{};
-    uint32_t predicates{};
-    uint32_t overlapping{};
     uint32_t deferred{};
-    uint32_t software_head{UINT32_MAX};
-    uint32_t software_tail{UINT32_MAX};
     uint64_t blocked_ticks{};
     uint64_t busy_ticks{};
     uint64_t previous{};
@@ -56,6 +60,7 @@ public:
     void boot();
     void initialize(uint32_t thread);
     int32_t run(Runtime &runtime, uint32_t thread);
+    bool complete(uint32_t thread, ChipTaskSlotState &slot);
 
 private:
     SchedulerContext *ctx_{};
@@ -64,33 +69,36 @@ private:
     uint32_t budget_{};
     uint32_t window_{};
     uint32_t candidates_{};
-
-    // Valid invocation indices are non-negative signed 32-bit task ids.
-    // A closed cohort sets the high bit in the same word as the claim CAS.
-    static constexpr uint32_t PAUSED = uint32_t{1} << 31;
+    uint32_t width_{};
+    uint32_t stride_{};
     alignas(64) std::atomic<uint32_t> claim_{0};
     alignas(64) std::atomic<uint32_t> limit_{0};
-    // Idle materializers read only the stable permit line and terminal flag.
     alignas(64) std::atomic<uint32_t> grants_{0};
     alignas(64) std::atomic<uint32_t> request_{0};
     std::atomic<uint32_t> go_{0};
-    uint32_t command_{};
+    Ticket command_{};
+    Channel sync_;
+    Channel guarded_;
+    Channel inbox_[PLATFORM_MAX_AICPU_THREADS][3];
     alignas(64) Resolver state_{};
-    MaterializerStats stats_[PLATFORM_MAX_AICPU_THREADS]{};
+    WorkerState workers_[PLATFORM_MAX_AICPU_THREADS]{};
 
+    uint32_t coordinator() const { return budget_ - 1; }
+    uint32_t slot(uint32_t owner, Ticket g) const { return stride_ * owner + view_.group_id(g); }
     ChipTaskSlotState &outer(uint32_t shell);
-    ChipTaskSlotState &task(uint32_t node);
+    ChipTaskSlotState &task(Ticket node);
     bool prepare(Runtime &runtime, const GraphImageView &image, uint32_t thread);
     int32_t schedule(Runtime &runtime, uint32_t thread);
     int32_t materialize(Runtime &runtime, uint32_t thread);
     int32_t resolve(Runtime &runtime, uint32_t thread);
-    void observe(uint64_t now);
-    void expose(uint32_t group);
-    bool finish(uint32_t node);
-    bool finish_hardware(ChipTaskSlotState &slot);
-    bool release(uint32_t group);
+    bool observe(uint64_t now);
+    bool wake(uint32_t thread, Ticket group);
+    bool finish(uint32_t thread, Ticket node);
+    bool software(uint32_t thread);
+    void issue(uint32_t thread, Ticket group, uint64_t mask);
     bool advance();
     bool harvest(Runtime &runtime, uint32_t thread);
+    bool reconcile();
 };
 
 }  // namespace simpler::hbg::prg

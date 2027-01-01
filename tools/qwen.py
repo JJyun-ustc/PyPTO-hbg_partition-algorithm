@@ -88,9 +88,10 @@ def exercise(worker, handle, driver, params, signature, label, shape, threads, m
         event("case", workload="qwen", shape=shape, seq=seq, seed=seed, label=label, mode=mode,
               threads=threads, rounds=rounds, level=os.getenv("HBG_OPT_LEVEL"))
         driver.log_torch_backend_autoload_once()
-        for ordinal, i in enumerate(series(mode, rounds, label, threads, config)):
-            if golden:
-                worker.copy_to(child.buffers["out"], torch.full_like(fixture["expected"]["out"], float("nan")))
+        for ordinal, i in enumerate(series(mode, rounds, label, threads, config, registration=handle)):
+            if golden or (ordinal and not i):
+                out = torch.full_like(fixture["expected"]["out"], float("nan")) if golden else fixture["base"]["out"]
+                worker.copy_to(child.buffers["out"], out)
                 if ordinal:
                     for name in ("k_cache", "v_cache"):
                         worker.copy_to(child.buffers[name], torch.cat([fixture["base"][name]] * driver.N_LAYERS))

@@ -96,11 +96,16 @@ struct Compiler {
     std::pmr::vector<Route> routes;
     Row members;
     Row flat;
+    std::pmr::vector<Instance> instances;
+    std::pmr::vector<Record> ports;
+    std::pmr::vector<Ticket> destinations;
+    std::pmr::vector<Extra> extras;
     const char *error{};
 
     explicit Compiler(Scratch &s) :
         scratch(s), operations(&s), shells(&s), nodes(&s), accesses(&s), obligations(&s), inputs(&s),
-        elided(&s), groups(&s), routes(&s), members(&s), flat(&s) {}
+        elided(&s), groups(&s), routes(&s), members(&s), flat(&s), instances(&s), ports(&s),
+        destinations(&s), extras(&s) {}
 
     bool reject(const char *reason) {
         error = reason;
@@ -112,7 +117,7 @@ struct Compiler {
     bool depend(uint32_t from, uint32_t to, bool strong = false);
     bool liveness();
     void reduce_frontiers();
-    bool lower();
+    bool lower(bool fragment = false);
     bool serialize(Bytes &output);
     bool validate(const View &view, bool audit);
 };

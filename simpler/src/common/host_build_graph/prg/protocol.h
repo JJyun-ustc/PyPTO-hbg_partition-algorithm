@@ -59,6 +59,14 @@ struct Partition {
 
     uint32_t count(uint32_t owner) const { return (clusters - 1 - owner) / owners + 1; }
     uint32_t capacity(uint32_t owner) const { return count(owner) * lanes; }
+    // Allocate contiguous block IDs proportional to the actual slot count.
+    // A shared rounding origin rotates the fractional remainders; the two
+    // endpoints stay exactly 0 and blocks. A fitting cohort cannot overflow.
+    uint32_t fair_start(uint32_t blocks, uint32_t owner, uint32_t phase) const {
+        const uint32_t remainder = clusters % owners;
+        const uint64_t prefix = uint64_t(clusters / owners) * owner + (owner < remainder ? owner : remainder);
+        return (uint64_t(blocks) * prefix * lanes + phase) / (uint64_t(clusters) * lanes);
+    }
     uint32_t share(uint32_t blocks, uint32_t owner) const {
         const uint32_t width = clusters * lanes;
         const uint32_t waves = blocks / width;
@@ -169,7 +177,14 @@ struct Gate {
     }
 };
 
-enum class Phase : uint8_t { Open, Drain, Go, Failed };
+// Every predecessor publishes its full terminal effects. For a local
+// template root one additional arrival publishes the materialized shell.
+// The acquire half of each RMW folds the complete release sequence.
+inline uint32_t arrive(uint32_t &debt) {
+    return __atomic_fetch_sub(&debt, 1u, __ATOMIC_ACQ_REL);
+}
+
+enum class Phase : uint8_t { Open, Reserve, Go, Failed };
 struct Cohort {
     uint32_t epoch{};
     Phase phase{Phase::Open};
@@ -177,12 +192,12 @@ struct Cohort {
     bool begin() {
         if (phase != Phase::Open || epoch == UINT32_MAX) return false;
         ++epoch;
-        phase = Phase::Drain;
+        phase = Phase::Reserve;
         return true;
     }
     bool advance(uint32_t least_ack) {
         if (least_ack != epoch) return false;
-        if (phase == Phase::Drain) phase = Phase::Go;
+        if (phase == Phase::Reserve) phase = Phase::Go;
         else if (phase == Phase::Go) phase = Phase::Open;
         else return false;
         return true;

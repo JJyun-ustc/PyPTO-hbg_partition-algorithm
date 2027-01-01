@@ -163,8 +163,8 @@ def exercise(worker, handle, key, shapes, threads, mode, rounds):
                 event("routing", active=int((counts > 0).sum()), distribution=counts.tolist(), size=int(counts.sum()))
                 for name, host in feeds.items():
                     worker.copy_to(child.buffers[name], host)
-            for ordinal, i in enumerate(series(mode, rounds, "U", threads, config)):
-                if (ordinal and deep) or (not ordinal and j):
+            for ordinal, i in enumerate(series(mode, rounds, "U", threads, config, registration=handle)):
+                if (ordinal and (deep or not i)) or (not ordinal and j):
                     for name, d in child.directions.items():
                         if d == ArgDirection.INOUT and name not in outs:
                             worker.copy_to(child.buffers[name], tensor(name))

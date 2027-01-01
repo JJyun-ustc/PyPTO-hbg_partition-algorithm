@@ -865,6 +865,19 @@ GraphScopeResult OrchestratorState::graph_begin_inner(uint64_t graph_key, const 
     // answers regardless of what else is recording. Gating it on an idle recorder
     // would make an already-built Definition wait for an unrelated one.
     auto definition_it = state->definitions.find(graph_key);
+    if (definition_it == state->definitions.end() && state->capture &&
+        state->inflight.find(graph_key) == state->inflight.end() &&
+        state->claimed_definitions() < GRAPH_MAX_DEFINITIONS) {
+        if (const auto *prior = state->capture->reuse(graph_key, args)) {
+            GraphCacheRecord cached;
+            cached.invocation_storage_bytes = prior->storage;
+            cached.bytes = prior->image.size();
+            cached.immutable = prior->image.data();
+            cached.boundary_match_info = prior->boundary;
+            state->definitions.emplace(graph_key, std::move(cached));
+            definition_it = state->definitions.find(graph_key);
+        }
+    }
     if (definition_it != state->definitions.end()) {
         TaskId submitted = TaskId::invalid();
         ORCH_PHASE_START();
@@ -1216,7 +1229,18 @@ void OrchestratorState::graph_commit() {
 void OrchestratorState::graph_commit_inner() {
     if (active_graph_recording(this) != nullptr) return;
     GraphHostState *state = graph_state_from(this);
-    if (state == nullptr || state->inflight_count.load(std::memory_order_acquire) == 0) return;
+    if (state == nullptr) return;
+    if (state->inflight_count.load(std::memory_order_acquire) == 0) {
+        // An all-cache-hit run has no recorder to join, but still reserves
+        // each shell's private storage at the same ordered commit boundary.
+        uint64_t key = 0;
+        if (state->capture && !state->pending_uploads.empty() &&
+            state->pending_uploads.back().deferred_heap &&
+            !graph_finalize_pending_submissions(this, state, &key)) {
+            report_fatal(SIMPLER_ERROR_INVALID_ARGS, __func__, "failed to link retained definition");
+        }
+        return;
+    }
 
     GraphHostState::InFlight drained;
     {

@@ -108,6 +108,7 @@ struct GraphCacheRecord {
     size_t object_offset{GRAPH_NO_OBJECT_OFFSET};
     size_t bytes{0};
     std::vector<std::byte> spill;
+    const std::byte *immutable{};
     // The boundary this Definition was recorded against, reduced to what a later
     // invocation is checked against. Never reaches the device: materialize takes the
     // boundary from the outer task's own payload, which carries that invocation's

@@ -187,12 +187,20 @@ void SchedulerContext::complete_slot_task(
             );
         }
 #endif
-        // 3S+1P: hand the finished task to the dedicated resolution (P) thread.
-        // P publishes task_states and drains the wake list — and owns
-        // completed_tasks_, so this scheduler thread neither
-        // resolves nor bumps completed_this_turn. (The Resolve swimlane bar is
-        // emitted by P, not here.)
-        sp_queues_[thread_idx].push(&slot_state);
+        // The original completion reduction above has acquired every
+        // subtask. Keep ordinary PRG fan-out on this owner. Deferred
+        // conditions must still pass through the mailbox terminal.
+        if (release_.active()) {
+            if (!release_.complete(thread_idx, slot_state)) {
+                int32_t expected = SIMPLER_ERROR_NONE;
+                sched_->sm_header->sched_error_code.compare_exchange_strong(
+                    expected, SIMPLER_ERROR_INVALID_ARGS, std::memory_order_acq_rel, std::memory_order_acquire);
+                completed_.store(true, std::memory_order_release);
+                return;
+            }
+        } else {
+            sp_queues_[thread_idx].push(&slot_state);
+        }
 #if SIMPLER_DFX
         chip_swimlane.phase_complete_count++;
 #endif

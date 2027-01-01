@@ -22,6 +22,7 @@ struct Node {
     uint32_t fanout;
     uint32_t count;
     uint32_t group;
+    uint32_t port{UINT32_MAX};
 };
 
 struct Shell {
@@ -52,9 +53,32 @@ struct Route {
     uint32_t count;
 };
 
-struct Message {
-    uint64_t mask;
+// A reference carries an invocation and an index in an immutable template.
+// Only mutable state is addressed in the expanded, per-invocation domain.
+struct Ticket {
+    uint32_t shell;
+    uint32_t index;
+};
+
+struct Instance {
+    uint32_t node;
     uint32_t group;
+    uint32_t outgoing;
+    uint32_t incoming;
+    uint32_t inputs;
+    uint32_t rotation;
+};
+
+struct Extra {
+    uint32_t group;
+    uint32_t count;
+};
+
+struct Message {
+    Ticket ticket;
+    uint32_t next;
+    uint32_t offset;
+    uint64_t mask;
 };
 
 struct Record {
@@ -65,7 +89,7 @@ struct Record {
 };
 
 struct Program {
-    static constexpr uint32_t VERSION = 1;
+    static constexpr uint32_t VERSION = 2;
     uint32_t version;
     uint32_t bytes;
     uint32_t workspace;
@@ -78,6 +102,16 @@ struct Program {
     Record fanout;
     Record members;
     Record routes;
+    Record instances;
+    Record ports;
+    Record destinations;
+    Record extras;
+    uint32_t logical_nodes;
+    uint32_t logical_groups;
+    uint32_t logical_edges;
+    uint32_t templates;
+    uint32_t repeated_internal;
+    uint32_t internal_live_in;
     uint32_t graphs;
     uint32_t formulas;
     uint32_t cross_edges;
@@ -101,6 +135,10 @@ struct View {
     const uint32_t *edges;
     const uint32_t *indices;
     const Route *routes;
+    const Instance *instances;
+    const Record *ports;
+    const Ticket *destinations;
+    const Extra *extras;
 
     bool attach(const Program *program, size_t available) {
         if (!program || available < sizeof(Program) || program->version != Program::VERSION ||
@@ -114,11 +152,51 @@ struct View {
         edges = program->section<uint32_t>(program->fanout);
         indices = program->section<uint32_t>(program->members);
         routes = program->section<Route>(program->routes);
+        instances = program->instances.length ? program->section<Instance>(program->instances) : nullptr;
+        if (program->instances.length) {
+            ports = program->section<Record>(program->ports);
+            destinations = program->section<Ticket>(program->destinations);
+            extras = program->section<Extra>(program->extras);
+            if (!instances || !ports || !destinations || !extras ||
+                program->instances.length != program->shells.length) return false;
+        } else if (program->logical_nodes != program->nodes.length ||
+                   program->logical_groups != program->groups.length) return false;
         return nodes && shells && groups && edges && indices && routes;
     }
 
     uint32_t member(const Group &group, uint32_t ordinal) const {
         return group.members.width ? group.members.evaluate(ordinal) : indices[group.members.base + ordinal];
+    }
+
+    uint32_t node_start(uint32_t shell) const {
+        return instances ? instances[shell].node : shells[shell].first;
+    }
+    uint32_t group_start(uint32_t shell) const {
+        return instances ? instances[shell].group : shells[shell].first_group;
+    }
+    uint32_t node_id(Ticket t) const { return shells[t.shell].first + (t.index - node_start(t.shell)); }
+    uint32_t group_id(Ticket t) const { return shells[t.shell].first_group + (t.index - group_start(t.shell)); }
+    template <typename Visit>
+    bool successors(Ticket source, Visit visit) const {
+        const Node &n = nodes[source.index];
+        for (uint32_t j = 0; j < n.count; ++j) {
+            const uint32_t target = edges[n.fanout + j];
+            if (!visit(Ticket{instances ? source.shell : groups[target].shell, target})) return false;
+        }
+        if (instances && n.port != UINT32_MAX) {
+            const Record &span = ports[instances[source.shell].outgoing + n.port];
+            for (uint32_t j = 0; j < span.length; ++j) {
+                if (!visit(destinations[span.offset + j])) return false;
+            }
+        }
+        return true;
+    }
+    const Route &placed(Ticket g, uint32_t owner) const {
+        if (instances && groups[g.index].blocks == 1 && !groups[g.index].sync) {
+            const uint32_t rotation = instances[g.shell].rotation;
+            owner = owner < rotation ? owner + header->owners - rotation : owner - rotation;
+        }
+        return route(g.index, owner);
     }
 
     const Route &route(uint32_t group, uint32_t owner) const { return routes[group * header->owners + owner]; }
@@ -129,12 +207,62 @@ struct alignas(64) Materialized {
     uint32_t visible;
 };
 
+// Each ready group owns one cell per recipient for this launch. A cell
+// enters a particular inbox at most once, so head indices cannot ABA.
+constexpr uint32_t EMPTY = UINT32_MAX;
+
 struct alignas(64) Channel {
-    uint32_t size;
+    uint32_t head{EMPTY};
+
+    void push(Message *messages, uint32_t id) {
+        uint32_t previous = __atomic_load_n(&head, __ATOMIC_RELAXED);
+        do {
+            messages[id].next = previous;
+        } while (!__atomic_compare_exchange_n(&head, &previous, id, true, __ATOMIC_ACQ_REL, __ATOMIC_RELAXED));
+    }
+
+    uint32_t detach() {
+        if (__atomic_load_n(&head, __ATOMIC_RELAXED) == EMPTY) return EMPTY;
+        return __atomic_exchange_n(&head, EMPTY, __ATOMIC_ACQUIRE);
+    }
+};
+
+// Private consumer cursors. An S-side release enters the L0 list directly,
+// without modifying the cross-thread publication line.
+struct L0ReadyBuf {
+    uint32_t first{EMPTY};
+    uint32_t last{EMPTY};
+
+    bool empty() const { return first == EMPTY; }
+    void push(Message *messages, uint32_t index) {
+        messages[index].next = EMPTY;
+        if (empty()) first = index;
+        else messages[last].next = index;
+        last = index;
+    }
+    uint32_t pop(const Message *messages) {
+        const uint32_t current = first;
+        first = messages[current].next;
+        if (empty()) last = EMPTY;
+        return current;
+    }
+    void take(Channel &channel, Message *messages) {
+        uint32_t tail = channel.detach();
+        if (tail == EMPTY) return;
+        uint32_t back = EMPTY;
+        for (uint32_t id = tail; id != EMPTY;) {
+            uint32_t next = messages[id].next;
+            messages[id].next = back;
+            back = id;
+            id = next;
+        }
+        if (empty()) first = back;
+        else messages[last].next = back;
+        last = tail;
+    }
 };
 
 struct alignas(64) Reservation {
-    uint32_t frozen;
     uint32_t ready;
     uint32_t sent;
 };
@@ -142,16 +270,13 @@ struct alignas(64) Reservation {
 // Counts are validated by the host. The device replays this layout from its
 // own arena base, including process-local completion pointers.
 struct Workspace {
-    Gate *gates{};
+    uint32_t *gates{};
     uint8_t *done{};
     uint32_t *pending{};
-    uint32_t *ready{};
     uint32_t *eager{};
     Materialized *images{};
-    Channel *tails{};
     Reservation *reservations{};
     Message *messages{};
-    void **completions{};
     uint64_t size{};
 
     template <typename T>
@@ -165,17 +290,15 @@ struct Workspace {
     }
 
     bool layout(const Program &program, char *base, size_t capacity) {
-        const uint64_t groups = program.groups.length;
-        const uint64_t nodes = program.nodes.length;
+        const uint64_t groups = program.logical_groups;
         const uint64_t owners = program.owners;
         const uint64_t shells = program.shells.length;
         size = 0;
-        return place(base, capacity, gates, groups) && place(base, capacity, done, nodes) &&
-               place(base, capacity, pending, shells) && place(base, capacity, ready, groups) &&
-               place(base, capacity, eager, groups) && place(base, capacity, images, shells) &&
-               place(base, capacity, tails, owners) && place(base, capacity, reservations, owners) &&
-               place(base, capacity, messages, groups * owners) &&
-               place(base, capacity, completions, (nodes + 1) * owners);
+        return groups && groups * (owners + 1) < EMPTY &&
+               place(base, capacity, gates, groups) && place(base, capacity, done, shells) &&
+               place(base, capacity, pending, shells) && place(base, capacity, eager, groups) &&
+               place(base, capacity, images, shells) && place(base, capacity, reservations, owners) &&
+               place(base, capacity, messages, groups * (owners + 1));
     }
 };
 

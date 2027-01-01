@@ -104,15 +104,22 @@ void Compiler::reduce_frontiers() {
     }
 }
 
-bool Compiler::lower() {
+bool Compiler::lower(bool fragment) {
     const Topology &hardware = program.topology;
     const uint32_t owners = program.owners;
-    if (owners == 0 || program.graphs == 0) return reject("missing partition or graph");
+    if (owners == 0 || (!fragment && program.graphs == 0)) return reject("missing partition or graph");
     for (auto &row : inputs) std::sort(row.begin(), row.end());
-    if (program.level >= Level::Release) reduce_frontiers();
+    // A template pays for local reachability once. Removing redundant
+    // local predecessors is safe even when all outer barriers are retained.
+    if (fragment || program.level >= Level::Release) reduce_frontiers();
     const uint32_t word = sizeof(uint64_t) * 8;
     uint32_t cursor[static_cast<uint32_t>(Resource::Mixed) + 1]{};
     Row next(nodes.size(), 0, &scratch);
+    Row children(nodes.size(), 0, &scratch);
+    Row home(nodes.size(), UINT32_MAX, &scratch);
+    for (uint32_t target = 0; target < nodes.size(); ++target) {
+        if (!operations[target].join) for (auto u : inputs[target]) ++children[u];
+    }
     Row ids(&scratch);
     ids.reserve(word);
     std::pmr::vector<Family> families(&scratch);
@@ -175,17 +182,29 @@ bool Compiler::lower() {
                 if (op.blocks == 1 && !op.sync) {
                     uint32_t &ordinal = cursor[bucket(op.resource)];
                     for (uint32_t i = 0; i < family.size; ++i) {
-                        const uint32_t owner = (ordinal / lanes) % owners;
+                        // Preserve affinity only along an actual single-user
+                        // chain. A fan-out wave still stripes over all owners.
+                        const auto &row = inputs[ids[i]];
+                        uint32_t owner = (ordinal % hardware.cubes) % owners;
+                        if (family.size == 1 && row.size() == 1 && children[row[0]] == 1 &&
+                            home[row[0]] != UINT32_MAX && nodes[row[0]].shell == nodes[ids[i]].shell) {
+                            owner = home[row[0]];
+                        }
+                        home[ids[i]] = owner;
                         Route &route = routes[start + owner];
                         route.mask |= uint64_t{1} << i;
                         route.count = 1;
                         ordinal = (ordinal + 1) % hardware.capacity(op.resource);
                     }
                 } else {
+                    uint32_t &phase = cursor[bucket(op.resource)];
+                    const uint32_t available = hardware.capacity(op.resource);
                     for (uint32_t owner = 0; owner < owners; ++owner) {
-                        const uint32_t blocks = partition.share(op.blocks, owner);
-                        routes[start + owner] = {blocks ? uint64_t{1} : 0, partition.start(op.blocks, owner), blocks};
+                        const uint32_t begin = partition.fair_start(op.blocks, owner, phase);
+                        const uint32_t blocks = partition.fair_start(op.blocks, owner + 1, phase) - begin;
+                        routes[start + owner] = {blocks ? uint64_t{1} : 0, begin, blocks};
                     }
+                    phase = (phase + partition.capacity(0)) % available;
                 }
             }
             for (uint32_t pred : inputs[family.first]) ++nodes[pred].count;
@@ -222,8 +241,15 @@ bool Compiler::serialize(Bytes &output) {
         return true;
     };
     if (!reserve(nodes, program.nodes) || !reserve(shells, program.shells) || !reserve(groups, program.groups) ||
-        !reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes)) {
+        !reserve(flat, program.fanout) || !reserve(members, program.members) || !reserve(routes, program.routes) ||
+        !reserve(instances, program.instances) || !reserve(ports, program.ports) ||
+        !reserve(destinations, program.destinations) || !reserve(extras, program.extras)) {
         return reject("release image exceeds offset domain");
+    }
+    if (instances.empty()) {
+        program.logical_nodes = program.nodes.length;
+        program.logical_groups = program.groups.length;
+        program.logical_edges = program.fanout.length;
     }
     Workspace work{};
     if (!work.layout(program, nullptr, UINT32_MAX) || cursor > UINT32_MAX - alignof(Channel)) {
@@ -242,6 +268,10 @@ bool Compiler::serialize(Bytes &output) {
     emit(flat, program.fanout);
     emit(members, program.members);
     emit(routes, program.routes);
+    emit(instances, program.instances);
+    emit(ports, program.ports);
+    emit(destinations, program.destinations);
+    emit(extras, program.extras);
     return true;
 }
 

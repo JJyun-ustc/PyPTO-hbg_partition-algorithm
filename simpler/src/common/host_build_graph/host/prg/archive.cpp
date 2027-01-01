@@ -10,6 +10,7 @@
  */
 
 #include "host_build_graph/host/prg/archive.h"
+#include "host_build_graph/host/prg/templates.h"
 
 #include <cstring>
 #include "common/unified_log.h"
@@ -25,7 +26,7 @@ void Signature::begin() {
     changed_ = "-";
     region("header");
     equal_ = !fields_.empty();
-    digest_ = graph_const_hash_impl("prg", Program::VERSION);
+    // Keep the prior fingerprint until an exact comparison misses.
 }
 
 void Signature::append(const void *data, size_t length) {
@@ -35,7 +36,6 @@ void Signature::append(const void *data, size_t length) {
         fields_.resize(cursor_ + length);
         equal_ = false;
     }
-    digest_ = graph_hash_bytes(digest_, src, length);
     if (std::memcmp(fields_.data() + cursor_, src, length) != 0) {
         if (equal_) {
             size_t i = 0;
@@ -52,6 +52,9 @@ void Signature::append(const void *data, size_t length) {
 bool Signature::finish() {
     const bool hit = equal_ && fields_.size() == cursor_;
     fields_.resize(cursor_);
+    if (!hit) {
+        digest_ = graph_hash_bytes(graph_const_hash_impl("prg", Program::VERSION), fields_.data(), cursor_);
+    }
     return hit;
 }
 
@@ -117,10 +120,18 @@ bool sign(Archive &archive, const ChipTaskArgs &arguments, SharedMemoryHeader &s
         bodies[i] = {graph, &effects, record.boundary_match_info.tensors.data()};
         key.region("definition");
         key.add(record.bytes);
-        key.append(graph, record.bytes);
-        key.region("effects");
-        for (const Effects &entry : effects.rows) sign_effects(key, entry);
-        for (const auto &boundary : record.boundary_match_info.tensors) key.add(boundary.tag);
+        key.add(effects.key);
+        if (archive.capture.generation) {
+            // A revision names the immutable image, effects and checked boundary
+            // as a unit. The slot cannot replace one without a new revision.
+            key.add(effects.revision);
+        } else {
+            // Legacy modules issue only per-call ordinals and must re-record.
+            key.append(graph, record.bytes);
+            key.region("effects");
+            for (const Effects &entry : effects.rows) sign_effects(key, entry);
+            for (const auto &boundary : record.boundary_match_info.tensors) key.add(boundary.tag);
+        }
     }
     size_t uploads = 0;
     for (uint32_t i = 0; i < count; ++i) {
@@ -140,10 +151,25 @@ bool sign(Archive &archive, const ChipTaskArgs &arguments, SharedMemoryHeader &s
         key.add(reinterpret_cast<uintptr_t>(desc.packed_buffer_end));
         key.region("boundary");
         key.add(args.tensor_count);
-        for (int32_t j = 0; j < args.tensor_count; ++j) {
-            const auto &t = args.tensor_data()[j];
-            if (t.ndims > MAX_TENSOR_DIMS || t.address_space != AddressSpace::DEVICE) return false;
-            sign_tensor(key, t);
+        if (slot.task_kind == TaskKind::GRAPH && archive.capture.generation) {
+            // Shape, strides, kind, access mode, extent, alias partition and
+            // relative displacement are already established on submission.
+            // Payload scalars are always copied into the current run.
+            if (args.tensor_count > GRAPH_MAX_TENSOR_ARGS) return false;
+            struct Relocation { uint64_t base, offset, producer; };
+            Relocation rows[GRAPH_MAX_TENSOR_ARGS];
+            for (int32_t j = 0; j < args.tensor_count; ++j) {
+                const auto &t = args.tensor_data()[j];
+                if (t.address_space != AddressSpace::DEVICE) return false;
+                rows[j] = {t.buffer.addr, t.start_offset, TaskId::to_uint64(t.owner_task_id)};
+            }
+            key.append(rows, sizeof(rows[0]) * args.tensor_count);
+        } else {
+            for (int32_t j = 0; j < args.tensor_count; ++j) {
+                const auto &t = args.tensor_data()[j];
+                if (t.ndims > MAX_TENSOR_DIMS || t.address_space != AddressSpace::DEVICE) return false;
+                sign_tensor(key, t);
+            }
         }
         key.region("dependencies");
         key.add(args.fanin_count);
@@ -213,7 +239,7 @@ struct Binding {
 };
 
 bool record_access(Compiler &c, const Binding &binding, const TensorData &t, uint32_t node, TensorArgType tag,
-                   bool manual) {
+                   bool manual, uint32_t argument = UINT32_MAX) {
     Geometry geometry{};
     bool external, writable, dense;
     Region region{};
@@ -225,7 +251,8 @@ bool record_access(Compiler &c, const Binding &binding, const TensorData &t, uin
     const bool write = tag != TensorArgType::INPUT || (writable && cooperative);
     const bool read = tag != TensorArgType::OUTPUT && tag != TensorArgType::OUTPUT_EXISTING;
     const bool initialized = external && read;
-    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false});
+    if (binding.body && t.owner_task_id.space() == TaskId::Space::PARAM) argument = t.owner_task_id.local_id();
+    c.accesses.push_back({region, node, read, write, cooperative, dense, initialized, false, argument});
     return true;
 }
 
@@ -250,7 +277,7 @@ bool add_owner(Compiler &c, TaskId producer, uint32_t shell, uint32_t node) {
     return c.depend(c.shells[producer.local_id()].terminal(), node, true);
 }
 
-bool record_body(Compiler &c, const Binding &binding, uint32_t shell) {
+bool record_body(Compiler &c, const Binding &binding, uint32_t shell, bool template_only = false) {
     TaskPayload &args = binding.args;
     const Body &body = *binding.body;
     const Graph &graph = *body.graph;
@@ -279,7 +306,7 @@ bool record_body(Compiler &c, const Binding &binding, uint32_t shell) {
         for (int32_t p = offsets[i]; p < offsets[i + 1]; ++p) {
             if (!c.depend(first + fanin[p], node, true)) return false;
         }
-        for (int32_t p = 0; p < args.tensor_count; ++p) {
+        for (int32_t p = 0; !template_only && p < args.tensor_count; ++p) {
             if (effects.waits_for(p) && !add_owner(c, args.tensor_data()[p].owner_task_id, shell, node)) return false;
         }
         if (t.predicate_slot) {
@@ -328,8 +355,69 @@ bool bound_storage(const ChipTaskArgs &entry, const AllocationLedger &ledger, co
     return ledger.contains(arg.buffer.addr, arg.buffer.size);
 }
 
+bool instantiate(Compiler &c, TemplateLink &link, const Binding &binding, ChipTaskSlotState &slot,
+                 uint32_t shell, const Effects *outer) {
+    const auto &args = binding.args;
+    const auto *body = binding.body;
+    Parameter params[GRAPH_MAX_TENSOR_ARGS];
+    if (args.tensor_count > GRAPH_MAX_TENSOR_ARGS || slot.task_attrs.has_predicate()) return false;
+    for (int32_t j = 0; j < args.tensor_count; ++j) {
+        const auto &t = args.tensor_data()[j];
+        uint64_t end = 0, shift = 0, first = 0;
+        if (!add_checked(t.buffer.addr, t.buffer.size, end) ||
+            !mul_checked(t.start_offset, get_element_size(t.dtype), shift) ||
+            !add_checked(t.buffer.addr, shift, first) || first > end) return false;
+        params[j] = {{t.buffer.addr, end}, first, t.buffer.addr >= HEAP_VIRTUAL_BASE};
+        // Partially aliased distinct buffers take the full interval path.
+        for (int32_t k = 0; k < j; ++k) {
+            if (params[k].allocation.intersects(params[j].allocation) &&
+                !(params[k].allocation == params[j].allocation)) return false;
+        }
+    }
+    const uint64_t handle = body ? body->graph->graph_key : 0;
+    uint32_t index = body ? link.find(handle) : UINT32_MAX;
+    if (index == UINT32_MAX) {
+        Compiler local(c.scratch);
+        local.program.owners = c.program.owners;
+        local.program.level = c.program.level;
+        local.program.topology = c.program.topology;
+        local.program.version = Program::VERSION;
+        if (body) {
+            if (!handle || body->graph->predicate_count || !local.shell(body->graph->task_count, true) ||
+                !record_body(local, binding, 0, true)) return false;
+        } else {
+            if (!local.shell(1, false) ||
+                !operation(local, 0, slot.active_mask, slot.task_attrs, slot.logical_block_num)) return false;
+            for (int32_t j = 0; j < args.tensor_count; ++j) {
+                if (!record_access(local, binding, args.tensor_data()[j], 0, outer->tags[j], outer->manual, j)) return false;
+            }
+        }
+        if (!local.liveness() || !local.lower(true) ||
+            !link.define(handle, local, params, args.tensor_count, index)) return false;
+        if (body) {
+            for (uint32_t task = 0; task < body->effects->rows.size(); ++task) {
+                const auto &waits = body->effects->rows[task].waits;
+                for (uint32_t w = 0; w < waits.size(); ++w) {
+                    for (uint64_t bits = waits[w]; bits; bits &= bits - 1) {
+                        const uint32_t arg = w * 64 + __builtin_ctzll(bits);
+                        if (arg >= static_cast<uint32_t>(args.tensor_count)) return false;
+                        link.parameter_wait(index, arg, task);
+                    }
+                }
+            }
+        }
+    }
+    if (!link.instantiate(index, body != nullptr, params, args.tensor_count)) return false;
+    for (auto wait : link.at(shell).waits) {
+        const auto owner = args.tensor_data()[wait.shell].owner_task_id;
+        if (owner.is_valid() && (!owner.is_global() ||
+            !link.wait_for(owner.local_id(), shell, wait.index))) return false;
+    }
+    return true;
+}
+
 bool record(Compiler &c, const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t count,
-            const GraphHostState &state, const Body *bodies) {
+            const GraphHostState &state, const Body *bodies, TemplateLink *link = nullptr) {
     size_t uploads = 0;
     AllocationLedger ledger(&c.scratch);
     const auto &capture = *state.capture;
@@ -370,8 +458,14 @@ bool record(Compiler &c, const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint
                 return c.reject("unbound or undersized definition");
             }
             strong |= upload.explicit_wait;
-            if (!c.shell(body->graph->task_count, true) ||
-                !record_body(c, {args, base, body->graph->required_heap, body}, i)) return false;
+            const Binding binding{args, base, body->graph->required_heap, body};
+            if (link) {
+                if (!instantiate(c, *link, binding, slot, i, nullptr)) return false;
+            } else if (!c.shell(body->graph->task_count, true) || !record_body(c, binding, i)) {
+                return false;
+            }
+        } else if (link) {
+            if (!instantiate(c, *link, {args, base, end - base, nullptr}, slot, i, &capture.outer[i])) return false;
         } else {
             if (!c.shell(1, false)) return false;
             const uint32_t node = c.shells.back().first;
@@ -401,6 +495,10 @@ bool record(Compiler &c, const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint
                 if (args.tensor_data()[j].owner_task_id == TaskId::make_global(source)) creator = true;
             }
             if (!strong && prior.graph && !creator) continue;
+            if (link) {
+                if (!link->barrier(source, i)) return false;
+                continue;
+            }
             for (uint32_t node = invocation.first; node <= invocation.terminal() - invocation.graph; ++node) {
                 const auto &row = c.inputs[node];
                 if (std::any_of(row.begin(), row.end(), [&](uint32_t pred) { return pred >= invocation.first; })) continue;
@@ -492,19 +590,66 @@ bool Archive::link(const ChipTaskArgs &entry, SharedMemoryHeader &sm, uint32_t c
                 return false;
             }
         }
-        scratch.reset();
-        Compiler compiler(scratch);
-        View view{};
-        if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
-            !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
-            !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
-            (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
-            if (compiler.error) error = compiler.error;
-            return false;
+        bool compact = capture.generation != 0;
+        for (size_t i = 0; i < capture.used; ++i) compact &= bodies[i].graph->predicate_count == 0;
+        if (compact) {
+            scratch.reset();
+            Compiler shared(scratch);
+            TemplateLink link(shared, count);
+            // Overlapping, independently translated bases and predicate-version
+            // dependencies require the per-instance reference lowering.
+            if (!shared.configure(topology, tracker_bits, level)) return false;
+            compact = record(shared, entry, sm, count, state, bodies, &link) && link.finish();
+            if (compact) {
+                View packed{};
+                if (!shared.serialize(image) ||
+                    !packed.attach(reinterpret_cast<const Program *>(image.data()), image.size())) {
+                    error = "invalid shared release templates";
+                    return false;
+                }
+                if (audit) {
+                    Compiler proof(scratch);
+                    View witness{};
+                    if (!proof.configure(topology, tracker_bits, level) ||
+                        !record(proof, entry, sm, count, state, bodies) ||
+                        !recover_templates(proof, packed) || !proof.serialize(audit_image) ||
+                        !witness.attach(reinterpret_cast<const Program *>(audit_image.data()), audit_image.size()) ||
+                        !capture_order(proof, witness, sm, count, state, level) || !proof.validate(witness, true)) {
+                        error = proof.error ? proof.error : "expanded template mismatch";
+                        return false;
+                    }
+                    LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", proof.obligations.size(), proof.program.graphs);
+                    inventory(proof, sm, state, bodies);
+                }
+            }
         }
-        if (audit) {
-            LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
-            inventory(compiler, sm, state, bodies);
+        if (!compact) {
+            scratch.reset();
+            Compiler compiler(scratch);
+            View view{};
+            if (!compiler.configure(topology, tracker_bits, level) || !record(compiler, entry, sm, count, state, bodies) ||
+                !compiler.liveness() || !compiler.lower() || !compiler.serialize(image) ||
+                !view.attach(reinterpret_cast<const Program *>(image.data()), image.size()) ||
+                (audit && !capture_order(compiler, view, sm, count, state, level)) || !compiler.validate(view, audit)) {
+                if (compiler.error) error = compiler.error;
+                return false;
+            }
+            if (audit) {
+                LOG_INFO("[PRG-witness] strong_paths=%zu joins=%u", compiler.obligations.size(), compiler.program.graphs);
+                inventory(compiler, sm, state, bodies);
+            }
+        }
+        if (capture.generation) {
+            for (size_t i = 0; i < capture.used; ++i) {
+                auto &entry = capture.definitions[i];
+                if (entry.sealed) continue;
+                const auto &record = state.definitions.find(entry.key)->second;
+                const auto *bytes = reinterpret_cast<const std::byte *>(bodies[i].graph);
+                entry.image.assign(bytes, bytes + record.bytes);
+                entry.boundary = record.boundary_match_info;
+                entry.storage = record.invocation_storage_bytes;
+                entry.sealed = true;
+            }
         }
         fingerprint = signature.digest();
         audited = audit;

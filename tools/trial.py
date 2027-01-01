@@ -65,8 +65,42 @@ else:
     watch = None
 
 
-def series(mode, rounds, label, threads, config, flat=False):
-    """Correctness matrix only. A timed arm never changes its run configuration."""
+class Comparison:
+    """One process, separate registrations and native synchronizations per arm.
+
+    The transfer and verification loops remain those of the existing official
+    harness. No timed call contains a registration change or an input reset.
+    """
+    def __init__(self, worker, binary, handle, sequence):
+        self.worker = worker
+        self.binary = binary
+        self.current = handle
+        self.sequence = sequence
+        self.used = False
+
+    def select(self, rounds, label, config, flat):
+        for level, budget in self.sequence:
+            if label == "U":
+                os.environ["HBG_OPT_LEVEL"] = str(level)
+            if self.used:
+                self.worker.unregister(self.current)
+                self.current = self.worker.register(self.binary)
+            self.used = True
+            if label != "O":
+                config.aicpu_thread_num = budget
+            assert not flat or not level
+            assert label != "O" or budget == 4
+            event("condition", label=label, level=level, threads=budget, rounds=rounds,
+                  order_check=False, registration="fresh")
+            yield from range(rounds)
+
+
+def series(mode, rounds, label, threads, config, flat=False, registration=None):
+    """A registration has a fixed profile for its entire measured series."""
+    if isinstance(registration, Comparison):
+        assert mode == "timing"
+        yield from registration.select(rounds, label, config, flat)
+        return
     if mode != "matrix":
         yield from range(rounds)
         return
@@ -87,6 +121,8 @@ profile = os.getenv("HBG_PROFILE_WITNESS") == "1"
 
 
 def invoke(worker, handle, args, config, index):
+    if isinstance(handle, Comparison):
+        handle = handle.current
     if profile:
         before = time.time_ns()
     if watch:

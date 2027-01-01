@@ -646,12 +646,14 @@ rt_submit_graph(GraphFunctionWithConfig<ConfigT> function, const GraphTaskArgs &
     return rt_submit_graph(rt_graph_function_id(function), function, args, config);
 }
 
-// Release what this .so holds for the bind that just ended. The host calls it once per bind,
-// after the orchestration entry returns, so anything retained here covers the same window as
-// the host's Definition cache -- which is a local of run_host_orchestration and dies with it.
-//
-// Currently that is the Graph Config registry. Its internal keys share the lifetime of
-// the host Definition cache; clearing both lets the next bind start a fresh key namespace.
+// The host opts in only for an immutable Definition contract. A new code
+// generation or an old orchestration DSO cannot impersonate an existing token.
+extern "C" __attribute__((visibility("default"), used)) inline void framework_graph_versions_v1(bool enable) {
+    simpler::hbg::set_versioned_graph_handles(enable);
+}
+
+// Drop every job after draining the recorders. A versioned module may retain
+// self-contained Config values and exact identities until the next such join.
 //
 // `used` because this is an inline definition nothing inside the .so calls: the host reaches
 // it by dlsym, so the symbol has to be emitted anyway.

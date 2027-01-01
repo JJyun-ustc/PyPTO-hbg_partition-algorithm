@@ -40,7 +40,7 @@ def materialize(case, suite, shape):
 def exercise(worker, handle, case, spec, key, shape, threads, mode, rounds):
     suite, form = key.split("_")
     test, golden, params = materialize(case, suite, shape)
-    if mode == "timing":
+    if mode in ("timing", "matrix"):
         # Check exactly what this process generated, outside every measured call.
         from operator_bytes import identity
         inputs, oracle = identity(test, golden, suite)
@@ -65,7 +65,7 @@ def exercise(worker, handle, case, spec, key, shape, threads, mode, rounds):
         expected = getattr(golden, name)
         config = case._build_config({"aicpu_thread_num": threads})
         memory(worker, "uploaded")
-        for i in series(mode, rounds, "U", threads, config, flat=form == "flat"):
+        for i in series(mode, rounds, "U", threads, config, flat=form == "flat", registration=handle):
             child, args = slots[(i // 2) % len(slots)]
             worker.copy_to(child.buffers[name], original)
             invoke(worker, handle, args, config, i)

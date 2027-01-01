@@ -519,6 +519,7 @@ prg::Level optimization_level() {
 
 struct HostOrchEntryPoints {
     uint64_t generation{};
+    void (*versioned)(bool){};
     OrchestrationEntryFunc entry{nullptr};
     OrchestrationBindFunc bind{nullptr};
     // Lets the .so release what it holds for a bind, once that bind's entry has returned.
@@ -970,11 +971,12 @@ int32_t run_host_orchestration(
         return PTO_RUNTIME_ERR_INTERNAL;
     }
     const auto level = optimization_level();
+    const auto *module = reinterpret_cast<const HostOrchEntryPoints *>(host_orch_func_ptr);
     prg::Archive *archive = nullptr;
     if (level != prg::Level::Native) {
         if (!storage.release_archive) storage.release_archive = std::make_shared<prg::Archive>();
         archive = static_cast<prg::Archive *>(storage.release_archive.get());
-        archive->capture.reset(GRAPH_MAX_DEFINITIONS);
+        archive->capture.reset(GRAPH_MAX_DEFINITIONS, module->versioned ? module->generation : 0);
         graph_state->capture = &archive->capture;
     }
     GraphHostStateBinding graph_binding(orchestrator, graph_state.get());
@@ -1007,6 +1009,7 @@ int32_t run_host_orchestration(
     // rt_orchestration_done take the context as an argument.
     static std::mutex orchestration_registry;
     std::lock_guard<std::mutex> registration_lease(orchestration_registry);
+    if (entry_points->versioned) entry_points->versioned(level != prg::Level::Native);
     entry_points->bind(&orch_ctx);
 
     // What the .so holds for this bind is released when this function leaves, by whichever
@@ -1110,10 +1113,13 @@ int32_t run_host_orchestration(
         }
         plan.release = reinterpret_cast<const prg::Program *>(archive->image.data());
         const auto &p = *plan.release;
+        LOG_TIMING("[PRG-schema] handles=%u templates=%u stored_nodes=%u stored_groups=%u ports=%u internal=%u live_in=%u",
+                   static_cast<unsigned>(archive->capture.generation != 0), p.templates, p.nodes.length,
+                   p.groups.length, p.ports.length, p.repeated_internal, p.internal_live_in);
         LOG_TIMING("[PRG-link] level=%u hit=%d audited=%d defs=%zu graphs=%u nodes=%u groups=%u formulas=%u "
                  "edges=%u cross=%u strong=%u repairs=%u fragments=%u owners=%u image=%u work=%u scratch=%zu diff=%s/%zu",
                  static_cast<unsigned>(level), archive->hit, archive->audited, graph_state->definitions.size(),
-                 p.graphs, p.nodes.length, p.groups.length, p.formulas, p.fanout.length, p.cross_edges,
+                 p.graphs, p.logical_nodes, p.logical_groups, p.formulas, p.logical_edges, p.cross_edges,
                  p.strong_edges, p.repaired, p.fragments, p.owners, p.bytes, p.workspace, archive->scratch.capacity(),
                  archive->signature.change(), archive->signature.difference());
     }
@@ -1364,6 +1370,7 @@ extern "C" int register_callable_impl(const ChipCallable *callable, const HostAp
         // Optional, and looked up without failing the registration: a .so built before this
         // entry point existed holds nothing per bind. dlerror() is drained here so the next
         // caller does not read this miss as its own failure.
+        eps->versioned = reinterpret_cast<void (*)(bool)>(dlsym(handle, "framework_graph_versions_v1"));
         eps->finish = reinterpret_cast<OrchestrationFinishFunc>(dlsym(handle, "framework_finish_orch"));
         (void)dlerror();
         out->host_dlopen_handle = handle;

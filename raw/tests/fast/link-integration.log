@@ -1,0 +1,35 @@
+HOST-LINK U m 2
+iteration=0 audit=0 record_ms=2.226 link_ms=3.440 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=38592 internal=10 live_in=10 rev=1
+iteration=1 audit=0 record_ms=0.153 link_ms=0.016 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=38592 internal=10 live_in=10 rev=1
+iteration=2 audit=1 record_ms=0.114 link_ms=2018.441 hit=0 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=38592 internal=10 live_in=10 rev=1
+iteration=3 audit=1 record_ms=0.229 link_ms=0.024 hit=1 defs=1 shells=47 templates=8 nodes=285/11127 groups=84/3087 edges=334/14778 cross=1418 bytes=38592 internal=10 live_in=10 rev=1
+HOST-LINK stack all 2
+iteration=0 audit=0 record_ms=2.805 link_ms=2.141 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=51968 internal=10 live_in=10 rev=3
+iteration=1 audit=0 record_ms=0.241 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=51968 internal=10 live_in=10 rev=3
+iteration=2 audit=1 record_ms=0.203 link_ms=137.232 hit=0 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=51968 internal=10 live_in=10 rev=3
+iteration=3 audit=1 record_ms=0.240 link_ms=0.024 hit=1 defs=3 shells=48 templates=8 nodes=232/3464 groups=230/3423 edges=291/6735 cross=2223 bytes=51968 internal=10 live_in=10 rev=3
+HOST-LINK local native 2
+iteration=0 audit=0 record_ms=2.902 link_ms=1.397 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=56128 internal=0 live_in=0 rev=3
+iteration=1 audit=0 record_ms=0.113 link_ms=0.011 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=56128 internal=0 live_in=0 rev=3
+iteration=2 audit=1 record_ms=0.041 link_ms=3.924 hit=0 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=56128 internal=0 live_in=0 rev=3
+iteration=3 audit=1 record_ms=0.054 link_ms=0.010 hit=1 defs=3 shells=9 templates=0 nodes=506/506 groups=505/505 edges=798/798 cross=177 bytes=56128 internal=0 live_in=0 rev=3
+HOST-LINK attention_graph wide 2
+iteration=0 audit=0 record_ms=2.291 link_ms=0.278 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=3968 internal=0 live_in=0 rev=1
+iteration=1 audit=0 record_ms=0.086 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=3968 internal=0 live_in=0 rev=1
+iteration=2 audit=1 record_ms=0.066 link_ms=6.587 hit=0 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=3968 internal=0 live_in=0 rev=1
+iteration=3 audit=1 record_ms=0.076 link_ms=0.011 hit=1 defs=1 shells=64 templates=1 nodes=10/640 groups=9/576 edges=9/576 cross=0 bytes=3968 internal=0 live_in=0 rev=1
+HOST-LINK attention_graph ragged 2
+iteration=0 audit=0 record_ms=2.482 link_ms=0.418 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=9856 internal=0 live_in=0 rev=8
+iteration=1 audit=0 record_ms=0.079 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=9856 internal=0 live_in=0 rev=8
+iteration=2 audit=1 record_ms=0.050 link_ms=1.573 hit=0 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=9856 internal=0 live_in=0 rev=8
+iteration=3 audit=1 record_ms=0.063 link_ms=0.006 hit=1 defs=8 shells=24 templates=8 nodes=88/264 groups=78/234 edges=80/240 cross=0 bytes=9856 internal=0 live_in=0 rev=8
+HOST-LINK bgemm_graph 128x2x250x1 2
+iteration=0 audit=0 record_ms=2.933 link_ms=1.027 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=1 audit=0 record_ms=0.648 link_ms=0.081 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=2 audit=1 record_ms=0.621 link_ms=12.823 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=3 audit=1 record_ms=0.626 link_ms=0.082 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+HOST-LINK bgemm_graph 128x2x250x4 2
+iteration=0 audit=0 record_ms=3.121 link_ms=1.015 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=1 audit=0 record_ms=0.647 link_ms=0.075 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=2 audit=1 record_ms=0.628 link_ms=12.918 hit=0 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1
+iteration=3 audit=1 record_ms=0.625 link_ms=0.081 hit=1 defs=1 shells=500 templates=1 nodes=3/1500 groups=3/1500 edges=2/1250 cross=250 bytes=30528 internal=0 live_in=0 rev=1

@@ -107,12 +107,12 @@ def host(directory):
     return result, iter(links)
 
 
-def python_calls(directory, suite, label, level, threads, phase, rounds, shapes):
+def python_calls(directory, suite, label, level, threads, phase, rounds, shapes, *, stream=None, sequence=None):
     seen, calls, checks = [], [], []
     current = condition = latest = None
     peak = 0
     key = None
-    for line in rows(directory / "stdout.log"):
+    for line in (stream if stream is not None else rows(directory / "stdout.log")):
         if not line.startswith("RESULT "):
             continue
         data = json.loads(line[7:])
@@ -131,7 +131,7 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
             if "_" in suite:
                 insist(suite == data["workload"] + "_" + data["form"], directory, data)
             seen.append(current)
-            condition = None if phase == "matrix" else (level, threads)
+            condition = None if phase == "matrix" or sequence else (level, threads)
             if phase == "timing":
                 insist(data.get("mode") == phase and data.get("label") == label and "level" in data,
                        directory, "incorrect job metadata")
@@ -143,7 +143,9 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
             counter = collections.Counter()
             case_conditions = []
         elif kind == "condition":
-            insist(phase == "matrix" and data["label"] == label, directory, "unexpected condition")
+            insist((phase == "matrix" or sequence) and data["label"] == label, directory, "unexpected condition")
+            if sequence:
+                insist(data["registration"]=="fresh" and data["rounds"]==rounds, directory, "timing registration")
             condition = (data["level"], data["threads"])
             case_conditions.append(condition)
         elif kind == "routing":
@@ -183,7 +185,9 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
             budgets = (4,) if label == "O" else (4, 6)
             levels = range(4) if label == "U" and not suite.endswith("_flat") else [0]
             expected = [(l,t) for l in levels for t in budgets] if phase == "matrix" else [(level,threads)]
-            insist((phase != "matrix" or case_conditions == expected) and
+            if sequence:
+                expected = [tuple(x) for x in sequence]
+            insist(((phase != "matrix" and not sequence) or case_conditions == expected) and
                    counter == collections.Counter({k:rounds for k in expected}), directory, current, "condition grid")
             current = None
     insist(current is None and seen == shapes and peak and calls, directory, "missing shape or pass")
@@ -202,9 +206,15 @@ def python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
 def parse(directory, suite, label, level, threads, phase, rounds, shapes):
     directory = Path(directory)
     calls, checks = python_calls(directory, suite, label, level, threads, phase, rounds, shapes)
+    join_spans(directory, calls, phase)
+    return calls, checks
+
+
+def join_spans(directory, calls, phase):
     spans, links = host(directory)
     insist(len(calls) == len(spans), directory, "trace length", len(calls), len(spans))
     for call, span in zip(calls, spans):
+        label = call["label"]
         call.update(span)
         insist(call["wall_ns"] >= span["chip_ns"], directory, "inconsistent call envelope", span["inv"])
         if "observed_threads" in span:
@@ -226,7 +236,6 @@ def parse(directory, suite, label, level, threads, phase, rounds, shapes):
                 if call["level"] < 3 or call["threads"] == 1 + call["owners"]:
                     insist(not span["observed_prepared_m"] and not span["observed_changes"], directory, "unexpected M")
     insist(next(links, None) is None, directory, "extra PRG links")
-    return calls, checks
 
 
 def device_evidence(directory, calls):

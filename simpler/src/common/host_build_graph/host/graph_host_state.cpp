@@ -35,6 +35,7 @@ GraphHostStatePtr make_graph_host_state(const GraphImageArena &arena) {
 void GraphHostStateDeleter::operator()(GraphHostState *state) const noexcept { delete state; }
 
 const Graph *graph_record_definition(const GraphHostState &state, const GraphCacheRecord &record) {
+    if (record.immutable) return graph_definition(record.immutable, record.bytes);
     if (record.object_offset == GRAPH_NO_OBJECT_OFFSET) {
         return graph_definition(record.spill.data(), record.spill.size());
     }
@@ -57,6 +58,10 @@ GraphImages graph_host_definitions(GraphHostState &state) {
     GraphImages list;
     for (const auto &[key, record] : state.definitions) {
         if (graph_record_definition(state, record) == nullptr) continue;
+        if (record.immutable) {
+            list.push_back(GraphHostImage{key, GRAPH_NO_OBJECT_OFFSET, record.immutable, record.bytes});
+            continue;
+        }
         const bool spilled = record.object_offset == GRAPH_NO_OBJECT_OFFSET;
         list.push_back(
             GraphHostImage{

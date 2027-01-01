@@ -28,183 +28,139 @@
 
 namespace simpler::hbg::prg {
 
-
-void Executor::expose(uint32_t id) {
-    const uint32_t shell = view_.groups[id].shell;
-    if (space_.gates[id].issue(shell < state_.visible)) {
-        space_.ready[state_.queued++] = id;
-    } else {
-        space_.eager[id] = space_.pending[shell];
-        space_.pending[shell] = id;
-    }
+// FIN reduces all participating blocks/lanes before entering here. A ready
+// word goes straight to the local scheduler or to the remote shape inbox.
+// No ordinary completion is copied into a P-thread queue.
+bool Executor::complete(uint32_t thread, ChipTaskSlotState &slot_state) {
+    const TaskId id = slot_state.to_descriptor().task_id;
+    const uint32_t s = id.is_global() ? id.local_id() : id.parent_id();
+    if (s >= view_.header->shells.length) return false;
+    const auto &shell = view_.shells[s];
+    const uint32_t offset = id.is_global() ? 0 : id.local_id();
+    if (offset >= shell.size - shell.graph) return false;
+    const Ticket node{s, view_.node_start(s) + offset};
+    if (&task(node) != &slot_state || !finish(thread, node)) return false;
+    return workers_[thread].software.empty() || software(thread);
 }
 
-void Executor::observe(uint64_t now) {
-    Resolver &p = state_;
-    const uint32_t length = view_.header->shells.length;
-    if (p.visible == length) return;
-    const uint64_t elapsed = now - p.previous;
-    p.previous = now;
-    if (p.hardware) {
-        p.busy_ticks += elapsed;
-    } else if (space_.pending[p.visible] != UINT32_MAX && p.queued == p.consumed) {
-        p.blocked_ticks += elapsed;
-    }
-    uint64_t work = 0;
-    uint32_t batch = 0;
-    while (p.visible < length) {
-        const auto &materialized = space_.images[p.visible];
-        if (!__atomic_load_n(&materialized.visible, __ATOMIC_ACQUIRE)) break;
-        const uint32_t next = p.visible++;
-        if (view_.shells[next].graph) {
-            ++batch;
-            work += materialized.ticks;
-        }
-        uint32_t group = space_.pending[next];
-        while (group != UINT32_MAX) {
-            const uint32_t successor = space_.eager[group];
-            expose(group);
-            group = successor;
-        }
-        p.last_progress = now;
-    }
-    if (batch) {
-        const uint32_t limit = limit_.load(std::memory_order_relaxed);
-        const bool demand = claim_.load(std::memory_order_relaxed) < limit;
-        const bool covered = p.visible >= limit;
-        p.adaptive.observe(work / batch, p.busy_ticks / batch, candidates_, demand, covered);
-        p.busy_ticks = 0;
-    } else if (!p.adaptive.started && p.visible < length && space_.pending[p.visible] != UINT32_MAX &&
-               !p.hardware && p.queued == p.consumed) {
-        p.adaptive.start(candidates_, true);
-    }
-    const uint32_t permission = p.visible == length ? 0 : p.adaptive.enabled;
-    if (grants_.load(std::memory_order_relaxed) != permission) {
-        grants_.store(permission, std::memory_order_release);
-    }
-}
-
-bool Executor::finish(uint32_t id) {
-    if (id >= view_.header->nodes.length || space_.done[id]) return false;
-    const Node &node = view_.nodes[id];
-    if (space_.gates[node.group].state != Gate::State::Issued) return false;
-    space_.done[id] = 1;
-    ++state_.completed;
-    const Shell &shell = view_.shells[node.shell];
-    if (id == shell.terminal()) {
-        if (shell.graph) {
-            auto *body = graph_execution_from_outer_slot(outer(node.shell));
-            body->remaining_tasks.store(0, std::memory_order_relaxed);
-            body->retired_tasks.store(body->task_count, std::memory_order_relaxed);
-            graph_execution_mark_completed(*body);
-        }
-        ctx_->sched_->sm_header->tasks.store_completed(node.shell);
-        const uint32_t length = view_.header->shells.length;
-        while (state_.retired < length && space_.done[view_.shells[state_.retired].terminal()]) ++state_.retired;
-        limit_.store(std::min(length, state_.retired + window_), std::memory_order_release);
-    }
-    for (uint32_t i = 0; i < node.count; ++i) {
-        const uint32_t group = view_.edges[node.fanout + i];
-        Gate &gate = space_.gates[group];
-        if (!gate.remaining) return false;
-        if (gate.arrive()) expose(group);
+bool Executor::finish(uint32_t thread, Ticket node) {
+    auto &work = workers_[thread];
+    ++work.complete;
+    if (!view_.successors(node, [&](Ticket g) { return wake(thread, g); })) return false;
+    const uint32_t sid = node.shell;
+    const auto &s = view_.shells[sid];
+    if (node.index + 1 == view_.node_start(sid) + s.size) {
+        // The join was proved reachable from every member at compile time.
+        // Publish only after the terminal's outgoing messages are complete.
+        __atomic_store_n(&space_.done[sid], uint8_t{1}, __ATOMIC_RELEASE);
     }
     return true;
 }
 
-bool Executor::finish_hardware(ChipTaskSlotState &slot) {
-    const TaskId task_id = slot.to_descriptor().task_id;
-    const uint32_t parent = task_id.is_global() ? task_id.local_id() : task_id.parent_id();
-    if (parent >= view_.header->shells.length || !state_.hardware) return false;
-    const Shell &shell = view_.shells[parent];
-    const uint32_t id = shell.first + (task_id.is_global() ? 0 : task_id.local_id());
-    if (id > shell.terminal() || &task(id) != &slot) return false;
-    --state_.hardware;
-    return finish(id);
+bool Executor::wake(uint32_t thread, Ticket id) {
+    const uint32_t previous = arrive(space_.gates[view_.group_id(id)]);
+    if (previous != 1) return previous != 0;
+    const auto &g = view_.groups[id.index];
+    auto &work = workers_[thread];
+    ++work.issued;
+    if (g.resource == Resource::Control || g.predicated) {
+        const uint32_t cell = slot(owners(), id);
+        space_.messages[cell].ticket = id;
+        if (g.predicated && view_.header->level == Level::Ownership && thread != coordinator()) {
+            guarded_.push(space_.messages, cell);
+        } else {
+            work.software.push(space_.messages, cell);
+        }
+    } else {
+        issue(thread, id, low_bits(g.count));
+    }
+    return true;
 }
 
-bool Executor::release(uint32_t id) {
-    const Group &group = view_.groups[id];
-    if (group.resource == Resource::Control) return finish(view_.member(group, 0));
-    uint64_t mask = low_bits(group.count);
-    if (group.predicated) {
+// Use a work list, never recursion: a long sequence of skipped tiles, fences
+// and joins has the same stack requirement as one ordinary completion.
+bool Executor::software(uint32_t thread) {
+    WorkerState &work = workers_[thread];
+    auto &queue = work.software;
+    while (!queue.empty()) {
+        const Ticket id = space_.messages[queue.pop(space_.messages)].ticket;
+        const Group &group = view_.groups[id.index];
+        if (group.resource == Resource::Control) {
+            if (!finish(thread, {id.shell, view_.member(group, 0)})) return false;
+            continue;
+        }
         rmb();
-        for (uint32_t j = 0; j < group.count; ++j) {
-            const uint32_t node = view_.member(group, j);
-            ++state_.predicates;
-            if (!task(node).to_payload().predicate.pass()) {
-                mask &= ~(uint64_t{1} << j);
-                ++state_.skipped;
-                if (view_.header->level == Level::Ownership) {
-                    // Preserve the native resolver's local dummy queue at O1.
-                    // Singleton groups no longer need their visibility link.
-                    if (group.count != 1) return false;
-                    space_.eager[id] = UINT32_MAX;
-                    if (state_.software_tail == UINT32_MAX) state_.software_head = id;
-                    else space_.eager[state_.software_tail] = id;
-                    state_.software_tail = id;
-                } else if (!finish(node)) {
-                    return false;
-                }
+        uint64_t mask = low_bits(group.count);
+        work.predicates += group.count;
+        for (uint32_t i = 0; i < group.count; ++i) {
+            const Ticket item{id.shell, view_.member(group, i)};
+            if (!task(item).to_payload().predicate.pass()) {
+                mask &= ~(uint64_t{1} << i);
+                ++work.skipped;
+                if (!finish(thread, item)) return false;
             }
         }
-        if (!mask) return true;
-    }
-    const uint32_t issued = __builtin_popcountll(mask);
-    const uint32_t shell = group.shell;
-    if (shell && view_.shells[shell].graph && view_.shells[shell - 1].graph &&
-        !space_.done[view_.shells[shell - 1].terminal()]) state_.overlapping += issued;
-    state_.hardware += issued;
-    if (group.sync) {
-        if (!state_.cohort.begin()) return false;
-        claim_.fetch_or(PAUSED, std::memory_order_acq_rel);
-        command_ = id;
-        for (uint32_t s = 0; s < owners(); ++s) {
-            space_.reservations[s].frozen = __atomic_load_n(&space_.tails[s].size, __ATOMIC_RELAXED);
-        }
-        request_.store(state_.cohort.epoch, std::memory_order_release);
-        return true;
-    }
-    const size_t capacity = view_.header->groups.length;
-    for (uint32_t owner = 0; owner < owners(); ++owner) {
-        const uint64_t selected = view_.route(id, owner).mask & mask;
-        if (!selected) continue;
-        auto &tail = space_.tails[owner].size;
-        const uint32_t cursor = __atomic_load_n(&tail, __ATOMIC_RELAXED);
-        if (cursor >= capacity) return false;
-        space_.messages[owner * capacity + cursor] = {selected, id};
-        __atomic_store_n(&tail, cursor + 1, __ATOMIC_RELEASE);
+        if (mask) issue(thread, id, mask);
     }
     return true;
+}
+
+void Executor::issue(uint32_t thread, Ticket id, uint64_t word) {
+    const Group &g = view_.groups[id.index];
+    auto &work = workers_[thread];
+    if (id.shell && view_.shells[id.shell].graph && view_.shells[id.shell - 1].graph &&
+        !__atomic_load_n(&space_.done[id.shell - 1], __ATOMIC_ACQUIRE)) work.overlapping += __builtin_popcountll(word);
+    if (g.sync) {
+        // P chooses one epoch for the indivisible multi-owner operation.
+        const uint32_t cell = slot(owners(), id);
+        space_.messages[cell].ticket = id;
+        sync_.push(space_.messages, cell);
+        return;
+    }
+    const unsigned lane = static_cast<unsigned>(g.resource) - 1;
+    for (uint32_t k = 0; k < owners(); ++k) {
+        const uint64_t selected = view_.placed(id, k).mask & word;
+        if (!selected) continue;
+        const uint32_t cell = slot(k, id);
+        space_.messages[cell] = {id, EMPTY, 0, selected};
+        if (k == thread) {
+            work.local[lane].push(space_.messages, cell);
+            ++work.direct;
+        } else {
+            inbox_[k][lane].push(space_.messages, cell);
+            ++work.sent;
+        }
+    }
 }
 
 bool Executor::advance() {
-    Cohort &cohort = state_.cohort;
-    if (cohort.phase == Phase::Open) return false;
-    const bool draining = cohort.phase == Phase::Drain;
-    for (uint32_t i = 0; i < owners(); ++i) {
-        const Reservation &r = space_.reservations[i];
-        const uint32_t ack = __atomic_load_n(draining ? &r.ready : &r.sent, __ATOMIC_ACQUIRE);
-        if (ack != cohort.epoch) return false;
+    auto &cohort = state_.cohort;
+    if (cohort.phase == Phase::Open) {
+        state_.sync.take(sync_, space_.messages);
+        if (state_.sync.empty() || !cohort.begin()) return false;
+        command_ = space_.messages[state_.sync.pop(space_.messages)].ticket;
+        request_.store(cohort.epoch, std::memory_order_release);
+        return true;
+    }
+    const bool reserving = cohort.phase == Phase::Reserve;
+    for (uint32_t k = 0; k < owners(); ++k) {
+        const auto &ack = space_.reservations[k];
+        const uint32_t epoch = __atomic_load_n(reserving ? &ack.ready : &ack.sent, __ATOMIC_ACQUIRE);
+        if (epoch != cohort.epoch) return false;
     }
     if (!cohort.advance(cohort.epoch)) return false;
-    if (draining) go_.store(cohort.epoch, std::memory_order_release);
-    else claim_.fetch_and(~PAUSED, std::memory_order_release);
+    if (reserving) go_.store(cohort.epoch, std::memory_order_release);
     return true;
 }
 
 bool Executor::harvest(Runtime &runtime, uint32_t thread) {
-    for (uint32_t owner = 0; owner < owners(); ++owner) {
-        while (auto *slot = ctx_->sp_queues_[owner].pop()) {
-            if (!finish_hardware(*slot)) return false;
-        }
-    }
     auto &wait = ctx_->sched_->async_wait_list;
     auto *mailbox = ctx_->rt_->aicore_mailbox;
     if (!mailbox || (!wait.count && !mailbox->has_pending())) return true;
     const AsyncWaitList::Terminal terminal{this, [](void *owner, ChipTaskSlotState &slot) {
         rmb();
-        return static_cast<Executor *>(owner)->finish_hardware(slot);
+        auto &executor = *static_cast<Executor *>(owner);
+        return executor.complete(executor.coordinator(), slot);
     }};
     const auto result = wait.poll_and_complete<false>(
         mailbox, ctx_->sched_
@@ -221,67 +177,127 @@ bool Executor::harvest(Runtime &runtime, uint32_t thread) {
     return true;
 }
 
-int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
+bool Executor::observe(uint64_t now) {
     auto &p = state_;
-    const Program &image = *view_.header;
+    const uint32_t length = view_.header->shells.length;
+    const uint32_t thread = coordinator();
+    const uint64_t elapsed = now - p.previous;
+    p.previous = now;
+    if (p.visible > p.retired) p.busy_ticks += elapsed;
+    else if (p.visible < length) p.blocked_ticks += elapsed;
+
+    // A materializer prepares one full immutable definition independently.
+    // Acquire its release before removing the synthetic visibility debt on
+    // local roots. A successor can then be released by any finishing owner.
+    uint64_t work = 0;
+    uint32_t batch = 0;
+    while (p.visible < length) {
+        const uint32_t sid = p.visible;
+        const auto &m = space_.images[sid];
+        if (!__atomic_load_n(&m.visible, __ATOMIC_ACQUIRE)) break;
+        if (view_.shells[sid].graph) {
+            ++batch;
+            work += m.ticks;
+        }
+        ++p.visible;
+        for (uint32_t g = space_.pending[sid]; g != EMPTY;) {
+            const Ticket group{sid, g};
+            g = space_.eager[view_.group_id(group)];
+            if (!wake(thread, group)) return false;
+        }
+        p.last_progress = now;
+    }
+    if (view_.header->level == Level::Ownership) workers_[thread].software.take(guarded_, space_.messages);
+    if (!workers_[thread].software.empty() && !software(thread)) return false;
+
+    const uint32_t retired = p.retired;
+    while (p.retired < p.visible && __atomic_load_n(&space_.done[p.retired], __ATOMIC_ACQUIRE)) {
+        const uint32_t sid = p.retired++;
+        if (view_.shells[sid].graph) {
+            auto *body = graph_execution_from_outer_slot(outer(sid));
+            body->remaining_tasks.store(0, std::memory_order_relaxed);
+            body->retired_tasks.store(body->task_count, std::memory_order_relaxed);
+            graph_execution_mark_completed(*body);
+        }
+        ctx_->sched_->sm_header->tasks.store_completed(sid);
+    }
+    if (retired != p.retired) {
+        p.last_progress = now;
+        limit_.store(std::min(length, p.retired + window_), std::memory_order_release);
+    }
+
+    if (batch && candidates_ && view_.header->graphs > budget_) {
+        const uint32_t limit = limit_.load(std::memory_order_relaxed);
+        const bool demand = claim_.load(std::memory_order_relaxed) < limit;
+        const bool covered = p.visible >= limit;
+        // A wave of ready invocations can hide preparation. Discount time
+        // spent producing that wave, especially P's own preparation time.
+        const uint64_t service = work / batch;
+        const uint64_t busy = p.busy_ticks / batch;
+        const uint64_t slack = p.visible - p.retired >= width_ ? busy : busy - std::min(busy, service);
+        p.adaptive.observe(service, slack, candidates_, demand, covered);
+        p.busy_ticks = 0;
+        const uint32_t grant = p.visible == length ? 0 : p.adaptive.enabled;
+        if (grants_.load(std::memory_order_relaxed) != grant) grants_.store(grant, std::memory_order_release);
+    }
+    return true;
+}
+
+bool Executor::reconcile() {
+    const auto &p = state_;
+    uint32_t background = 0, complete = 0, issued = 0, skipped = 0, predicates = 0, early = 0;
+    // Every write counted below precedes some shell's completion token or
+    // a materializer's visibility token. All of those have now been acquired.
+    for (uint32_t t = 0; t < budget_; ++t) {
+        const auto &w = workers_[t];
+        if (t >= owners() && t != coordinator()) background += w.count;
+        complete += w.complete;
+        issued += w.issued;
+        skipped += w.skipped;
+        predicates += w.predicates;
+        early += w.overlapping;
+    }
+    if (complete != view_.header->logical_nodes || issued != view_.header->logical_groups) return false;
+    if (const auto base = get_platform_phase_base()) {
+        auto &entry = device_phase_buffer_header(reinterpret_cast<void *>(base))->scheduler;
+        entry.background_graphs = SchedulerActivity::bound(background);
+        entry.skipped = SchedulerActivity::bound(skipped);
+        entry.transitions = SchedulerActivity::bound(p.adaptive.changes);
+    }
+    LOG_INFO("[PRG-done] retired=%u complete=%u issued_groups=%u sync=%u predicates=%u skipped=%u "
+             "deferred=%u before_join=%u changes=%u exposed_ticks=%llu prep=%llu slack=%llu",
+             p.retired, complete, issued, p.cohort.epoch, predicates, skipped, p.deferred, early,
+             p.adaptive.changes, static_cast<unsigned long long>(p.blocked_ticks),
+             static_cast<unsigned long long>(p.adaptive.service), static_cast<unsigned long long>(p.adaptive.slack));
+    return true;
+}
+
+int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
+    const auto image = graph_image_view_for_reader(runtime);
+    auto &p = state_;
     uint64_t timeout = SCHEDULER_TIMEOUT_CYCLES;
     const int32_t override_ms = get_scheduler_timeout_ms();
     if (override_ms > 0) timeout = uint64_t(override_ms) * PLATFORM_PROF_SYS_CNT_FREQ / 1000;
     p.last_progress = p.previous = get_sys_cnt_aicpu();
     while (!ctx_->is_completed()) {
         const uint64_t now = get_sys_cnt_aicpu();
-        const uint32_t finished = p.completed;
-        observe(now);
-        if (!harvest(runtime, thread)) {
+        if (!harvest(runtime, thread) || !observe(now)) {
             ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_ASYNC_COMPLETION_INVALID);
             return -1;
         }
-        if (advance() || finished != p.completed) p.last_progress = now;
-        while (p.cohort.phase == Phase::Open && p.consumed != p.queued) {
-            const uint32_t next = space_.ready[p.consumed++];
-            if (!release(next)) {
-                LOG_ERROR("PRG: invalid terminal or queue overflow at group %u", next);
+        if (advance()) p.last_progress = now;
+        if (p.retired == view_.header->shells.length && p.cohort.phase == Phase::Open) {
+            if (!reconcile()) {
                 ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
                 return -1;
-            }
-            p.last_progress = now;
-        }
-        while (p.software_head != UINT32_MAX) {
-            const uint32_t id = p.software_head;
-            p.software_head = space_.eager[id];
-            if (p.software_head == UINT32_MAX) p.software_tail = UINT32_MAX;
-            if (!finish(view_.member(view_.groups[id], 0))) {
-                ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
-                return -1;
-            }
-        }
-        if (p.completed == image.nodes.length && p.cohort.phase == Phase::Open) {
-            if (p.hardware || p.retired != image.shells.length || p.consumed != image.groups.length) {
-                ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
-                return -1;
-            }
-            // Every prepared graph was acquired via its visible flag before
-            // its nodes could retire. Its writer cannot add another graph.
-            if (const auto base = get_platform_phase_base()) {
-                auto &entry = device_phase_buffer_header(reinterpret_cast<void *>(base))->scheduler;
-                uint32_t background = 0;
-                for (uint32_t t = owners(); t + 1 < budget_; ++t) background += stats_[t].count;
-                entry.background_graphs = SchedulerActivity::bound(background);
-                entry.skipped = SchedulerActivity::bound(p.skipped);
-                entry.transitions = SchedulerActivity::bound(p.adaptive.changes);
             }
             ctx_->completed_tasks_.store(p.retired, std::memory_order_relaxed);
             ctx_->completed_.store(true, std::memory_order_release);
-            LOG_INFO("[PRG-done] retired=%u complete=%u issued_groups=%u sync=%u predicates=%u skipped=%u "
-                     "deferred=%u before_join=%u changes=%u exposed_ticks=%llu prep=%llu slack=%llu",
-                     p.retired, p.completed, p.consumed, p.cohort.epoch, p.predicates, p.skipped, p.deferred,
-                     p.overlapping, p.adaptive.changes, static_cast<unsigned long long>(p.blocked_ticks),
-                     static_cast<unsigned long long>(p.adaptive.service), static_cast<unsigned long long>(p.adaptive.slack));
             return static_cast<int32_t>(p.retired);
         }
         if (now - p.last_progress > timeout) {
-            LOG_ERROR("PRG: stalled visible=%u retired=%u issued=%u finished=%u active=%u cohort=%u",
-                      p.visible, p.retired, p.consumed, p.completed, p.hardware, static_cast<unsigned>(p.cohort.phase));
+            LOG_ERROR("PRG: stalled visible=%u retired=%u cohort=%u", p.visible, p.retired,
+                      static_cast<unsigned>(p.cohort.phase));
             ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_SCHEDULER_TIMEOUT);
             return -1;
         }
@@ -289,6 +305,10 @@ int32_t Executor::resolve(Runtime &runtime, uint32_t thread) {
             ctx_->fail_scheduler(&runtime, thread, SIMPLER_ERROR_INVALID_ARGS);
             return -1;
         }
+        // P can now spend its slack on upcoming definitions. A pending
+        // reservation has precedence. Never wait for an optional materializer.
+        if (p.cohort.phase == Phase::Open && prepare(runtime, image, thread)) continue;
+        SPIN_WAIT_HINT();
     }
     return -1;
 }

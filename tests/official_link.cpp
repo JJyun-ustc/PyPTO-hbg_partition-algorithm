@@ -1,0 +1,189 @@
+/*
+ * Copyright (c) PyPTO Contributors.
+ * This program is free software, you can redistribute it and/or modify it under the terms and conditions of
+ * CANN Open Software License Agreement Version 2.0 (the "License").
+ * Please refer to the License for details. You may not use this file except in compliance with the License.
+ * THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED,
+ * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
+ * See LICENSE in the root of the software repository for the full text of the License.
+ * -----------------------------------------------------------------------------------------------------------
+ */
+
+// CPU-only integration test. Invoke the exact orchestration ELF in the
+// registered ChipCallable. Model code is never reimplemented by the test.
+// Device tensors are inaccessible virtual reservations of the official extents.
+// Only explicit HOST/NONE inputs are readable. No timing here is an NPU result.
+#include <dlfcn.h>
+#include <sys/mman.h>
+#include <cassert>
+#include <chrono>
+#include <cstdio>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <memory>
+#include <vector>
+
+#include "host_build_graph/host/graph_recorder_pool.h"
+#include "host_build_graph/host/host_tensor_access.h"
+#include "host_build_graph/host/orchestrator.h"
+#include "host_build_graph/host/orch_ops.h"
+#include "host_build_graph/host/prg/archive.h"
+#include "host_build_graph/runtime_core.h"
+#include "host_build_graph/shared_memory.h"
+#include "common/platform_config.h"
+#include "task_interface/callable.h"
+
+using namespace simpler::hbg::prg;
+using Clock = std::chrono::steady_clock;
+static double ms(Clock::time_point start) {
+    return std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+}
+static DataType dtype(const std::string &name) {
+    if (name == "FLOAT32") return DataType::FLOAT32;
+    if (name == "BFLOAT16") return DataType::BFLOAT16;
+    if (name == "INT32") return DataType::INT32;
+    if (name == "INT8") return DataType::INT8;
+    if (name == "INT64") return DataType::INT64;
+    if (name == "UINT8") return DataType::UINT8;
+    if (name == "FLOAT16") return DataType::FLOAT16;
+    std::cerr << "Unrecognized type " << name << std::endl;
+    std::abort();
+}
+struct Ranges {
+    struct Range { void *ptr; size_t bytes; };
+    std::vector<Range> entries;
+    void *take(size_t bytes, bool host) {
+        void *p = mmap(nullptr, bytes, host ? PROT_READ | PROT_WRITE : PROT_NONE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+        assert(p != MAP_FAILED);
+        entries.push_back({p, bytes});
+        return p;
+    }
+    ~Ranges() { for (auto r : entries) munmap(r.ptr, r.bytes); }
+};
+
+int main(int argc, char **argv) {
+    assert(argc == 5);
+    const uint32_t capacity = CHIP_DEFAULT_GRAPH_TASKS;
+    Ranges memory;
+    std::ifstream file(argv[1], std::ios::binary | std::ios::ate);
+    const size_t size = file.tellg();
+    assert(file && size >= sizeof(ChipCallable));
+    auto *bytes = static_cast<char *>(memory.take(size, true));
+    file.seekg(0);
+    file.read(bytes, size);
+    const auto &chip = *reinterpret_cast<const ChipCallable *>(bytes);
+    assert(file && chip.binary_size() && static_cast<const char *>(chip.binary_data()) + chip.binary_size() <= bytes + size);
+    {
+        std::ofstream out(argv[2], std::ios::binary);
+        out.write(static_cast<const char *>(chip.binary_data()), chip.binary_size());
+        assert(out);
+    }
+    void *lib = dlopen(argv[2], RTLD_NOW | RTLD_LOCAL);
+    if (!lib) std::cerr << dlerror() << std::endl;
+    assert(lib);
+    auto activate = reinterpret_cast<void (*)(bool)>(dlsym(lib, "framework_graph_versions_v1"));
+    auto bind = reinterpret_cast<void (*)(OrchContext *)>(dlsym(lib, "framework_bind_orch_context"));
+    auto entry = reinterpret_cast<void (*)(const ChipTaskArgs &)>(dlsym(lib, chip.func_name()));
+    auto finish = reinterpret_cast<void (*)()>(dlsym(lib, "framework_finish_orch"));
+    assert(bind && entry && finish && activate && graph_recorder_prewarm());
+
+    HostTensorAccessor access;
+    ChipTaskArgs args;
+    simpler::hbg::Tensor tensors[CHIP_MAX_TENSOR_ARGS];
+    uint32_t cubes = 0, vectors = 0, n = 0, scalars = 0;
+    std::cin >> cubes >> vectors >> n >> scalars;
+    assert(cubes && n <= CHIP_MAX_TENSOR_ARGS && int(n) == chip.sig_count() && scalars <= CHIP_MAX_SCALAR_ARGS);
+    for (uint32_t i = 0; i < n; ++i) {
+        std::string name;
+        unsigned int host = 0, rank = 0;
+        uint32_t shape[MAX_TENSOR_DIMS]{};
+        std::cin >> name >> host >> rank;
+        assert(rank && rank <= MAX_TENSOR_DIMS);
+        const auto kind = dtype(name);
+        uint64_t length = get_element_size(kind);
+        for (uint32_t d = 0; d < rank; ++d) {
+            std::cin >> shape[d];
+            length *= shape[d];
+        }
+        auto *p = memory.take(length, host != 0);
+        if (host) {
+            for (uint64_t j = 0; j < length; ++j) {
+                unsigned int v = 0;
+                std::cin >> v;
+                static_cast<unsigned char *>(p)[j] = v;
+            }
+            ChipTensor current{};
+            current.init_external(p, length, shape, rank, kind, AddressSpace::HOST, TensorTransfer::NONE);
+            assert(access.add(current, ArgDirection::IN));
+        }
+        tensors[i].init_external(p, length, shape, rank, kind, 0, false,
+                                 host ? AddressSpace::HOST : AddressSpace::DEVICE);
+        args.add_input(tensors[i]);
+    }
+    for (uint32_t i = 0; i < scalars; ++i) {
+        uint64_t scalar;
+        std::cin >> scalar;
+        args.add_scalar(scalar);
+    }
+    assert(std::cin);
+    const size_t sm_size = SharedMemoryHandle::calculate_size(capacity);
+    void *sm = memory.take(sm_size, true);
+    auto storage = std::make_unique<OrchestrationScratch>();
+    auto archive = std::make_unique<Archive>();
+    auto state = make_graph_host_state({});
+    auto orch = std::make_unique<OrchestratorState>();
+    auto actual = Topology{cubes, vectors, static_cast<uint32_t>(std::stoi(argv[3]))};
+    const Level level = static_cast<Level>(std::stoi(argv[4]));
+    GraphImageArena arena{};
+    arena.object_prefix_bytes = sizeof(GraphImageHeader);
+    arena.object_align = GRAPH_DEFINITION_OBJECT_ALIGN;
+    for (unsigned pass = 0; pass < 4; ++pass) {
+        const bool audit = pass >= 2;
+        const auto begin = Clock::now();
+        memset(sm, 0, sm_layout::segment_offsets(capacity).storage);
+        orch = std::make_unique<OrchestratorState>();
+        storage->swap_storage(*orch);
+        assert(orch->init(sm, reinterpret_cast<void *>(HEAP_VIRTUAL_BASE), MAX_HEAP_CAPACITY, capacity));
+        SharedMemoryHandle handle;
+        assert(handle.init(sm, sm_size, capacity));
+        assert(state->reset_for_bind(arena));
+        archive->capture.reset(GRAPH_MAX_DEFINITIONS, 1);
+        state->capture = &archive->capture;
+        orch->graph_host_state = state.get();
+        OrchContext context{};
+        context.orchestrator = orch.get();
+        context.tensor_access = &access;
+        orch_bind_ops(&context);
+        orch->total_cluster_count = cubes;
+        orch->total_aiv_count = vectors;
+        activate(true);
+        bind(&context);
+        rt_scope_begin(&context);
+        entry(args);
+        rt_scope_end(&context);
+        context.ops->graph_record_wait(&context);
+        rt_orchestration_done(&context);
+        assert(!orch->is_fatal());
+        const auto shells = orch->task_allocator.active_count();
+        const double record_ms = ms(begin);
+        const auto start = Clock::now();
+        const bool ok = archive->link(args, *static_cast<SharedMemoryHeader *>(sm), shells, *state, actual,
+                                      PLATFORM_MAX_CORES, level, 1, audit);
+        if (!ok) std::cerr << "link error " << archive->error << std::endl;
+        assert(ok && (archive->hit == (pass % 2 == 1)));
+        const auto &p = *reinterpret_cast<const Program *>(archive->image.data());
+        const auto link_ms = ms(start);
+        std::printf("iteration=%u audit=%d record_ms=%.3f link_ms=%.3f hit=%d defs=%zu shells=%d templates=%u "
+                    "nodes=%u/%u groups=%u/%u edges=%u/%u cross=%u bytes=%u internal=%u live_in=%u rev=%lu\n", pass, int(audit), record_ms,
+                    link_ms, int(archive->hit), archive->capture.used, shells, p.templates, p.nodes.length,
+                    p.logical_nodes, p.groups.length, p.logical_groups, p.fanout.length, p.logical_edges,
+                    p.cross_edges, p.bytes, p.repeated_internal, p.internal_live_in, archive->capture.revision);
+        std::fflush(stdout);
+        storage->swap_storage(*orch);
+        orch->graph_host_state = nullptr;
+        finish();
+        bind(nullptr);
+    }
+    dlclose(lib);
+}

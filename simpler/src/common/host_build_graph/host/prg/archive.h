@@ -47,6 +47,7 @@ struct Archive {
     Signature signature;
     Scratch scratch;
     Bytes image;
+    Bytes audit_image;
     bool valid{};
     bool hit{};
     bool audited{};

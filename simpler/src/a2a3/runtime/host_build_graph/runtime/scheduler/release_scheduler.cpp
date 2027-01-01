@@ -10,6 +10,7 @@
  */
 
 #include "scheduler_context.h"
+#include "lane_reservation.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -28,40 +29,101 @@
 
 namespace simpler::hbg::prg {
 
-
 int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
+    using Bits = CoreTracker::BitStates;
     const auto image = graph_image_view_for_reader(runtime);
-    const Program &p = *view_.header;
     auto &tracker = ctx_->core_trackers_[owner];
-    const auto *queue = space_.messages + size_t(p.groups.length) * owner;
     auto &reservation = space_.reservations[owner];
+    WorkerState &worker = workers_[owner];
+    Message *const messages = space_.messages;
     SchedulerContext::PublishHandle handles[CoreTracker::MAX_CORE_PER_THREAD];
-    uint32_t head = 0;
-    uint32_t epoch = 0;
-    uint32_t offset = 0;
-    uint64_t pending = 0;
+    uint32_t epoch = 0, selected = 0;
+    bool acknowledged = false;
+    LaneReservation lanes{};
     int32_t completions = 0;
 
-    auto stage = [&](ChipTaskSlotState &slot, uint32_t start, uint32_t blocks, bool queued,
-                     int &size) -> uint32_t {
-        const ResourceShape shape = slot.active_mask.to_shape();
-        if (queued && shape == ResourceShape::MIX) return 0;
-        auto available = shape == ResourceShape::MIX ? tracker.get_mix_running_cluster_offset_states(slot.active_mask) :
-                         queued ? tracker.get_pending_core_offset_states(shape) :
-                                  tracker.get_idle_core_offset_states(shape);
-        uint32_t placed = 0;
-        while (available.has_value() && placed < blocks) {
-            const int32_t core = available.pop_first();
-            size += ctx_->prepare_block_for_dispatch(owner, core, slot, shape, queued, start + placed, handles + size);
-            ++placed;
-        }
-        return placed;
-    };
     auto publish = [&](int size) {
+        if (!size) return;
         wmb();
         const uint64_t stamp = handles[0].dispatch_timestamp_slot ? get_sys_cnt_aicpu() : 0;
         for (int i = 0; i < size; ++i) ctx_->publish_subtask_to_core(handles[i], stamp, owner);
     };
+
+    auto coordinate = [&](uint32_t request) {
+        const Ticket id = command_;
+        const Route &route = view_.placed(id, owner);
+        const auto &group = view_.groups[id.index];
+        auto &work = task({id.shell, view_.member(group, 0)});
+        if (selected != request) {
+            if (!lanes.select(tracker, work.active_mask, route.count)) return false;
+            selected = request;
+            acknowledged = false;
+        }
+        if (!acknowledged && lanes.ready(tracker)) {
+            __atomic_store_n(&reservation.ready, request, __ATOMIC_RELEASE);
+            acknowledged = true;
+        }
+        if (!acknowledged || go_.load(std::memory_order_acquire) != request) return true;
+        int n = 0;
+        uint32_t offset = route.first_block;
+        while (lanes.targets.has_value()) {
+            const int32_t core = lanes.targets.pop_first();
+            n += ctx_->prepare_block_for_dispatch(owner, core, work, work.active_mask.to_shape(), false,
+                                                  offset++, handles + n);
+        }
+        publish(n);
+        worker.synchronous += route.count;
+        lanes.held = {};
+        epoch = request;
+        __atomic_store_n(&reservation.sent, epoch, __ATOMIC_RELEASE);
+        return true;
+    };
+
+    auto dispatch = [&](Resource resource, bool pending) {
+        const unsigned lane = static_cast<unsigned>(resource) - 1;
+        auto &direct = worker.local[lane];
+        auto &inbox = worker.remote[lane];
+        if (inbox.empty()) inbox.take(inbox_[owner][lane], messages);
+        if (direct.empty() && inbox.empty()) return false;
+        const bool mix = resource == Resource::Mixed;
+        const auto shape = mix ? ResourceShape::MIX :
+                           resource == Resource::Cube ? ResourceShape::AIC : ResourceShape::AIV;
+        Bits free{};
+        if (!mix) {
+            free = lanes.available(tracker, shape, pending);
+        }
+        int n = 0;
+        while ((mix || free.has_value()) && (!direct.empty() || !inbox.empty())) {
+            // Completion already covered the local gate's entire fan-in.
+            // Give L0 precedence within the same hardware service class.
+            auto &ready = !direct.empty() ? direct : inbox;
+            auto &message = messages[ready.first];
+            const Ticket id = message.ticket;
+            const auto &group = view_.groups[id.index];
+            const auto &route = view_.placed(id, owner);
+            if (mix) {
+                const auto &first = task({id.shell, view_.member(group, __builtin_ctzll(message.mask))});
+                free = lanes.available_mix(tracker, first.active_mask);
+            }
+            while (free.has_value() && message.mask) {
+                const uint32_t ord = __builtin_ctzll(message.mask);
+                auto &work = task({id.shell, view_.member(group, ord)});
+                const int32_t core = free.pop_first();
+                n += ctx_->prepare_block_for_dispatch(owner, core, work, shape, pending,
+                                                       route.first_block + message.offset, handles + n);
+                if (++message.offset == route.count) {
+                    message.offset = 0;
+                    message.mask &= message.mask - 1;
+                }
+            }
+            if (message.mask) break;
+            ready.pop(messages);
+            ++worker.admitted;
+        }
+        publish(n);
+        return n != 0;
+    };
+
     while (!ctx_->is_completed()) {
         bool progress = false;
         if (tracker.has_any_running_cores()) {
@@ -70,74 +132,23 @@ int32_t Executor::schedule(Runtime &runtime, uint32_t owner) {
             if (ctx_->is_completed()) break;
         }
         const uint32_t request = request_.load(std::memory_order_acquire);
-        const uint32_t tail = request == epoch ? __atomic_load_n(&space_.tails[owner].size, __ATOMIC_ACQUIRE) :
-                                                 reservation.frozen;
-        if (head < tail) {
-            const Message &message = queue[head];
-            const Group &group = view_.groups[message.group];
-            const Route &route = view_.route(message.group, owner);
-            if (!pending) pending = message.mask;
-            int size = 0;
-            const uint32_t member = __builtin_ctzll(pending);
-            // A capacity-bounded family never mixes block shapes. Consume a
-            // whole local ready word against one snapshot of disjoint lanes.
-            // Poll FIN before switching tiers. Each selected core appears once,
-            // so delayed publication cannot overwrite its previous doorbell.
-            if (group.count > 1) {
-                auto &first = task(view_.member(group, member));
-                const auto shape = first.active_mask.to_shape();
-                auto available = shape == ResourceShape::MIX ?
-                                     tracker.get_mix_running_cluster_offset_states(first.active_mask) :
-                                     tracker.get_idle_core_offset_states(shape);
-                const bool queued = shape != ResourceShape::MIX && !available.has_value();
-                if (queued) available = tracker.get_pending_core_offset_states(shape);
-                while (pending && available.has_value()) {
-                    auto &slot = task(view_.member(group, __builtin_ctzll(pending)));
-                    const int32_t core = available.pop_first();
-                    size += ctx_->prepare_block_for_dispatch(owner, core, slot, shape, queued, 0, handles + size);
-                    pending &= pending - 1;
-                }
-                if (size) publish(size);
-                if (!pending) ++head;
-                continue;
-            }
-            auto &slot = task(view_.member(group, member));
-            offset += stage(slot, route.first_block + offset, route.count - offset, false, size);
-            if (!size && offset < route.count) {
-                offset += stage(slot, route.first_block + offset, route.count - offset, true, size);
-            }
-            if (size) publish(size);
-            if (offset == route.count) {
-                offset = 0;
-                pending &= pending - 1;
-                if (!pending) ++head;
-            }
-            continue;
+        if (request != epoch && !coordinate(request)) {
+            ctx_->fail_scheduler(&runtime, owner, SIMPLER_ERROR_REQUIRE_SYNC_START_INVALID);
+            return -1;
         }
-        if (request != epoch) {
-            if (tracker.has_any_running_cores()) continue;
-            const uint32_t id = command_;
-            const Route &route = view_.route(id, owner);
-            auto &slot = task(view_.member(view_.groups[id], 0));
-            int size = 0;
-            if (head != tail || pending || stage(slot, route.first_block, route.count, false, size) != route.count) {
-                ctx_->fail_scheduler(&runtime, owner, SIMPLER_ERROR_REQUIRE_SYNC_START_INVALID);
-                return -1;
-            }
-            wmb();
-            __atomic_store_n(&reservation.ready, request, __ATOMIC_RELEASE);
-            while (go_.load(std::memory_order_acquire) != request) {
-                if (ctx_->is_completed()) return -1;
-                SPIN_WAIT_HINT();
-            }
-            if (size) publish(size);
-            epoch = request;
-            __atomic_store_n(&reservation.sent, epoch, __ATOMIC_RELEASE);
-            continue;
-        }
-        if (!owner && !tracker.has_any_running_cores() && !grants_.load(std::memory_order_acquire) &&
-            prepare(runtime, image, owner)) continue;
-        if (!progress) SPIN_WAIT_HINT();
+        // Independent shape heads. In particular an unavailable Cube can
+        // never prevent the Vector pass, even when that Cube arrived first.
+        progress |= dispatch(Resource::Mixed, false);
+        progress |= dispatch(Resource::Cube, false);
+        progress |= dispatch(Resource::Vector, false);
+        progress |= dispatch(Resource::Cube, true);
+        progress |= dispatch(Resource::Vector, true);
+        if (progress) continue;
+        // A small, independent graph is useful work for an otherwise idle S.
+        // A polling owner never leaves active cores unattended for a long copy.
+        if (request == epoch && width_ > owners() && !tracker.has_any_running_cores() &&
+            !grants_.load(std::memory_order_acquire) && prepare(runtime, image, owner)) continue;
+        SPIN_WAIT_HINT();
     }
     return completions;
 }

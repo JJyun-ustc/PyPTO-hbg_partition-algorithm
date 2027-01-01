@@ -1,0 +1,24 @@
+Fri Jan  1 07:05:39 UTC 2027
+Compiling Qwen U
+[qwen] compiling 37 incores + orchestration for a2a3/host_build_graph...
+[qwen] compile-only: done
+CPU artifact verified 5bd020ad7a
+Compiling attention_flat 4
+Compiled attention_flat 3c05a3bbc8
+Compiling attention_graph 4
+Compiled attention_graph 1d575aad50
+Compiling bgemm_flat 2
+Compiled bgemm_flat c1683d8370
+Compiling bgemm_graph 2
+Compiled bgemm_graph cc69eb65a7
+Compiling stack 368
+Compiled stack e56b06b0c7
+Compiling local 368
+Compiled local 50656b9535
+Compiling routing 368
+Compiled routing 60edfddea7
+qwen 37 full payload matching reference [37, 37, 37, 37, 37, 37]
+deepseek 368 full payload matching reference [368, 368, 368]
+attention 4 full payload matching reference [4, 4]
+bgemm 2 full payload matching reference [2, 2]
+Fri Jan  1 07:11:08 UTC 2027

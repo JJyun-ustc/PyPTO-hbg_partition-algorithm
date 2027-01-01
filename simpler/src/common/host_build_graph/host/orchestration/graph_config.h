@@ -148,11 +148,12 @@ struct RetainedGraphConfig {
     uint64_t graph_key;
     std::shared_ptr<ConfigBase> config;
     std::shared_ptr<void> callback;
+    bool referenced{true};
 };
 
 // Digest buckets may contain different Graph ids, Config types, or Config values.
-// Entries are only inserted during a bind and cleared together after recorder jobs
-// finish, matching the lifetime of the host Definition cache.
+// The versioned ABI retains only identities touched by the most recent bind.
+// Recording callbacks and their borrowed references never survive the join.
 inline std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> &config_registry() {
     static std::pmr::unsynchronized_pool_resource storage;
     static std::pmr::unordered_multimap<uint64_t, RetainedGraphConfig> registry(&storage);
@@ -166,15 +167,46 @@ inline std::mutex &config_registry_mutex() {
     return mutex;
 }
 
+inline bool &versioned_graph_handles() {
+    static bool enabled{};
+    return enabled;
+}
+
 inline void clear_config_registry() {
     const std::lock_guard<std::mutex> lock(config_registry_mutex());
-    config_registry().clear();
+    auto &table = config_registry();
+    if (!versioned_graph_handles()) {
+        table.clear();
+        return;
+    }
+    for (auto it = table.begin(); it != table.end();) {
+        if (!it->second.referenced) {
+            it = table.erase(it);
+        } else {
+            it->second.callback.reset();
+            it->second.referenced = false;
+            ++it;
+        }
+    }
+}
+
+// Called by the exclusive host binder, before admitting any recording.
+// The legacy API remains per-bind and keeps its original ordinal convention.
+inline void set_versioned_graph_handles(bool enable) {
+    const std::lock_guard<std::mutex> lock(config_registry_mutex());
+    if (enable != versioned_graph_handles()) config_registry().clear();
+    versioned_graph_handles() = enable;
+}
+
+inline uint64_t next_graph_handle() {
+    static uint64_t high_water{};
+    if (high_water == UINT64_MAX) throw std::overflow_error("graph handle exhausted");
+    return ++high_water;
 }
 
 // Return the same key for an equal identity, or retain a copy with a fresh key.
-// Keys are insertion ordinals, independent of digest values. With no per-entry erase,
-// size() + 1 is unique until the bind ends; clearing the registry resets that namespace.
-// The host Definition cache uses this key directly within the same bind.
+// In the versioned ABI an evicted identity never reuses a token in this DSO.
+// The host additionally scopes each token to the live callable generation.
 // RTTI and operator== remain local to the orchestration library that owns the Config.
 template <typename ConfigT>
 [[nodiscard]] inline uint64_t retain_config(uint64_t graph_id, const ConfigT &config) {
@@ -184,11 +216,14 @@ template <typename ConfigT>
     auto &registry = config_registry();
     const auto range = registry.equal_range(digest);
     for (auto it = range.first; it != range.second; ++it) {
-        const auto &entry = it->second;
+        auto &entry = it->second;
         if (entry.graph_id != graph_id || typeid(*entry.config) != typeid(ConfigT)) continue;
-        if (dynamic_cast<const ConfigT &>(*entry.config) == config) return entry.graph_key;
+        if (dynamic_cast<const ConfigT &>(*entry.config) == config) {
+            entry.referenced = true;
+            return entry.graph_key;
+        }
     }
-    const uint64_t graph_key = registry.size() + 1;
+    const uint64_t graph_key = versioned_graph_handles() ? next_graph_handle() : registry.size() + 1;
     auto owned = std::allocate_shared<ConfigT>(
         std::pmr::polymorphic_allocator<ConfigT>(registry.get_allocator().resource()), config
     );
