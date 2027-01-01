@@ -1,0 +1,163 @@
+Fri Jan  1 05:43:45 UTC 2027
+Private admission audit in /data/hbg/unified-v4/replays/placement-check-5GHEBmxY
+observed static ARM sites 56 {'ldar': 15, 'ldxr': 2, 'stxr': 2, 'stlr': 15, 'ldarb': 7, 'yield': 1, 'stlrb': 2, 'ldxrb': 1, 'stlxrb': 1, 'dsb': 6, 'ldaxr': 2, 'stlxr': 2}
+O verified 8 calls 24 checks
+F verified 16 calls 48 checks
+C verified 16 calls 48 checks
+D2 verified 16 calls 48 checks
+ZW2 verified 16 calls 48 checks
+U verified 64 calls 192 checks
+stack verified 16 calls 16 checks
+local verified 96 calls 288 checks
+attention_graph verified 96 calls 96 checks
+attention_flat verified 24 calls 24 checks
+bgemm_graph verified 336 calls 336 checks
+bgemm_flat verified 84 calls 84 checks
+stationary dispatchers and resolver {('24', '48', 3): (4, 5, 6, 7)}
+first 11 HBG allocations 1601 bytes 759188053
+repeat 59 HBG allocations 0 bytes 0
+relink 26 HBG allocations 0 bytes 0
+revisit 6 HBG allocations 0 bytes 0
+new_payload 2 HBG allocations 0 bytes 0
+verified 49 argument and submission records
+validated expanded stack against the twelve PRG calls
+validated expanded stack against the twelve PRG calls
+verified 788 calls 1252 oracles 27 operator configurations
+hot allocation owners {'_task_interface.cpython-311-aarch64-linux-gnu.so': 1939, 'libpython3.11.so.1.0': 620, 'libruntime_v100.so': 67045}
+O verified 8 calls 24 checks
+F verified 16 calls 48 checks
+C verified 16 calls 48 checks
+D2 verified 16 calls 48 checks
+ZW2 verified 16 calls 48 checks
+U verified 64 calls 192 checks
+stack verified 16 calls 16 checks
+local verified 96 calls 288 checks
+attention_graph verified 96 calls 96 checks
+attention_flat verified 24 calls 24 checks
+bgemm_graph verified 336 calls 336 checks
+bgemm_flat verified 84 calls 84 checks
+stationary dispatchers and resolver {('24', '48', 3): (4, 5, 6, 7)}
+first 11 HBG allocations 1601 bytes 759245285
+repeat 59 HBG allocations 0 bytes 0
+relink 26 HBG allocations 0 bytes 0
+revisit 6 HBG allocations 0 bytes 0
+new_payload 2 HBG allocations 0 bytes 0
+attention_graph 7 matched submit, dependency and predicate declarations
+bgemm_graph 2 matched submit, dependency and predicate declarations
+stack 144 matched submit, dependency and predicate declarations
+local 130 matched submit, dependency and predicate declarations
+routing 113 matched submit, dependency and predicate declarations
+verified 49 argument and submission records
+validated expanded stack against the twelve PRG calls
+validated expanded stack against the twelve PRG calls
+verified 788 calls 1252 oracles 27 operator configurations
+hot allocation owners {'_task_interface.cpython-311-aarch64-linux-gnu.so': 1939, 'libpython3.11.so.1.0': 620, 'libruntime_v100.so': 72495, 'libascend_hal.so': 1}
+new order witnesses 228 exact reuses 228 strong obligations 1771742 invocation joins 18510
+deferred completion count 0
+first 11 rtMalloc 50 rtFree 8
+new_payload 2 rtMalloc 0 rtFree 0
+relink 26 rtMalloc 0 rtFree 0
+repeat 59 rtMalloc 0 rtFree 0
+revisit 6 rtMalloc 0 rtFree 0
+unchanged oracle and structural records 2040 records with identical error statistics 1675
+all families [('cells', 394), ('calls', 788), ('checks', 1252), ('elements', 3626749952), ('preserved', 980953333760), ('state_hashes', 784), ('untouched_predicated', 124780544), ('prg', 456), ('closure_builds', 228), ('exact_reuses', 228), ('strong_paths', 1771742), ('joins', 18510), ('join_members', 351516), ('direct_join_csr', 130328), ('deferred', 0)]
+all non-initial {'phase': 'all_nonfirst', 'windows': 93, 'hits': 61, 'hbg_count': 0, 'hbg_bytes': 0, 'driver_count': 72496, 'binding_count': 2559, 'other_count': 0, 'dropped': 0, 'rtMalloc': 0, 'rtMalloc_bytes': 0, 'rtFree': 0}
+firmware and host control observations 456
+tile [16, 32, 64, 128]
+grid_k [1, 2, 4, 8]
+groups [1, 4, 16, 32, 128, 250]
+incore_loop [1, 2, 4, 8, 16, 32, 64, 128]
+additional points ['128x2x250x4', '16x2x4x1']
+76 matched structural treatments across optimization levels
+before 18 windows 17 warm 15 warm hits 136 HBG allocations in warm cases
+intermediate 18 windows 17 warm 15 warm hits 1 HBG allocations in warm cases
+final 144 windows 141 warm 96 warm hits 0 HBG allocations in warm cases
+24 numerical checks of read-only device data 32 output checks
+attention_flat short 0 4 out 11136 of 32768 max delta 0.00024597044102847576
+attention_flat short 0 6 out 12287 of 32768 max delta 0.0002625100314617157
+attention_graph short 0 4 out 7808 of 32768 max delta 0.00023039616644382477
+attention_graph short 3 6 out 3200 of 32768 max delta 0.0002399897202849388
+attention_flat ragged 0 4 out 70269 of 196608 max delta 0.00011854991316795349
+attention_flat ragged 0 6 out 71295 of 196608 max delta 0.00012824730947613716
+attention_graph ragged 0 4 out 24702 of 196608 max delta 0.00012771631008945405
+attention_graph ragged 3 6 out 11520 of 196608 max delta 9.525567293167114e-05
+bgemm_graph 128x2x250x4 0 4 C 0 of 16384000 max delta 0.0
+bgemm_graph 128x2x250x4 3 6 C 0 of 16384000 max delta 0.0
+qwen m 0 4 out 17082 of 81920 max delta 0.0625
+qwen m 0 4 k_cache 182071 of 655360 max delta 0.015625
+qwen m 0 4 v_cache 182930 of 655360 max delta 0.03125
+qwen m 3 6 out 17502 of 81920 max delta 0.0625
+qwen m 3 6 k_cache 188853 of 655360 max delta 0.03125
+qwen m 3 6 v_cache 189155 of 655360 max delta 0.03125
+m3 HBM groups 1891 median period ns 10000000.0 window coverage [('series', 408, 895.8076936314476), ('inside', 307, 919.0306646936255), ('inside_500us', 297, 921.4900382359201), ('inside_1ms', 287, 923.7005017123377), ('inside_2ms', 270, 929.5081507518173)]
+m0 HBM groups 1875 median period ns 10000000.0 window coverage [('series', 394, 927.2813067495703), ('inside', 293, 1012.1867943229774), ('inside_500us', 283, 1018.3119925547674), ('inside_1ms', 271, 1027.6077023396865), ('inside_2ms', 250, 1033.2878316904103)]
+large HBM groups 1337 median period ns 10000000.0 window coverage [('series', 306, 104.94907109351053), ('inside', 53, 102.86036668823719), ('inside_500us', 47, 99.08265809445982), ('inside_1ms', 36, 103.36474403938804), ('inside_2ms', 11, 96.33423747281117)]
+12 profile volume bounds cross-checked
+O verified 8 calls 24 checks
+F verified 16 calls 48 checks
+C verified 16 calls 48 checks
+D2 verified 16 calls 48 checks
+ZW2 verified 16 calls 48 checks
+U verified 64 calls 192 checks
+stack verified 16 calls 16 checks
+local verified 96 calls 288 checks
+attention_graph verified 96 calls 96 checks
+attention_flat verified 24 calls 24 checks
+bgemm_graph verified 336 calls 336 checks
+bgemm_flat verified 84 calls 84 checks
+stationary dispatchers and resolver {('24', '48', 3): (4, 5, 6, 7)}
+first 11 HBG allocations 1601 bytes 759245285
+repeat 59 HBG allocations 0 bytes 0
+relink 26 HBG allocations 0 bytes 0
+revisit 6 HBG allocations 0 bytes 0
+new_payload 2 HBG allocations 0 bytes 0
+verified 49 argument and submission records
+validated expanded stack against the twelve PRG calls
+validated expanded stack against the twelve PRG calls
+verified 788 calls 1252 oracles 27 operator configurations
+hot allocation owners {'_task_interface.cpython-311-aarch64-linux-gnu.so': 1939, 'libpython3.11.so.1.0': 620, 'libruntime_v100.so': 79497, 'libascend_hal.so': 3, 'libunified_dlog.so': 2}
+new order witnesses 228 exact reuses 228 strong obligations 1771742 invocation joins 18510
+deferred completion count 0
+first 11 rtMalloc 50 rtFree 8
+new_payload 2 rtMalloc 0 rtFree 0
+relink 26 rtMalloc 0 rtFree 0
+repeat 59 rtMalloc 0 rtFree 0
+revisit 6 rtMalloc 0 rtFree 0
+unchanged oracle and structural records 2040 records with identical error statistics 1459
+all families [('cells', 394), ('calls', 788), ('checks', 1252), ('elements', 3626749952), ('preserved', 980953333760), ('state_hashes', 784), ('untouched_predicated', 124780544), ('prg', 456), ('closure_builds', 228), ('exact_reuses', 228), ('strong_paths', 1771742), ('joins', 18510), ('join_members', 351516), ('direct_join_csr', 130328), ('deferred', 0)]
+all non-initial {'phase': 'all_nonfirst', 'windows': 93, 'hits': 61, 'hbg_count': 0, 'hbg_bytes': 0, 'driver_count': 79500, 'binding_count': 2559, 'other_count': 2, 'dropped': 0, 'rtMalloc': 0, 'rtMalloc_bytes': 0, 'rtFree': 0}
+firmware and host control observations 456
+tile [16, 32, 64, 128]
+grid_k [1, 2, 4, 8]
+groups [1, 4, 16, 32, 128, 250]
+incore_loop [1, 2, 4, 8, 16, 32, 64, 128]
+additional points ['128x2x250x4', '16x2x4x1']
+76 matched structural treatments across optimization levels
+final 144 windows 141 warm 96 warm hits 0 HBG allocations in warm cases
+24 numerical checks of read-only device data 32 output checks
+attention_flat short 0 4 out 13312 of 32768 max delta 0.00024812761694192886
+attention_flat short 0 6 out 9984 of 32768 max delta 0.0002666916698217392
+attention_graph short 0 4 out 6016 of 32768 max delta 0.00024597044102847576
+attention_graph short 3 6 out 5504 of 32768 max delta 0.00029219500720500946
+attention_flat ragged 0 4 out 79740 of 196608 max delta 0.00015765242278575897
+attention_flat ragged 0 6 out 72063 of 196608 max delta 0.00012771631008945405
+attention_graph ragged 0 4 out 30847 of 196608 max delta 0.00015765242278575897
+attention_graph ragged 3 6 out 12928 of 196608 max delta 0.00011549144983291626
+bgemm_graph 128x2x250x4 0 4 C 0 of 16384000 max delta 0.0
+bgemm_graph 128x2x250x4 3 6 C 0 of 16384000 max delta 0.0
+qwen m 0 4 out 17930 of 81920 max delta 0.0625
+qwen m 0 4 k_cache 192656 of 655360 max delta 0.015625
+qwen m 0 4 v_cache 193154 of 655360 max delta 0.03125
+qwen m 3 6 out 17713 of 81920 max delta 0.0625
+qwen m 3 6 k_cache 190056 of 655360 max delta 0.015625
+qwen m 3 6 v_cache 190708 of 655360 max delta 0.03125
+m3 HBM groups 1983 median period ns 10000000.0 window coverage [('series', 409, 893.2296122901004), ('inside', 309, 910.906597219353), ('inside_500us', 287, 925.5282850247328), ('inside_1ms', 279, 929.2088688930199), ('inside_2ms', 267, 931.6525771408452)]
+m0 HBM groups 1961 median period ns 10000000.0 window coverage [('series', 401, 912.505305933828), ('inside', 300, 977.2544243176187), ('inside_500us', 293, 981.1916188427792), ('inside_1ms', 283, 990.2425651805718), ('inside_2ms', 262, 996.3298172411511)]
+large HBM groups 1156 median period ns 10000000 window coverage [('series', 299, 106.58859062527905), ('inside', 46, 18.245009159500437), ('inside_500us', 31, 18.003917283050317), ('inside_1ms', 22, 18.050753255364214), ('inside_2ms', 7, 18.099737727306465)]
+small HBM groups 90 median period ns 10000000 window coverage [('series', 34, 1.9437604102950172), ('inside', 2, 2.513053471667997), ('inside_500us', 2, 2.513053471667997), ('inside_1ms', 1, 0.9756193888723002), ('inside_2ms', 0, '')]
+16 profile volume bounds cross-checked
+card records by bundle (including shared receipts and exclusions) Counter({'gate2_initial': 19, 'verified': 19, 'placement_b': 19, 'engineering': 5, 'profile_b': 4, 'inputs': 3, 'transfer': 3, 'profile_a': 3, 'precision': 1, 'transfers_b': 1, 'precision_b': 1})
+all 104 final admission manifest references match preflight
+MATCH 85 recomputed result files 5 recomputed audit files
+census {'gate2_initial': 9, 'identity': 3, 'ordering': 3, 'placement_b': 21, 'precision': 4, 'precision_b': 4, 'profile_a': 8, 'profile_b': 8, 'transfer': 2, 'transfers_b': 2, 'verified': 21}
+Fri Jan  1 05:43:58 UTC 2027

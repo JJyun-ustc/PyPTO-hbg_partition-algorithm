@@ -124,3 +124,9 @@
 **带宽解析的两次非零退出。** [第一份总日志](raw/tests/placement-b/placement_sub.log)显示所有单卡进程正常完成，离线解析在最后一项 CSV 的 Average 读速率检查处退出。原解析器把各通道全部值直接平均，未复现厂商的中间舍入。按本机 CANN 的两层十进制舍入重建后，改为逐个核验导出小数精确相等。[第二次检查](raw/tests/placement-b/placement_decode.log)因旧结果的 gzip 容器时间不同而在 Git 比对处退出。复核确认只有四字节时间戳改变，解压后 954,118 B 完全相同。保留原 A 压缩文件，所有表按解压内容验收。[最终日志](raw/tests/placement-b/placement_decode2.log)对应[正常退出](raw/tests/placement-b/placement_decode2.rc)。未重跑、删减或手工拼接任何计数样本。
 
 **迁移后的离线重算。** 从 `95ad75c` 独立克隆，移走先前生成的结果和五份可再生审计表。两个部署的全部资格数据、强序、结构、活动、内存、传输、同输入、带宽和机器身份恢复，计 83 份结果与 5 份审计记录均一致。保留[复算日志](raw/tests/placement-b/reparseb.log)和[返回码](raw/tests/placement-b/reparseb.rc)。
+
+增加[按调用检查带宽采样选择偏差](results/profile_b/coverage-calls.csv)后，从 `dfd0487` 再做独立克隆。两组剖析各多一份逐调用表，全部 [85 份结果、5 份审计表](raw/tests/placement-b/reparsec.log)按内容复原，[返回码为零](raw/tests/placement-b/reparsec.rc)。
+
+### Gate 2 在部署 B 的增量结论
+
+同一审查员收到[迁移核验委托](reviews/gate2/placement.txt)，独立检查 `dfd0487` 的 25 个新进程和两次复算。[原始回复](reviews/gate2/A3.md)明确同意在 B 启动正式计时，未发现新增 P0 或 P1。审查员核对了 768 项安装路径，独立重算其中 762 份内容，未跟随六个指到系统解释器的软链接。主运行器按实际安装指纹对全部 768 项重算，并核对激活文件。此后单独开展正式试验，限定在当前主机和设备。
