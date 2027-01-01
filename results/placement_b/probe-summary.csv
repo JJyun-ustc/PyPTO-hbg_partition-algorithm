@@ -1,0 +1,7 @@
+phase,windows,hits,hbg_count,hbg_bytes,driver_count,binding_count,other_count,dropped,rtMalloc,rtMalloc_bytes,rtFree
+first,11,0,1601,759245285,19449,373,0,0,50,2110925538,8
+repeat,59,59,0,0,58321,1622,2,0,0,0,0
+relink,26,0,0,0,16565,708,0,0,0,0,0
+revisit,6,0,0,0,4146,167,0,0,0,0,0
+new_payload,2,2,0,0,468,62,0,0,0,0,0
+all_nonfirst,93,61,0,0,79500,2559,2,0,0,0,0

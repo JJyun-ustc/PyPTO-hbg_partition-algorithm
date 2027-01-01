@@ -109,6 +109,28 @@ def check_exclusion():
     insist(not excl["accepted"] and excl["events"]==events and excl["files"]==actual,"missing exclusion proof")
 
 
+def compare_gates():
+    """Cross-check published checkpoints without substituting any A records into the B matrix."""
+    a,b=(ROOT/"results"/z for z in ("verified","placement_b"))
+    tables=("axes","device-allocations","geometry","kernel-coverage","proofs","routes","structure","checks")
+    dynamic={k+"_"+end for k in ("m_graphs","before_join","changes","exposed_ticks","prep_ticks")
+             for end in ("min","max")}
+    for kind in tables:
+        x,y=a/(kind+".csv"),b/(kind+".csv")
+        old,new=csvin(x),csvin(y)
+        insist(old and len(old)==len(new) and list(old[0])==list(new[0]),kind,"population or schema changed")
+        mutable={"structure":dynamic,"checks":{"maximum","mean"}}.get(kind,set())
+        stable=set(old[0])-mutable
+        diff=collections.Counter(f for l,r in zip(old,new,strict=True) for f in l if l[f]!=r[f])
+        insist(mutable<=set(old[0]) and stable.isdisjoint(diff),kind,"unexplained cross-placement mismatch")
+        same=sum(l==r for l,r in zip(old,new,strict=True))
+        if not mutable:
+            insist(sha(x)==sha(y),kind,"published tables differ")
+        yield dict(table=kind,rows=len(old),stable_columns=len(stable),stable_rows=len(old),
+                   all_fields_equal_rows=same,differing_fields=" ".join(sorted(diff)),
+                   unchanged_bytes=int(sha(x)==sha(y)),a_sha256=sha(x),b_sha256=sha(y))
+
+
 def evidence(timed=None):
     a,old=platform(PRIOR)
     b,new=platform(AUDIT)
@@ -155,6 +177,7 @@ def evidence(timed=None):
         for w in receipts:
             matrices.append(proof(new,timed,RAW/timed/f"{int(w['job']):04d}","B"))
     destination=ROOT/"results"/"identity"
+    csvout(destination/"replication.csv",list(compare_gates()))
     csvout(destination/"admissions.csv",manifests)
     csvout(destination/"placements.csv",matrices)
     print("card records by bundle (including shared receipts and exclusions)",

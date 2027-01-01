@@ -2,9 +2,9 @@
 
 **适用范围。** 第 1 至 5 节给出 Gate 1 冻结的规范，冲突时以第 5 节为准。[复审稿](reviews/gate1/v2/02_HBG_Unified_Architecture.md)原样保留。第 6 至 9 节说明实现细化、调用者前提和未覆盖的情况。性能命题由[实测报告](03_Official_Workloads_910B2_Evaluation.md)独立检验。
 
-![图一　四个降低步骤与本次实测 CPU 分配](results/verified/architecture.svg)
+![图一　四个降低步骤与本次实测 CPU 分配](results/placement_b/architecture.svg)
 
-**图一**　上半部给出从录制事实到重定位程序的逻辑职责。下半部读取部署 A 的资格记录。部署 B 的 456 次优化资格执行也观察到相同的两种线程分配。S 发出硬件命令，P 判定依赖与可见性，M 只在获准时物化后续壳。图中 CPU 编号来自现场，不能移植为调度判断。
+**图一**　上半部给出从录制事实到重定位程序的逻辑职责。下半部读取部署 B 的资格记录，456 次优化资格执行均观察到与部署 A 相同的两种线程分配。S 发出硬件命令，P 判定依赖与可见性，M 只在获准时物化后续壳。图中 CPU 编号来自现场，不能移植为调度判断。
 
 ## 1　唯一语义对象
 
@@ -192,7 +192,7 @@ Host 录制与参数绑定生成当前调用的定义与实例。分块摘要覆
 
 **BGEMM 的实际依赖。** 对同一个独立 group，记第 $k$ 个 K-step 的两个原版提交为 $G_k$ 和 $A_k$。$G_k$ 只写当前临时块，$A_k$ 执行 $C\leftarrow C+G_k$。最小要求包括 $G_k\prec A_k$ 及 $A_k\prec A_{k+1}$。若两个壳间只有对 C 的共享，则 $G_{k+1}$ 不必依赖 $A_k$。对不同 group 的无交集 C，不能引入虚假覆盖。若两个 C_view 实际重叠，必须跨 group 按相同字节规则重建冲突。此例使用[原始编排的边界包装](workloads/bgemm_graph.cpp)，无专用编译分支。
 
-![图二　一次真实 BGEMM 的两个 K-step 与必要顺序](results/verified/inout.svg)
+![图二　一次真实 BGEMM 的两个 K-step 与必要顺序](results/placement_b/inout.svg)
 
 **图二**　每个面板展示同一组内两个 K-step 的先行关系，省略壳内可由传递性推出的边。图下注记是 250 组合计的实际跨壳 CSR 计数。[绘图程序](tools/diagrams.py)分别核对该官方点的六个优化条件。
 
