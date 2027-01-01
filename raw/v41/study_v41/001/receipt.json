@@ -1,0 +1,51 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/study_v41/001",
+    "O",
+    "timing",
+    "O.qwen.sha256"
+  ],
+  "checks": 3,
+  "elapsed_s": 150.98544837,
+  "end": 97055081839300,
+  "files": {
+    "O.qwen.sha256": "2ce637d2de4ccef1321b7c05ae6ed8c02ec16fa5f59cff4bf91a9101b72985f9",
+    "O.runtime.sha256": "c05cf3aa8163eca7c9f6205170edaf0fb92cb1c4c7bb76fcbcf0bae7e413461b",
+    "card.log": "02bfc6d9b2e26ccef1ddd35b2c5e4863b5b65c8a32a9563ac00fc9c656a6d37f",
+    "events.log.gz": "546ebdbe49ddeaf0a405a9451dc864c3c76f17ef661739973708d014f086b791",
+    "initialization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log.gz": "708464aa7be153a6848c4e4801475aebda3054a21892d34a6b5a56b02c40091f",
+    "stdout.log.gz": "47b21d9a17b4181cde821b4407d189d9a88b24a052009473a62aa53b943f31e7"
+  },
+  "invocations": 29,
+  "job": {
+    "block": 1,
+    "label": "O",
+    "mode": "timing",
+    "protocol": "v41",
+    "rounds": 29,
+    "segments": [
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      }
+    ]
+  },
+  "parent": "0db8ef461e47232ef6ca5c6cf650768059b95573a45926f80907f21bfbe0e493",
+  "rc": 0,
+  "start": 96904096390930,
+  "utc_end": "2027-01-01T10:34:46.516+00:00",
+  "utc_start": "2027-01-01T10:32:15.530+00:00"
+}

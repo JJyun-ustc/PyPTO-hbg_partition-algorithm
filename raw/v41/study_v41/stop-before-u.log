@@ -1,0 +1,16 @@
+Fri Jan  1 10:32:01 UTC 2027
+Checking all fixture hashes
+BEGIN 001 O 1 2027-01-01T10:32:15.530+00:00
+PASS 001 29 3 150.98544837 2027-01-01T10:34:46.524+00:00
+BEGIN 002 F 2 2027-01-01T10:34:46.525+00:00
+PASS 002 58 6 38.06280357 2027-01-01T10:35:24.597+00:00
+BEGIN 003 ZW2 2 2027-01-01T10:35:24.598+00:00
+PASS 003 58 6 179.91880857 2027-01-01T10:38:24.526+00:00
+Traceback (most recent call last):
+  File "/data/hbg/unified-v4/delivery/tools/v41_run.py", line 72, in <module>
+    launch(*sys.argv[1:])
+  File "/data/hbg/unified-v4/delivery/tools/v41_run.py", line 44, in launch
+    path.mkdir()
+  File "/usr/local/python3.11.15/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/data/hbg/unified-v4/v41/study_v41/004'
