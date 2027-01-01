@@ -14,6 +14,7 @@ CODE=re.compile(r"L(\d+)(?:-L?(\d+))?$")
 def verify(before=False):
     sources=[*sorted(ROOT.glob("*.md")),*sorted((ROOT/"study").glob("*.md")),
              *sorted((ROOT/"audit").glob("*.md")),ROOT/"simpler/src/common/host_build_graph/prg/README.md"]
+    sources.append(ROOT/"results/README.md")
     paths=set(subprocess.check_output(["git","ls-files","-z"],cwd=ROOT).decode().split("\0"))
     count=0
     anchors=0

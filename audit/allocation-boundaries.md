@@ -32,3 +32,16 @@
 ### 日志完整性
 
 旧数据把按调用输出的栈和 STRACE 一起写入标准错误流。复审前一批 PA 4T 的[日志](../raw/engineering/interleaved-stack/stderr.log.gz)出现后台完成线程插入堆记录的情况，整个进程的 24 次调用排除。新版仅改变观测结束后的输出方向，独立写入 `heap.log` 并在写入或关闭失败时退出。核验时读取原始记录对应的格式，按进程内顺序关联调用与窗口，不能从破损记录修补数量。首次的 `rtMalloc` 正例同时验证驱动拦截生效。`rtFree` 只跟踪同名接口，不能由这两个接口的零值推断驱动内部所有途径也没有分配。
+
+## 快速版的实际检查范围
+
+`60339ea` 在 `Archive` 中保留每次录制的 Definition、效果表、已匹配的版本，以及打包后的程序与定义帧。`TemplateLink` 的端点、关系和排序缓冲使用相同的编译 Scratch。未命中可增长到当前需要的水位。新版本的调度消息、每个 owner 的 FIN 份额和门计数按已校验的布局置于 workspace。AICPU 的普通分发路径不构造队列堆。三组静态证据分别对应[重构首版](../raw/fast-elf/baseverify)、[修正一](../raw/fast-elf/r1verify)、[修正二](../raw/fast-elf/r2verify)。未解析的间接调用仍是证明边界。
+
+|探针|非首次窗口|精确命中|重链|HBG / rtMalloc / rtFree|驱动与 HAL|绑定与 Python|其余|
+|---|---:|---:|---:|---:|---:|---:|---:|
+|[驻留 O3-6T](../results/fast/finalprobe/calls.csv)|40|32|8|0 / 0 / 0|35,518|1,105|2|
+|HostStaged|71|60|11|0 / 0 / 0|5,464|1,636|2|
+|QueryHost|35|18|17|0 / 0 / 0|2,124|981|10|
+|ChildMemory|35|18|17|0 / 0 / 0|4,448|980|0|
+
+驻留探针按每个实际输入的序号 0 划分首次，因此也包含一次已命中的新路由 payload。传输探针按每种策略第一次出现划分。传输测试的后续级别和预算切换均在分母内。[传输记录](../results/final_transport/transfers.csv)和[延迟回读](../results/final_transport/delayed.csv)关联到[原始分配栈](../raw/final_transport/final/heap.log.gz)。另一份[驻留分配栈](../raw/fast/finalprobe/001/heap.log.gz)来自单独的预载进程。其余来源均有日志库调用，不能将它们解释为进程零申请。以上各热窗的丢样计数均为零，分配观察器没有进入任何性能臂。

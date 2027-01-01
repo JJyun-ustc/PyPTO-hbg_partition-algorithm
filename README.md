@@ -1,20 +1,29 @@
-# HBG-Unified
+# HBG-Unified · 单卡 910B2 快速准入交付
 
-本目录是 jin_ver 上的交付仓库，实验根为 `/data/hbg/unified-v4`。生产改动在 [simpler/src](simpler/src)，输入基座为该机 O 的源码与同盘补齐的官方测例。历史库、数据和编译缓存留在原位。本目录不包含权重副本。
+**工程冻结，性能未准入。** 按用户要求停止了旧研究。保留四类官方用例和原判据，完成重构与两轮定向修正。最终候选 `60339ea` 的 64 项单卡资格调用全部通过，快速性能判据通过 **76 / 82**。因此没有启动 `study_fast`，也没有把早期的独立代码审查当作快速版的过线复审。
 
-## 阅读入口
+[查看交互结果](results/fast/index.html)　·　[查看全部 66 格](results/fast/r2gate/tables.md)　·　[查看失分项与解释](03_Official_Workloads_910B2_Evaluation.md)　·　[查看证据索引](results/README.md)
 
-|文档|用途|
+|最终摸底|观察到的结果|
 |---|---|
-|[01　来源、文献与去特化审计](01_V1_to_V3_Synthesis_and_Audit.md)|还原 O/F/C/D2/ZW2 的差异、数据出处与五篇定向文献|
-|[02　PRG-IR 与运行时](02_HBG_Unified_Architecture.md)|定义、反例、内存与进展不变量、四级实现和退化边界|
-|[03　单卡正式评测](03_Official_Workloads_910B2_Evaluation.md)|正确性、冷绑定、稳态与 P99、配对消融、4T/6T、相变和限制|
-|[04　独立审查日志](04_Adversarial_Review_Log.md)|原始审稿意见、返工和异常处理|
-|[统计登记](study/preregistration.md)、[计数口径](study/counters.md)与[辅助诊断](study/secondary.md)|先验计划、采样单位、停止规则、带宽假设与不能推出的结论|
+|Qwen m|六个优化臂 36.453–36.819 ms，热 bind 0.201–0.223 ms，首次 wall 41.05–47.21 ms。本轮 F-4T 36.721 ms，O1-4T 未追平。O3-6T 比同级 4T 多 0.021 ms|
+|DeepSeek|43 层注意力栈与本地专家的 O2/O3 均优于同预算 U-O0。O3 两个专家密度的 6T 相对 4T 未过线|
+|PA|wide 和 ragged 的 O2/O3 均优于同预算 U-O0。完整六档 Graph 对 Flat 的正式比较没有启动|
+|BGEMM|两个端点的 O3 设备窗口均缩短。loop 1 的 4T 与 loop 4 的 6T 同步 wall 退化。两点不足以识别相变|
+|计时与独占|每臂 1 首次、3 预热、25 稳态。含正确性、测量、诊断和分配检查的 17 个新增上卡进程合计 37 分 51 秒，已释放所有锁|
+
+表中时间均是本轮短试验，无独立重复块。原 O 只允许 4 个活动线程。O、F、U 的 Qwen 宿主编排相同。C、D2、ZW2 保留在来源与重建验证中。正式横表所需的全部分布和对照没有以旧数据补齐。
+
+## 技术报告
+
+1. [01　V1–V3 资产、文献和反证](01_V1_to_V3_Synthesis_and_Audit.md)复核保留机制、失败方向及 F-4T 的代码分支。
+2. [02　架构与安全边界](02_HBG_Unified_Architecture.md)第 10 节说明当前实际实现。早期章节用于对应当时的两轮设计与源码审查。
+3. [03　官方工作负载实证](03_Official_Workloads_910B2_Evaluation.md)给出每项判据、消融、时钟、尾部、未达到的目标和原始数据入口。
+4. [04　对抗性审查和返工记录](04_Adversarial_Review_Log.md)区分历史 Gate 1、Gate 2 原文和快速版实证，说明中断、排除与条件未触发的阶段。
 
 ## 一键复现
 
-以下命令在 jin_ver 容器中运行。验证和重算均无需 NPU。发布物、分析副本以及每次重新构建和上卡的结果相互隔离。所有复现副本在 `/data/hbg/unified-v4/replays/` 下独立创建。入口会显示具体目录。
+在原目标 jin_ver 直接进入以下目录。下面两条命令都不使用 NPU。
 
 ```bash
 cd /data/hbg/unified-v4/delivery
@@ -22,23 +31,26 @@ bash reproduce.sh verify
 bash reproduce.sh analyze
 ```
 
-|命令|作用|
+|模式|实际操作|
 |---|---|
-|`bash reproduce.sh verify`|校验 [SHA256SUMS](SHA256SUMS) 的文件清单与实际内容，并对照当前 Git 索引，再核对[两次重建](tools/rebuild_record.py)、审稿原文、本地引用和正式主表|
-|`bash reproduce.sh analyze`|克隆到独立目录，移开已有结果表，从封存的日志、配置与回执重新生成，比较每张表的实际内容，压缩表解压后比对|
-|`bash reproduce.sh build`|从源码重新生成边界包装、重建 O/F/C/D2/ZW2/U、编译官方 callable、运行优化版与消毒器测试、原生测试、静态调用和核载荷核验，交叉核对两次完整生成的 W3 和 W4 数据|
-|`bash reproduce.sh qualify`|包含 build，重建输入与单卡参考，执行独立数值门禁、[同输入逐位复测](tests/repeatability.py)、不同主机传输策略和延迟回读测试、LD_PRELOAD 分配审计与逐项证据核验|
-|`bash reproduce.sh full`|包含 qualify，按相同顺序、剂量与完整双块数重新上卡，再还原统计。新的结果在副本 `results/replay/`，不能期望硬件时延逐位相同|
+|`verify`|校验 [SHA256SUMS](SHA256SUMS)、Git 文件集、审查原文、相对路径、快速试验的回执链、计时分位数与硬阈值|
+|`analyze`|创建私有副本，按各次采集所用的源码版本重读原始日志，重新生成测量表、图、网页、ARM 交接和时钟界。比对全部结果文件，gzip 按解压后内容验收|
+|`build`|新建私有工作目录，重新构建 O、F、C、D2、ZW2 和 U，生成官方 callable，运行 C++ 合约、消毒器和原生测试，核对载荷、21 份拓扑表与算子输入|
+|`check`|包含 build，再按最终资格方案独占上卡，重新核验 8 输入 × 8 个 U 条件|
+|`gate`|包含 check，然后重新跑一轮 66 格的短门槛，结果位于副本 `results/fast/regate/`。检查屏幕上的准入判定，测量程序正常退出不代表达标|
+|`probe`|包含 check，再用分配拦截器跑 48 次驻留检查。该路径不参与时延统计|
 
-保留 Git 历史以支持离线克隆、集成补丁和基座比较。校验表覆盖受版本控制的文件，不循环签入自身，也不包含可再生的 .venv、build、外部宿主工作区和 Git 元数据。输入与首次参考另有[完整清单](raw/inputs/inputs.sha256)。外层 HBG 原始工作区内可运行 `cd /data/hbg/unified-v4 && sha256sum --quiet -c delivery/raw/inputs/inputs.sha256` 逐件验证。构建依赖本机已安装的 CANN、Python 环境、编译工具、`/data/hbg/isa`、`repo/work` 与 `official_simpler_examples`。m 的原始 fixture 来自 `/data/hbg/run/work/tmp`。裁剪版缺少部分 C++ 测试工具，依赖脚本在私有目录校验上游文件和发行版软件包，首次获取可能需要对上游和 openEuler 镜像的只读网络访问。
+入口不提供未经准入的正式实验，也不会重启中止的 `study1`。所有副本位于 `/data/hbg/unified-v4/replays/`。上卡必须经 [env.sh](tools/env.sh) 激活和 [onboard.sh](tools/onboard.sh) 取得 `/data/hbg/check.lock`，且卡健康空闲。重跑是新的测量，不保证复现相同时延或相同判定。严禁在原始历史树直接打补丁。
 
-所有上卡入口通过 [onboard.sh](tools/onboard.sh) 与 [env.sh](tools/env.sh) 串行准入，每次读取设备健康和空闲见证。若锁冲突或设备在用则退出。CPU 构建不会启动计时。中断的完整研究保留旧进程及尝试编号，查明原因后才可在同一复现副本按 [run_study.py](tools/run_study.py) 的 `--retry` 协议启动完整替代进程。同一标识拒绝混合不同机器、输入、驱动或二进制。
+本包针对该容器的已有安装和文件布局。离线分析需要 Python 3.11、Git、bash、coreutils 及完整历史。重建依赖 CANN、编译工具、`/data/hbg/env`、`isa`、`repo/work`、`official_simpler_examples` 及 `unified-v4/work` 的 [81 份冻结输入](raw/inputs/inputs.sha256)。独立副本只读引用输入目录，不重复传输权重。原始仓库缺少的测试依赖由 [native_deps.py](tools/native_deps.py) 与 [sanitizers.py](tools/sanitizers.py) 在隔离目录校验，首次获取可能需要网络。新上卡验证会核对部署 B 的主机、卡和激活身份。重新分配的机器需要单独准入和新证据目录，不能与已签收记录合并。
 
-## 合入与使用
+## 集成与适用范围
 
-[仅运行时补丁](audit/runtime.patch)的路径从仓库根的 `src/` 开始，不带模型驱动、测量工具或原始数据。已将补丁在单独的 O 源码副本上先检查再应用，并对整个 src 树逐文件比较。[导出与验收脚本](tools/export_patch.py)说明具体过程。主干若已偏离这份 O，应先核对 ABI、设备和主机端字段布局，再一起重编。不要向原始基线目录应用补丁。
+[运行时补丁](audit/runtime.patch)以本机原 O 为基座，路径从 `src/` 开始，含必需的宿主编排 ABI、设备运行库和调用者约束。已在私有 O 副本上先检查后应用，并对整棵 src 树逐文件比较。[改动清单](audit/runtime-files.csv)和[需审阅的行](audit/runtime-review.csv)覆盖 62 个文件。补丁不含模型权重、测试负载、InCore 修改或测量数据。主干若已偏离该基座，应核对 ABI 后重编宿主运行库、编排与 AICPU 运行库。
 
-* [调用者契约](simpler/src/common/host_build_graph/prg/README.md)是启用优化的前提。未设置 `HBG_OPT_LEVEL` 或设置为 0 时使用兼容路径。1、2、3 在同一构建内选择优化级别。线程预算由现有 `CallConfig.aicpu_thread_num` 提供。
-* `HBG_VERIFY_ORDER=1` 打开昂贵的闭包验证，只用于审查。实际计时清除此变量。图定义超过 ABI 容量、图像越界、未知地址或者无法验证的谓词依赖可能被拒绝。不要在已经执行过部分任务后自动回退重放。
-* [源码分配边界](audit/allocation-boundaries.md)区分保留容量、进程内新申请、主机绑定、外部驱动和设备路径。主机池本身有锁，排他核组协议位于设备控制面。
-* 单元测试通过 [test.sh](tools/test.sh) 及 [native_test.py](tools/native_test.py) 运行。性能路径不使用单元测试对象或替代 InCore。
+* 先读[调用者契约](simpler/src/common/host_build_graph/prg/README.md)。未设置 `HBG_OPT_LEVEL` 或设为 0 保留兼容路径。1–3 在同一构建内选择，线程预算来自 `CallConfig.aicpu_thread_num`。
+* `HBG_VERIFY_ORDER=1` 开启高开销的独立强序和冲突闭包验证。计时关闭它。无效图像、未获租约或不安全谓词不得静默通过。不能把已产生部分副作用的提交自动重放。
+* [分配边界](audit/allocation-boundaries.md)区分 HBG 宿主堆、驱动、Python 绑定和设备 API。40 个驻留热窗和 141 个传输热窗的零计数不推广到所有上下文。
+* 本次实测拓扑为 24 AIC、48 AIV、6 AICPU，20/40 为 CPU 覆盖。本版不能让要求 24 个完整 MIX block 同时启动的原始 Qwen 在 20 个簇上保持相同语义。
+
+历史封存点为 `prg-stopped`，测量前代码状态可按 [Git 与进程索引](results/fast/sources.csv)回查。数据清单排除 Git 元数据、可再生的虚拟环境、构建缓存、外部输入和校验表自身。本机哈希支持一致性和来源追查，不提供独立的第三方签名。

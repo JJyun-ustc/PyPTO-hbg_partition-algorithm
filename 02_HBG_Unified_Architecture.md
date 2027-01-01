@@ -312,3 +312,22 @@ P 负责编排物化、可见前沿、延迟事件、同启和连续退役。当
 **预备与授权。** 取代第 10.4 节中由 P 发出 go 的版本。P 在取得上一代各方 sent 后清零到达计数，写入本代命令，以 release 发布代号。各 S 取得请求，在配额所需的全部 lane 空闲时预备载荷并执行平台写屏障，此时尚未写 MMIO。预备期间 `held` 屏蔽这批位置的再分配和完成轮询，先前已运行而未涉及的位置继续推进。每方恰好一次 acq_rel 到达。最后一方通过这条读改写链取得全部就绪证据，release 发布本代 go。其余参与者 acquire 取得 go 后才下发。没有配额的一方同样报到，不等待本地无关位置。P 独立核对每代 ready、go 和 sent，再允许下一代。该关系要求在完整组停止和复用前保持 slot 租约。
 
 [调度器](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/release_scheduler.cpp)与[原生完成轮询](simpler/src/a2a3/runtime/host_build_graph/runtime/scheduler/scheduler_completion.cpp)共享未发布位图。[并发测试](tests/dispatch_test.cpp)涵盖不冲突向量继续执行、已预备位置不读取旧 COND、多生产者成批发布、所有权配额、跨代授权、哈希碰撞后的精确配置区分。上卡覆盖的 MIX 为本次官方编排实际要求的同启形态。部分 lane 的反例主要由 CPU 合约验证，不将未观测到的硬件路径当作实测收益。
+
+### 10.7　最终图像复核与计数范围
+
+[独立恢复器](tools/fast_structure.py)从真实官方编排反序列化的[21 份拓扑](raw/tests/fast/topology)逐节点重建祖先集合，并与[同一候选的上卡资格结果](results/fast/r2verify/calls.csv)核对。两个本地专家密度的静态拓扑一致，CPU 表只需保存一套。恢复覆盖 57,003 个逻辑节点，逐个确认 3,525 个图终结点的所有成员均在其祖先闭包中。每一组的成员都具有同一组输入。结果见[发布拓扑表](results/fast/compiled.csv)。
+
+|O3 编排|Definition 数|逻辑节点 / 实存记录|逻辑释放组 / 实存记录|成品跨壳 CSR|单来源免计数组|
+|---|---:|---:|---:|---:|---:|
+|Qwen m|1|11,127 / 285|3,087 / 84|1,418|2,203|
+|43 层注意力栈|3|3,464 / 232|3,423 / 230|2,223|1,487|
+|本地谓词|3|506 / 506|505 / 505|175|0|
+|PA wide|1|640 / 10|576 / 9|0|448|
+|PA ragged|8|264 / 88|234 / 78|0|180|
+|BGEMM loop 1 或 4|1|1,500 / 3|1,500 / 3|250|1,000|
+
+**不能混为一列的两个计数。** 守卫版本要求全程分析时，`Compiler::depend` 在冗余删边前增加 `cross`。模板路径则在 `TemplateLink::pack` 记录去重后的外部引用。W2B 的 O2 与 O3 因此前者为 177，成品为 175。表内使用由真实发布邻接重数的 `cross_csr`，并逐项与资格期 `PRG-audit` 对照。`before_join` 是发放时看见前壳的终结标志尚未写回的计数。终结函数先传播后继、再写标志，故该数也可包含直接由 join 唤醒的成员。不能把它解释为确实在前壳结束前取得硬件时间的成员个数。
+
+**W4 边数相同，语义不同。** 当前 O1 与 O2 在两个 500 壳输入上成品各有 250 条跨壳边。O1 的来源为前壳 join，目标为下一壳根 GEMM。O2 和 O3 的来源为前一个写 C 的 ADD，目标为下一壳读取并更新 C 的 ADD。逐组检查确认在全部三个级别下，上一个 ADD 到下一个 ADD 均可达。上一个 ADD 对下一个 GEMM 的强制路径只存在于 O1。这是对第 7 节旧版图二及其边数公式的更新。不能从边数不变推断放行点没有变化。
+
+**弱内存序的实现证据。** 对测量实际使用的 [AICPU 镜像清单](raw/fast/r2verify/001/U.runtime.sha256)与[反汇编](raw/fast-elf/r2verify/executor.asm)逐件核对。按提交号恢复内联源码行，[最终静态位置](results/fast-elf/r2verify/arm-sites.csv)有 79 处，包括[12 组发布与接收](results/fast-elf/r2verify/arm-handoffs.csv)和[14 对原子读改写指令](results/fast-elf/r2verify/arm-rmw.csv)。例如组倒数使用 `ldaxr / stlxr`，物理完成份额使用 `ldaxrh / stlxrh`。这些静态点位及 CPU 压力测试不能代替对任意故障、任意乱序和所有间接设备调用的形式化证明。
