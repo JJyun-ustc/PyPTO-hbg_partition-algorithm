@@ -32,7 +32,7 @@
 |O　G/device/graph_execution.cpp 75、306、360，S/scheduler.h 1387–1628|逐执行复制并校验 CSR，物化与 external-ready 双门，挂首个未满足生产者。已采用按簇排他的物理归属，所有权本身并非 V3 首创|按读者取当前有效镜像。节点可见性与执行完成独立，保留完整退役条件|
 |O　host/runtime_maker.cpp 537、726、1313、1638，S/scheduler_cold_path.cpp 1184|本轮构造 vector、unordered_map、shared plan、host arena，逐 S 申请完成队列。retained prepare 只保证一次 prepare 跨资源等待的寿命|按 pipeline slot 留住容量，冷建、热重绑和并发租约分开。验证整条调用路径的分配来源|
 |F　S/e15b_policy.h，scheduler_cold_path.cpp 1253，scheduler_dispatch.cpp|HDS 划分两域，局部优先、共享溢出，核心数随线程扩张。E15B 追踪 NORMAL/ARMED/ADVANCED，远端的可用性有观测延迟|不从远端抢已派工核。所有者和可分配工作分开，M 永不触碰 MMIO|
-|C　G/host/elastic_ir_builder.h 100–178、elastic_schedule_calendar.h、elastic_schedule_verify.h|先拟直线，再按断点拟内外循环，在全成员上重放；静态保留与动态修复共享入口。回边依赖与资源日历给出不同 II 下界|仿射只压缩已完全验证的序列；任一值不合即回到显式记录。以真实数据估计迭代上界，不将静态估计当作时间|
+|C　G/host/elastic_ir_builder.h 100–178、elastic_schedule_calendar.h、elastic_schedule_verify.h|先拟直线，再按断点拟内外循环，在全成员上重放。静态保留与动态修复共享入口。回边依赖与资源日历给出不同 II 下界|仿射只压缩已完全验证的序列。任一值不合即回到显式记录。以真实数据估计迭代上界，不将静态估计当作时间|
 |C　S/scheduler_cold_path.cpp 1419，D2 同文件 1474|仅在指定两种 S 数和 24/48 下准入。C 的角色、解码布局、DCR 到下一层投影的回边依赖来自特定编排|删除形状枚举、固定核数准入和手编跨层偏移，保留拓扑探测和精确验证|
 |D2　G/host/release_emit.h 32–147、release_cohort.h|按前驱和 lane 聚合同步、按 owner/lane/word 发布，Cohort 先投票再放行。但首节点必须为指定 MIX，局部块数、几何统计、队伍宽度被固定|按同一就绪条件、运行时容量和发布域分批。投票绑定本轮代次，扩展至任意可容纳的同启集合|
 |ZW2　G/v3_shape.h、v3_args.h、v3_schema.h、v3_layout.h，G/host/graph_recording.cpp 556，S/scheduler.h 1144、1311|显式角色、行号、节点数、参数尺寸、最后一字掩码与切口共同充当证明。虽然核对严格，换图就失效。发布最后一批块也不等价于这些块完成写回|完整图语义来自录制和区间映射。跨壳释放以冲突完成事件为准。末字掩码取自实际长度|
@@ -53,6 +53,6 @@
 
 ## 4　验证约束
 
-* Qwen 的手工 scope 里有 `params_t3.add_input(attn_out_inline282)` 之类的初始化，内层 tag 单独不足以断言只读。对可写边界的触碰向上取权限，保留手工 scope 内原有并行归约契约；禁止按节点序号任意取最后一个。
+* Qwen 的手工 scope 里有 `params_t3.add_input(attn_out_inline282)` 之类的初始化，内层 tag 单独不足以断言只读。对可写边界的触碰向上取权限，保留手工 scope 内原有并行归约契约。禁止按节点序号任意取最后一个。
 * PagedAttention 的手工依赖穿过 OnlineUpdate。封装必须把上一轮 update 到下一轮 update 的显式数据流留在图内或以等价边表达。BGEMM 每次测量需要独立的零初值。DeepSeek 单卡结果限于声明的无通信切片，不能声称验证了跨卡 MoE 整网。
 * 统计以独立重启的配对块为单位。把 `T6 ≤ T4` 作为需要被证伪的实验目标。任何超额都按原样列出。两次结构修正为总预算，不为追逐 0.5% 以下的差值改动参数。
