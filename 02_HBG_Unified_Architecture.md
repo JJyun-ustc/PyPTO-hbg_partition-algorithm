@@ -1,6 +1,6 @@
 # 02　HBG-Unified 编译与运行时契约
 
-**适用范围。** 第 1 至 5 节给出 Gate 1 冻结的规范，冲突时以第 5 节为准。[复审稿](reviews/gate1/v2/02_HBG_Unified_Architecture.md)原样保留。第 6 至 7 节说明实现细化、调用者前提和未覆盖的情况。性能命题由[实测报告](03_Official_Workloads_910B2_Evaluation.md)独立检验。
+**适用范围。** 第 1 至 5 节给出 Gate 1 冻结的规范，冲突时以第 5 节为准。[复审稿](reviews/gate1/v2/02_HBG_Unified_Architecture.md)原样保留。第 6 至 8 节说明实现细化、调用者前提和未覆盖的情况。性能命题由[实测报告](03_Official_Workloads_910B2_Evaluation.md)独立检验。
 
 ![图一　四个降低步骤与本次实测 CPU 分配](results/verified/architecture.svg)
 
