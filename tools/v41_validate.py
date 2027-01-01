@@ -120,6 +120,8 @@ def records():
     ordered={1:[],2:[]}
     calls=iter(csvin(BASE/"calls.csv.gz"))
     total=0
+    memory=collections.Counter()
+    clock_delta=collections.Counter()
     for idx in range(1,9):
         folder=RAW/"study_v41"/f"{idx:03d}"
         block=1 if idx<5 else 2
@@ -138,6 +140,7 @@ def records():
                 cycles=re.search(r"dev_start_cycle=(\d+) dev_end_cycle=(\d+) dev_cnt_hz=(\d+)",line)
                 a,b,hz=map(int,cycles.groups())
                 assert b>a and hz>0 and abs((b-a)*1_000_000_000-int(ns)*hz)<=hz
+                clock_delta[((b-a)*1_000_000_000)//hz-int(ns)]+=1
             row[field]=int(ns)
         position=0
         condition=None
@@ -147,6 +150,8 @@ def records():
             x=json.loads(line[7:])
             if x["event"]=="start_segment":
                 suite=x["suite"]
+            elif x["event"]=="memory":
+                memory[suite]=max(memory[suite],x["used"])
             elif x["event"]=="case":
                 shape=x["shape"]
             elif x["event"]=="condition":
@@ -172,6 +177,11 @@ def records():
                 total+=1
         assert ordinal==29 and position==len(spans)
     assert total==12122 and next(calls,None) is None
+    report=next(ROOT.glob("03_*.md")).read_text()
+    for name in ("qwen","stack","local","local_burst"):
+        assert f"{memory[name]/2**30:.3f} GiB" in report
+    assert set(clock_delta)<={0,1}
+    print("Clock differences in ns",sorted(clock_delta.items()))
     assert ordered[1]==ordered[2][::-1] and set(ordered[1])==expected and len(ordered[1])==209
     pooled={}
     for row in csvin(BASE/"cells.csv")+csvin(BASE/"blocks.csv"):

@@ -134,7 +134,15 @@ def verify():
     assert sum(int(x["calls"]) for x in runs)==12122
     for path in [ROOT/"README.md",*ROOT.glob("0[1234]_*.md")]:
         assert "@@" not in path.read_text()
-    print("Checked eight report tables, process totals and headline evidence")
+    ratios=csvin(BASE/"comparisons.csv")
+    fine=[r for r in ratios if r["suite"]=="bgemm_graph" and r["kind"]=="threads" and r["b"]=="O4"]
+    grid=["128x2x250x1","128x2x250x2","128x2x250x4","128x2x32x32"]
+    rates={r["shape"]:float(r["device_speedup"]) for r in fine}
+    assert "、".join(f"{rates[x]:.3f}×" for x in grid) in report
+    for r in ratios:
+        if r["kind"]=="packet_per_step" and r["b"]=="O4" and r["b_threads"]=="6":
+            assert f'{float(r["wall_speedup"]):.3f}×' in report
+    print("Checked eight report tables, process totals and unrounded speed ratios")
 
 
 if __name__=="__main__":
