@@ -1,0 +1,24 @@
+{
+  "accepted": false,
+  "events": {
+    "callable": 1,
+    "case": 1,
+    "check": 1,
+    "interval": 107,
+    "memory": 2,
+    "pass": 1,
+    "run": 107
+  },
+  "files": {
+    "U.runtime.sha256": "6f81b57855c0a1a3ab1e786d4a303970386d7d70fed0e9db0a43907aa39a8527",
+    "bgemm_graph.sha256": "127da72ce33826b14983ba321e2491a881eefb7dc403e2c56ab0e5f5d24a9143",
+    "card.log": "0bf27e51a6f5f10d28146d6d0216c9540a152848e04c539682e207f5da850451",
+    "hbm.bin": "a8a358c2f5a8bc68c9591259e0f9529656bd35a67156edc30b15826f11e59fd9",
+    "hbm.csv": "9cd4987a1a667da2137fb0f9a05431c5ab3ffb5d15e8667225b480e71f6df1b4",
+    "hbm.db": "5ac65040d49b2eef817d06403e988f44909e62ec2af62db0fb0fe4b7321d94c6",
+    "stderr.log.gz": "4caef647311c7aa83327bc7370a83d29f7ed27b71f598b8fbc81e6247ae7cbd8",
+    "stdout.log.gz": "705a15d3f870b9d3d1a9829eb3c61d683230c5a269e735dab359b32b5a7a7477"
+  },
+  "reason": "Missing SUCCESS, exit status and runner event extraction after partial profiler shutdown. No timing or bandwidth estimate.",
+  "source": "supplement/counters1/small"
+}
