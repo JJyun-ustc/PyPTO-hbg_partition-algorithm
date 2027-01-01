@@ -9,6 +9,7 @@
 | [calls.csv.gz](v41/calls.csv.gz) | 每次调用，含冷态、预热、稳态与原始 ns |
 | [comparisons.csv](v41/comparisons.csv) | 级间、线程间、Flat、历史、单步对 K8 的全精度速度比与反转标记 |
 | [output_checks.csv](v41/output_checks.csv) | 正式每格最后一次调用的输出检查，K8 逐步列出 |
+| [clock_fits.csv](v41/clock_fits.csv) · [clock_windows.csv.gz](v41/clock_windows.csv.gz) · [clock_summary.csv](v41/clock_summary.csv) | 同一个 U 进程、负载和形状内的主机与设备时间包络可行性、逐调用界限、汇总 |
 | [processes.csv](v41/processes.csv) | 进程标签、块、墙钟秒数与回执摘要 |
 | [mechanisms.csv](v41/mechanisms.csv) · [topology.csv](v41/topology.csv) | 独立资格调用的投影与 CPU 二次展开 |
 | [verify.csv](v41/verify.csv) · [stream.csv](v41/stream.csv) · [probe.csv](v41/probe.csv) | 新运行库的单步验证、批次验证与堆探针 |

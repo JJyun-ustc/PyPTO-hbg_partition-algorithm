@@ -19,6 +19,7 @@ sha256sum --quiet -c SHA256SUMS
 python3 -B tools/seal.py --verify
 python3 -B tools/doc_links.py
 python3 -B tools/v41_analysis.py --check
+python3 -B tools/v41_clock.py --check
 python3 -B tools/v41_validate.py
 python3 -B tools/v41_dashboard.py --check
 python3 -B tools/v41_figures.py --check

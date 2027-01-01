@@ -1,0 +1,483 @@
+{
+  "argv": [
+    "bash",
+    "tools/onboard.sh",
+    "bash",
+    "tools/fast_arm.sh",
+    "/data/hbg/unified-v4/v41/study_v41/004",
+    "U",
+    "timing",
+    "U.qwen.sha256",
+    "attention_burst.sha256",
+    "attention_flat.sha256",
+    "attention_graph.sha256",
+    "bgemm_burst.sha256",
+    "bgemm_flat.sha256",
+    "bgemm_graph.sha256",
+    "local.sha256",
+    "local_burst.sha256",
+    "stack.sha256"
+  ],
+  "checks": 616,
+  "elapsed_s": 818.78520742,
+  "end": 99073697714600,
+  "files": {
+    "U.qwen.sha256": "990fe3264d9ebe853156f1d0e9abb7800801c9e62701640c1bb26dcdff051e6b",
+    "U.runtime.sha256": "e8b245a5ce11dde3fac404169e389c6abcbc8b162c38c7f2a6af6149f13600e2",
+    "attention_burst.sha256": "766d1e87d757a08dcc5511168819cd49aea109132562a882a2d1de2222d11590",
+    "attention_flat.sha256": "0cd7faa2f46b247595061f7b8c01ef6066b9d4f145a52d524189d72f295f9184",
+    "attention_graph.sha256": "72a01a15d725f5632431c95bea731e519c14a927119d1534cae4eceed301b659",
+    "bgemm_burst.sha256": "6a449f60f87c7b25eb666d2134ec3d560f770a3f61adb45cd92acf61094ae04d",
+    "bgemm_flat.sha256": "f3a12baff7a959c076cd4ddc71aefa8987604d573e0c1d0f768b1ce7433644f6",
+    "bgemm_graph.sha256": "7b17e11d3396af9e1be404902fee76e910c2ee80c244fe3892562e102867367d",
+    "card.log": "4d19f0ba645a27d549c4f5b5abcdab252a0f5f3440645dd53d815c33110bdc69",
+    "events.log.gz": "40c237c6e43126b6c23cbb5e98d5cd3e131d66f2c05ff0187c6df941bb64d328",
+    "initialization.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "local.sha256": "1a7fb5d719648e1b629dd1f84f02e5d5bd3ba7cc2dc569ee8c603072ff4553a1",
+    "local_burst.sha256": "03fda72d1fc4be7aa3258443cd1a5fce0569f76bc0263f91dbe40c6e43ca3d73",
+    "stack.sha256": "c33ef0f4d907b6c21847dd7dda57516b28ba1f88189b7f014f62c3ab6771aa3a",
+    "stderr.log.gz": "f6a22fcaf69d74469766eea161ccc90356b97c137ead65973876c2b27247395f",
+    "stdout.log.gz": "55b2f2fa05234061d65042c0ddb581195afc47092c1560c211752c29d7b96b44"
+  },
+  "invocations": 5916,
+  "job": {
+    "block": 1,
+    "label": "U",
+    "mode": "timing",
+    "protocol": "v41",
+    "rounds": 29,
+    "segments": [
+      {
+        "sequence": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "shapes": [
+          "m"
+        ],
+        "suite": "qwen"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shapes": [
+          "all"
+        ],
+        "suite": "stack"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "shapes": [
+          "0",
+          "4",
+          "32",
+          "native"
+        ],
+        "suite": "local"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shapes": [
+          "short",
+          "wide",
+          "ragged",
+          "many"
+        ],
+        "suite": "attention_graph"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "shapes": [
+          "short",
+          "wide",
+          "ragged",
+          "many"
+        ],
+        "suite": "attention_flat"
+      },
+      {
+        "sequence": [
+          [
+            1,
+            6
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x250x2",
+          "128x2x250x4",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_graph"
+      },
+      {
+        "sequence": [
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x250x2",
+          "128x2x250x4",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_flat"
+      },
+      {
+        "sequence": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "s",
+          "d",
+          "w"
+        ],
+        "suite": "qwen"
+      },
+      {
+        "sequence": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shapes": [
+          "128x2x250x1",
+          "128x2x32x32"
+        ],
+        "suite": "bgemm_burst"
+      },
+      {
+        "sequence": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ],
+        "shapes": [
+          "wide"
+        ],
+        "suite": "attention_burst"
+      },
+      {
+        "sequence": [
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "shapes": [
+          "32"
+        ],
+        "suite": "local_burst"
+      }
+    ]
+  },
+  "parent": "0ede85372208aa44b0a33c7359370ca83ea647102b8bda7f7cb6d69d2f5eed56",
+  "rc": 0,
+  "start": 98254912507180,
+  "utc_end": "2027-01-01T11:08:25.132+00:00",
+  "utc_start": "2027-01-01T10:54:46.347+00:00"
+}
